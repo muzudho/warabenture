@@ -1,2 +1,56 @@
 # warabenture
-ワラベンチャー公式ホームページ
+ワラベンチャー公式ホームページ。HTML・CSS・JavaScript の静的サイトです。
+
+## ローカルで見る
+
+Node.js 22 以降を用意し、このディレクトリーで実行します。追加パッケージのインストールは不要です。
+
+```powershell
+npm run dev
+```
+
+ブラウザーで http://localhost:8000/ を開きます。終了は Ctrl+C。
+ポートを変える場合は `$env:PORT=8001` を設定してから起動します。
+
+## 囲碁記事の取り込み
+
+```powershell
+npm run import:go
+npm run check
+```
+
+既定の入力は隣の `../KifuwarabeGoPolypropylene/docs/ref`。
+別の入力は `npm run import:go -- "絶対パス"` で指定します。
+元プロジェクトは変更せず、本文・盤面・関連ファイルを `docs/go/` にコピーし、内部リンクを書き換えます。
+取り込み済みの内容はコミット対象なので、このリポジトリーだけでも表示できます。
+
+公開対象は `docs/` のみ。`docs-internal/`、`content/`、秘密鍵などは公開しません。
+VPS 公開済み。通常更新は `npm run publish:due` で、前回成功から1時間以上かつ変更がある場合だけ公開します。
+`publish:check` は確認のみです。接続設定は `content/vps.example.json` を `.deploy/vps.json` にコピーし、実環境の値を設定します。
+利用者が個別に依頼したサイト修正をすぐ公開する場合だけ `npm run publish:now` を使います。定期の記事公開では使いません。
+`.deploy/` は Git の対象外です。SSH 鍵は OS の ssh-agent で管理し、鍵や認証情報をリポジトリーに置きません。
+
+## 固定 URL
+
+- ポータル：`/`
+- 囲碁研究：`/go/`
+- 自戦解説一覧：`/go/game-analysis/`
+- 自戦解説：`/go/game-analysis/YYYYMMDD-HHmm-black-vs-white/`（対局日時は日本時間、黒・白の順）
+- 戦訓：`/go/lessons/番号/`
+- 戦術：`/go/tactics/番号/`
+
+`content/go-permalinks.json` に元記事と公開先の対応を保存します。
+記事の題名や本文を直しても公開 URL を変えないでください。
+元記事の名前が変わった場合は、対応表に新しい元パスと同じ公開先を登録してから取り込みます。
+同じ分・同じ対局者で URL が衝突した場合、取り込みを中止します。秒や固定の枝番を付けて対応表に登録してください。
+再取り込み時に古い公開ページを自動削除しません。
+
+旧階層には転送用 HTML を残しています。VPS 公開時は Nginx の 301 転送への置き換えも可能です。
+canonical は `https://warabenture.com/` を使用します。
+
+## 公開リポジトリーと大きなファイル
+
+開発チャットは機密情報を確認・必要に応じて伏せたものだけを共有します。
+接続設定、作業用アーカイブ、その他の内部運用メモはコミットしません。
+Git LFS の対象形式は `.gitattributes` で管理します。新しい大容量ファイル（目安10MiB以上）は追加前にサイズを確認し、必要ならパス単位でもLFS対象にします。
+LFSを含むcloneでは `git lfs install` と `git lfs pull` を実行してください。

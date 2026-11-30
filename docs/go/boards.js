@@ -1,0 +1,191 @@
+// 元の文字盤図をMarkdownコードブロックとしてコピーする。外部通信は行わない。
+(() => {
+  "use strict";
+  function fallbackCopy(text) {
+    const previousFocus = document.activeElement;
+    const selection = window.getSelection();
+    const ranges = [];
+    if (selection) for (let i = 0; i < selection.rangeCount; i++) ranges.push(selection.getRangeAt(i).cloneRange());
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = "position:fixed;left:-9999px;top:0;";
+    document.body.appendChild(field);
+    try {
+      field.select();
+      if (!document.execCommand("copy")) throw new Error("copy unavailable");
+    } finally {
+      field.remove();
+      if (previousFocus && previousFocus.focus) previousFocus.focus({preventScroll: true});
+      if (selection) { selection.removeAllRanges(); ranges.forEach(range => selection.addRange(range)); }
+    }
+  }
+  document.addEventListener("click", async event => {
+    const button = event.target.closest && event.target.closest(".go-copy");
+    if (!button) return;
+    const figure = button.closest("figure");
+    const code = figure && figure.querySelector(".go-text code");
+    const status = button.parentElement.querySelector(".go-copy-status");
+    if (!code || !status) return;
+    const markdown = "```plaintext\n" + code.textContent.replace(/\r\n?/g, "\n").replace(/\n$/, "") + "\n```\n";
+    button.disabled = true;
+    status.textContent = "";
+    try {
+      let copied = false;
+      if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(markdown); copied = true; } catch (_) { /* ローカル表示などでは従来方式を試す。 */ }
+      }
+      if (!copied) fallbackCopy(markdown);
+      status.textContent = "Markdown形式でコピーしました。";
+    } catch (_) {
+      status.textContent = "コピーできませんでした。ブラウザーのクリップボード権限を確認して、もう一度お試しください。";
+    } finally { button.disabled = false; }
+  });
+})();
+
+// 部分図の切断面を、実際の盤端とは異なる二重の波線で示す。
+document.querySelectorAll('.go-board').forEach(board => {
+  const figure = board.closest('figure');
+  const controls = figure?.querySelector('.go-replay');
+  const source = document.getElementById(controls?.dataset.replayId || 'go-replay-data');
+  const size = Number(board.dataset.boardSize) || (source ? JSON.parse(source.textContent).size : 0);
+  if (!size) return;
+  const coordinates = Array.from(board.querySelectorAll('.go-coordinate')).map(cell => cell.textContent.trim());
+  const columns = 'ABCDEFGHJKLMNOPQRST';
+  const labels = coordinates.filter(value => /^[A-HJ-T]$/.test(value));
+  const rows = coordinates.filter(value => /^\d+$/.test(value)).map(Number);
+  if (!labels.length || !rows.length) return;
+  const edges = [
+    ['left', '左', columns.indexOf(labels[0]) > 0],
+    ['right', '右', columns.indexOf(labels.at(-1)) < size - 1],
+    ['top', '上', Math.max(...rows) < size],
+    ['bottom', '下', Math.min(...rows) > 1]
+  ].filter(([, , cropped]) => cropped);
+  if (!edges.length) return;
+  for (const [side] of edges) {
+    const marker = document.createElement('span');
+    marker.className = `go-crop-edge go-crop-${side}`;
+    marker.setAttribute('aria-hidden', 'true');
+    board.appendChild(marker);
+  }
+  const note = document.createElement('p');
+  note.className = 'go-crop-note';
+  note.textContent = `部分図：${edges.map(([, label]) => label).join('・')}の先を省略しています。二重の波線は切り抜きの境界で、盤の端ではありません。`;
+  board.closest('.go-scroll').after(note);
+});
+
+// 公開時に埋め込んだ検証済み盤面を再生する。ブラウザー内では囲碁のルールを再計算しない。
+(() => {
+  "use strict";
+  const columns = "ABCDEFGHJKLMNOPQRST";
+  document.querySelectorAll(".go-replay").forEach(controls => {
+    const source = document.getElementById(controls.dataset.replayId || "go-replay-data");
+    if (!source) return;
+    const data = JSON.parse(source.textContent);
+    const figure = controls.closest("figure");
+    const code = figure.querySelector(".go-text code");
+    const board = figure.querySelector(".go-board");
+    const cells = Array.from(board.querySelectorAll(".go-point"));
+    const originalText = code.textContent;
+    const originalCells = cells.map(cell => cell.innerHTML);
+    const lines = originalText.split(/\r?\n/);
+    const labels = lines[lines.length - 1].trim().split(/\s+/);
+    const rows = lines.map(line => line.match(/^\s*(\d+)\s*\|/)).filter(Boolean).map(m => Number(m[1]));
+    const points = rows.flatMap(row => labels.map(label => columns.indexOf(label) + data.size * (row - 1)));
+    const origin = Number(controls.dataset.origin);
+    const start = Number(controls.dataset.start);
+    const end = Number(controls.dataset.end);
+    const seek = controls.querySelector(".go-seek-input");
+    const marks = Array.from(controls.querySelectorAll(".go-keyframe"));
+    const keyStatus = controls.querySelector(".go-keyframe-status");
+    const previous = controls.querySelector('[data-step="-1"]');
+    const next = controls.querySelector('[data-step="1"]');
+    const skipNotice = controls.querySelector(".go-skip-notice");
+    const status = controls.querySelector(".go-replay-status");
+    if (points.length !== cells.length) return;
+    function show(ply, skipped = false) {
+      ply = Math.max(start, Math.min(end, ply));
+      const state = data.frames[ply];
+      const move = ply ? data.moves[ply - 1] : null;
+      controls.dataset.ply = String(ply);
+      if (ply === origin) {
+        cells.forEach((cell, i) => { cell.innerHTML = originalCells[i]; });
+        code.textContent = originalText;
+      } else {
+        const symbols = points.map(point => {
+          const stone = state[point];
+          return move && move.point === point && stone !== "." ? stone.toUpperCase() : stone;
+        });
+        cells.forEach((cell, i) => {
+          const symbol = symbols[i];
+          cell.replaceChildren();
+          if (symbol === ".") return;
+          const stone = document.createElement("span");
+          stone.className = "go-stone go-" + (symbol.toLowerCase() === "x" ? "black" : "white") + (symbol === symbol.toUpperCase() ? " go-last" : "");
+          cell.appendChild(stone);
+        });
+        const border = "   +" + "-".repeat(2 * labels.length + 1) + "+";
+        code.textContent = border + "\n" + rows.map((row, i) => String(row).padStart(2, " ") + " | " + symbols.slice(i * labels.length, (i + 1) * labels.length).join(" ") + " |").join("\n") + "\n" + border + "\n     " + labels.join(" ");
+      }
+      const outside = move && move.point !== null && !points.includes(move.point);
+      status.textContent = ply + "手目" + (move ? "：" + move.color + " " + move.vertex : "：開始局面") + (outside ? "（図の範囲外）" : "") + (ply === origin ? "（解説の局面）" : "") + (data.incomplete && ply === data.frames.length - 1 ? "（復元記録の末尾・未終局）" : "");
+      if (skipped) status.textContent += " ／ 図の範囲外の手はスキップしました";
+      board.setAttribute("aria-label", status.textContent + "。マークダウン形式でコピーできます");
+      previous.disabled = ply === start;
+      next.disabled = ply === end;
+      skipNotice.hidden = !skipped;
+      skipNotice.textContent = skipped ? "図の範囲外の手はスキップしました" : "";
+      seek.value = String(ply);
+      seek.setAttribute("aria-valuetext", status.textContent);
+      const key = marks.find(mark => Number(mark.dataset.ply) === ply);
+      keyStatus.textContent = key ? key.title : "";
+      marks.forEach(mark => mark.setAttribute("aria-current", Number(mark.dataset.ply) === ply ? "step" : "false"));
+      const copyStatus = figure.querySelector(".go-copy-status");
+      if (copyStatus) copyStatus.textContent = "";
+    }
+    // 全盤面のフレームを使うため、飛ばした手の捕獲結果も着地点へ反映される。
+    function step(direction) {
+      let ply = Number(controls.dataset.ply) + direction;
+      let skipped = false;
+      while (ply >= start && ply <= end && ply > 0) {
+        const move = data.moves[ply - 1];
+        // パスは終局確認に必要なので表示する。
+        if (move.point === null || points.includes(move.point)) break;
+        skipped = true;
+        if ((ply === end && direction > 0) || (ply === start && direction < 0)) break;
+        ply += direction;
+      }
+      show(ply, skipped);
+    }
+    previous.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    seek.addEventListener("input", () => show(Number(seek.value)));
+    marks.forEach(mark => mark.addEventListener("click", () => show(Number(mark.dataset.ply))));
+    show(origin);
+  });
+})();
+
+// 別々の模式図は「着手」ではなく「比較図」として切り替える。
+document.querySelectorAll('.go-comparison').forEach(group => {
+  const figures = Array.from(group.querySelectorAll(':scope > figure'));
+  const controls = group.querySelector('.go-comparison-controls');
+  if (!controls || figures.length < 2) return;
+  const seek = controls.querySelector('input');
+  const status = controls.querySelector('[role="status"]');
+  const previous = controls.querySelector('[data-compare-step="-1"]');
+  const next = controls.querySelector('[data-compare-step="1"]');
+  function show(index) {
+    index = Math.max(0, Math.min(figures.length - 1, index));
+    figures.forEach((figure, i) => { figure.hidden = i !== index; });
+    seek.value = String(index);
+    status.textContent = `比較図 ${index + 1} / ${figures.length}`;
+    seek.setAttribute('aria-valuetext', status.textContent);
+    previous.disabled = index === 0;
+    next.disabled = index === figures.length - 1;
+  }
+  seek.addEventListener('input', () => show(Number(seek.value)));
+  previous.addEventListener('click', () => show(Number(seek.value) - 1));
+  next.addEventListener('click', () => show(Number(seek.value) + 1));
+  controls.hidden = false;
+  show(0);
+});

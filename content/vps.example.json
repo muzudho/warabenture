@@ -1,0 +1,5 @@
+{
+  "host": "site-user@example.com",
+  "livePath": "/srv/www/example-site",
+  "deployPath": "/srv/www/example-deploy"
+}

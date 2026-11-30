@@ -1,0 +1,15 @@
+.deploy/
+scripts/activate-vps.sh
+docs-internal/*
+!docs-internal/owner-muzudho/
+docs-internal/owner-muzudho/*
+!docs-internal/owner-muzudho/［ノートPC-ASUS］-チャット.md
+.env
+.env.*
+!.env.example
+.ssh/
+*.key
+*.pem
+*.p12
+node_modules/
+__pycache__/

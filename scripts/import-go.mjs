@@ -1,0 +1,92 @@
+import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeGoPolypropylene/docs/ref'));
+const dest = path.join(root, 'docs/go');
+const registryFile = path.join(root, 'content/go-permalinks.json');
+const registry = JSON.parse(await readFile(registryFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
+const trackingFile = path.join(root, 'content/go-import-hashes.json');
+const tracking = JSON.parse(await readFile(trackingFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
+const hash = value => createHash('sha256').update(value).digest('hex');
+async function managedWrite(file, value) {
+  const key = path.relative(root, file).split(path.sep).join('/');
+  const previous = await readFile(file).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+  const incoming = hash(value);
+  if (previous && hash(previous) !== incoming && (!tracking[key] || hash(previous) !== tracking[key])) {
+    throw new Error(`Local edit protected: ${key}. Reconcile the source / site edit before importing.`);
+  }
+  await writeFile(file, value);
+  tracking[key] = incoming;
+}
+async function walk(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    if (entry.isSymbolicLink()) throw new Error(`Symlink not supported: ${entry.name}`);
+    if (entry.isDirectory()) files.push(...await walk(path.join(dir, entry.name)));
+    else files.push(path.join(dir, entry.name));
+  }
+  return files;
+}
+const files = await walk(source);
+const mapping = new Map();
+const articles = [];
+for (const file of files) {
+  const rel = path.relative(source, file).split(path.sep).join('/');
+  let target = rel;
+  if (/^game-analysis\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel)) {
+    const html = await readFile(file, 'utf8');
+    const date = html.match(/<time\s+datetime="(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    const text = html.replace(/<[^>]*>/g, '');
+    const opponent = rel.split('/')[3].split('-')[1];
+    const intro = text.slice(0, 1800);
+    const blackKifu = /黒(?:は)?きふわらべ[、，,]/.test(intro);
+    const whiteKifu = /白(?:は)?きふわらべ/.test(intro) || /きふわらべ（思考エンジン・白）/.test(intro);
+    if (!date || blackKifu === whiteKifu) throw new Error(`Confirm date / colors: ${rel}`);
+    const players = blackKifu ? `kifuwarabe-vs-${opponent}` : `${opponent}-vs-kifuwarabe`;
+    const slug = `${date[1]}${date[2]}${date[3]}-${date[4]}${date[5]}-${players}`;
+    target = registry[rel] || `game-analysis/${slug}/index.html`;
+    registry[rel] = target;
+    articles.push({ title: html.match(/<title>(.*?)\s*\|/s)[1], url: `/go/${target.replace(/index\.html$/, '')}`, date: `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}` });
+  }
+  mapping.set(rel, target);
+}
+if (new Set(mapping.values()).size !== mapping.size) throw new Error('URL collision: keep seconds or add a stable suffix.');
+function escape(text) { return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+for (const file of files) {
+  const rel = path.relative(source, file).split(path.sep).join('/');
+  const target = mapping.get(rel);
+  const output = path.join(dest, target);
+  await mkdir(path.dirname(output), { recursive: true });
+  if (!rel.endsWith('.html')) { await managedWrite(output, await readFile(file)); continue; }
+  let html = await readFile(file, 'utf8');
+  html = html.replace(/\b(href|src)="([^"<>]+)"/g, (all, attr, value) => {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) return all;
+    const original = new URL(value, `https://source.invalid/${rel}`);
+    const old = decodeURIComponent(original.pathname.slice(1));
+    const mapped = mapping.get(old) || mapping.get(`${old.replace(/\/$/, '')}/index.html`);
+    if (!mapped) return all;
+    let relative = path.posix.relative(path.posix.dirname(target), mapped);
+    if (mapped.endsWith('index.html')) relative = relative.replace(/index\.html$/, '') || './';
+    return `${attr}="${relative}${original.search}${original.hash}"`;
+  });
+  const canonical = `https://warabenture.com/go/${target.replace(/index\.html$/, '')}`;
+  html = html.replace('</head>', `<link rel="canonical" href="${canonical}"></head>`);
+  html = html.replace(/<header>/, '<header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a>');
+  await managedWrite(output, html);
+  if (target !== rel) {
+    const alias = path.join(dest, rel);
+    await mkdir(path.dirname(alias), { recursive: true });
+    const localUrl = '/go/' + target.replace(/index\.html$/, '');
+    await managedWrite(alias, `<!doctype html><html lang="ja"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${escape(localUrl)}"><link rel="canonical" href="${canonical}"><title>記事を移動しました</title><p><a href="${escape(localUrl)}">記事を読む</a></p><script>location.replace(${JSON.stringify(localUrl)}+location.search+location.hash)</script></html>`);
+  }
+}
+await mkdir(path.dirname(registryFile), { recursive: true });
+await writeFile(registryFile, JSON.stringify(registry, null, 2) + '\n');
+articles.sort((a, b) => b.date.localeCompare(a.date));
+await managedWrite(path.join(root, 'docs/articles.json'), JSON.stringify(articles, null, 2) + '\n');
+await writeFile(trackingFile, JSON.stringify(tracking, null, 2) + '\n');
+console.log(`Imported ${files.length} files, ${articles.length} game analyses into docs/go. Permalinks saved.`);

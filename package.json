@@ -1,0 +1,15 @@
+{
+  "name": "warabenture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "import:go": "node scripts/import-go.mjs",
+    "check": "node scripts/check-links.mjs",
+    "check:cards": "node scripts/check-card-replays.mjs",
+    "publish:due": "node scripts/publish.mjs",
+    "publish:now": "node scripts/publish.mjs --now",
+    "publish:check": "node scripts/publish.mjs --check"
+  }
+}
