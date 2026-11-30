@@ -3,6 +3,7 @@ import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updateCreationHistory } from './creation-history.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const config = JSON.parse(await readFile(path.join(root, '.deploy/vps.json'), 'utf8'));
 const { host, livePath, deployPath } = config;
@@ -27,6 +28,7 @@ async function digest(dir) {
   }
   await walk(dir); return h.digest('hex');
 }
+await updateCreationHistory();
 run(process.execPath, ['scripts/check-links.mjs']);
 const contentHash = await digest(path.join(root, 'docs'));
 const remoteState = `${deployPath}/publication.json`;

@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { updateCreationHistory } from './creation-history.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeGoPolypropylene/docs/ref'));
@@ -96,3 +97,5 @@ articles.sort((a, b) => b.date.localeCompare(a.date));
 await managedWrite(path.join(root, 'docs/articles.json'), JSON.stringify(articles, null, 2) + '\n');
 await writeFile(trackingFile, JSON.stringify(tracking, null, 2) + '\n');
 console.log(`Imported ${files.length} files, ${articles.length} game analyses into docs/go. Permalinks saved.`);
+const history = await updateCreationHistory();
+console.log(`Creation history: ${history.added} new pages, ${history.recent} recent headlines.`);

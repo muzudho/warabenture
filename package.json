@@ -6,6 +6,8 @@
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "import:go": "node scripts/import-go.mjs",
+    "build:news": "node scripts/build-news.mjs",
+    "check:news": "node scripts/check-creation-history.mjs",
     "check": "node scripts/check-links.mjs",
     "check:cards": "node scripts/check-card-replays.mjs",
     "publish:due": "node scripts/publish.mjs",
