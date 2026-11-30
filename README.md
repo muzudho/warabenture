@@ -54,3 +54,10 @@ canonical は `https://warabenture.com/` を使用します。
 接続設定、作業用アーカイブ、その他の内部運用メモはコミットしません。
 Git LFS の対象形式は `.gitattributes` で管理します。新しい大容量ファイル（目安10MiB以上）は追加前にサイズを確認し、必要ならパス単位でもLFS対象にします。
 LFSを含むcloneでは `git lfs install` と `git lfs pull` を実行してください。
+
+## 囲碁ベースの応援欄
+
+囲碁記事の応援文・リンク・挿絵は `docs/go/article-links.js` の `articleSupport` で一括管理します。
+`enabled: false` にすると全記事から欄ごと非表示にできます。`image: ''` なら挿絵だけ非表示です。
+取り込み元の囲碁プロジェクトの `docs/ref/article-links.js` にも同じ変更を反映してください。
+挿絵の生成方法・プロンプトは [制作メモ](content/illustration-notes.md) に記録しています。
