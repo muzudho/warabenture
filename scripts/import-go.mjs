@@ -10,12 +10,13 @@ const registryFile = path.join(root, 'content/go-permalinks.json');
 const registry = JSON.parse(await readFile(registryFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
 const trackingFile = path.join(root, 'content/go-import-hashes.json');
 const tracking = JSON.parse(await readFile(trackingFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
-const hash = value => createHash('sha256').update(value).digest('hex');
+const rawHash = value => createHash('sha256').update(value).digest('hex');
+const hash = (value, file) => rawHash(/\.(html|css|js|json|txt|svg)$/i.test(file) ? value.toString().replace(/\r\n/g, '\n') : value);
 async function managedWrite(file, value) {
   const key = path.relative(root, file).split(path.sep).join('/');
   const previous = await readFile(file).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
-  const incoming = hash(value);
-  if (previous && hash(previous) !== incoming && (!tracking[key] || hash(previous) !== tracking[key])) {
+  const incoming = hash(value, file);
+  if (previous && hash(previous, file) !== incoming && (!tracking[key] || (hash(previous, file) !== tracking[key] && rawHash(previous) !== tracking[key]))) {
     throw new Error(`Local edit protected: ${key}. Reconcile the source / site edit before importing.`);
   }
   await writeFile(file, value);
