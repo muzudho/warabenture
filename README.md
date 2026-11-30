@@ -59,5 +59,5 @@ LFSを含むcloneでは `git lfs install` と `git lfs pull` を実行してく�
 
 囲碁記事の応援文・リンク・挿絵は `docs/go/article-links.js` の `articleSupport` で一括管理します。
 `enabled: false` にすると全記事から欄ごと非表示にできます。`image: ''` なら挿絵だけ非表示です。
-取り込み元の囲碁プロジェクトの `docs/ref/article-links.js` にも同じ変更を反映してください。
+このファイルはサイト側で管理し、囲碁記事の再取り込みでも上書きしません。設定の変更はこの１か所だけで済みます。
 挿絵の生成方法・プロンプトは [制作メモ](content/illustration-notes.md) に記録しています。

@@ -11,4 +11,4 @@
 表示設定は `docs/go/article-links.js` の `articleSupport` に集約。
 `enabled: false` で、囲碁記事の応援文・リンク・画像を一括で非表示にする。
 画像だけ消す場合は `image: ''` にする。
-囲碁側から再取り込みするため、変更時は元の `docs/ref/article-links.js` にも反映する。
+応援欄のスクリプトはワラベンチャー側で管理し、囲碁記事の再取り込みでは上書きしない。

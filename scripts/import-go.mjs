@@ -62,6 +62,11 @@ for (const file of files) {
   const target = mapping.get(rel);
   const output = path.join(dest, target);
   await mkdir(path.dirname(output), { recursive: true });
+  // 応援欄はワラベンチャー側の１か所で管理。取り込み元の設定で上書きしない。
+  if (rel === 'article-links.js') {
+    const local = await readFile(output).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+    if (local !== null) continue;
+  }
   if (!rel.endsWith('.html')) { await managedWrite(output, await readFile(file)); continue; }
   let html = await readFile(file, 'utf8');
   html = html.replace(/\b(href|src)="([^"<>]+)"/g, (all, attr, value) => {
