@@ -3,6 +3,8 @@
 .shogi-static>span>i.white,#board>div>span.white{width:78%;height:88%;background:#f4ce86;transform:rotate(180deg)}
 .shogi-static>span>i.shogi-promoted,#board>div>span.shogi-promoted{color:#b93622}
 .shogi-hand-piece.shogi-promoted{color:#b93622}
+.gold-helmet-trim{fill:#ffc132}
+.shogi-promoted .gold-helmet-trim{fill:#f4ce86}
 .shogi-static i svg,#board>div>span svg,.shogi-hand-piece svg{width:86%;height:86%;display:block}
 .shogi-static>span>i.shogi-major,#board>div>span.shogi-major{width:90%;height:96%}
 .shogi-static i.shogi-icon-mode svg,#board>div>span.shogi-icon-mode svg,.shogi-hand-piece.shogi-icon-mode svg{width:100%;height:100%}

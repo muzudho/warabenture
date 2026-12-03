@@ -1,0 +1,11 @@
+# 金将の盾アイコン案
+
+組み込み image_gen による検討用ボード。
+保存：output/imagegen/shogi-shield-family-v1.png
+金は紺色の盾、と・杏・圭・全は朱色の盾と右下に紺の元駒。
+移動印は前提の金の六方向を表す。採用時には印と向きを正確なデータから描画する。
+サイトの採用アイコンは未変更。
+
+生成プロンプト：
+
+> Create a polished SHOGI PIECE ICON concept board focused on a SHIELD motif for Gold General. Landscape clean contact sheet, warm ivory background, friendly flat vector-like graphics, bold simple silhouettes readable by older eyes on mobile. Title 'SHOGI / SHIELD FAMILY'. Exactly FIVE large warm wooden pentagonal shogi tiles arranged one Gold centered top row and four promoted pieces in bottom row, equal tile sizes. English captions below: 'Gold', 'Promoted Pawn', 'Promoted Lance', 'Promoted Knight', 'Promoted Silver'. Gold main icon: LARGE dark navy classic shield, broad shoulders, shallow upward point at top center, gently tapering sides and pointed bottom, one broad horizontal WOOD-COLORED cutout band across upper third. Only one cutout, no letters, no crest, no armor, no face, no helmet. Maximize shield size while retaining clear perimeter room. In all four promoted tiles, use the EXACT SAME LARGE SHIELD silhouette, but VERMILION RED, with a SMALL original-piece silhouette at LOWER RIGHT in DARK NAVY. Original badges: chess pawn with large round ball head; spear with diamond blade; classic chess horse-head knight; narrow pointed helmet representing Silver. The badges sit separately outside shield but inside wood tile, don't overlap shield or markers. All five tiles have exactly SIX small teal round movement dots at upper-left, top, upper-right, right, bottom, left, with NONE at lower-left/lower-right. Every dot must have a clean gap from shield and badge. Dots are same size across tiles, visually subordinate to shield. Under each tile show a small preview of same piece at roughly 36px scale and another rotated 180 degrees; ensure both shape and badges and markers rotate together on opponent preview. All pieces use same light wooden face, never white versus black army colors. No other piece types, no Empty tile, no Japanese/Chinese characters, no photorealism, no tiny decoration. Confident minimal navy and vermilion shields, teal move dots, calm warm wood. This is a graphic design concept board, not a website UI or a game position.

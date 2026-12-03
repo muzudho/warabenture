@@ -1,7 +1,7 @@
 {
   "development/20261203-maple-first-step/index.html": "db4945e11185c51f7153eb7a5985434ae00b8dddf81327ba1a0711e9be4930a2",
   "game-analysis/index.html": "26e552aac93e127f5c3e98289613d831ffa1bacbe52009d8ac1a36c23c443595",
-  "index.html": "bec8dbf25a76e4bb8fa3e541b96bbea1f4c00c1acef85268e0a9dea60e73477c",
+  "index.html": "493affa359c51ca37e2d191d1de39d82bfd6ebb2b79a23646e03b1fbf10937eb",
   "lessons/1/index.html": "65cc5eae4220995c5db632da4ffdd0ad85d4396728d2e85b989e564ca70ed7f8",
   "lessons/index.html": "f62a7ccaa98e6b634f7b6373382fb4abe4fc01b7c464f0144c92894a94eee3b5",
   "tactics/1/index.html": "f3d7a15cbcb25a38cb0479be8b2de3a23f265681bca2ee3b02a7b7ebb3f64feb",
@@ -11,5 +11,7 @@
   "tactics/2/index.html": "35de2075e8763fda9b9c33f22650fec8ab71816c4ee4b4cdc23f6ee7dd755584",
   "tactics/3/index.html": "d68d3b7f9ae8ba017e6b447d9a5cfc86965dd28f9a120774e985ff2ad6efbc9d",
   "lessons/3/index.html": "c5eaf80bec7094fdea73243c2c4814290c3f5544550736bd7b011621a468e07c",
-  "game-analysis/20261203-043002-go-test16n1536sb-vs-kifuwarabe/index.html": "9a51ced2acde878166eda7c094447cfae86adc57e432c8a64fdc82e6c7c0bee4"
+  "game-analysis/20261203-043002-go-test16n1536sb-vs-kifuwarabe/index.html": "9a51ced2acde878166eda7c094447cfae86adc57e432c8a64fdc82e6c7c0bee4",
+  "design/helmets/index.html": "e4d6b18828f892d367088276ffb0d4f8024b714751d38b678510081f39623282",
+  "design/helmets-v2/index.html": "db5fddfc90eec51222aa5c3fa0105e5a13537585042b390be4fa52f21540296c"
 }

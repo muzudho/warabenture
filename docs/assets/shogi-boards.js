@@ -9,7 +9,11 @@
     '香':'<path d="M20 2 8 21l9 5v17h6V26l9-5Z"/><path d="M20 8v14" stroke="#f4ce86" stroke-width="2"/>',
     '桂':'<path d="m14 2 5 6 10-2 8 13-6 16H10l9-12-9 4-8-8L13 9Z M7 38h29v5H7Z"/><circle cx="24" cy="14" r="2" fill="#f4ce86"/><path d="m30 12 3 9-4 9" fill="none" stroke="#f4ce86" stroke-width="2"/>',
     '銀':'<path d="m20 4 11 9v15l-11 7-11-7V13zM5 39v-5l8-4 7 8 7-8 8 4v5z"/><path d="m12 17 8 4 8-4v5l-6 3v7h-4v-7l-6-3z" fill="#f4ce86"/>',
-    '金':'<path d="M8 7Q9 17 16 17H24Q31 17 32 7L35 11Q34 23 25 23H15Q6 23 5 11Z"/><path d="M11 18Q20 13 29 18L31 28 36 32 28 35 25 28H15L12 35 4 32 9 28Z"/><path d="M12 24Q20 29 28 24L31 38Q20 43 9 38Z"/><path d="M12 22Q20 27 28 22L26 32Q20 36 14 32Z" fill="#edb83f"/><path d="M16 26H24L23 31H17Z"/><path d="M14 37Q20 40 26 37" fill="none" stroke="#edb83f" stroke-width="2"/>',
+    // Gold kabuto from the promotion study: curved crest, round badge and flared armor.
+    '金':`<path class="gold-helmet-shell" d="M20 10C11 10 6 16 1 27Q5 29 8 30L6.5 33.5 11 34 14 27Q14.5 32 11 36Q20 41 29 36Q25.5 32 26 27L29 34 33.5 33.5 32 30Q35 29 39 27C34 16 29 10 20 10Z"/>
+      <path d="M3 3Q10 .5 16 6Q12.5 8 14 13Q15.5 17.5 20 17.5Q24.5 17.5 26 13Q27.5 8 24 6Q30 .5 37 3Q32 6 31 11Q28 21 20 21Q12 21 9 11Q8 6 3 3Z"/>
+      <path class="gold-helmet-trim" d="M6 3.8Q10.5 3.1 14.2 6.2Q11.5 8.3 12.7 13Q14.3 19 20 19Q25.7 19 27.3 13Q28.5 8.3 25.8 6.2Q29.5 3.1 34 3.8Q30.8 6.5 29.7 11.2Q27.1 20 20 20Q12.9 20 10.3 11.2Q9.2 6.5 6 3.8ZM11.6 21Q20 24 28.4 21L29.3 23.6Q20 26.7 10.7 23.6ZM6 21.3Q8 22.7 10 23.9L8.2 28.5Q4.9 27.4 2.8 26.2ZM34 21.3Q32 22.7 30 23.9L31.8 28.5Q35.1 27.4 37.2 26.2ZM13.8 33.8Q20 36 26.2 33.8L27.2 35.6Q20 38.6 12.8 35.6Z"/>
+      <circle cx="20" cy="12.2" r="4.5"/><circle class="gold-helmet-trim" cx="20" cy="12.2" r="3.2"/>`,
     '玉':'<path d="M18 1h4v5h5v4h-5v5h-4v-5h-5V6h5Z"/><path d="M20 17C10 7-1 18 6 27L11 33H29L34 27C41 18 30 7 20 17Z"/><path d="M18 20C10 12 6 19 10 25L14 30h4ZM22 20C30 12 34 19 30 25L26 30h-4Z" fill="#f4ce86"/><path d="M9 35h22v4H9ZM7 41h26v3H7Z"/>',
     '角':'<path d="M20 3c-18 15-11 22-5 24l-4 6h18l-4-6C38 20 25 8 20 3M9 35h22v4H9z"/><path d="m24 10-9 12" fill="none" stroke="#f4ce86" stroke-width="3"/>',
     '飛':'<path d="M3 3h8v7h5V3h8v7h5V3h8v14l-6 5H9l-6-5ZM10 25h20v12H10ZM7 40h26v4H7Z"/>'

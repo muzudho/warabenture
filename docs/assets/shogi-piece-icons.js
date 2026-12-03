@@ -31,10 +31,11 @@ export function pieceIcon(label, shapes) {
   const main = origin[label] ? '金' : base;
   const color = /^[と杏圭全馬竜]$/.test(label) ? '#b93622' : '#172c39';
   const badge = origin[label] ? `<g class="origin-icon" fill="#172c39" transform="translate(39 46) scale(.34)">${shapes[origin[label]]}</g>` : '';
-  const transform = origin[label] ? 'translate(11.2 14) scale(.94)'
+  const transform = origin[label] ? 'translate(11 19) scale(.88)'
     : /^[歩香桂]$/.test(label) ? 'translate(8.4 14) scale(1.08)'
     : /^[角馬]$/.test(label) ? 'translate(7.6 12) scale(1.12)'
-    : /^[玉金銀]$/.test(label) ? 'translate(9.2 12) scale(1.04)'
+    : label === '金' ? 'translate(10 19)'
+    : /^[玉銀]$/.test(label) ? 'translate(9.2 12) scale(1.04)'
     : 'translate(12 14) scale(.9)';
   return `<svg viewBox="0 0 60 72" aria-hidden="true" focusable="false"><g class="movement-guide" fill="#087768" stroke="#087768">${marks.join('')}</g><g class="main-icon" fill="${color}" transform="${transform}">${shapes[main]}</g>${badge}</svg>`;
 }

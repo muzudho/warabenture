@@ -2,6 +2,16 @@
   "version": 1,
   "entries": [
     {
+      "url": "/shogi/design/helmets-v2/",
+      "title": "金の兜アイコン・追加50案",
+      "recordedAt": "2026-12-03T10:59:08.438Z"
+    },
+    {
+      "url": "/shogi/design/helmets/",
+      "title": "兜アイコン50案",
+      "recordedAt": "2026-12-03T10:54:32.436Z"
+    },
+    {
       "url": "/go/development/20261203-finite-capture-review/",
       "title": "終局図の白二石に、取られる手順を確認した",
       "recordedAt": "2026-12-03T10:28:51.750Z"
@@ -139,16 +149,6 @@
     {
       "url": "/go/definitions/empty-triangle/2026-11-29/",
       "title": "空き三角の定義（2026-11-29版）",
-      "recordedAt": "2026-11-30T21:26:50.058Z"
-    },
-    {
-      "url": "/go/definitions/empty-triangle/2026-11-30/",
-      "title": "空き三角の定義（2026-11-30版）",
-      "recordedAt": "2026-11-30T21:26:50.058Z"
-    },
-    {
-      "url": "/news/",
-      "title": "最近の新規作成履歴",
       "recordedAt": "2026-11-30T21:26:50.058Z"
     }
   ]
