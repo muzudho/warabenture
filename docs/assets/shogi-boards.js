@@ -9,7 +9,7 @@
     '香':'<path d="M20 2 8 21l9 5v17h6V26l9-5Z"/><path d="M20 8v14" stroke="#f4ce86" stroke-width="2"/>',
     '桂':'<path d="m14 2 5 6 10-2 8 13-6 16H10l9-12-9 4-8-8L13 9Z M7 38h29v5H7Z"/><circle cx="24" cy="14" r="2" fill="#f4ce86"/><path d="m30 12 3 9-4 9" fill="none" stroke="#f4ce86" stroke-width="2"/>',
     '銀':'<path d="m20 4 11 9v15l-11 7-11-7V13zM5 39v-5l8-4 7 8 7-8 8 4v5z"/><path d="m12 17 8 4 8-4v5l-6 3v7h-4v-7l-6-3z" fill="#f4ce86"/>',
-    '金':'<path d="M8 2Q8 14 16 15L14 20Q3 17 4 7ZM32 2Q32 14 24 15L26 20Q37 17 36 7Z"/><path d="M12 15Q20 10 28 15L31 26 36 31 28 34 25 26H15L12 34 4 31 9 26Z"/><path d="M13 24Q20 28 27 24L30 38Q20 42 10 38Z"/><circle cx="20" cy="18" r="5" fill="#edb83f"/><path d="M11 24Q20 29 29 24M14 35Q20 38 26 35" fill="none" stroke="#edb83f" stroke-width="2.6"/>',
+    '金':'<path d="M8 7Q9 17 16 17H24Q31 17 32 7L35 11Q34 23 25 23H15Q6 23 5 11Z"/><path d="M11 18Q20 13 29 18L31 28 36 32 28 35 25 28H15L12 35 4 32 9 28Z"/><path d="M12 24Q20 29 28 24L31 38Q20 43 9 38Z"/><path d="M12 22Q20 27 28 22L26 32Q20 36 14 32Z" fill="#edb83f"/><path d="M16 26H24L23 31H17Z"/><path d="M14 37Q20 40 26 37" fill="none" stroke="#edb83f" stroke-width="2"/>',
     '玉':'<path d="M18 1h4v5h5v4h-5v5h-4v-5h-5V6h5Z"/><path d="M20 17C10 7-1 18 6 27L11 33H29L34 27C41 18 30 7 20 17Z"/><path d="M18 20C10 12 6 19 10 25L14 30h4ZM22 20C30 12 34 19 30 25L26 30h-4Z" fill="#f4ce86"/><path d="M9 35h22v4H9ZM7 41h26v3H7Z"/>',
     '角':'<path d="M20 3c-18 15-11 22-5 24l-4 6h18l-4-6C38 20 25 8 20 3M9 35h22v4H9z"/><path d="m24 10-9 12" fill="none" stroke="#f4ce86" stroke-width="3"/>',
     '飛':'<path d="M3 3h8v7h5V3h8v7h5V3h8v14l-6 5H9l-6-5ZM10 25h20v12H10ZM7 40h26v4H7Z"/>'
