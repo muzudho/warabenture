@@ -19,7 +19,9 @@ async function walk(dir) {
     const rel = path.relative(source,file);
     if(!/\.(html|css|js|json|svg)$/i.test(rel)) throw new Error(`Unsupported public asset: ${rel}`);
     const raw = await readFile(file);
-    const data = /\.html$/i.test(rel) ? Buffer.from(expandBoardDetails(raw.toString('utf8'))) : raw;
+    let html = /\.html$/i.test(rel) ? expandBoardDetails(raw.toString('utf8')) : null;
+    if (html && !html.includes('/assets/shogi-boards.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/assets/shogi-boards.css"><script src="/assets/shogi-boards.js" defer></script></head>');
+    const data = html === null ? raw : Buffer.from(html);
     const target = path.join(dest,rel);
     const key = rel.split(path.sep).join('/');
     const old = await readFile(target).catch(e => {if(e.code === 'ENOENT') return null; throw e;});
