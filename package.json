@@ -12,6 +12,7 @@
     "check:cards": "node scripts/check-card-replays.mjs",
     "publish:due": "node scripts/publish.mjs",
     "publish:now": "node scripts/publish.mjs --now",
-    "publish:check": "node scripts/publish.mjs --check"
+    "publish:check": "node scripts/publish.mjs --check",
+    "import:shogi": "node scripts/import-shogi.mjs"
   }
 }

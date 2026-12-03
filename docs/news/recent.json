@@ -2,6 +2,106 @@
   "version": 1,
   "entries": [
     {
+      "url": "/go/development/20261203-exposed-pass-comparison/",
+      "title": "悪い手しか残らないとき、パスも比べる",
+      "recordedAt": "2026-12-03T04:00:13.439Z"
+    },
+    {
+      "url": "/go/development/20261203-static-life-move-comparison/",
+      "title": "生きていると分かると、次の一手はどう変わるか",
+      "recordedAt": "2026-12-02T23:11:57.518Z"
+    },
+    {
+      "url": "/shogi/game-analysis/20261203-043002-go-test16n1536sb-vs-kifuwarabe/",
+      "title": "実戦分析：二手読んでも、詰みを駒損として扱っていた",
+      "recordedAt": "2026-12-02T20:12:45.229Z"
+    },
+    {
+      "url": "/shogi/lessons/3/",
+      "title": "戦訓3：最後の受けを直すだけでは、間に合わない",
+      "recordedAt": "2026-12-02T19:28:05.645Z"
+    },
+    {
+      "url": "/shogi/tactics/3/",
+      "title": "戦術3：相手の取り返しまで、一手ずつ比較する",
+      "recordedAt": "2026-12-02T18:57:55.881Z"
+    },
+    {
+      "url": "/shogi/game-analysis/20261203-010004-kifuwarabe-vs-suisho5/",
+      "title": "実戦分析：８八の捕獲連鎖と、取り返しを見ない評価",
+      "recordedAt": "2026-12-02T17:09:07.303Z"
+    },
+    {
+      "url": "/shogi/lessons/2/",
+      "title": "戦訓2：捕獲の連鎖は区切りをそろえて数える",
+      "recordedAt": "2026-12-02T17:09:07.303Z"
+    },
+    {
+      "url": "/shogi/tactics/2/",
+      "title": "戦術2：王手の直後に取られる打ち駒を調べる",
+      "recordedAt": "2026-12-02T17:09:07.303Z"
+    },
+    {
+      "url": "/go/development/20261203-static-life-regions/",
+      "title": "一目の眼だけでは見えなかった37石の生存を調べる",
+      "recordedAt": "2026-12-02T15:42:13.640Z"
+    },
+    {
+      "url": "/shogi/",
+      "title": "きふわらべの将棋研究",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/shogi/development/20261203-maple-first-step/",
+      "title": "末弟メープル、まずは合法な一手から",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/shogi/game-analysis/",
+      "title": "将棋の実戦棋譜分析",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/shogi/lessons/",
+      "title": "将棋の戦訓カード",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/shogi/lessons/1/",
+      "title": "戦訓1：駒を取った直後の点数だけでは、取り返しが見えない",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/shogi/tactics/",
+      "title": "将棋の戦術カード",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/shogi/tactics/1/",
+      "title": "戦術1：王手の狙いと、安全性を分けて考える",
+      "recordedAt": "2026-12-02T15:36:20.253Z"
+    },
+    {
+      "url": "/go/development/20261202-final-position-life-review/",
+      "title": "終局図の73石を、生きていると確認できた",
+      "recordedAt": "2026-12-02T05:53:16.142Z"
+    },
+    {
+      "url": "/go/development/20261202-rollout-survival-counterexample/",
+      "title": "模擬対局で残った石は、本当に助かったのか",
+      "recordedAt": "2026-12-01T22:07:11.889Z"
+    },
+    {
+      "url": "/go/development/20261202-same-board-scoring/",
+      "title": "同じ終局図を、２つの採点で比べる",
+      "recordedAt": "2026-12-01T15:09:11.392Z"
+    },
+    {
+      "url": "/go/development/20261201-dumpling-rescue/",
+      "title": "団子石でも、助ける価値はあるのか",
+      "recordedAt": "2026-12-01T12:23:07.593Z"
+    },
+    {
       "url": "/go/development/",
       "title": "開発の読み物",
       "recordedAt": "2026-12-01T11:33:36.566Z"

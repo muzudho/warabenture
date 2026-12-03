@@ -32,6 +32,11 @@ VPS 公開済み。通常更新は `npm run publish:due` で、前回成功か�
 
 ## 固定 URL
 
+将棋メープルの記事の原本は隣の `KifuwarabeShogiMaple/docs/ref/` で育てます。
+`npm run import:shogi` で `docs/shogi/` に取り込み、`npm run check` 後に既存の公開処理を使います。
+運用方針はメープル側の `ARTICLE_WORKFLOW.md`。取り込みはサイト側の直接編集を検出して停止し、古いページを自動削除しません。
+将棋の入口は `/shogi/`、戦訓は `/shogi/lessons/番号/`、戦術は `/shogi/tactics/番号/`、実戦一覧は `/shogi/game-analysis/` です。
+
 - ポータル：`/`
 - 囲碁研究：`/go/`
 - 自戦解説一覧：`/go/game-analysis/`

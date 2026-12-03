@@ -14,11 +14,13 @@ args = parser.parse_args()
 sys.path.insert(0, str(args.tools_root))
 from BoardHtml import render_board, render_replay_data
 from CardReplay import parse, play
+from ArticleNotes import collapse_notes
 
 data = json.loads((REPO / 'content/research-articles-20261201.json').read_text(encoding='utf-8'))
 root = args.output_root.resolve()
 
 def save(relative, text):
+    text = collapse_notes(text)
     target = (root / relative).resolve()
     if not target.is_relative_to(root):
         raise ValueError('Output outside public root')
@@ -28,9 +30,9 @@ def save(relative, text):
 def load(relative):
     return (root / relative).read_text(encoding='utf-8')
 
-def page(title, body, relative):
+def page(title, body, relative, written=None):
     prefix = posixpath.relpath('.', posixpath.dirname(relative)) + '/'
-    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} | きふわらべの囲碁研究</title><link rel="stylesheet" href="{prefix}articles.css"><script src="{prefix}boards.js" defer></script><script src="{prefix}article-links.js" defer></script></head><body><header><a href="{prefix}index.html">きふわらべの囲碁研究</a></header><main>{body}</main><footer>執筆：{data['date']} ／ きふわらべの囲碁研究</footer></body></html>'''
+    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} | きふわらべの囲碁研究</title><link rel="stylesheet" href="{prefix}articles.css"><script src="{prefix}boards.js" defer></script><script src="{prefix}article-links.js" defer></script></head><body><header><a href="{prefix}index.html">きふわらべの囲碁研究</a></header><main>{body}</main><footer>執筆：{written or data['date']} ／ きふわらべの囲碁研究</footer></body></html>'''
 
 def group(board, size, vertex):
     columns='ABCDEFGHJKLMNOPQRST'
@@ -48,13 +50,16 @@ def group(board, size, vertex):
 figure_count=0
 for article in data['articles']:
     relative=article['path']; prefix=posixpath.relpath('.',posixpath.dirname(relative))+'/'
+    written=article.get('date',data['date'])
     label='実戦棋譜分析' if article['kind']=='game-analysis' else '開発の読み物'
     listing='game-analysis/index.html' if article['kind']=='game-analysis' else 'development/index.html'
     body=f'<nav aria-label="パンくず"><a href="{prefix}index.html">囲碁研究</a> / <a href="{prefix}{listing}">{label}</a></nav><p class="eyebrow">{label}</p><h1>{html.escape(article["title"])}</h1>'
+    if article.get('metadata'):
+        body+='<p>'+ '<br>'.join('<strong>'+html.escape(k)+'：</strong>'+html.escape(v) for k,v in article['metadata'].items())+'</p>'
     if 'game' in article:
         game=article['game']
         body+=f'<p><strong>対局日時：</strong><time datetime="{game["datetime"]}">{game["label"]}</time><br><strong>対局：</strong>黒きふわらべ、白{game["opponent"]}。通常CGOS・{game["id"]}・９路・コミ７・112手<br><strong>結果：</strong>{game["result"]}</p>'
-    body+=f'<p class="small">執筆：{html.escape(data["author"])} ／ 執筆日：{data["date"]}</p><p class="lead">{html.escape(article["lead"])}</p><aside><p>{html.escape(article["notice"])}</p></aside>'
+    body+=f'<p class="small">執筆：{html.escape(data["author"])} ／ 執筆日：{written}</p><p class="lead">{html.escape(article["lead"])}</p><aside><p>{html.escape(article["notice"])}</p></aside>'
     if 'game' in article:body+='<p class="small">黒きふわらべ、白plum。以下のJ1・E1は検討分岐であり、実戦のA7・J1とは区別します。</p>'
     local_index=0
     for section in article['sections']:
@@ -64,9 +69,14 @@ for article in data['articles']:
             size,board,_,_=parse(figure['diagram'])
             frames=[''.join(board)];moves=[]
             for move_index,(color,vertex) in enumerate(figure['moves']):
-                board,move=play(board,size,color,vertex)
+                is_pass = vertex.lower() == 'pass'
+                if is_pass:
+                    board = board.copy()
+                    move = {'color':'黒' if color=='B' else '白', 'point':None, 'vertex':'パス'}
+                else:
+                    board,move=play(board,size,color,vertex)
                 current=''.join(board)
-                if len(frames)>1 and current==frames[-2]:raise ValueError('Simple ko in published variation')
+                if not is_pass and len(frames)>1 and current==frames[-2]:raise ValueError('Simple ko in published variation')
                 frames.append(current);moves.append(move)
                 if move_index<len(figure.get('expected',[])):
                     assert board==parse(figure['expected'][move_index])[1], 'Diagram / variation mismatch'
@@ -91,12 +101,12 @@ for article in data['articles']:
             local_index+=1;figure_count+=1
     body+='<h2>関連する読み物</h2><ul>'+''.join(f'<li><a href="{prefix}{link["path"]}">{html.escape(link["title"])}</a></li>' for link in article['related'])+'</ul>'
     body+='<p class="small">検証値は本文に記載した日時・対象実装・局面・継続方針の範囲です。実験で通ったことと、現在の配布版の性能や正式な勝率は区別してください。</p>'
-    save(relative,page(article['title'],body,relative))
+    save(relative,page(article['title'],body,relative,written))
 
 development=[a for a in data['articles'] if a['kind']=='development']
 development_body='<p class="eyebrow">開発の読み物</p><h1>開発の読み物</h1><p class="lead">うまくいった改善も、見送った案も。きふわらべの実装と検証を、盤面と一緒に振り返ります。</p><ul class="card-list">'
 for article in reversed(development):
-    development_body+=f'<li><a href="{posixpath.relpath(article["path"],"development")}">{html.escape(article["title"])}</a><p>{data["date"]} ／ {html.escape(article["lead"])}</p></li>'
+    development_body+=f'<li><a href="{posixpath.relpath(article["path"],"development")}">{html.escape(article["title"])}</a><p>{article.get("date",data["date"])} ／ {html.escape(article["lead"])}</p></li>'
 development_body+='</ul><p><a href="../index.html">囲碁研究へ戻る</a></p>'
 save('development/index.html',page('開発の読み物',development_body,'development/index.html'))
 
