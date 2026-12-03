@@ -2,6 +2,11 @@
   "version": 1,
   "entries": [
     {
+      "url": "/go/development/20261203-finite-capture-review/",
+      "title": "終局図の白二石に、取られる手順を確認した",
+      "recordedAt": "2026-12-03T10:28:51.750Z"
+    },
+    {
       "url": "/go/development/20261203-exposed-pass-comparison/",
       "title": "悪い手しか残らないとき、パスも比べる",
       "recordedAt": "2026-12-03T04:00:13.439Z"

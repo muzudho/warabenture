@@ -1,5 +1,34 @@
 // Shared presentation for static positions and legacy interactive game replays.
-(() => {
+(async () => {
+  const {pieceIcon} = await import('./shogi-piece-icons.js');
+  const cookieName = 'warabenture_shogi_pieces';
+  let mode = document.cookie.split(';').some(s => s.trim() === `${cookieName}=icons`) ? 'icons' : 'kanji';
+  // Small SVG silhouettes derived from the concept board, kept crisp at mobile sizes.
+  const shapes = {
+    '歩':'<circle cx="20" cy="11" r="8"/><path d="M15 22h10l-1 6 8 7H8l8-7ZM4 38h32v5H4Z"/>',
+    '香':'<path d="M20 2 8 21l9 5v17h6V26l9-5Z"/><path d="M20 8v14" stroke="#f4ce86" stroke-width="2"/>',
+    '桂':'<path d="m14 2 5 6 10-2 8 13-6 16H10l9-12-9 4-8-8L13 9Z M7 38h29v5H7Z"/><circle cx="24" cy="14" r="2" fill="#f4ce86"/><path d="m30 12 3 9-4 9" fill="none" stroke="#f4ce86" stroke-width="2"/>',
+    '銀':'<path d="m20 4 11 9v15l-11 7-11-7V13zM5 39v-5l8-4 7 8 7-8 8 4v5z"/><path d="m12 17 8 4 8-4v5l-6 3v7h-4v-7l-6-3z" fill="#f4ce86"/>',
+    '金':'<path d="M8 2Q8 14 16 15L14 20Q3 17 4 7ZM32 2Q32 14 24 15L26 20Q37 17 36 7Z"/><path d="M12 15Q20 10 28 15L31 26 36 31 28 34 25 26H15L12 34 4 31 9 26Z"/><path d="M13 24Q20 28 27 24L30 38Q20 42 10 38Z"/><circle cx="20" cy="18" r="5" fill="#edb83f"/><path d="M11 24Q20 29 29 24M14 35Q20 38 26 35" fill="none" stroke="#edb83f" stroke-width="2.6"/>',
+    '玉':'<path d="M18 1h4v5h5v4h-5v5h-4v-5h-5V6h5Z"/><path d="M20 17C10 7-1 18 6 27L11 33H29L34 27C41 18 30 7 20 17Z"/><path d="M18 20C10 12 6 19 10 25L14 30h4ZM22 20C30 12 34 19 30 25L26 30h-4Z" fill="#f4ce86"/><path d="M9 35h22v4H9ZM7 41h26v3H7Z"/>',
+    '角':'<path d="M20 3c-18 15-11 22-5 24l-4 6h18l-4-6C38 20 25 8 20 3M9 35h22v4H9z"/><path d="m24 10-9 12" fill="none" stroke="#f4ce86" stroke-width="3"/>',
+    '飛':'<path d="M3 3h8v7h5V3h8v7h5V3h8v14l-6 5H9l-6-5ZM10 25h20v12H10ZM7 40h26v4H7Z"/>'
+  };
+  function icon(label) {
+    return pieceIcon(label,shapes);
+  }
+  function paint(piece) {
+    const promoted = {'成香':'杏','成桂':'圭','成銀':'全','龍':'竜'};
+    const raw = piece.dataset.shogiGlyph || piece.textContent.trim();
+    const label = promoted[raw] || raw;
+    piece.dataset.shogiGlyph = label;
+    piece.classList.toggle('shogi-major', /^[玉王飛角竜馬]$/.test(label));
+    piece.classList.toggle('shogi-icon-mode', mode === 'icons');
+    piece.classList.toggle('shogi-promoted', /^[と杏圭全竜馬]$/.test(label));
+    piece.setAttribute('aria-label',label);
+    const svg = mode === 'icons' ? icon(label) : null;
+    if (svg) piece.innerHTML = svg; else piece.textContent = label;
+  }
   function tray(text, side) {
     const box = document.createElement('div');
     box.className = 'shogi-hand-tray'; box.dataset.side = side;
@@ -21,12 +50,9 @@
   const observer = new MutationObserver(update);
   function update() {
     observer.disconnect();
-    const promoted = { '成香':'杏', '成桂':'圭', '成銀':'全', '龍':'竜' };
     for (const board of boards) {
       for (const piece of board.querySelectorAll(':scope > div > span,:scope > span > i')) {
-        const label = piece.textContent.trim();
-        if (promoted[label]) piece.textContent = promoted[label];
-        piece.classList.toggle('shogi-promoted', /^[と杏圭全竜馬]$/.test(piece.textContent));
+        paint(piece);
       }
     }
     for (const el of observed) {
@@ -35,6 +61,7 @@
       // The original text is replaced, while the ID used by replay scripts stays intact.
       while (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) el.firstChild.remove();
     }
+    for (const piece of document.querySelectorAll('.shogi-hand-piece')) paint(piece);
     for (const el of observed) observer.observe(el,{childList:true,subtree:true});
     for (const board of boards) observer.observe(board,{childList:true,subtree:true});
   }
@@ -46,6 +73,32 @@
     const white = parts.find(s=>s.includes('後手')) || '';
     board.before(tray(white,'white'));
     holding.replaceWith(tray(black,'black'));
+  }
+  if (boards.length) {
+    const controls = document.createElement('div'); controls.className = 'shogi-piece-switch';
+    controls.setAttribute('role','group'); controls.setAttribute('aria-label','駒の表示 / Piece style');
+    const guide = document.createElement('p'); guide.className = 'shogi-move-legend';
+    guide.textContent = '● １マス / one square　━ 走る方向 / sliding　桂の斜め棒は前２段・横１筋への跳躍 / Knight jump。駒の向きが前方です。';
+    const choices = [['kanji','漢字で表示 / Kanji','歩'],['icons','アイコンで表示 / Icons',icon('歩')]];
+    for (const [value,label,face] of choices) {
+      const button = document.createElement('button'); button.type = 'button';
+      button.setAttribute('aria-label',label); button.title = label;
+      if(value === 'icons') button.innerHTML = face; else button.textContent = face;
+      button.setAttribute('aria-pressed',String(mode === value));
+      button.addEventListener('click',() => {
+        mode = value;
+        document.cookie = `${cookieName}=${value}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+        for(const child of controls.children) child.setAttribute('aria-pressed',String(child === button));
+        update();
+        guide.hidden = mode !== 'icons';
+      });
+      controls.append(button);
+    }
+    const first = boards[0];
+    const replay = first.closest('section[aria-label="棋譜再生"]');
+    if (replay) replay.before(controls);
+    else first.closest('figure')?.prepend(controls);
+    controls.after(guide); guide.hidden = mode !== 'icons';
   }
   update();
 })();

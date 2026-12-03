@@ -59,7 +59,7 @@ for article in data['articles']:
     if 'game' in article:
         game=article['game']
         body+=f'<p><strong>対局日時：</strong><time datetime="{game["datetime"]}">{game["label"]}</time><br><strong>対局：</strong>黒きふわらべ、白{game["opponent"]}。通常CGOS・{game["id"]}・９路・コミ７・112手<br><strong>結果：</strong>{game["result"]}</p>'
-    body+=f'<p class="small">執筆：{html.escape(data["author"])} ／ 執筆日：{written}</p><p class="lead">{html.escape(article["lead"])}</p><aside><p>{html.escape(article["notice"])}</p></aside>'
+    body+=f'<p class="small">執筆：{html.escape(data["author"])} ／ 執筆日：{written}</p><p class="lead">{html.escape(article["lead"])}</p><details class="article-note"><summary>検証上の注記</summary><p>{html.escape(article["notice"])}</p></details>'
     if 'game' in article:body+='<p class="small">黒きふわらべ、白plum。以下のJ1・E1は検討分岐であり、実戦のA7・J1とは区別します。</p>'
     local_index=0
     for section in article['sections']:
