@@ -50,7 +50,10 @@ function mount(section, { record, notes }, pageUrl) {
   const firstHeading = model.pieces.findIndex(piece => piece.kind === 'heading');
   const prose = document.createElement('template');
   prose.innerHTML = renderCommentary({ title: '', pieces: introduction && firstHeading >= 0 ? model.pieces.slice(firstHeading) : model.pieces });
-  for (const link of prose.content.querySelectorAll('a[data-replay-ply]')) link.hash = figure.id;
+  for (const link of prose.content.querySelectorAll('a[data-replay-ply]')) {
+    // Links in template documents have about:blank as their base URL.
+    link.setAttribute('href', `#${figure.id}`);
+  }
   figure.append(boardRoot, toolbar, status, help);
   if (caption) figure.append(caption.cloneNode(true));
 
