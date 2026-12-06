@@ -18,7 +18,8 @@
   .replay-reader__board { min-width: 0; container-type: inline-size; }
   .replay-reader__board > figure { margin: 0; }
   .replay-reader__board .shogi-board-frame { --shogi-board-width: clamp(13rem, calc(100svh - 26rem), 27rem); }
-  .replay-reader__board .shogi-board-frame, .replay-reader__board .shogi-lesson-seek { margin-inline-start: 0; }
+  .replay-reader__board .shogi-board-frame, .replay-reader__board .shogi-lesson-seek,
+  .replay-reader__board .shogi-lesson-seek + .replay-board-help { margin-inline-start: 0; }
   .replay-reader__board > figure:has(.shogi-piece-switch) { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: .65rem; }
   .replay-reader__board > figure:has(.shogi-piece-switch) > * { grid-column: 1 / -1; }
   .replay-reader__board > figure:has(.shogi-piece-switch) > .shogi-piece-switch { grid-area: 1 / 1; margin: 0 0 .35rem; padding: 3px; }
@@ -43,9 +44,6 @@
     overflow-y: auto;
     scrollbar-gutter: stable;
     overflow-anchor: none;
-    border: 1px solid #d4d8ce;
-    border-radius: 10px;
-    background: #ffffff62;
   }
   .replay-reader__commentary > :first-child { margin-top: 0; }
   .replay-reader__commentary > :last-child { margin-bottom: 0; }

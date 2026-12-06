@@ -19,7 +19,7 @@
   "docs/go/game-analysis/2026/11/20261129-ringo-106/index.html": "bdfca643154cbf4d38e0ada677db346dc5b1012073bcb4768642e7ee0cda6864",
   "docs/go/game-analysis/2026/11/index.html": "7f4e905c05246132c56202f582832a2b05b5cbf771d97684e1e5a14834dd12b1",
   "docs/go/game-analysis/2026/index.html": "0accf64c47edc3053ad39b1369aa93c644a0a45794a253b819bc1b4074b70299",
-  "docs/go/game-analysis/index.html": "490121cea6d6a6f9198116fa19aec47aefce01054d356d204aec9131156e5c3c",
+  "docs/go/game-analysis/index.html": "4ba1cbb6ae2b8404527d830e338551c15ddc9012dc7b901573917be5b27155cb",
   "docs/go/index.html": "5c45757e794968011a2ab46a4fcf2292277f522f05678fb80b7dc0b6de8473d7",
   "docs/go/lessons/1/index.html": "fce5c1e540bbcb0a3c2d202f019cbfb701a23c9da8f5f18bf5c74550cabb5768",
   "docs/go/lessons/2/index.html": "9ddd496e73b67ab4a238dd3a7decfc7630e78c99aad7d6fcee0079e1054e34d2",
@@ -79,7 +79,7 @@
   "docs/go/tactics/8/index.html": "8404f6bd1cfcca05ef2b32e8df599991ce90e38a2b8e90db6717695c3d8dd3cd",
   "docs/go/tactics/9/index.html": "22a732bdd117082101d3965f98c9faa3e62dec33dcfe397bf6f026e190870bd8",
   "docs/go/tactics/index.html": "9fc0af3e0d4cd2b58cc9d821064287a9f9de124869d93b2326aad4b1102734fa",
-  "docs/articles.json": "2c95db047248587795c63227e72288a39c2baee368e710be67661620b557f091",
+  "docs/articles.json": "76a0062a60e5fb53cb5f3693a4e5b5627be341057c03b4f4c1ed06e5e979b31c",
   "docs/go/definitions/empty-triangle/2026-11-29/index.html": "52c361e48f31ed12ddaec7f4921fdc1737dbdb13a099c258856ce4edd8be1ea6",
   "docs/go/definitions/empty-triangle/2026-11-30/index.html": "d40e479039daa3fe1b6fffe216db9e136439668275226c6134055a1093214f23",
   "docs/go/definitions/empty-triangle/index.html": "1f5ae69fa23e154fb9b7fee065e3f91b5955ac2ae8a05695e9ffee7eac34cc85",
@@ -89,7 +89,7 @@
   "docs/go/development/index.html": "2d253cc65942df10e6f305a545791f647216811452e2c4e6c02d55a8d3d8be40",
   "docs/go/game-analysis/20261201-1325-kifuwarabe-vs-plum/index.html": "864a915d795cd3c392c021012f4be9678ea850d963e26f70d1282c6705e6b14a",
   "docs/go/game-analysis/2026/12/20261201-plum-1707770/index.html": "91d3d536a9b365a61d85c1c09586f0b70215b0243d3bef5b03a84c5698778992",
-  "docs/go/game-analysis/2026/12/index.html": "f4377df76193394b4f77a6550c51d5df394134f24862d0f27f5e8af2dd2ed93c",
+  "docs/go/game-analysis/2026/12/index.html": "308aae819c78d1ed0cdb22f641336030177d5d3505d26f6de5f68c01c2715af6",
   "docs/go/development/20261201-dumpling-rescue/index.html": "f729bcdf5170edd591a2e8e31af5949e8f3cb626eb58b74b8609c06beb78e70b",
   "docs/go/development/20261202-same-board-scoring/index.html": "2ce6424d865cec50c8eb31f4f1e2796e824c7a71ee6386d8e30767eb579fd92e",
   "docs/go/development/20261202-rollout-survival-counterexample/index.html": "6ed4cc54f689dd880971fb3807529158a1b9bc5fc5e9441263e390a774b2c23e",
@@ -111,5 +111,7 @@
   "docs/go/game-analysis/2026/12/20261206-gnugo-1710760/index.html": "2abefd4976014c9c57fc103432e74f1291be20bdcc3d90913419ad8a6f71452a",
   "docs/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/index.html": "80c2ebdda310e480a0af85b48f495fe80b3f713151ee1e96615d814846ed7d7b",
   "docs/go/game-analysis/2026/12/20261206-gnugo-1710969/index.html": "6a2663e30c40412556fa5d299c09ca8763a88f71d65bdf3133eb9596d76da0b6",
-  "docs/go/development/20261206-premature-two-passes/index.html": "a87bf54e246db4d3752b83ed98ad68230fec0bcf75761b2345ea2131532c31bf"
+  "docs/go/development/20261206-premature-two-passes/index.html": "a87bf54e246db4d3752b83ed98ad68230fec0bcf75761b2345ea2131532c31bf",
+  "docs/go/game-analysis/20261206-2032-gnugo-vs-kifuwarabe/index.html": "63968f607cf8ee9927c6bdb027499447797ec55449694befcb3749dbdddc3053",
+  "docs/go/game-analysis/2026/12/20261206-gnugo-1711088/index.html": "0ba57101aca409171f3e2391332f2d6be30c8167b3aa8a53ce8c280aea3e63b5"
 }

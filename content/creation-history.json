@@ -2,6 +2,26 @@
   "version": 1,
   "entries": [
     {
+      "url": "/go/game-analysis/20261206-2032-gnugo-vs-kifuwarabe/",
+      "title": "呼吸点を詰める前にJ5へ。黒７石を守った一手",
+      "recordedAt": "2026-12-06T11:49:44.898Z"
+    },
+    {
+      "url": "/play-ground/go-commentary/",
+      "title": "囲碁　だれでも棋譜わらべ",
+      "recordedAt": "2026-12-06T11:49:44.898Z"
+    },
+    {
+      "url": "/play-ground/shogi-commentary/",
+      "title": "将棋　だれでも棋譜わらべ",
+      "recordedAt": "2026-12-06T11:49:44.898Z"
+    },
+    {
+      "url": "/play-ground/shogi-commentary/official-games/",
+      "title": "きふわらべ公式戦全局集（予定）",
+      "recordedAt": "2026-12-06T11:49:44.898Z"
+    },
+    {
       "url": "/go/development/20261206-premature-two-passes/",
       "title": "途中で２パスしたら、白18石の死活はどう見えるか",
       "recordedAt": "2026-12-06T08:34:33.537Z"
@@ -13,12 +33,12 @@
     },
     {
       "url": "/play-ground/go-commentary/v1/",
-      "title": "囲碁の解説エディター",
+      "title": "囲碁　だれでも棋譜わらべ",
       "recordedAt": "2026-12-06T08:34:33.537Z"
     },
     {
       "url": "/play-ground/shogi-commentary/v1/",
-      "title": "将棋の解説エディター",
+      "title": "将棋　だれでも棋譜わらべ",
       "recordedAt": "2026-12-06T08:34:33.537Z"
     },
     {
@@ -130,26 +150,6 @@
       "url": "/dev-journal/",
       "title": "きふわらべ開発通信",
       "recordedAt": "2026-12-05T07:36:34.570Z"
-    },
-    {
-      "url": "/dev-journal/2026/12/",
-      "title": "2026年12月の練習日誌",
-      "recordedAt": "2026-12-05T07:36:34.570Z"
-    },
-    {
-      "url": "/go/game-analysis/20261205-0603-gnugo-vs-kifuwarabe/",
-      "title": "D9で救った白６石が、あとで取られた理由",
-      "recordedAt": "2026-12-04T21:14:38.256Z"
-    },
-    {
-      "url": "/shogi/lessons/5/",
-      "title": "気づき#5｜王手を受けたら、次の王手まで読む",
-      "recordedAt": "2026-12-04T19:57:59.700Z"
-    },
-    {
-      "url": "/go/official-games/",
-      "title": "囲碁の公式戦全局集（予定）",
-      "recordedAt": "2026-12-04T17:52:48.845Z"
     }
   ]
 }

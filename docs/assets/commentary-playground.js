@@ -5,6 +5,7 @@ import { samples } from './commentary-samples.js';
 import { decodeGameRecord, loadSharedCommentary, maxInput } from './commentary-shared-files.js';
 import { linkedPositionNotes, positionNotes } from './position-notes.js';
 import { addReplayNavigation, replayKeyframes, seekReplay } from './replay-navigation.js';
+import { replayBoardCopy, replayBoardHelp, shogiBoardDiagram } from './replay-board-tools.js';
 import { createShogiPieceSwitch, readShogiPieceMode } from './shogi-piece-switch.js';
 import { iconNotation, prepareArticleNotation } from './shogi-notation.js';
 
@@ -28,12 +29,12 @@ const exampleParams = new URLSearchParams({
 });
 
 app.innerHTML = `
-  <section class="commentary-panel commentary-board-panel" aria-labelledby="board-title">
+  <section class="commentary-board-panel" aria-labelledby="board-title">
     <div class="commentary-panel-head" id="commentary-board-header">
       <h2 id="board-title">盤図</h2>
     </div>
     <figure id="replay-board" data-replay-key="game" data-replay-format="1">
-      <div id="board-position"></div><div id="board-navigation"></div>
+      <div id="board-position"></div><div class="replay-board-toolbar" id="board-navigation"></div>
       <figcaption id="move-label"></figcaption>
     </figure>
   </section>
@@ -114,6 +115,7 @@ app.innerHTML = `
         <p>同じサイトにファイルを置いた場合の例</p>
         <p><code>?kifu=${exampleRecord}&amp;commentary=/games/example.md&amp;teme=4</code></p>
         <p><code>&amp;teme=4</code> を付けると４手目から開きます。<code>teme=0</code> は開始局面です。棋譜にない手数を指定した場合は、通常の初期局面を表示します。</p>
+        ${isShogi ? '<p>駒表示は <code>&amp;piece=shogi</code> で漢字、<code>&amp;piece=chess</code> でアイコンを指定できます。</p>' : ''}
         <p><a href="${examplePath}?${exampleParams.toString().replaceAll('&', '&amp;')}" target="_blank" rel="noopener">動く共有URLを見てみる</a></p>
         <p>閲覧用のURLに <code>&amp;mode=editor</code> を足すと、同じファイルを編集画面で開けます。ファイルのURLに <code>&amp;</code> や <code>#</code> がある場合は、値をURLエンコードしてください。</p>
         <p>別サイトのファイルには、ブラウザーからの読み込み許可（CORS）が必要です。</p>
@@ -138,7 +140,8 @@ let current = 0;
 let pieceIndex = 0;
 let board;
 let pickedPoint;
-let icons = isShogi && readShogiPieceMode() === 'icons';
+const pieceMode = pageUrl.searchParams.get('piece');
+let icons = isShogi && (pieceMode === 'chess' || (pieceMode !== 'shogi' && readShogiPieceMode() === 'icons'));
 let slider;
 let notes = [];
 let activateNotes = () => {};
@@ -167,6 +170,7 @@ function linkPly() {
 }
 
 function moveTo(step, link) {
+  if (current !== step) boardCopy.status.textContent = '';
   current = step;
   paint(true, link);
 }
@@ -214,6 +218,29 @@ function paint(reveal = false, link) {
   if (target && !visible(target)) preview.scrollTop += target.getBoundingClientRect().top - area.top - 14;
 }
 
+function currentBoardDiagram() {
+  const { files, ranks, frames, size } = record;
+  const frame = frames[current];
+  if (isShogi) {
+    return shogiBoardDiagram({
+      board: frame.board, files, ranks,
+      hands: ['+', '-'].map(side => record.handOrder.filter(code => frame.hands[side][code])
+        .map(code => `${record.pieces[code]}×${frame.hands[side][code]}`).join(' ')),
+      label: code => code ? `${code[0] === '+' ? '▲' : '△'}${record.pieces[code.slice(1)]}` : '',
+    });
+  }
+  const border = `   +${'-'.repeat(size * 2 + 1)}+`;
+  const rows = ranks.map((rank, row) => `${String(rank).padStart(2)} | ${frame.board.slice(row * size, (row + 1) * size)
+    .map((stone, column) => stone === 'B' ? (frame.point === row * size + column ? 'X' : 'x')
+      : stone === 'W' ? (frame.point === row * size + column ? 'O' : 'o') : '.').join(' ')} |`);
+  return [border, ...rows, border, `     ${files.join(' ')}`].join('\n');
+}
+
+const boardCopy = replayBoardCopy(currentBoardDiagram);
+get('replay-board').after(replayBoardHelp({ note: isShogi
+  ? 'コピーした盤図では▲が先手、△が後手です。'
+  : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' }));
+
 function rebuildNavigation(keyframes) {
   const wrapper = get('board-navigation');
   const back = document.createElement('button');
@@ -231,7 +258,7 @@ function rebuildNavigation(keyframes) {
   slider.step = '1';
   slider.value = String(current);
   slider.setAttribute('aria-label', '盤の局面');
-  wrapper.replaceChildren(back, forward, slider);
+  wrapper.replaceChildren(back, forward, slider, boardCopy.button, boardCopy.status);
   addReplayNavigation(slider, back, forward, keyframes, { labelFor: moveLabel });
   const updateButtons = () => {
     back.disabled = Number(slider.value) === 0;
@@ -255,7 +282,10 @@ function renderPreview(reset = false, revealSelection = false, initialStep) {
   const keyframes = replayKeyframes(commentaryKeyframes(model.pieces, record.frames.length - 1),
     { min: 0, max: record.frames.length - 1 });
   const signature = JSON.stringify([record.frames.length, keyframes, icons]);
-  if (reset) current = initialStep ?? keyframes[0] ?? 0;
+  if (reset) {
+    current = initialStep ?? keyframes[0] ?? 0;
+    boardCopy.status.textContent = '';
+  }
   if (reset || keyframeSignature !== signature) {
     keyframeSignature = signature;
     rebuildNavigation(keyframes);

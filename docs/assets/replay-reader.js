@@ -194,7 +194,7 @@ export function connectReplayReader(figure, notes) {
   if (readers.length === 1) {
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('replay-reader.css?v=resize', import.meta.url).href;
+    stylesheet.href = new URL('replay-reader.css?v=plain', import.meta.url).href;
     document.head.append(stylesheet);
   }
   if (!queued) {

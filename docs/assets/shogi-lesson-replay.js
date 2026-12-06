@@ -1,12 +1,17 @@
 import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
+import {replayBoardCopy, replayBoardHelp, shogiBoardDiagram} from "./replay-board-tools.js";
 import {createShogiReplayGuide} from "./shogi-board-crop.js?v=20261205-notation";
 
 const glyphs = {
   P: "歩", L: "香", N: "桂", S: "銀", G: "金", B: "角", R: "飛", K: "玉",
   "+P": "と", "+L": "杏", "+N": "圭", "+S": "全", "+B": "馬", "+R": "竜",
 };
+const files = [9, 8, 7, 6, 5, 4, 3, 2, 1];
+const ranks = [..."一二三四五六七八九"];
+const handText = hand => Object.entries(hand).filter(([, count]) => count)
+  .map(([code, count]) => `${glyphs[code]}${count}`).join(" ");
 
 export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   const figure = board.closest("figure");
@@ -25,7 +30,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   const followReader = connectReplayReader(figure, notes);
   const guideMove = createShogiReplayGuide(board, cells, frames);
   const bar = document.createElement("div");
-  bar.className = "shogi-lesson-seek";
+  bar.className = "shogi-lesson-seek replay-board-toolbar";
   const previous = document.createElement("button");
   previous.type = "button";
   previous.textContent = "◀";
@@ -42,8 +47,16 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   slider.setAttribute("aria-label", "将棋盤の局面");
   const status = document.createElement("output");
   status.setAttribute("aria-live", "polite");
-  bar.append(previous, next, slider, status);
-  board.parentElement.after(bar);
+  const copy = replayBoardCopy(() => {
+    const {board, hands} = frames[selected];
+    return shogiBoardDiagram({ board, files, ranks, hands: hands.map(handText), label: code => {
+      const glyph = glyphs[code.toUpperCase()];
+      return glyph ? `${code === code.toLowerCase() ? "△" : "▲"}${glyph}` : "";
+    }});
+  });
+  const help = replayBoardHelp({ note: "コピーした盤図では▲が先手、△が後手です。" });
+  bar.append(previous, next, slider, copy.button, status, copy.status);
+  board.parentElement.after(bar, help);
   const views = sourceId ? [...article.querySelectorAll('figure[data-replay-source]')].filter(view => view.dataset.replaySource === sourceId) : [figure];
   const marks = views.flatMap(view => [Number(view.dataset.origin ?? initial),
     ...referencedReplayKeyframes(view),
@@ -61,6 +74,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   }
 
   function show(index, draw = true) {
+    copy.status.textContent = "";
     selected = Math.max(0, Math.min(frames.length - 1, index));
     const frame = frames[selected];
     if (draw) {
@@ -75,7 +89,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
         if (code === code.toLowerCase()) piece.className = "white";
         cell.append(piece);
       });
-      updateHands(frame.hands.map(hand => Object.entries(hand).filter(([, count]) => count).map(([code, count]) => `${glyphs[code]}${count}`).join(" ")));
+      updateHands(frame.hands.map(handText));
       repaint();
     }
     guideMove(selected);

@@ -125,8 +125,3 @@ body.gym-dialogue-page {
   background: #ede2cf;
   background: color-mix(in srgb, var(--accent) 30%, #e9ddc9);
 }
-
-@media (max-width: 760px) {
-  .world-journal .world-layout { grid-template-columns: minmax(0, 1fr); }
-  .world-journal .world-copy { order: -1; }
-}

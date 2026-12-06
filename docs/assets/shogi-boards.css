@@ -1,5 +1,6 @@
 @import url("./position-notes.css");
 @import url("./replay-navigation.css");
+@import url("./replay-board-tools.css");
 
 .shogi-static .white,#board .white{position:static;width:auto;height:auto;border-radius:0;box-shadow:none;background:none;transform:none}
 .shogi-static>span>i,#board>div>span,.shogi-hand-piece{display:flex;align-items:center;justify-content:center;width:78%;height:88%;max-width:2.6em;aspect-ratio:4/5;color:#30200e;font-family:"Yu Mincho","Noto Serif JP",serif;font-style:normal;font-weight:bold;line-height:1;box-shadow:none;border-radius:0}
@@ -194,13 +195,10 @@ figure { margin-inline: 0; }
 .shogi-crop-note { font-size: .9rem; color: #68462d; }
 
 .shogi-lesson-seek {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: .25rem .5rem;
-  align-items: center;
   width: min(100%, 27rem);
   margin: .65rem auto;
 }
+.shogi-lesson-seek + .replay-board-help { width: min(100%, 27rem); margin-inline: auto; }
 .shogi-lesson-seek button {
   min-height: 44px;
   font: inherit;
@@ -214,5 +212,4 @@ figure { margin-inline: 0; }
 .shogi-lesson-seek input { min-width: 0; height: 44px; margin: 0; accent-color: #176b59; }
 .shogi-lesson-seek label > input { display: block; width: 100%; }
 .shogi-lesson-seek output { grid-column: 1 / -1; font-size: .9rem; color: #4d595d; }
-@media (max-width: 560px) { .shogi-lesson-seek { grid-template-columns: minmax(0, 1fr); } }
 @media print { .shogi-lesson-seek { display: none; } }

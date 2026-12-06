@@ -1,6 +1,7 @@
 import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
+import {replayBoardHelp} from "./replay-board-tools.js";
 
 (() => {
   const sharedLegend = document.querySelector(".go-legend");
@@ -87,16 +88,10 @@ import {connectReplayReader} from "./replay-reader.js";
   function boardHelp(container, replay = false) {
     let help = direct(container, ".go-usage");
     if (!help) {
-      help = document.createElement("details");
+      help = replayBoardHelp({ replay });
       help.className = "go-usage";
-      const summary = document.createElement("summary");
-      summary.textContent = "盤図の使い方";
-      const text = document.createElement("p");
-      text.textContent = replay
-        ? "［◀］［▶］とシークバーで手を進めたり戻したりできます。［◆←］［→◆］で前後の注目局面へ移動します。コピーボタンは表示中の盤図をMarkdown形式でコピーします。"
-        : "コピーボタンは、この盤図をMarkdown形式でコピーします。";
-      help.append(summary, text);
     }
+    help.classList.add("replay-board-help");
     const legend = direct(container, ".go-legend") || sharedLegend?.cloneNode(true);
     if (legend) help.append(legend);
     return help;

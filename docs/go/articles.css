@@ -1,3 +1,4 @@
+@import url("../assets/replay-board-tools.css");
 
 :root { color-scheme: light; font-family: "Yu Gothic", "Meiryo", sans-serif; color: #202d32; background: #f7f5ef; line-height: 1.9; }
 * { box-sizing: border-box; }
@@ -45,35 +46,6 @@ footer { border-top: 1px solid #d8ddd6; }
 /* 黒石の着手印は白石と混同しないよう、白塗りを使わない。 */
 .go-black.go-last::after { width: 10px; height: 10px; left: 5px; top: 5px; border: 3px solid #ffca28; background: transparent; }
 .go-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 10px 0; }
-.go-copy { font: inherit; font-size: .9rem; color: #164f46; background: #eef5ef; border: 1px solid #91b4a5; border-radius: 5px; padding: 8px 12px; cursor: pointer; }
-.go-copy:hover { background: #ddebe0; }
-.go-copy:focus-visible { outline: 3px solid #b87712; outline-offset: 3px; }
-.go-copy:disabled { opacity: .65; cursor: wait; }
-.go-copy.go-copy--icon { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; }
-.go-copy-icon { position: relative; width: 16px; height: 19px; border: 2px solid currentColor; border-radius: 2px; }
-.go-copy-icon::before { content: ''; position: absolute; width: 8px; height: 5px; left: 2px; top: -4px; border-radius: 2px; background: currentColor; }
-.go-copy-icon::after { content: ''; position: absolute; width: 7px; height: 1.5px; left: 2.5px; top: 5px; background: currentColor; box-shadow: 0 4px currentColor, 0 8px currentColor; }
-.go-copy-hint {
-  display: none;
-  position: absolute;
-  z-index: 5;
-  inset-inline-start: -1px;
-  top: 100%;
-  width: max-content;
-  max-width: min(20rem, calc(100vw - 3rem));
-  padding: 5px 9px;
-  border-radius: 5px;
-  background: #173c40;
-  color: #fff;
-  font-size: .85rem;
-  line-height: 1.5;
-  text-align: start;
-}
-.go-copy--icon:focus-visible:not(.go-copy--hint-dismissed) .go-copy-hint { display: block; }
-@media (hover: hover) and (pointer: fine) {
-  .go-copy--icon:hover:not(.go-copy--hint-dismissed) .go-copy-hint { display: block; }
-}
-.go-copy-status { font-size: .9rem; }
 @media print { .go-tools { display: none; } }
 
 /* 実際の盤端だけ線を半分にする。部分図の切断面は通常の交点のまま。 */

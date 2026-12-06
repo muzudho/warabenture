@@ -1,5 +1,6 @@
 @import url("./position-notes.css");
 @import url("./replay-navigation.css");
+@import url("./replay-board-tools.css");
 
 :root {
   color-scheme: light;
@@ -115,11 +116,11 @@ main { margin-block: 1rem 2.5rem; }
 .commentary-panel-head h2 { margin: 0; font-size: 1rem; letter-spacing: .045em; color: var(--ink); }
 .commentary-edit-hint { color: var(--green); font-size: .78rem; }
 .commentary-panel-head .shogi-piece-switch { margin: 0; }
-#replay-board { margin: .8rem; scroll-margin-top: 1rem; }
+.commentary-board-panel { min-width: 0; }
+.commentary-board-panel > .commentary-panel-head { background: transparent; border: 0; padding-inline: 0; }
+#replay-board { margin: .35rem 0; scroll-margin-top: 1rem; }
 #board-position { padding-bottom: .35rem; }
-#board-navigation { display: flex; align-items: start; gap: .55rem; margin-top: .6rem; }
-#board-navigation .replay-seek, #board-navigation > input { flex: 1; min-width: 0; }
-#board-navigation input[type="range"] { height: 32px; margin: 0; accent-color: var(--green); }
+#board-navigation { margin-top: .6rem; }
 #move-label { min-height: 1.5em; font-size: .9rem; font-weight: 700; margin-top: .25rem; color: var(--ink); }
 .commentary-tabs { display: flex; gap: .5rem; }
 .commentary-tabs button { flex: 1; }
@@ -353,7 +354,4 @@ main { margin-block: 1rem 2.5rem; }
 }
 @media (max-width: 480px) {
   main, .commentary-site-head { width: calc(100% - 1rem); }
-  #replay-board { margin-inline: .55rem; }
-  #board-navigation { flex-wrap: wrap; }
-  #board-navigation .replay-seek { min-width: 130px; }
 }
