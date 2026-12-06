@@ -78,7 +78,7 @@ app.innerHTML = `
           </div>
         </section>
         <div class="commentary-field"><textarea id="passage-text" aria-label="文章" rows="4" maxlength="20000"></textarea></div>
-        <button type="button" id="insert-link">手数リンクを挿入</button>
+        <button type="button" id="insert-link" disabled>本文の前に手数リンクを挿入</button>
       </fieldset>
       <p id="field-status" class="commentary-warning" role="status"></p>
       <details>
@@ -157,6 +157,10 @@ function selected() {
   return model.pieces[pieceIndex];
 }
 
+function linkPly() {
+  return selected()?.at[0] ?? current;
+}
+
 function moveTo(step, link) {
   current = step;
   paint(true, link);
@@ -177,6 +181,12 @@ function paint(reveal = false, link) {
   const label = moveLabel(current);
   get('move-label').textContent = label;
   slider?.setAttribute('aria-valuetext', label);
+  if (editorMode) {
+    const button = get('insert-link');
+    button.textContent = `本文の前に ${linkPly()} 手目リンクを挿入`;
+    button.disabled = selected()?.kind !== 'text'
+      || get('passage-steps').getAttribute('aria-invalid') === 'true';
+  }
   if (!reveal || !desktop.matches) return;
   const area = preview.getBoundingClientRect();
   const visible = node => {
@@ -305,7 +315,6 @@ function updateForm(focus = false) {
   selectBoardPoint(piece.file, piece.rank);
   get('board-operation').hidden = !annotated;
   updateBoardChoices(piece);
-  get('insert-link').disabled = piece.kind !== 'text';
   if (focus) textField.focus({ preventScroll: true });
 }
 
@@ -428,22 +437,13 @@ get('reuse-board').addEventListener('change', event => {
 });
 get('clear-board').addEventListener('click', () => applyBoardOperation({}));
 get('insert-link').addEventListener('click', () => {
-  if (get('passage-steps').getAttribute('aria-invalid') === 'true') {
-    get('passage-steps').focus();
-    return;
-  }
   const original = selected();
-  const start = textField.selectionStart, end = textField.selectionEnd;
-  const before = original.text.slice(0, start);
-  const picked = original.text.slice(start, end);
-  const after = original.text.slice(end);
-  const at = original.at.length ? original.at : [current];
-  const [jump] = at;
-  const link = { ...original, at, text: picked || `${jump}手目`, jump, linked: true, paragraphStart: !before && original.paragraphStart };
-  editorIds.set(link, editorIds.get(original));
-  model.pieces.splice(pieceIndex, 1, ...(before ? [{ ...original, at, text: before }] : []), link,
-    ...(after ? [{ ...original, at, text: after, paragraphStart: false }] : []));
-  pieceIndex += Number(Boolean(before));
+  const jump = linkPly();
+  if (!original.at.length) original.at = [jump];
+  const link = { ...original, text: `${jump}手目`, jump, linked: true };
+  original.paragraphStart = false;
+  model.pieces.splice(pieceIndex, 0, link);
+  pieceIndex += 1;
   refresh(true);
 });
 get('remove-passage').addEventListener('click', () => {
