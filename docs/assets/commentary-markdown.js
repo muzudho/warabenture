@@ -6,6 +6,7 @@ const coordinate = String.raw`[\p{L}\p{N}]{1,8}`;
 const spanStart = new RegExp(String.raw`^<span data-replay-at="(game:\d+(?: game:\d+)*|)"(?: data-replay-file="(${coordinate})")?(?: data-replay-rank="(${coordinate})")?>`, 'u');
 const linkStart = /^<a href="#replay-board" data-replay-ply="(\d+)">/;
 const markdown = markdownIt('commonmark', { html: false }).disable('image');
+const previewPointStart = /^<commentary-point (\d+)-(\d+)\/>/;
 
 // No arbitrary HTML is passed through. Only the exact inline syntax used by the editor is accepted.
 markdown.inline.ruler.before('html_inline', 'commentary_tag', (state, silent) => {
@@ -22,6 +23,31 @@ markdown.inline.ruler.before('html_inline', 'commentary_tag', (state, silent) =>
   return true;
 });
 markdown.renderer.rules.commentary_tag = (tokens, index) => tokens[index].content;
+markdown.inline.ruler.before('html_inline', 'commentary_point', (state, silent) => {
+  if (!state.env.editModel || state.src[state.pos] !== '<') return false;
+  const point = previewPointStart.exec(state.src.slice(state.pos));
+  if (!point) return false;
+  const [, blockIndex, pieceIndex] = point;
+  if (!state.env.editModel.blocks[blockIndex]?.pieces[pieceIndex]) return false;
+  if (!silent) state.push('commentary_point', '', 0).meta = { blockIndex, pieceIndex };
+  state.pos += point[0].length;
+  return true;
+});
+markdown.renderer.rules.commentary_point = (tokens, index, _, env) => {
+  const { blockIndex, pieceIndex } = tokens[index].meta;
+  const block = env.editModel.blocks[blockIndex];
+  const piece = block.pieces[pieceIndex];
+  const active = piece === env.selectedPiece;
+  const id = env.editorIds.get(piece);
+  const excerpt = commentaryExcerpt(piece);
+  const kind = block.kind === 'heading' ? '見出し' : '文章';
+  return editMark(blockIndex, pieceIndex, id, `${kind}を編集「${excerpt}」`, active);
+};
+
+function editMark(blockIndex, pieceIndex, id, description, active) {
+  const label = markdown.utils.escapeHtml(`#${id} ${description}`);
+  return `<button type="button" id="commentary-edit-${id}" class="commentary-edit-mark" data-edit-block="${blockIndex}" data-edit-piece="${pieceIndex}" aria-label="${label}" title="${label}"${active ? ' aria-current="true"' : ''}>#${id}</button>`;
+}
 
 export function emptyPiece(text = '', at = []) { return { text, at }; }
 
@@ -94,9 +120,16 @@ function writePiece(piece) {
   return text;
 }
 
-export function writeCommentary(model) {
-  const blocks = model.blocks.map(block => {
-    const text = block.pieces.map(writePiece).join('');
+function serialize(model, editing = false) {
+  const blocks = model.blocks.map((block, blockIndex) => {
+    const text = block.pieces.map((piece, pieceIndex) => {
+      const source = writePiece(piece);
+      if (!editing) return source;
+      const separator = block.kind === 'markdown' && source.trim() ? '\n\n' : '';
+      // A trailing Markdown escape must not consume the next piece's edit marker.
+      const text = pieceIndex < block.pieces.length - 1 ? source.replace(/(?<!\\)((?:\\\\)*)\\$/, '$1&#92;') : source;
+      return `<commentary-point ${blockIndex}-${pieceIndex}/>` + separator + text;
+    }).join('');
     if (!text.trim()) return '';
     if (block.kind === 'heading') return `${'#'.repeat(block.level || 2)} ${text.replace(/\r?\n/g, ' ')}`;
     return text;
@@ -105,6 +138,23 @@ export function writeCommentary(model) {
   return [title && `# ${title}`, ...blocks].filter(Boolean).join('\n\n') + '\n';
 }
 
-export function renderCommentary(model) {
-  return markdown.render(writeCommentary(model));
+export function writeCommentary(model) {
+  return serialize(model);
+}
+
+export function renderCommentary(model, selectedPiece, editorIds, endId) {
+  const prose = markdown.render(serialize(model, true), { editModel: model, selectedPiece, editorIds });
+  const end = editMark(model.blocks.length, 0, endId, '末尾を選択', !selectedPiece);
+  return `${prose}<p class="commentary-end-point">${end}<span>末尾</span></p>`;
+}
+
+function commentaryExcerpt(piece) {
+  const source = piece.text.trim().replace(/\s+/g, ' ');
+  const text = markdown.parseInline(source, {})[0].children
+    .filter(token => token.type === 'text' || token.type === 'code_inline')
+    .map(token => token.content).join('').trim();
+  if (!text) return '空の文章';
+  const letters = [...text];
+  if (letters.length <= 22) return text;
+  return `${letters.slice(0, 22).join('')}…`;
 }

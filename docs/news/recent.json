@@ -2,6 +2,26 @@
   "version": 1,
   "entries": [
     {
+      "url": "/go/development/20261206-premature-two-passes/",
+      "title": "途中で２パスしたら、白18石の死活はどう見えるか",
+      "recordedAt": "2026-12-06T08:34:33.537Z"
+    },
+    {
+      "url": "/play-ground/",
+      "title": "解説付き盤図の試遊",
+      "recordedAt": "2026-12-06T08:34:33.537Z"
+    },
+    {
+      "url": "/play-ground/go-commentary/v1/",
+      "title": "囲碁の解説エディター",
+      "recordedAt": "2026-12-06T08:34:33.537Z"
+    },
+    {
+      "url": "/play-ground/shogi-commentary/v1/",
+      "title": "将棋の解説エディター",
+      "recordedAt": "2026-12-06T08:34:33.537Z"
+    },
+    {
       "url": "/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/",
       "title": "パスの前にA6へ。白15石に残っていた応手",
       "recordedAt": "2026-12-06T06:32:22.301Z"
@@ -129,26 +149,6 @@
     {
       "url": "/go/official-games/",
       "title": "囲碁の公式戦全局集（予定）",
-      "recordedAt": "2026-12-04T17:52:48.845Z"
-    },
-    {
-      "url": "/go/official-games/20160319-uec9/01-igoppy/",
-      "title": "対Igoppy｜右辺の７子が、P9の一手で消える",
-      "recordedAt": "2026-12-04T17:52:48.845Z"
-    },
-    {
-      "url": "/go/official-games/20160319-uec9/02-gnugo/",
-      "title": "対GNU GO｜左下のA1が、二つの連の最後の呼吸点になる",
-      "recordedAt": "2026-12-04T17:52:48.845Z"
-    },
-    {
-      "url": "/go/official-games/20160319-uec9/03-shrike/",
-      "title": "対shrike｜大きくつながった黒15子を、右辺で取られる",
-      "recordedAt": "2026-12-04T17:52:48.845Z"
-    },
-    {
-      "url": "/go/official-games/20160319-uec9/04-deepesper/",
-      "title": "対Deep Esper｜左上の隅を取ったあと、取り返される",
       "recordedAt": "2026-12-04T17:52:48.845Z"
     }
   ]

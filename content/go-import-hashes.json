@@ -86,7 +86,7 @@
   "docs/go/assets/go-stones-cheering.png": "a06ee5dc14109199cd0d1f4b6d096d48ebfdaf1885e94cd70f8fedb8da4bdd98",
   "docs/go/development/20261201-local-defense/index.html": "1573b650caba3a4fa38b79ca8c9a9caa6851896d7031d83f8f26319d712025d9",
   "docs/go/development/20261201-three-liberty-reentry/index.html": "20197e0eca43f4e658a2bddae2408ff4d80579b36cbdf1252d9c01db89f0e0d8",
-  "docs/go/development/index.html": "d40f8ea750ce77261c58b29f40b1a8568c132bb4d8d3628109a53057e6475025",
+  "docs/go/development/index.html": "2d253cc65942df10e6f305a545791f647216811452e2c4e6c02d55a8d3d8be40",
   "docs/go/game-analysis/20261201-1325-kifuwarabe-vs-plum/index.html": "864a915d795cd3c392c021012f4be9678ea850d963e26f70d1282c6705e6b14a",
   "docs/go/game-analysis/2026/12/20261201-plum-1707770/index.html": "91d3d536a9b365a61d85c1c09586f0b70215b0243d3bef5b03a84c5698778992",
   "docs/go/game-analysis/2026/12/index.html": "f4377df76193394b4f77a6550c51d5df394134f24862d0f27f5e8af2dd2ed93c",
@@ -110,5 +110,6 @@
   "docs/go/game-analysis/20261206-0634-gnugo-vs-kifuwarabe/index.html": "ca4d31d61f602c10cadf44460afda7feabd6d8b68e6b6a5fb0fd9ec5b93eaf7b",
   "docs/go/game-analysis/2026/12/20261206-gnugo-1710760/index.html": "2abefd4976014c9c57fc103432e74f1291be20bdcc3d90913419ad8a6f71452a",
   "docs/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/index.html": "80c2ebdda310e480a0af85b48f495fe80b3f713151ee1e96615d814846ed7d7b",
-  "docs/go/game-analysis/2026/12/20261206-gnugo-1710969/index.html": "6a2663e30c40412556fa5d299c09ca8763a88f71d65bdf3133eb9596d76da0b6"
+  "docs/go/game-analysis/2026/12/20261206-gnugo-1710969/index.html": "6a2663e30c40412556fa5d299c09ca8763a88f71d65bdf3133eb9596d76da0b6",
+  "docs/go/development/20261206-premature-two-passes/index.html": "d3909829785518cfe0a1211efcca88edc0d86bcff0c784637adddafd31ba3fad"
 }
