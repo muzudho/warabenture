@@ -1,6 +1,19 @@
 const records = new WeakMap();
 const linkedArticles = new WeakSet();
 
+export function replayStart(url, max, fallback, min = 0) {
+  const value = url.searchParams.get('teme') ?? '';
+  const step = /^\d+$/.test(value) ? Number(value) : NaN;
+  return Number.isSafeInteger(step) && step >= min && step <= max ? step : fallback;
+}
+
+export function articleReplayStart(slider, fallback) {
+  const url = new URL(location.href);
+  const board = slider.closest('figure');
+  if (url.hash ? !board?.id || url.hash !== `#${board.id}` : slider.closest('main')?.querySelector('[data-replay-slider]') !== slider) return fallback;
+  return replayStart(url, Number(slider.max), fallback, Number(slider.min));
+}
+
 export function replayRecord(source) {
   if (!records.has(source)) records.set(source, JSON.parse(source.textContent));
   return records.get(source);
@@ -38,8 +51,11 @@ export function connectReplayLinks(article) {
     event.preventDefault();
     seekReplay(slider, ply);
     const reader = board.closest('.replay-reader');
+    const figure = board.closest('figure');
+    if (figure?.closest('[data-active-commentary]') || reader?.contains(link)) {
+      figure?.dispatchEvent(new CustomEvent('replay-link', { detail: { ply, link } }));
+    }
     if (reader && reader.contains(link)) {
-      board.closest('figure')?.dispatchEvent(new CustomEvent('replay-link', { detail: { ply, link } }));
       return;
     }
     slider.focus({ preventScroll: true });

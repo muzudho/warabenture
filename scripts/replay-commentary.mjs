@@ -12,3 +12,18 @@ export function normalizeReplayCommentary(html) {
         .replace(/\sdata-replay-detail(?=\s|\/?>)/, '');
     });
 }
+
+export function addSharedArticleReplay(html, game, article) {
+  if (game === 'go' && ['tactics/48/index.html', 'game-analysis/20261129-1003-maru-vs-kifuwarabe/index.html'].includes(article)) {
+    const query = new URLSearchParams({
+      kifu: '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
+      commentary: '/go/tactics/48/commentary.md', teme: '339',
+    }).toString().replaceAll('&', '&amp;');
+    return html.replace(/<figure\b/, `<p><a href="/play-ground/go-commentary/v1/?${query}">だれでも棋譜わらべで全局を見る</a></p>\n$&`);
+  }
+  if (game === 'shogi' && article === 'lessons/2/index.html') {
+    return html.replace(/<figure id="reference-board-1"[\s\S]*?data-replay-at="capture:20"[^>]*>[\s\S]*?<\/p>/,
+      '<div data-article-replay="shogi" data-kifu="/shogi/game-analysis/20261203-010004-kifuwarabe-vs-suisho5/kifuwarabe-vs-suisho5.csa" data-commentary="commentary.md">\n$&\n</div>');
+  }
+  return html;
+}

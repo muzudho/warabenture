@@ -1,5 +1,5 @@
 import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
-import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
+import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
 import {replayBoardCopy, replayBoardHelp, shogiBoardDiagram} from "./replay-board-tools.js";
 import {createShogiReplayGuide} from "./shogi-board-crop.js?v=20261205-notation";
@@ -105,7 +105,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   previous.addEventListener("click", () => show(selected - 1));
   next.addEventListener("click", () => show(selected + 1));
   slider.addEventListener("input", () => show(Number(slider.value)));
-  const first = keyframes[0] ?? (figure.dataset.replayFormat === '1' ? 0 : initial);
+  const first = articleReplayStart(slider, keyframes[0] ?? (figure.dataset.replayFormat === '1' ? 0 : initial));
   show(first, Boolean(sourceId) || first !== initial);
   return updateLabel;
 }

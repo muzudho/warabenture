@@ -11,6 +11,11 @@
   ]);
   let mode = readShogiPieceMode();
   const article = document.querySelector('main[data-shogi-article]');
+  if (article?.querySelector('[data-article-replay]')) {
+    const {mountArticleCommentaries} = await import('./article-commentary.js');
+    await mountArticleCommentaries(article);
+    if (article.querySelector('[data-active-commentary]') && !article.querySelector('.shogi-static:not([data-active-commentary] *)')) return;
+  }
   const legacy = article?.querySelector('#seek[type="range"]');
   const previous = article?.querySelector('#prev');
   const next = article?.querySelector('#next');
@@ -109,7 +114,7 @@
     box.append(title,items); return box;
   }
   const observed = [...document.querySelectorAll('#black-hand,#white-hand')];
-  const boards = [...document.querySelectorAll('#board,.shogi-static')];
+  const boards = [...document.querySelectorAll('#board,.shogi-static')].filter(board => !board.closest('[data-active-commentary]'));
   const observer = new MutationObserver(update);
   function update() {
     observer.disconnect();

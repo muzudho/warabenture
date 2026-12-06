@@ -1,11 +1,12 @@
 import { mountCommentaryBoard } from './commentary-board.js';
-import { commentaryHeading, commentaryKeyframes, emptyPiece, headingNavigation, readCommentary, renderCommentary, replayKey, writeCommentary } from './commentary-markdown.js';
+import { commentaryHeading, emptyPiece, headingNavigation, readCommentary, renderCommentary, replayKey, writeCommentary } from './commentary-markdown.js';
 import { parseCsa, parseSgf } from './commentary-records.js';
 import { samples } from './commentary-samples.js';
 import { decodeGameRecord, loadSharedCommentary, maxInput } from './commentary-shared-files.js';
 import { linkedPositionNotes, positionNotes } from './position-notes.js';
-import { addReplayNavigation, replayKeyframes, seekReplay } from './replay-navigation.js';
-import { replayBoardCopy, replayBoardHelp, shogiBoardDiagram } from './replay-board-tools.js';
+import { seekReplay } from './replay-navigation.js';
+import { boardDiagram, mountReplayControls, replayPieceIcons, replayStart, showReplayFrame, viewerKeyframes } from './commentary-player.js';
+import { replayBoardCopy, replayBoardHelp } from './replay-board-tools.js';
 import { createShogiPieceSwitch, readShogiPieceMode } from './shogi-piece-switch.js';
 import { iconNotation, prepareArticleNotation } from './shogi-notation.js';
 
@@ -140,8 +141,7 @@ let current = 0;
 let pieceIndex = 0;
 let board;
 let pickedPoint;
-const pieceMode = pageUrl.searchParams.get('piece');
-let icons = isShogi && (pieceMode === 'chess' || (pieceMode !== 'shogi' && readShogiPieceMode() === 'icons'));
+let icons = isShogi && replayPieceIcons(pageUrl, readShogiPieceMode());
 let slider;
 let notes = [];
 let activateNotes = () => {};
@@ -183,10 +183,7 @@ function moveLabel(step) {
 function paint(reveal = false, link) {
   activateNotes(current);
   const matches = notes.filter(note => note.steps.includes(current));
-  const marked = link?.closest('[data-replay-file], [data-replay-rank]')
-    ?? matches.find(note => note.node.dataset.replayFile || note.node.dataset.replayRank)?.node;
-  const guide = marked && board.resolve(marked.dataset.replayFile, marked.dataset.replayRank);
-  board.show(current, guide);
+  showReplayFrame(board, notes, current, link);
   const label = moveLabel(current);
   get('move-label').textContent = label;
   slider?.setAttribute('aria-valuetext', label);
@@ -218,57 +215,14 @@ function paint(reveal = false, link) {
   if (target && !visible(target)) preview.scrollTop += target.getBoundingClientRect().top - area.top - 14;
 }
 
-function currentBoardDiagram() {
-  const { files, ranks, frames, size } = record;
-  const frame = frames[current];
-  if (isShogi) {
-    return shogiBoardDiagram({
-      board: frame.board, files, ranks,
-      hands: ['+', '-'].map(side => record.handOrder.filter(code => frame.hands[side][code])
-        .map(code => `${record.pieces[code]}×${frame.hands[side][code]}`).join(' ')),
-      label: code => code ? `${code[0] === '+' ? '▲' : '△'}${record.pieces[code.slice(1)]}` : '',
-    });
-  }
-  const border = `   +${'-'.repeat(size * 2 + 1)}+`;
-  const rows = ranks.map((rank, row) => `${String(rank).padStart(2)} | ${frame.board.slice(row * size, (row + 1) * size)
-    .map((stone, column) => stone === 'B' ? (frame.point === row * size + column ? 'X' : 'x')
-      : stone === 'W' ? (frame.point === row * size + column ? 'O' : 'o') : '.').join(' ')} |`);
-  return [border, ...rows, border, `     ${files.join(' ')}`].join('\n');
-}
-
-const boardCopy = replayBoardCopy(currentBoardDiagram);
+const boardCopy = replayBoardCopy(() => boardDiagram(record, current));
 get('replay-board').after(replayBoardHelp({ note: isShogi
   ? 'コピーした盤図では▲が先手、△が後手です。'
   : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' }));
 
 function rebuildNavigation(keyframes) {
-  const wrapper = get('board-navigation');
-  const back = document.createElement('button');
-  const forward = document.createElement('button');
-  for (const [button, label, text, delta] of [[back, '前の局面', '◀', -1], [forward, '次の局面', '▶', 1]]) {
-    button.type = 'button';
-    button.textContent = text;
-    button.setAttribute('aria-label', label);
-    button.addEventListener('click', () => seekReplay(slider, current + delta));
-  }
-  slider = document.createElement('input');
-  slider.type = 'range';
-  slider.min = '0';
-  slider.max = String(record.frames.length - 1);
-  slider.step = '1';
-  slider.value = String(current);
-  slider.setAttribute('aria-label', '盤の局面');
-  wrapper.replaceChildren(back, forward, slider, boardCopy.button, boardCopy.status);
-  addReplayNavigation(slider, back, forward, keyframes, { labelFor: moveLabel });
-  const updateButtons = () => {
-    back.disabled = Number(slider.value) === 0;
-    forward.disabled = Number(slider.value) === record.frames.length - 1;
-  };
-  updateButtons();
-  slider.addEventListener('input', () => {
-    updateButtons();
-    moveTo(Number(slider.value));
-  });
+  ({ slider } = mountReplayControls(get('board-navigation'), { current, max: record.frames.length - 1,
+    marks: keyframes, labelFor: moveLabel, copy: boardCopy, onMove: moveTo }));
 }
 
 function renderPreview(reset = false, revealSelection = false, initialStep) {
@@ -279,8 +233,7 @@ function renderPreview(reset = false, revealSelection = false, initialStep) {
   if (!reset) preview.scrollTop = scroll;
   notes = linkedPositionNotes(preview, replayKey);
   activateNotes = positionNotes(notes);
-  const keyframes = replayKeyframes(commentaryKeyframes(model.pieces, record.frames.length - 1),
-    { min: 0, max: record.frames.length - 1 });
+  const keyframes = viewerKeyframes(model, record.frames.length - 1);
   const signature = JSON.stringify([record.frames.length, keyframes, icons]);
   if (reset) {
     current = initialStep ?? keyframes[0] ?? 0;
@@ -650,10 +603,7 @@ async function initContent() {
   get('article-title').value = model.title;
   app.hidden = false;
   mountBoard();
-  const teme = pageUrl.searchParams.get('teme') ?? '';
-  const step = /^\d+$/.test(teme) ? Number(teme) : NaN;
-  const initialStep = shareStatus.hidden && Number.isSafeInteger(step) && step < record.frames.length ? step : undefined;
-  refresh(false, true, initialStep);
+  refresh(false, true, shareStatus.hidden ? replayStart(pageUrl, record.frames.length - 1) : undefined);
 }
 
 initView();

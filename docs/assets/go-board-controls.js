@@ -1,9 +1,13 @@
 import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
-import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
+import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
 import {replayBoardHelp} from "./replay-board-tools.js";
 
-(() => {
+(async () => {
+  if (document.querySelector('[data-article-replay]')) {
+    const {mountArticleCommentaries} = await import('./article-commentary.js');
+    await mountArticleCommentaries(document);
+  }
   const sharedLegend = document.querySelector(".go-legend");
   const direct = (container, selector) => container.querySelector(`:scope > ${selector}`);
   const replayId = controls => controls.dataset.replaySource || controls.dataset.replayId || 'go-replay-data';
@@ -42,7 +46,7 @@ import {replayBoardHelp} from "./replay-board-tools.js";
     const steps = replayKeyframes(commentaryKeyframes(figure, notes, marks.keys()), input);
     const syncNav = addReplayNavigation(input, previous, next, steps, { track, labelFor: step => marks.get(step) });
     new MutationObserver(syncNav).observe(controls, {attributeFilter: ['data-ply']});
-    const first = steps[0] ?? (figure.dataset.replayFormat === '1' ? Number(input.min) : Number(input.value));
+    const first = articleReplayStart(input, steps[0] ?? (figure.dataset.replayFormat === '1' ? Number(input.min) : Number(input.value)));
     if (Number(input.value) !== first) seekReplay(input, first);
   }
 

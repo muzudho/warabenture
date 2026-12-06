@@ -7,7 +7,7 @@ const files = await walk(root);
 let errors = 0;
 for (const file of files) {
   const html = await readFile(file, 'utf8');
-  for (const [, value] of html.matchAll(/(?:href|src)="([^"<>]+)"/g)) {
+  for (const [, value] of html.matchAll(/(?:href|src|data-kifu|data-commentary)="([^"<>]+)"/g)) {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) continue;
     const url = new URL(value, 'https://check.invalid/' + path.relative(root, file).split(path.sep).join('/'));
     const target = path.join(root, decodeURIComponent(url.pathname));

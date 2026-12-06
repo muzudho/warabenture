@@ -13,7 +13,7 @@
 <script src="/assets/go-board-controls.js?v=position-notes" type="module"></script>
 <link rel="stylesheet" href="/assets/article-data.css">
 <link rel="stylesheet" href="/assets/article-pager.css">
-</head>
+<link rel="stylesheet" href="/assets/commentary-board.css"></head>
 <body data-research-world="go">
 <header><a href="/">ワラベンチャー</a></header>
 <main class="self-play-page">
@@ -29,7 +29,8 @@
 </section>
 
 
-<figure>
+<div data-article-replay="go" data-kifu="replay.sgf" data-commentary="commentary.md">
+<figure id="self-play-board">
 <div class="go-scroll"><div class="go-board" data-board-size="9" role="img" aria-label="囲碁の局面図" style="--columns:9">
 <span class="go-coordinate">9</span><span class="go-point go-edge-left go-edge-top"><span class="go-stone go-white"></span></span><span class="go-point go-edge-top"></span><span class="go-point go-edge-top"><span class="go-stone go-white"></span></span><span class="go-point go-edge-top"><span class="go-stone go-white"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"></span><span class="go-point go-edge-top"></span><span class="go-point go-edge-right go-edge-top"></span>
 <span class="go-coordinate">8</span><span class="go-point go-edge-left"><span class="go-stone go-white"></span></span><span class="go-point"></span><span class="go-point"></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point go-edge-right"><span class="go-stone go-black"></span></span>
@@ -69,6 +70,7 @@
 <p data-replay-at="self-play-go:81" data-replay-mark>黒は81手目にD3へ打ちました。試作では同じ局面で黒がパスします。変更前の対局は、このあと101手目のパスで終わりました。</p>
 <h2>終局</h2>
 <p>101手で終局。盤上石数は黒21、白46。地とアゲハマを使う研究用の暫定採点では白26目で、比較したもう一局も同じでした。</p>
+</div>
 <p><a href="../20261201-reentry-trial/">同じ条件の比較局を読む</a></p>
 <nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
   

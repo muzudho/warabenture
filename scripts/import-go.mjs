@@ -11,7 +11,7 @@ import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
 import { formatGoGameIndex, goGamePlayers } from './go-game-pages.mjs';
-import { normalizeReplayCommentary } from './replay-commentary.mjs';
+import { addSharedArticleReplay, normalizeReplayCommentary } from './replay-commentary.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeGoPolypropylene/docs/ref'));
@@ -116,7 +116,8 @@ for (const file of files) {
   if (html.includes('class="go-copy"')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script></head>');
   }
-  await managedWrite(output, normalizeReplayCommentary(addArticleData(addLessonReferences(researchWorld(html, 'go'), 'go', target), target)));
+  const page = normalizeReplayCommentary(addArticleData(addLessonReferences(researchWorld(html, 'go'), 'go', target), target));
+  await managedWrite(output, addSharedArticleReplay(page, 'go', target));
   if (target !== rel) {
     const alias = path.join(dest, rel);
     await mkdir(path.dirname(alias), { recursive: true });

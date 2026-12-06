@@ -2,17 +2,21 @@ const activeSources = new WeakMap();
 const noteAttribute = 'data-replay-at';
 const olderAttributes = ['data-go-at', 'data-shogi-at'];
 
+export function readMoveReferences(value, key) {
+  return [...new Set(value.trim().split(/\s+/).flatMap(point => {
+    const match = /^([^:\s]+):(\d+)$/.exec(point);
+    if (match?.[1] !== key) return [];
+    const step = Number(match[2]);
+    return Number.isSafeInteger(step) ? [step] : [];
+  }))];
+}
+
 export function linkedPositionNotes(root, key) {
   const attributes = [noteAttribute, ...olderAttributes];
   const selector = attributes.map(attribute => `[${attribute}]`).join(',');
   return [...(root?.querySelectorAll(selector) ?? [])].flatMap(node => {
     const attribute = attributes.find(name => node.hasAttribute(name));
-    const steps = [...new Set(node.getAttribute(attribute).trim().split(/\s+/).flatMap(point => {
-      const match = /^([^:\s]+):(\d+)$/.exec(point);
-      if (match?.[1] !== key) return [];
-      const step = Number(match[2]);
-      return Number.isSafeInteger(step) ? [step] : [];
-    }))];
+    const steps = readMoveReferences(node.getAttribute(attribute), key);
     if (!steps.length) return [];
     const heading = Boolean(node.closest('h1,h2,h3,h4,h5,h6'));
     // Older articles contributed marks from the prose itself.

@@ -1,4 +1,5 @@
 import markdownIt from './markdown-it-15.esm.min.js';
+import { readMoveReferences } from './position-notes.js';
 
 export const boardId = 'replay-board';
 export const replayKey = 'game';
@@ -67,10 +68,12 @@ function readPieces(text) {
     append(meta.start);
     const span = spanStart.exec(content);
     const anchor = linkStart.exec(content);
-    if (span && !scope && link === null) scope = {
-      at: span[1].split(' ').filter(Boolean).map(point => Number(point.slice(replayKey.length + 1))),
-      file: span[2], rank: span[3], keyframe: Number(span[4]),
-    };
+    if (span && !scope && link === null) {
+      if (span[1].split(' ').some(point => point && !Number.isSafeInteger(Number(point.slice(replayKey.length + 1))))) {
+        throw Error('解説Markdownの手数が大きすぎます。');
+      }
+      scope = { at: readMoveReferences(span[1], replayKey), file: span[2], rank: span[3], keyframe: Number(span[4]) };
+    }
     else if (content === '</span>' && scope && link === null) scope = null;
     else if (anchor && link === null) link = Number(anchor[1]);
     else if (content === '</a>' && link !== null) link = null;

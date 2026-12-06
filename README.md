@@ -30,6 +30,12 @@ VPS 公開済み。通常更新は `npm run publish:due` で、前回成功か�
 利用者が個別に依頼したサイト修正をすぐ公開する場合だけ `npm run publish:now` を使います。定期の記事公開では使いません。
 `.deploy/` は Git の対象外です。SSH 鍵は OS の ssh-agent で管理し、鍵や認証情報をリポジトリーに置きません。
 
+## 棋譜と解説の共通ビューアー
+
+記事に埋め込むときは、既存の盤図と対応する解説を `data-article-replay="go"` または `data-article-replay="shogi"` を付けた要素で囲みます。`data-kifu` に SGF または CSA、`data-commentary` に「だれでも棋譜わらべ」の解説MarkdownのURLを指定します。囲み内の `figure` には、記事内で一意の `id` を付けます。既存の HTML はファイルを読み込めなかった場合にも表示されます。
+
+コメンタリーの先頭にある見出しより前の文を記事側でも表示する場合は、`data-commentary-intro="external"` を追加します。公開前に `npm run check` でファイルの参照を確認できます。棋譜データが盤図専用の比較図や指定局面の場合は、記事の盤図で再生範囲と比較データを維持します。
+
 ## 固定 URL
 
 将棋メープルの記事の原本は隣の `KifuwarabeShogiMaple/docs/ref/` で育てます。

@@ -1,4 +1,5 @@
 @import url("../assets/replay-board-tools.css");
+@import url("../assets/commentary-board.css");
 
 :root { color-scheme: light; font-family: "Yu Gothic", "Meiryo", sans-serif; color: #202d32; background: #f7f5ef; line-height: 1.9; }
 * { box-sizing: border-box; }
