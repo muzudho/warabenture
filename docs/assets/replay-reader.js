@@ -5,21 +5,27 @@ let wideLayout = desktop.matches;
 
 function commentBlock(node, parent) {
   while (node && node.parentElement !== parent) node = node.parentElement;
-  return node?.matches('p, ul, ol, blockquote, table, [data-replay-commentary]') ? node : null;
+  return node?.matches('h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, table, [data-replay-commentary]') ? node : null;
 }
 
-function reveal(reader) {
+function reveal(reader, link) {
   const pane = reader.pane;
   if (!pane || reader.ply === undefined) return;
   const active = reader.notes.filter(({ node, steps }) => pane.contains(node) && steps.includes(reader.ply));
   for (const { node } of reader.active) node.removeAttribute('data-reader-active');
   for (const { node } of active) node.setAttribute('data-reader-active', '');
   reader.active = active;
-  const target = active[0]?.node;
-  if (!target) return;
-  const text = target.getBoundingClientRect();
   const area = pane.getBoundingClientRect();
-  if (text.top >= area.top + 8 && text.bottom <= area.bottom - 8) return;
+  const visible = node => {
+    const rect = node.getBoundingClientRect();
+    return rect.top >= area.top + 8 && rect.bottom <= area.bottom - 8;
+  };
+  const prose = active.filter(note => !note.heading);
+  const target = (link && pane.contains(link) ? link : null)
+    ?? prose.find(note => visible(note.node))?.node
+    ?? prose[0]?.node ?? active[0]?.node;
+  if (!target || visible(target)) return;
+  const text = target.getBoundingClientRect();
   const heading = target.closest('p, ul, ol, blockquote, table')?.previousElementSibling;
   const headingTop = heading?.matches('h2, h3, h4') ? heading.getBoundingClientRect().top : text.top;
   const top = text.bottom - headingTop <= area.height - 24 ? headingTop : text.top;
@@ -160,7 +166,7 @@ function layout() {
       // Carry adjacent section headings along with their prose, but leave headings for other content in place.
       let before = siblings[siblings.indexOf(block) - 1];
       if (before === reader.figure) before = siblings[siblings.indexOf(before) - 1];
-      if (before?.matches('h2:not(#article-data-title), h3, h4')) owners.set(before, { reader });
+      if (before?.matches('h2:not(#article-data-title), h3, h4') && !owners.has(before)) owners.set(before, { reader });
     }
     for (const reader of group) {
       const blocks = siblings.filter(block => owners.get(block)?.reader === reader);
@@ -181,6 +187,10 @@ export function connectReplayReader(figure, notes) {
   if (!commentary.length) return () => {};
   const reader = { figure, notes: commentary, active: [] };
   readers.push(reader);
+  figure.addEventListener('replay-link', ({ detail }) => {
+    reader.ply = detail.ply;
+    reveal(reader, detail.link);
+  });
   if (readers.length === 1) {
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';

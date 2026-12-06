@@ -2,6 +2,11 @@
   "version": 1,
   "entries": [
     {
+      "url": "/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/",
+      "title": "パスの前にA6へ。白15石に残っていた応手",
+      "recordedAt": "2026-12-06T06:32:22.301Z"
+    },
+    {
       "url": "/about/",
       "title": "このサイトについて",
       "recordedAt": "2026-12-05T22:14:50.541Z"
@@ -144,11 +149,6 @@
     {
       "url": "/go/official-games/20160319-uec9/04-deepesper/",
       "title": "対Deep Esper｜左上の隅を取ったあと、取り返される",
-      "recordedAt": "2026-12-04T17:52:48.845Z"
-    },
-    {
-      "url": "/go/official-games/20160319-uec9/05-kugutsu/",
-      "title": "対Kugutsu｜左辺の５子と上辺の８子、二か所で捕まる",
       "recordedAt": "2026-12-04T17:52:48.845Z"
     }
   ]

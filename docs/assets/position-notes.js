@@ -1,13 +1,30 @@
 const activeSources = new WeakMap();
+const noteAttribute = 'data-replay-at';
+const olderAttributes = ['data-go-at', 'data-shogi-at'];
 
-export function linkedPositionNotes(root, attribute, key) {
-  const prefix = `${key}:`;
-  return [...root.querySelectorAll(`[${attribute}]`)].flatMap(node => {
-    const steps = node.getAttribute(attribute).split(/\s+/)
-      .filter(point => point.startsWith(prefix))
-      .map(point => Number(point.slice(prefix.length)));
-    return steps.length ? [{node, steps, detail: node.hasAttribute('data-replay-detail')}] : [];
+export function linkedPositionNotes(root, key) {
+  const attributes = [noteAttribute, ...olderAttributes];
+  const selector = attributes.map(attribute => `[${attribute}]`).join(',');
+  return [...(root?.querySelectorAll(selector) ?? [])].flatMap(node => {
+    const attribute = attributes.find(name => node.hasAttribute(name));
+    const steps = [...new Set(node.getAttribute(attribute).trim().split(/\s+/).flatMap(point => {
+      const match = /^([^:\s]+):(\d+)$/.exec(point);
+      if (match?.[1] !== key) return [];
+      const step = Number(match[2]);
+      return Number.isSafeInteger(step) ? [step] : [];
+    }))];
+    if (!steps.length) return [];
+    const heading = Boolean(node.closest('h1,h2,h3,h4,h5,h6'));
+    // Older articles contributed marks from the prose itself.
+    const mark = heading || node.hasAttribute('data-replay-mark')
+      || (attribute !== noteAttribute && !node.hasAttribute('data-replay-detail'));
+    return [{ node, steps, heading, mark }];
   });
+}
+
+export function commentaryKeyframes(figure, notes, inherited) {
+  if (figure?.dataset.replayFormat !== '1') return inherited;
+  return notes.filter(note => note.heading).flatMap(note => note.steps);
 }
 
 export function positionNotes(notes) {

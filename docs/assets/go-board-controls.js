@@ -1,4 +1,4 @@
-import {linkedPositionNotes, positionNotes} from "./position-notes.js";
+import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
 
@@ -9,7 +9,10 @@ import {connectReplayReader} from "./replay-reader.js";
   const article = document.querySelector('main') || document.body;
   const keyframesByRecord = new Map();
   const replays = [...document.querySelectorAll('.go-replay')];
-  for (const [index, controls] of replays.entries()) {
+  const commentaryKeys = new Map(replays.map((controls, index) => [
+    controls, controls.closest('figure')?.dataset.replayKey || controls.dataset.replayId || `go-${index + 1}`,
+  ]));
+  for (const controls of replays) {
     const id = replayId(controls);
     const marks = keyframesByRecord.get(id) || new Map();
     for (const marker of controls.querySelectorAll('.go-keyframe')) {
@@ -17,8 +20,8 @@ import {connectReplayReader} from "./replay-reader.js";
     }
     const origin = Number(controls.dataset.origin);
     if (!marks.has(origin)) marks.set(origin, `${origin}手目：この図の局面`);
-    const notes = linkedPositionNotes(article, 'data-go-at', controls.dataset.replayId || `go-${index + 1}`);
-    for (const {steps} of notes.filter(note => !note.detail)) for (const step of steps) {
+    const notes = linkedPositionNotes(article, commentaryKeys.get(controls));
+    for (const {steps} of notes.filter(note => note.mark)) for (const step of steps) {
       if (!marks.has(step)) marks.set(step, `${step}手目：注目局面`);
     }
     for (const step of referencedReplayKeyframes(controls.closest('figure'))) {
@@ -27,17 +30,19 @@ import {connectReplayReader} from "./replay-reader.js";
     keyframesByRecord.set(id, marks);
   }
 
-  function addReplayJumps(controls) {
+  function addReplayJumps(figure, controls, key) {
     const input = controls.querySelector('.go-seek-input');
     const previous = controls.querySelector('[data-step="-1"]');
     const next = controls.querySelector('[data-step="1"]');
     const marks = keyframesByRecord.get(replayId(controls));
     const track = controls.querySelector('.go-seek-marks');
     if (!input || !previous || !next || !marks) return;
-    const steps = replayKeyframes(marks.keys(), input);
+    const notes = linkedPositionNotes(article, key);
+    const steps = replayKeyframes(commentaryKeyframes(figure, notes, marks.keys()), input);
     const syncNav = addReplayNavigation(input, previous, next, steps, { track, labelFor: step => marks.get(step) });
     new MutationObserver(syncNav).observe(controls, {attributeFilter: ['data-ply']});
-    if (steps.length && Number(input.value) !== steps[0]) seekReplay(input, steps[0]);
+    const first = steps[0] ?? (figure.dataset.replayFormat === '1' ? Number(input.min) : Number(input.value));
+    if (Number(input.value) !== first) seekReplay(input, first);
   }
 
   function captionNote(figure) {
@@ -51,7 +56,7 @@ import {connectReplayReader} from "./replay-reader.js";
 
   function followReplay(figure, controls, key) {
     const origin = Number(controls.dataset.origin);
-    const notes = linkedPositionNotes(figure.closest("main") || document.body, "data-go-at", key);
+    const notes = linkedPositionNotes(figure.closest("main") || document.body, key);
     const followReader = connectReplayReader(figure, notes);
     if (!notes.some(note => note.steps.includes(origin))) {
       const caption = captionNote(figure);
@@ -97,7 +102,6 @@ import {connectReplayReader} from "./replay-reader.js";
     return help;
   }
 
-  let replayCount = 0;
   for (const figure of document.querySelectorAll("figure")) {
     if (figure.parentElement.matches(".go-comparison")) continue;
     const tools = direct(figure, ".go-tools");
@@ -110,9 +114,9 @@ import {connectReplayReader} from "./replay-reader.js";
       controls.append(tools);
       const skipNotice = controls.querySelector(".go-skip-notice");
       if (skipNotice) controls.append(skipNotice);
-      addReplayJumps(controls);
-      replayCount++;
-      helpAnchor = followReplay(figure, controls, controls.dataset.replayId || `go-${replayCount}`);
+      const key = commentaryKeys.get(controls);
+      addReplayJumps(figure, controls, key);
+      helpAnchor = followReplay(figure, controls, key);
     }
     helpAnchor.after(help);
   }

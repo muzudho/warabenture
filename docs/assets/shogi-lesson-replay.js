@@ -1,4 +1,4 @@
-import {linkedPositionNotes, positionNotes} from "./position-notes.js";
+import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
 import {createShogiReplayGuide} from "./shogi-board-crop.js?v=20261205-notation";
@@ -18,9 +18,9 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   const cells = [...board.querySelectorAll(":scope > span[role=cell]")];
   if (cells.length !== 81 || !frames[initial] || frames.length < 2 || frames.some(frame => frame.board.length !== 81)) return null;
 
-  const id = figure.dataset.replay || source.dataset.replay;
+  const id = figure.dataset.replayKey || figure.dataset.replay || source.dataset.replay;
   const article = figure.closest('main');
-  const notes = linkedPositionNotes(article, 'data-shogi-at', id);
+  const notes = linkedPositionNotes(article, id).filter(note => note.steps.some(step => step < frames.length));
   const focusNotes = positionNotes(notes);
   const followReader = connectReplayReader(figure, notes);
   const guideMove = createShogiReplayGuide(board, cells, frames);
@@ -47,8 +47,8 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   const views = sourceId ? [...article.querySelectorAll('figure[data-replay-source]')].filter(view => view.dataset.replaySource === sourceId) : [figure];
   const marks = views.flatMap(view => [Number(view.dataset.origin ?? initial),
     ...referencedReplayKeyframes(view),
-    ...linkedPositionNotes(article, 'data-shogi-at', view.dataset.replay || id).flatMap(note => note.detail ? [] : note.steps)]);
-  const keyframes = replayKeyframes(marks, slider);
+    ...linkedPositionNotes(article, view.dataset.replayKey || view.dataset.replay || id).flatMap(note => note.mark ? note.steps : [])]);
+  const keyframes = replayKeyframes(commentaryKeyframes(figure, notes, marks), slider);
   const syncNav = addReplayNavigation(slider, previous, next, keyframes, {
     labelFor: step => frames[step].label,
   });
@@ -91,7 +91,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   previous.addEventListener("click", () => show(selected - 1));
   next.addEventListener("click", () => show(selected + 1));
   slider.addEventListener("input", () => show(Number(slider.value)));
-  const first = keyframes[0] ?? initial;
+  const first = keyframes[0] ?? (figure.dataset.replayFormat === '1' ? 0 : initial);
   show(first, Boolean(sourceId) || first !== initial);
   return updateLabel;
 }

@@ -55,7 +55,7 @@
 .replay-marks > .replay-mark:hover::before { box-shadow: 0 0 0 2px #9bc8b5; }
 .replay-marks > .replay-mark:focus-visible { outline: 2px solid #176b59; z-index: 2; }
 
-.replay-ply-link {
+:is(.replay-ply-link, a[data-replay-ply]) {
   color: #13564a;
   font-family: system-ui, sans-serif;
   font-weight: 750;
@@ -65,4 +65,4 @@
   text-underline-offset: .18em;
   white-space: nowrap;
 }
-.replay-ply-link:hover, .replay-ply-link:focus-visible { color: #10463b; background: #d9eff8; }
+:is(.replay-ply-link, a[data-replay-ply]):is(:hover, :focus-visible) { color: #10463b; background: #d9eff8; }

@@ -31,13 +31,17 @@ export function connectReplayLinks(article) {
     const link = event.target.closest('a[data-replay-ply][href^="#"]');
     if (!link) return;
     const board = document.getElementById(link.hash.slice(1));
-    const slider = board?.querySelector('.go-seek-input, .shogi-lesson-seek input[type="range"]');
+    const slider = board?.querySelector('[data-replay-slider]');
+    if (!/^\d+$/.test(link.dataset.replayPly)) return;
     const ply = Number(link.dataset.replayPly);
     if (!slider || !Number.isInteger(ply) || ply < Number(slider.min) || ply > Number(slider.max)) return;
     event.preventDefault();
     seekReplay(slider, ply);
     const reader = board.closest('.replay-reader');
-    if (reader && reader.contains(link)) return;
+    if (reader && reader.contains(link)) {
+      board.closest('figure')?.dispatchEvent(new CustomEvent('replay-link', { detail: { ply, link } }));
+      return;
+    }
     slider.focus({ preventScroll: true });
     board.scrollIntoView({ block: 'start' });
   });
@@ -92,6 +96,7 @@ function addReplayMarks(input, keyframes, seek, { track, labelFor }) {
 }
 
 export function addReplayNavigation(input, previous, next, keyframes, markOptions = {}) {
+  input.setAttribute('data-replay-slider', '');
   connectReplayLinks(input.closest('main'));
   const seek = step => seekReplay(input, step);
   const marks = addReplayMarks(input, keyframes, seek, markOptions);

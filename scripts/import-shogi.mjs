@@ -12,6 +12,7 @@ import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
 import { normalizeShogiReplayRecords } from './shogi-replay-records.mjs';
+import { normalizeReplayCommentary } from './replay-commentary.mjs';
 import { addGamePlayers, addOfficialGamesLink, formatGameIndex, linkOfficialGameBreadcrumb } from './shogi-game-pages.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeShogiMaple/docs/ref'));
@@ -65,7 +66,7 @@ async function walk(dir) {
       html = html.replace(/<main\b/, '<main data-shogi-article');
     }
     if (html) html = addArticleData(addLessonReferences(researchWorld(articleMasthead(html, 'shogi', key), 'shogi'), 'shogi', key), key);
-    const data = html === null ? raw : Buffer.from(html);
+    const data = html === null ? raw : Buffer.from(normalizeReplayCommentary(html));
     const target = path.join(dest,rel);
     const old = await readFile(target).catch(e => {if(e.code === 'ENOENT') return null; throw e;});
     if(old && hash(old)!==hash(data) && hash(old)!==tracking[key]) throw new Error(`Local edit protected: ${key}`);
