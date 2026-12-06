@@ -1,15 +1,15 @@
 // Shared presentation for static positions and legacy interactive game replays.
 (async () => {
-  const [{pieceIcon}, {showBoardCrop, addBoardCoordinates, createShogiReplayGuide}, {prepareArticleNotation, iconNotation}, {setupLessonReplay}, {addReplayNavigation, replayKeyframes, seekReplay}, {numberGlyph}] = await Promise.all([
+  const [{pieceIcon}, {createShogiPieceSwitch, readShogiPieceMode}, {showBoardCrop, addBoardCoordinates, createShogiReplayGuide}, {prepareArticleNotation, iconNotation}, {setupLessonReplay}, {addReplayNavigation, replayKeyframes, seekReplay}, {numberGlyph}] = await Promise.all([
     import('./shogi-piece-icons.js?v=commentary'),
+    import('./shogi-piece-switch.js'),
     import('./shogi-board-crop.js?v=20261205-notation'),
     import('./shogi-notation.js'),
     import('./shogi-lesson-replay.js?v=replay-reader'),
     import('./replay-navigation.js'),
     import('./number-glyphs.js'),
   ]);
-  const cookieName = 'warabenture_shogi_pieces';
-  let mode = document.cookie.split(';').some(s => s.trim() === `${cookieName}=icons`) ? 'icons' : 'kanji';
+  let mode = readShogiPieceMode();
   const article = document.querySelector('main[data-shogi-article]');
   const legacy = article?.querySelector('#seek[type="range"]');
   const previous = article?.querySelector('#prev');
@@ -176,28 +176,16 @@
   articleNotation = prepareArticleNotation(article);
   renderArticleNotation();
   if (boards.length || articleNotation.length) {
-    const controls = document.createElement('div'); controls.className = 'shogi-piece-switch';
-    controls.setAttribute('role','group'); controls.setAttribute('aria-label','駒の表示 / Piece style');
     const guide = document.createElement('p'); guide.className = 'shogi-move-legend';
     guide.textContent = '● １マス / one square　━ 走る方向 / sliding　桂の斜め棒は前２段・横１筋への跳躍 / Knight jump。駒の向きが前方です。先手はアイボリー、後手はチャコール / Ivory moves first, charcoal moves second.';
-    const choices = [['kanji','漢字で表示 / Kanji','歩'],['icons','アイコンで表示 / Icons',icon('歩')]];
-    for (const [value,label,face] of choices) {
-      const button = document.createElement('button'); button.type = 'button';
-      button.setAttribute('aria-label',label); button.title = label;
-      if(value === 'icons') button.innerHTML = face; else button.textContent = face;
-      button.setAttribute('aria-pressed',String(mode === value));
-      button.addEventListener('click',() => {
-        mode = value;
-        document.cookie = `${cookieName}=${value}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
-        for(const child of controls.children) child.setAttribute('aria-pressed',String(child === button));
-        update();
-        for (const render of labelRanks) render(mode);
-        renderArticleNotation();
-        for (const refresh of lessonLabels) refresh();
-        guide.hidden = mode !== 'icons';
-      });
-      controls.append(button);
-    }
+    const controls = createShogiPieceSwitch(mode, value => {
+      mode = value;
+      update();
+      for (const render of labelRanks) render(mode);
+      renderArticleNotation();
+      for (const refresh of lessonLabels) refresh();
+      guide.hidden = mode !== 'icons';
+    });
     const first = boards[0];
     const replay = first?.closest('section[aria-label="棋譜再生"]');
     const figure = first?.closest('figure');

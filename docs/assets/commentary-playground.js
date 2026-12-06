@@ -5,6 +5,8 @@ import { samples } from './commentary-samples.js';
 import { decodeGameRecord, loadSharedCommentary, maxInput } from './commentary-shared-files.js';
 import { linkedPositionNotes, positionNotes } from './position-notes.js';
 import { addReplayNavigation, replayKeyframes, seekReplay } from './replay-navigation.js';
+import { createShogiPieceSwitch, readShogiPieceMode } from './shogi-piece-switch.js';
+import { iconNotation, prepareArticleNotation } from './shogi-notation.js';
 
 const app = document.querySelector('[data-commentary-app]');
 const game = app.dataset.commentaryApp;
@@ -26,9 +28,8 @@ const exampleParams = new URLSearchParams({
 
 app.innerHTML = `
   <section class="commentary-panel commentary-board-panel" aria-labelledby="board-title">
-    <div class="commentary-panel-head">
+    <div class="commentary-panel-head" id="commentary-board-header">
       <h2 id="board-title">盤図</h2>
-      ${isShogi ? '<button type="button" id="piece-mode" aria-pressed="false">アイコン表示</button>' : ''}
     </div>
     <figure id="replay-board" data-replay-key="game" data-replay-format="1">
       <div id="board-position"></div><div id="board-navigation"></div>
@@ -139,7 +140,7 @@ let current = 0;
 let pieceIndex = 0;
 let board;
 let pickedPoint;
-let icons = isShogi && document.cookie.split(';').some(value => value.trim() === 'warabenture_shogi_pieces=icons');
+let icons = isShogi && readShogiPieceMode() === 'icons';
 let slider;
 let notes = [];
 let activateNotes = () => {};
@@ -168,6 +169,11 @@ function moveTo(step, link) {
   paint(true, link);
 }
 
+function moveLabel(step) {
+  const label = record.frames[step].label;
+  return icons ? iconNotation(label) : label;
+}
+
 function paint(reveal = false, link) {
   activateNotes(current);
   const matches = notes.filter(note => note.steps.includes(current));
@@ -175,8 +181,9 @@ function paint(reveal = false, link) {
     ?? matches.find(note => note.node.dataset.replayFile || note.node.dataset.replayRank)?.node;
   const guide = marked && board.resolve(marked.dataset.replayFile, marked.dataset.replayRank);
   board.show(current, guide);
-  get('move-label').textContent = record.frames[current].label;
-  slider?.setAttribute('aria-valuetext', record.frames[current].label);
+  const label = moveLabel(current);
+  get('move-label').textContent = label;
+  slider?.setAttribute('aria-valuetext', label);
   if (!reveal || !desktop.matches) return;
   const area = preview.getBoundingClientRect();
   const visible = node => {
@@ -206,7 +213,7 @@ function rebuildNavigation(keyframes) {
   slider.value = String(current);
   slider.setAttribute('aria-label', '盤の局面');
   wrapper.replaceChildren(back, forward, slider);
-  addReplayNavigation(slider, back, forward, keyframes, { labelFor: step => record.frames[step].label });
+  addReplayNavigation(slider, back, forward, keyframes, { labelFor: moveLabel });
   const updateButtons = () => {
     back.disabled = Number(slider.value) === 0;
     forward.disabled = Number(slider.value) === record.frames.length - 1;
@@ -222,12 +229,13 @@ function renderPreview(reset = false, revealSelection = false) {
   const scroll = preview.scrollTop;
   const piece = selected();
   preview.innerHTML = editorMode ? renderCommentary(model, piece, editorIds, endEditorId) : renderCommentary(model);
+  if (icons) for (const notation of prepareArticleNotation(preview)) notation.node.textContent = notation.icons;
   if (!reset) preview.scrollTop = scroll;
   notes = linkedPositionNotes(preview, replayKey);
   activateNotes = positionNotes(notes);
   const keyframes = replayKeyframes(notes.filter(note => note.heading).flatMap(note => note.steps),
     { min: 0, max: record.frames.length - 1 });
-  const signature = JSON.stringify([record.frames.length, keyframes]);
+  const signature = JSON.stringify([record.frames.length, keyframes, icons]);
   if (reset) current = keyframes[0] ?? 0;
   if (reset || keyframeSignature !== signature) {
     keyframeSignature = signature;
@@ -467,14 +475,15 @@ function mountBoard() {
     } : undefined,
   });
   board.selectPoint(pickedPoint);
-  get('piece-mode')?.setAttribute('aria-pressed', String(icons));
 }
-get('piece-mode')?.addEventListener('click', () => {
-  icons = !icons;
-  document.cookie = `warabenture_shogi_pieces=${icons ? 'icons' : 'kanji'}; Max-Age=31536000; Path=/; SameSite=Lax`;
-  mountBoard();
-  paint();
-});
+if (isShogi) {
+  const controls = createShogiPieceSwitch(icons ? 'icons' : 'kanji', mode => {
+    icons = mode === 'icons';
+    mountBoard();
+    renderPreview();
+  });
+  get('commentary-board-header').append(controls);
+}
 function loadRecord() {
   try {
     if (recordInput.value.length > maxInput) throw Error('棋譜テキストは100万文字までです。');

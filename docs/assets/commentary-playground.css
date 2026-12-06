@@ -49,7 +49,40 @@ button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-vis
 main { margin-block: 1rem 2.5rem; }
 .commentary-page-head { margin-bottom: .85rem; }
 .commentary-page-head h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); color: var(--ink); letter-spacing: .035em; }
+.commentary-illustrated-title { display: flex; align-items: center; gap: .5rem; }
+.commentary-illustrated-title img {
+  flex: none;
+  width: clamp(2.75rem, 5vw, 3.5rem);
+  height: auto;
+  object-fit: contain;
+}
 .commentary-page-head p { margin: .35rem 0 0; color: #4d5b51; font-size: .9rem; }
+.commentary-archive { max-width: 53rem; }
+.commentary-tournament {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.commentary-tournament h2 {
+  margin: 0;
+  padding: .75rem 1rem;
+  background: #e7ecdf;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+.commentary-tournament h2 time { display: inline-block; margin-inline-end: .6em; }
+.commentary-match-list { list-style: none; margin: 0; padding: 0; }
+.commentary-match-list li + li { border-top: 1px solid var(--line); }
+.commentary-match-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .8rem;
+  padding: .7rem 1rem;
+  font-weight: 700;
+}
+.commentary-match-round { min-width: 7.5em; color: #4d5b51; font-size: .82rem; font-weight: 500; }
 .commentary-share-status { padding: .65rem .85rem; border: 1px solid #d3c49b; border-radius: 7px; background: #faf2da; }
 .commentary-workspace { display: grid; gap: .75rem; align-items: start; }
 .commentary-workspace[data-view-mode="reader"] { max-width: 76rem; margin-inline: auto; }
@@ -81,7 +114,7 @@ main { margin-block: 1rem 2.5rem; }
 }
 .commentary-panel-head h2 { margin: 0; font-size: 1rem; letter-spacing: .045em; color: var(--ink); }
 .commentary-edit-hint { color: var(--green); font-size: .78rem; }
-.commentary-panel-head button { min-height: 32px; font-size: .8rem; }
+.commentary-panel-head .shogi-piece-switch { margin: 0; }
 #replay-board { margin: .8rem; scroll-margin-top: 1rem; }
 #board-position { padding-bottom: .35rem; }
 #board-navigation { display: flex; align-items: start; gap: .55rem; margin-top: .6rem; }
