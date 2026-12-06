@@ -549,9 +549,6 @@ get('download-markdown').addEventListener('click', () => {
 
 function initView() {
   if (editorMode) {
-    const title = `${isShogi ? '将棋' : '囲碁'}の解説エディター`;
-    get('commentary-page-title').textContent = title;
-    document.title = `${title} | ワラベンチャー`;
     get('commentary-editor-intro').hidden = false;
     return;
   }
