@@ -151,6 +151,7 @@ export function writeCommentary(model) {
 }
 
 export function renderCommentary(model, selectedPiece, editorIds, endId) {
+  if (!editorIds) return markdown.render(writeCommentary(model));
   const prose = markdown.render(serialize(model, true), { editModel: model, selectedPiece, editorIds });
   const end = editMark(model.pieces.length, endId, '末尾を選択', !selectedPiece);
   return `${prose}<p class="commentary-end-point">${end}<span>末尾</span></p>`;

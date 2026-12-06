@@ -25,6 +25,7 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   const cells = Array.from({ length: size * size }, (_, index) => {
     const cell = element('span', shogi ? 'commentary-shogi-square' : 'go-point');
     if (shogi) cell.setAttribute('role', 'cell');
+    else if (!onPick) cell.setAttribute('role', 'img');
     if (!shogi) {
       const x = index % size, y = Math.floor(index / size);
       if (x === 0) cell.classList.add('go-edge-left');
@@ -36,14 +37,14 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
     }
     return cell;
   });
-  const targets = cells.map((cell, index) => {
+  const targets = onPick ? cells.map((cell, index) => {
     const button = element('button', 'commentary-board-target');
     button.type = 'button';
     button.tabIndex = index === 0 ? 0 : -1;
     button.setAttribute('aria-pressed', 'false');
     cell.append(button);
     return button;
-  });
+  }) : [];
   let tabPoint = 0;
   let pickedPoint;
   function setTabPoint(index) {
@@ -114,7 +115,7 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   }
 
   function coordinates(index) {
-    if (!targets[index]) return null;
+    if (!cells[index]) return null;
     return { file: files[index % size], rank: rankLabels[Math.floor(index / size)].textContent };
   }
 
@@ -134,7 +135,7 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
         if (previous && code === previous.board[index]) continue;
         const label = code ? (shogi ? `${code[0] === '+' ? '先手' : '後手'} ${record.pieces[code.slice(1)]}` : code === 'B' ? '黒石' : '白石') : '空';
         const { file, rank } = coordinates(index);
-        targets[index].setAttribute('aria-label', `${file}${rank} ${label}`);
+        (targets[index] ?? cell).setAttribute('aria-label', `${file}${rank} ${label}`);
         cell.querySelector(shogi ? '.shogi-board-piece' : '.commentary-stone')?.remove();
         if (code) {
           const token = shogi ? piece(code) : element('i', `commentary-stone stone-${code}`);

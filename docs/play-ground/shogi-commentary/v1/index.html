@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>将棋の解説エディター | ワラベンチャー</title>
+  <title>将棋の解説付き盤図 | ワラベンチャー</title>
   <link rel="stylesheet" href="/assets/shogi-boards.css">
   <link rel="stylesheet" href="/assets/commentary-playground.css">
   <script type="module" src="/assets/commentary-playground.js"></script>
@@ -13,14 +13,17 @@
     <a class="commentary-home" href="/">ワラベンチャー</a>
     <a href="/play-ground/">試遊一覧</a>
     <a href="/play-ground/go-commentary/">囲碁版</a>
+    <a id="open-commentary-editor" href="?mode=editor" hidden>編集する</a>
   </nav>
   <main>
     <header class="commentary-page-head">
-      <h1>将棋の解説エディター</h1>
-      <p>盤で局面を選び、解説を書いてみよう。棋譜と下書きはこのブラウザー内で処理します。</p>
+      <h1 id="commentary-page-title">将棋の解説付き盤図</h1>
+      <p id="commentary-editor-intro" hidden>盤で局面を選び、解説を書いてみよう。棋譜と下書きはこのブラウザー内で処理します。</p>
     </header>
-    <div class="commentary-workspace" data-commentary-app="shogi"></div>
-    <noscript><p>エディターを使うにはJavaScriptを有効にしてください。</p></noscript>
+    <p id="commentary-share-status" class="commentary-share-status" role="status" hidden></p>
+    <div class="commentary-workspace" data-commentary-app="shogi" hidden></div>
+    <noscript><p>盤図を表示するにはJavaScriptを有効にしてください。</p></noscript>
+    <footer class="commentary-disclaimer">このサービスは予告なく終了することがあります。本サービスの利用によって生じた損害について、このサイトの管理者は責任を負いません。</footer>
   </main>
 </body>
 </html>

@@ -2,16 +2,27 @@ import { mountCommentaryBoard } from './commentary-board.js';
 import { emptyPiece, readCommentary, renderCommentary, replayKey, writeCommentary } from './commentary-markdown.js';
 import { parseCsa, parseSgf } from './commentary-records.js';
 import { samples } from './commentary-samples.js';
+import { decodeGameRecord, loadSharedCommentary, maxInput } from './commentary-shared-files.js';
 import { linkedPositionNotes, positionNotes } from './position-notes.js';
 import { addReplayNavigation, replayKeyframes, seekReplay } from './replay-navigation.js';
 
 const app = document.querySelector('[data-commentary-app]');
 const game = app.dataset.commentaryApp;
+const pageUrl = new URL(location.href);
+const editorMode = pageUrl.searchParams.get('mode') === 'editor';
+app.dataset.viewMode = editorMode ? 'editor' : 'reader';
 const isShogi = game === 'shogi';
 const format = isShogi ? 'CSA' : 'SGF';
 const parseRecord = isShogi ? parseCsa : parseSgf;
 const desktop = matchMedia('(min-width: 1050px)');
-const maxInput = 1_000_000;
+const exampleRecord = `/games/example.${format.toLowerCase()}`;
+const examplePath = `/play-ground/${game}-commentary/v1/`;
+const exampleParams = new URLSearchParams({
+  kifu: isShogi
+    ? '/shogi/game-analysis/20150503-1032-gasho-vs-kifuwarabe/WCSC25_L1_GAS_KFW.csa'
+    : '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
+  commentary: `${examplePath}example.md`,
+});
 
 app.innerHTML = `
   <section class="commentary-panel commentary-board-panel" aria-labelledby="board-title">
@@ -24,12 +35,14 @@ app.innerHTML = `
       <figcaption id="move-label"></figcaption>
     </figure>
   </section>
-  <div class="commentary-tabs" role="group" aria-label="表示するパネル">
+  <div class="commentary-tabs" id="commentary-tabs" role="group" aria-label="表示するパネル">
     <button type="button" id="show-preview" aria-controls="preview-panel" aria-pressed="true">解説</button>
     <button type="button" id="show-editor" aria-controls="editor-panel" aria-pressed="false">編集</button>
   </div>
   <section class="commentary-panel commentary-preview-panel" id="preview-panel" aria-labelledby="preview-title">
-    <div class="commentary-panel-head"><h2 id="preview-title">解説プレビュー</h2><span class="commentary-edit-hint">鉛筆番号で文章を選択</span></div>
+    <div class="commentary-panel-head"><h2 id="preview-title">${editorMode ? '解説プレビュー' : '解説'}</h2>
+      ${editorMode ? '<span class="commentary-edit-hint">鉛筆番号で文章を選択</span>' : ''}
+    </div>
     <div id="commentary-preview" tabindex="0" aria-label="解説"></div>
   </section>
   <section class="commentary-panel commentary-editor-panel" id="editor-panel" aria-labelledby="editor-title">
@@ -94,6 +107,18 @@ app.innerHTML = `
         </div>
         <p id="markdown-status" class="commentary-message" role="status"></p>
       </details>
+      <details class="commentary-publishing-help">
+        <summary>公開の仕方</summary>
+        <ol>
+          <li>棋譜（${format}）と、［Markdownを保存］で保存した解説を、公開できる場所に置きます。</li>
+          <li>このページのURLに <code>kifu</code> と <code>commentary</code> を付け、２つのファイルのURLを渡して共有します。</li>
+        </ol>
+        <p>同じサイトにファイルを置いた場合の例</p>
+        <p><code>?kifu=${exampleRecord}&amp;commentary=/games/example.md</code></p>
+        <p><a href="${examplePath}?${exampleParams.toString().replaceAll('&', '&amp;')}" target="_blank" rel="noopener">動く共有URLを見てみる</a></p>
+        <p>閲覧用のURLに <code>&amp;mode=editor</code> を足すと、同じファイルを編集画面で開けます。ファイルのURLに <code>&amp;</code> や <code>#</code> がある場合は、値をURLエンコードしてください。</p>
+        <p>別サイトのファイルには、ブラウザーからの読み込み許可（CORS）が必要です。</p>
+      </details>
     </div>
   </section>`;
 
@@ -104,6 +129,7 @@ const textField = get('passage-text');
 const fields = get('passage-fields');
 const recordInput = get('record-input');
 const markdownInput = get('markdown-input');
+const shareStatus = get('commentary-share-status');
 let record = parseRecord(samples[game].record);
 let model = readCommentary(samples[game].notes);
 let editorIds = new WeakMap();
@@ -121,8 +147,9 @@ let keyframeSignature;
 let panel = 'preview';
 
 function updatePanels() {
-  get('preview-panel').hidden = !desktop.matches && panel !== 'preview';
-  editor.hidden = !desktop.matches && panel !== 'editor';
+  get('commentary-tabs').hidden = !editorMode;
+  get('preview-panel').hidden = editorMode && !desktop.matches && panel !== 'preview';
+  editor.hidden = !editorMode || (!desktop.matches && panel !== 'editor');
   for (const name of ['preview', 'editor']) get(`show-${name}`).setAttribute('aria-pressed', String(panel === name));
 }
 for (const name of ['preview', 'editor']) get(`show-${name}`).addEventListener('click', () => {
@@ -194,7 +221,7 @@ function rebuildNavigation(keyframes) {
 function renderPreview(reset = false, revealSelection = false) {
   const scroll = preview.scrollTop;
   const piece = selected();
-  preview.innerHTML = renderCommentary(model, piece, editorIds, endEditorId);
+  preview.innerHTML = editorMode ? renderCommentary(model, piece, editorIds, endEditorId) : renderCommentary(model);
   if (!reset) preview.scrollTop = scroll;
   notes = linkedPositionNotes(preview, replayKey);
   activateNotes = positionNotes(notes);
@@ -284,11 +311,13 @@ function updateForm(focus = false) {
 }
 
 function refresh(focus = false, reset = false) {
-  for (const piece of model.pieces) {
-    if (!editorIds.has(piece)) editorIds.set(piece, nextEditorId++);
+  if (editorMode) {
+    for (const piece of model.pieces) {
+      if (!editorIds.has(piece)) editorIds.set(piece, nextEditorId++);
+    }
+    endEditorId ??= nextEditorId++;
+    updateForm(focus);
   }
-  endEditorId ??= nextEditorId++;
-  updateForm(focus);
   renderPreview(reset, focus);
 }
 
@@ -427,7 +456,7 @@ get('remove-passage').addEventListener('click', () => {
 function mountBoard() {
   board = mountCommentaryBoard(get('board-position'), record, {
     icons,
-    onPick(point) {
+    onPick: editorMode ? point => {
       const piece = selected();
       if (piece && piece.kind !== 'markdown') {
         applyBoardOperation({ jump: current, ...board.coordinates(point) });
@@ -435,7 +464,7 @@ function mountBoard() {
         pickedPoint = point;
         board.selectPoint(point);
       }
-    },
+    } : undefined,
   });
   board.selectPoint(pickedPoint);
   get('piece-mode')?.setAttribute('aria-pressed', String(icons));
@@ -472,25 +501,26 @@ get('record-file').addEventListener('change', async event => {
     if (file.size > maxInput) throw Error('棋譜ファイルは1 MBまでです。');
     const bytes = await file.arrayBuffer();
     if (request !== fileRead) return;
-    let source;
-    try { source = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
-    catch { source = new TextDecoder('shift_jis', { fatal: true }).decode(bytes); }
-    recordInput.value = source;
+    recordInput.value = decodeGameRecord(bytes);
     loadRecord();
   } catch (error) {
     if (request === fileRead) get('record-status').textContent = error.message;
   }
 });
 
+function setCommentary(nextModel) {
+  model = nextModel;
+  editorIds = new WeakMap();
+  nextEditorId = 1;
+  endEditorId = undefined;
+  pieceIndex = 0;
+  get('article-title').value = model.title;
+}
+
 get('load-markdown').addEventListener('click', () => {
   try {
     if (markdownInput.value.length > maxInput) throw Error('解説Markdownは100万文字までです。');
-    model = readCommentary(markdownInput.value);
-    editorIds = new WeakMap();
-    nextEditorId = 1;
-    endEditorId = undefined;
-    pieceIndex = 0;
-    get('article-title').value = model.title;
+    setCommentary(readCommentary(markdownInput.value));
     refresh(false, true);
     get('markdown-status').textContent = '解説を読み込んだ。';
   } catch (error) {
@@ -517,9 +547,45 @@ get('download-markdown').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 });
 
-recordInput.value = samples[game].record;
-markdownInput.value = samples[game].notes;
-get('article-title').value = model.title;
+function initView() {
+  if (editorMode) {
+    const title = `${isShogi ? '将棋' : '囲碁'}の解説エディター`;
+    get('commentary-page-title').textContent = title;
+    document.title = `${title} | ワラベンチャー`;
+    get('commentary-editor-intro').hidden = false;
+    return;
+  }
+  const editUrl = new URL(pageUrl);
+  editUrl.searchParams.set('mode', 'editor');
+  get('open-commentary-editor').href = editUrl.href;
+  get('open-commentary-editor').hidden = false;
+}
+
+async function initContent() {
+  recordInput.value = samples[game].record;
+  markdownInput.value = samples[game].notes;
+  if (pageUrl.searchParams.has('kifu') || pageUrl.searchParams.has('commentary')) {
+    shareStatus.hidden = false;
+    shareStatus.textContent = '指定された棋譜と解説を読み込み中です。';
+    try {
+      const shared = await loadSharedCommentary(pageUrl);
+      const sharedRecord = parseRecord(shared.record);
+      const sharedNotes = readCommentary(shared.notes);
+      record = sharedRecord;
+      setCommentary(sharedNotes);
+      recordInput.value = shared.record;
+      markdownInput.value = shared.notes;
+      shareStatus.hidden = true;
+    } catch (error) {
+      shareStatus.textContent = `${error.message} サンプルを表示しています。`;
+    }
+  }
+  get('article-title').value = model.title;
+  app.hidden = false;
+  mountBoard();
+  refresh(false, true);
+}
+
+initView();
 updatePanels();
-mountBoard();
-refresh(false, true);
+void initContent();
