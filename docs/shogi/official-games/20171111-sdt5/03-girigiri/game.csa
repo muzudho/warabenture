@@ -1,0 +1,48 @@
+V2
+N+girigiri
+N-kifuwarabe
+$EVENT:yosen+3_round_17-900-10+girigiri+kifuwarabe+20171111140273
+$START_TIME:2017/11/11 14:03:52
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++9796FU
+T16
+-8292HI
+T2
++8897KA
+T16
+-9282HI
+T3
++9753UM
+T16
+-8292HI
+T1
++5363UM
+T16
+-9282HI
+T1
++6766FU
+T16
+-8292HI
+T2
++6381UM
+T16
+-9282HI
+T1
++8191UM
+T16
+-8272HI
+T5
++0054KY
+T16
+'ILLEGAL_MOVE(-7282HI)
+'summary:oute_kaihimore:girigiri win:kifuwarabe lose
+'$END_TIME:2017/11/11 14:06:23

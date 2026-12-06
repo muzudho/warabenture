@@ -1,0 +1,66 @@
+V2.2
+N+すぎうらと愉快な仲間達
+N-きふわらすと
+$EVENT:dr1prd+sr1p-2_sugiura_kifuwarust-600-2F+sugiura+kifuwarust+20201121104521
+$START_TIME:2020/11/21 10:45:16
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T16
+-8262HI
+T0
++2726FU
+T10
+-6232HI
+T0
++2625FU
+T2
+-8384FU
+T0
++2524FU
+T1
+-7172GI
+T0
++2423TO
+T3
+-6171KI
+T0
++2332TO
+T2
+-3142GI
+T0
++2822RY
+T3
+-7182KI
+T0
++3241TO
+T2
+-5141OU
+T0
++0032KI
+T2
+-4152OU
+T0
++3242KI
+T0
+-5262OU
+T0
++4252KI
+T2
+-6271OU
+T0
++2221RY
+T0
+-7261GI
+T0
++2161RY
+T1
+%TORYO

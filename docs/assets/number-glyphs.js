@@ -15,3 +15,13 @@ export function numberGlyph(glyph) {
   const [, , width, height] = viewBox.split(' ');
   return `<svg aria-hidden="true" viewBox="${viewBox}" width="${width}" height="${height}"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg>`;
 }
+
+export function appendShogiHandCount(slot, count) {
+  if (count <= 1) return;
+  const number = document.createElement('span');
+  number.className = 'shogi-hand-count';
+  number.setAttribute('role', 'img');
+  number.setAttribute('aria-label', `${count}枚`);
+  number.innerHTML = [...`×${count}`].map(numberGlyph).join('');
+  slot.append(number);
+}

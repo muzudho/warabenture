@@ -1,0 +1,75 @@
+V2.2
+N+人生送りバント失敗
+N-KifuuuuuuWarabe Beginning
+$EVENT:第35回世界コンピュータ将棋選手権一次予選7回戦
+$START_TIME:2025/05/03 16:30:38
+$END_TIME:2025/05/03 16:39:42
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T0
+-3334FU
+T0
++7776FU
+T0
+-4344FU
+T0
++2625FU
+T45
+-2233KA
+T0
++3948GI
+T45
+-8242HI
+T0
++3736FU
+T34
+-7172GI
+T0
++2838HI
+T45
+-3122GI
+T0
++3635FU
+T45
+-5162OU
+T0
++3534FU
+T45
+-4151KI
+T0
++3433TO
+T45
+-2133KE
+T0
++0082KA
+T45
+-5152KI
+T0
++8291UM
+T39
+-6271OU
+T0
++0034FU
+T36
+-5262KI
+T0
++3433TO
+T40
+-2233GI
+T0
++3833RY
+T40
+-4241HI
+T0
++0082GI
+T0
+%TORYO

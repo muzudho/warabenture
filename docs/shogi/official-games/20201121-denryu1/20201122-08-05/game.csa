@@ -1,0 +1,66 @@
+V2.2
+N+nozomi
+N-きふわらび
+$EVENT:dr1prd+sr2pb-8_nozomi_kifuwarabi-600-2F+nozomi+kifuwarabi+20201122161516
+$START_TIME:2020/11/22 16:15:14
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T0
+-8292HI
+T16
++2625FU
+T4
+-9282HI
+T17
++2524FU
+T7
+-2324FU
+T15
++2824HI
+T0
+-0023FU
+T16
++2423RY
+T12
+-8292HI
+T16
++2328RY
+T23
+-9282HI
+T13
++0023FU
+T6
+-8292HI
+T15
++2322TO
+T16
+-9222HI
+T13
++0024FU
+T13
+-2224HI
+T16
++2824RY
+T8
+-0022FU
+T14
++0065KA
+T11
+-6172KI
+T14
++6543UM
+T15
+-0042FU
+T16
++0061HI
+T0
+%TORYO

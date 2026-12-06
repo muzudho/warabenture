@@ -1,0 +1,66 @@
+V2.2
+N+きふわらすと
+N-きふわらべ
+$EVENT:dr1prd+sr2pb-1_kifuwarust_kifuwarabe-600-2F+kifuwarust+kifuwarabe+20201122100046
+$START_TIME:2020/11/22 10:00:41
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++4948KI
+T0
+-3334FU
+T3
++6766FU
+T0
+-2266KA
+T3
++3938GI
+T0
+-5162OU
+T3
++2726FU
+T0
+-6252OU
+T3
++1918KY
+T0
+-5242OU
+T3
++7776FU
+T0
+-6688KA
+T5
++9796FU
+T0
+-8899KA
+T6
++3849GI
+T0
+-0064KY
+T8
++4858KI
+T0
+-6469NY
+T3
++5948OU
+T0
+-0019KA
+T4
++8786FU
+T0
+-1928UM
+T8
++8977KE
+T0
+-9977KA
+T4
++4938GI
+T0
+%TIME_UP

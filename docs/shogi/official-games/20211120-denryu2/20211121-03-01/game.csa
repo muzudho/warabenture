@@ -1,0 +1,47 @@
+V2.2
+N+電子政府きふわらべ
+N-れさ改(運営設置・偶奇調整用)
+$EVENT:dr2prod+dr2prdc-3_kifuwarabe_resakai-600-2F+kifuwarabe+resakai+20211121095009
+$START_TIME:2021/11/21 09:50:09
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++6958KI
+T0
+-4132KI
+T0
++4938KI
+T0
+-6152KI
+T0
++5968OU
+T0
+-5142OU
+T0
++9796FU
+T0
+-4344FU
+T0
++5859KI
+T0
+-5243KI
+T0
++9998KY
+T0
+-4445FU
+T0
++5969KI
+T0
+-1314FU
+T0
++7776FU
+T0
+-2213KA
+T0

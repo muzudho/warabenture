@@ -1,0 +1,74 @@
+V2
+N+kifuwarabe
+N-usapyon
+$EVENT:yosen+3_round_16-900-10+kifuwarabe+usapyon+20161008135729
+$START_TIME:2016/10/08 14:02:15
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T1
+-8384FU
+T1
++2726FU
+T1
+-3334FU
+T1
++8822UM
+T1
+-3122GI
+T9
++3948GI
+T1
+-5354FU
+T1
++5756FU
+T1
+-0033KA
+T21
++7988GI
+T1
+-3388UM
+T10
++0077KA
+T1
+-8889UM
+T11
++7722UM
+T1
+-8222HI
+T9
++0088GI
+T2
+-8988UM
+T8
++6766FU
+T1
+-0077KA
+T8
++5958OU
+T1
+-0067GI
+T2
++5867OU
+T1
+-7766UM
+T12
++6768OU
+T1
+-8877UM
+T1
++6879OU
+T1
+-0088GI
+T1
+%TORYO
+'summary:toryo:kifuwarabe lose:usapyon win
+'$END_TIME:2016/10/08 14:04:02

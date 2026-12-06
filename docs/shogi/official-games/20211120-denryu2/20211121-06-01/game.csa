@@ -1,0 +1,76 @@
+V2.2
+N+電子政府きふわらべ
+N-いちびん
+$EVENT:dr2prod+dr2prdc-6_kifuwarabe_ichibin-600-2F+kifuwarabe+ichibin+20211121115037
+$START_TIME:2021/11/21 11:50:36
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7978GI
+T0
+-3334FU
+T1
++2848HI
+T0
+-7162GI
+T9
++9998KY
+T0
+-8384FU
+T3
++4746FU
+T0
+-8485FU
+T3
++8879KA
+T0
+-3132GI
+T6
++4858HI
+T0
+-7374FU
+T4
++8786FU
+T0
+-8586FU
+T4
++5968OU
+T0
+-8687TO
+T3
++4645FU
+T0
+-8778TO
+T3
++6859OU
+T0
+-7869TO
+T4
++5948OU
+T0
+-8289RY
+T3
++7968KA
+T0
+-6968TO
+T2
++4959KI
+T0
+-6858TO
+T0
++4838OU
+T0
+-8959RY
+T0
++3948GI
+T0
+-5948RY
+T0
+%TORYO

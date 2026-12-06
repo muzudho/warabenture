@@ -1,0 +1,63 @@
+V2.2
+N+重力場計算法
+N-きふわらべ using cshogi
+$EVENT:第34回世界コンピュータ将棋選手権一次予選
+$START_TIME:2024/05/03 11:52:04
+$END_TIME:2024/05/03 11:53:53
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++3948GI
+T6
+-6364FU
+T22
++6978KI
+T5
+-8384FU
+T0
++7968GI
+T5
+-8242HI
+T0
++5969OU
+T5
+-7374FU
+T0
++2726FU
+T10
+-4232HI
+T0
++2625FU
+T8
+-7182GI
+T0
++2524FU
+T8
+-4344FU
+T0
++2423TO
+T6
+-9394FU
+T0
++2332TO
+T9
+-6172KI
+T0
++3231TO
+T6
+-7271KI
+T0
++2822RY
+T6
+-8173KE
+T0
++3141TO
+T0
+%ILLEGAL_MOVE

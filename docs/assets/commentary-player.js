@@ -44,6 +44,7 @@ export function mountReplayControls(root, { current, max, marks, labelFor, copy,
   slider.max = String(max);
   slider.step = '1';
   slider.value = String(current);
+  slider.disabled = max === 0;
   slider.setAttribute('aria-label', '盤の局面');
   const buttons = [[-1, '◀', '前の局面'], [1, '▶', '次の局面']].map(([delta, text, label]) => {
     const button = document.createElement('button');

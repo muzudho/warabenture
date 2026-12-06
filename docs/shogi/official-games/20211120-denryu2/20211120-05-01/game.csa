@@ -1,0 +1,39 @@
+V2.2
+N+電子政府きふわらべ
+N-A.I. AN shogi
+$EVENT:dr2prod+dr2prdy1-5_kifuwarabe_aishogi-600-2F+kifuwarabe+aishogi+20211120140021
+$START_TIME:2021/11/20 14:00:21
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T32
+-4132KI
+T3
++2625FU
+T11
+-8384FU
+T3
++2524FU
+T8
+-2324FU
+T3
++2824HI
+T6
+-0023FU
+T4
++2428HI
+T8
+-3334FU
+T3
++2868HI
+T17
+-2266KA
+T4

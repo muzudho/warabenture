@@ -1,0 +1,74 @@
+V2.2
+N+Sylwi
+N-きふわらべ
+$EVENT:dr1prd+sr1p-1_sylwi_kifuwarabe-600-2F+sylwi+kifuwarabe+20201121100023
+$START_TIME:2020/11/21 10:00:17
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T0
+-7374FU
+T12
++2726FU
+T5
+-5152OU
+T12
++2625FU
+T6
+-5251OU
+T7
++2524FU
+T10
+-2324FU
+T8
++2824HI
+T1
+-7475FU
+T9
++0023FU
+T5
+-7576FU
+T12
++8855KA
+T7
+-8292HI
+T6
++2322TO
+T5
+-3122GI
+T14
++0095KA
+T7
+-8384FU
+T11
++9584KA
+T8
+-8173KE
+T7
++5573UM
+T5
+-9262HI
+T16
++2422RY
+T0
+-0083FU
+T7
++0055KE
+T0
+-6172KI
+T17
++7372UM
+T0
+-4142KI
+T6
++2231RY
+T0
+%TORYO

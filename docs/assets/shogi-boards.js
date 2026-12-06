@@ -1,6 +1,6 @@
 // Shared presentation for static positions and legacy interactive game replays.
 (async () => {
-  const [{pieceIcon}, {createShogiPieceSwitch, readShogiPieceMode}, {showBoardCrop, addBoardCoordinates, createShogiReplayGuide}, {prepareArticleNotation, iconNotation}, {setupLessonReplay}, {addReplayNavigation, replayKeyframes, seekReplay}, {numberGlyph}] = await Promise.all([
+  const [{pieceIcon}, {createShogiPieceSwitch, readShogiPieceMode}, {showBoardCrop, addBoardCoordinates, createShogiReplayGuide}, {prepareArticleNotation, iconNotation}, {setupLessonReplay}, {addReplayNavigation, replayKeyframes, seekReplay}, {appendShogiHandCount}] = await Promise.all([
     import('./shogi-piece-icons.js?v=commentary'),
     import('./shogi-piece-switch.js'),
     import('./shogi-board-crop.js?v=20261205-notation'),
@@ -97,10 +97,8 @@
       const count = counts.get(label);
       if (count > 0) {
         const piece = document.createElement('span'); piece.className = 'shogi-hand-piece'; piece.textContent = label;
-        const number = document.createElement('span'); number.className = 'shogi-hand-count';
-        number.setAttribute('role', 'img'); number.setAttribute('aria-label', `${count}枚`);
-        number.innerHTML = [...`×${count}`].map(numberGlyph).join('');
-        item.append(piece,number);
+        item.append(piece);
+        appendShogiHandCount(item, count);
       } else {
         item.setAttribute('aria-hidden', 'true');
       }

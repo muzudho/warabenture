@@ -1,5 +1,6 @@
 import { createBoardGuide } from './board-guide.js?v=commentary';
 import { pieceIcon } from './shogi-piece-icons.js?v=commentary';
+import { appendShogiHandCount } from './number-glyphs.js';
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -151,7 +152,8 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
           if (count) {
             const item = piece(side + code);
             item.classList.add('shogi-hand-piece');
-            slot.append(item, element('b', '', `×${count}`));
+            slot.append(item);
+            appendShogiHandCount(slot, count);
           }
           return slot;
         }));

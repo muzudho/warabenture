@@ -1,0 +1,69 @@
+V2.2
+N+Grampus
+N-きふわらね
+$EVENT:dr1prd+sr1p-2_grampus_kifuwarane-600-2F+grampus+kifuwarane+20201121104513
+$START_TIME:2020/11/21 10:45:12
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T32
+-1112KY
+T1
++2726FU
+T8
+-2211KA
+T1
++9796FU
+T20
+-5162OU
+T1
++2625FU
+T23
+-3334FU
+T2
++8811UM
+T4
+-2133KE
+T2
++1133UM
+T6
+-2324FU
+T2
++2524FU
+T5
+-9192KY
+T2
++3334UM
+T25
+-6152KI
+T1
++2423TO
+T4
+-3142GI
+T2
++2333TO
+T7
+-4131KI
+T1
++2823RY
+T4
+-1314FU
+T2
++2312RY
+T8
+-6272OU
+T1
++3343TO
+T7
+-7261OU
+T2
++4342TO
+T0

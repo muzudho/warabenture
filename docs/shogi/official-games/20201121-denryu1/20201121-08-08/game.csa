@@ -1,0 +1,62 @@
+V2.2
+N+名人コブラ
+N-きふわらすと
+$EVENT:dr1prd+sr1p-8_cobra_kifuwarust-600-2F+cobra+kifuwarust+20201121161527
+$START_TIME:2020/11/21 16:15:20
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T0
+-3142GI
+T0
++2726FU
+T5
+-7172GI
+T0
++2625FU
+T27
+-4344FU
+T0
++2524FU
+T5
+-5162OU
+T0
++2423TO
+T8
+-5354FU
+T0
++2322TO
+T7
+-8384FU
+T0
++2211TO
+T15
+-6152KI
+T0
++2821RY
+T9
+-4231GI
+T0
++8844KA
+T1
+-6261OU
+T0
++0071KA
+T0
+-8283HI
+T0
++2131RY
+T0
+-5253KI
+T0
++3141RY
+T0
+%TORYO

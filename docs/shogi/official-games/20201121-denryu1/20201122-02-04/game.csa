@@ -1,0 +1,54 @@
+V2.2
+N+手抜き
+N-きふわらずさ
+$EVENT:dr1prd+sr2pb-2_tenuki_kifuwarazusa-600-2F+tenuki+kifuwarazusa+20201122104518
+$START_TIME:2020/11/22 10:45:15
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T0
+-2324FU
+T1
++2625FU
+T10
+-2425FU
+T1
++2825HI
+T10
+-8384FU
+T2
++0023FU
+T10
+-5354FU
+T2
++7776FU
+T10
+-7374FU
+T2
++7978GI
+T10
+-5152OU
+T5
++2322TO
+T10
+-3122GI
+T8
++2522RY
+T10
+-4132KI
+T1
++2232RY
+T10
+-5251OU
+T1
++0041KI
+T10
+%TORYO

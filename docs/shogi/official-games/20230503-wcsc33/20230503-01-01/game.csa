@@ -1,0 +1,74 @@
+V2.2
+N+きふわらべ
+N-きのあ将棋
+$EVENT:第33回世界コンピュータ将棋選手権一次予選
+$START_TIME:2023/05/03 10:46:58
+$END_TIME:2023/05/03 10:47:31
+$TIME_LIMIT:15分＋手番×5秒
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7978GI
+T0
+-8384FU
+T8
++6766FU
+T0
+-8485FU
+T1
++1918KY
+T0
+-8586FU
+T1
++8786FU
+T0
+-8286HI
+T1
++0087FU
+T0
+-8684HI
+T1
++8786FU
+T0
+-8486HI
+T1
++8879KA
+T0
+-0088FU
+T1
++7968KA
+T0
+-8889TO
+T1
++9998KY
+T0
+-8688RY
+T1
++2726FU
+T0
+-8898RY
+T1
++4948KI
+T0
+-8988TO
+T1
++7867GI
+T0
+-9889RY
+T1
++6756GI
+T0
+-8878TO
+T1
++5655GI
+T0
+-8969RY
+T0
+%TORYO

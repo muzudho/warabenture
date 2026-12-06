@@ -1,0 +1,51 @@
+V2.2
+N+隠岐
+N-きふわらぷりー
+$EVENT:第36回世界コンピュータ将棋選手権一次予選4回戦
+$START_TIME:2026/05/03 13:50:48
+$END_TIME:2026/05/03 13:51:05
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T0
+-8384FU
+T1
++2868HI
+T0
+-7374FU
+T0
++5948OU
+T0
+-8272HI
+T1
++6878HI
+T0
+-5162OU
+T0
++7968GI
+T0
+-4344FU
+T1
++8866KA
+T1
+-6273OU
+T1
++7675FU
+T1
+-7282HI
+T0
++6644KA
+T1
+-4152KI
+T0
++4455KA
+T1
+%ILLEGAL_MOVE

@@ -1,0 +1,84 @@
+V2.2
+N+A.I. Ari shogi
+N-電子政府きふわらべ
+$EVENT:dr2prod+dr2prdc-15_arishogi_kifuwarabe-600-2F+arishogi+kifuwarabe+20211121183513
+$START_TIME:2021/11/21 18:35:13
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T0
+-8384FU
+T27
++2625FU
+T2
+-8485FU
+T31
++5948OU
+T1
+-8586FU
+T38
++6968KI
+T1
+-8687TO
+T49
++9796FU
+T0
+-8788TO
+T38
++9695FU
+T1
+-8899TO
+T54
++7978GI
+T206
+-9989TO
+T73
++7889GI
+T17
+-8289RY
+T15
++3736FU
+T22
+-0015KA
+T27
++4838OU
+T9
+-0045KE
+T29
++0088FU
+T14
+-0037KY
+T29
++3848OU
+T3
+-3739NY
+T29
++4839OU
+T5
+-0027GI
+T28
++0087KY
+T11
+-2728NG
+T21
++3928OU
+T2
+-8949RY
+T26
++0075GI
+T20
+-0026HI
+T18
++2818OU
+T2
+-0028KI
+T31
+%TORYO

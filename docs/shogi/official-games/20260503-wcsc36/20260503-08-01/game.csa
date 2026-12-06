@@ -1,0 +1,39 @@
+V2.2
+N+あうあう将棋
+N-きふわらぷりー
+$EVENT:第36回世界コンピュータ将棋選手権一次予選8回戦
+$START_TIME:2026/05/03 18:01:03
+$END_TIME:2026/05/03 18:02:19
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T11
+-8384FU
+T1
++2726FU
+T11
+-8272HI
+T0
++8866KA
+T11
+-3132GI
+T0
++2888HI
+T11
+-7182GI
+T1
++5958OU
+T11
+-7374FU
+T0
++6684KA
+T1
+%ILLEGAL_MOVE

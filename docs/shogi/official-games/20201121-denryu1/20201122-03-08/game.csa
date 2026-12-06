@@ -1,0 +1,43 @@
+V2.2
+N+きふわらね
+N-ECLIPSE
+$EVENT:dr1prd+sr2pb-3_kifuwarane_eclipse-600-2F+kifuwarane+eclipse+20201122113019
+$START_TIME:2020/11/22 11:30:15
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++3736FU
+T0
+-8384FU
+T43
++1918KY
+T1
+-8485FU
+T8
++6958KI
+T1
+-8586FU
+T3
++7968GI
+T1
+-8687TO
+T4
++9796FU
+T1
+-8788TO
+T6
++6879GI
+T1
+-8879TO
+T13
++5968OU
+T1
+-7969TO
+T0

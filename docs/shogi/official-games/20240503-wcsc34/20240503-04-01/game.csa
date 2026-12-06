@@ -1,0 +1,67 @@
+V2.2
+N+きのあ将棋
+N-きふわらべ using cshogi
+$EVENT:第34回世界コンピュータ将棋選手権一次予選
+$START_TIME:2024/05/03 13:31:02
+$END_TIME:2024/05/03 13:38:14
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T8
+-8242HI
+T31
++2625FU
+T37
+-6364FU
+T0
++2524FU
+T36
+-4252HI
+T0
++2423TO
+T35
+-5292HI
+T0
++0024FU
+T34
+-9242HI
+T0
++7776FU
+T33
+-4252HI
+T0
++2322TO
+T32
+-1314FU
+T1
++2221TO
+T31
+-7182GI
+T1
++2131TO
+T30
+-4131KI
+T1
++2423TO
+T29
+-6172KI
+T2
++2333TO
+T28
+-1415FU
+T2
++3343TO
+T27
+-1114KY
+T2
++4352TO
+T0
+%ILLEGAL_MOVE

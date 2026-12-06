@@ -1,0 +1,62 @@
+V2.2
+N+爆裂駒捨太郎
+N-電子政府きふわらべ
+$EVENT:dr2prod+dr2prdc-9_bakuretsu_kifuwarabe-600-2F+bakuretsu+kifuwarabe+20211121143527
+$START_TIME:2021/11/21 14:35:27
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T20
+-5162OU
+T0
++8977KE
+T20
+-4142KI
+T0
++7765KE
+T20
+-6252OU
+T0
++7978GI
+T9
+-4232KI
+T0
++2838HI
+T20
+-8272HI
+T0
++5968OU
+T19
+-5241OU
+T0
++6553KE
+T19
+-4142OU
+T0
++5361NK
+T18
+-7182GI
+T0
++8877KA
+T18
+-1314FU
+T0
++7786KA
+T8
+-6364FU
+T0
++8664KA
+T8
+-4241OU
+T0
++0051KI
+T0
+%TORYO

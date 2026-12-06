@@ -1,0 +1,43 @@
+V2.2
+N+きふわらけい
+N-手抜き
+$EVENT:dr1prd+sr1p-3_kifuwarakei_tenuki-600-2F+kifuwarakei+tenuki+20201121113026
+$START_TIME:2020/11/21 11:30:20
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++4746FU
+T1
+-8384FU
+T10
++3736FU
+T1
+-8485FU
+T10
++8786FU
+T2
+-8586FU
+T10
++5756FU
+T2
+-8687TO
+T10
++9998KY
+T2
+-8798TO
+T10
++5968OU
+T1
+-9888TO
+T10
++7988GI
+T1
+-8288RY
+T10

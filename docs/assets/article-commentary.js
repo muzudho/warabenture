@@ -14,7 +14,7 @@ function mount(section, { record, notes }, pageUrl) {
   const game = (shogi ? parseCsa : parseSgf)(record);
   const model = readCommentary(notes);
   const oldFigure = section.querySelector('figure[id]');
-  if (!oldFigure || game.frames.length < 2 || !model.pieces.some(piece => piece.at.length)) {
+  if (!oldFigure || !game.frames.length || !model.pieces.some(piece => piece.at.length)) {
     throw Error('盤図または解説データがありません。');
   }
   const max = game.frames.length - 1;
@@ -31,7 +31,7 @@ function mount(section, { record, notes }, pageUrl) {
   const status = document.createElement('output');
   status.className = 'article-commentary-move';
   const legend = oldFigure.querySelector('.go-legend');
-  const help = replayBoardHelp({ note: shogi
+  const help = replayBoardHelp({ replay: max > 0, note: shogi
     ? '駒の向きが前方です。アイコンの●は１マス、棒は走れる方向、桂の斜め棒は前２段・横１筋への跳躍を表します。コピーした盤図では▲が先手、△が後手です。'
     : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' });
   if (legend) help.append(legend.cloneNode(true));

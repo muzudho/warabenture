@@ -1,0 +1,51 @@
+V2.2
+N+カツ丼将棋
+N-きふわらぷりー
+$EVENT:第36回世界コンピュータ将棋選手権一次予選3回戦
+$START_TIME:2026/05/03 11:56:02
+$END_TIME:2026/05/03 11:58:06
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T11
+-4152KI
+T0
++2625FU
+T20
+-8384FU
+T0
++2524FU
+T7
+-2324FU
+T1
++2824HI
+T9
+-3334FU
+T0
++2423RY
+T16
+-0028FU
+T1
++2328RY
+T10
+-6162KI
+T1
++7776FU
+T15
+-2233KA
+T0
++2821RY
+T10
+-6272KI
+T0
++8833UM
+T1
+%ILLEGAL_MOVE

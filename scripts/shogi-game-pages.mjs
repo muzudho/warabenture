@@ -1,7 +1,7 @@
 const archive = '/shogi/official-games/';
 
 const archiveLink = `<section class="shogi-official-feature" id="denou-t2-20141101" aria-labelledby="official-title">
-<h2 id="official-title"><a class="article-category-link" href="${archive}"><span class="article-category-label"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span><span>きふわらべ公式戦全局集（予定）</span></span></a></h2>
+<h2 id="official-title"><a class="article-category-link" href="${archive}"><span class="article-category-label"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span><span>きふわらべ公式戦全局集</span></span></a></h2>
 <p>大会ごとの対局を、棋譜と解説で振り返る。</p>
 </section>`;
 

@@ -1,0 +1,61 @@
+V2.2
+N+重力場計算法
+N-KifuuuuuuWarabe Beginning
+$EVENT:第35回世界コンピュータ将棋選手権一次予選8回戦
+$START_TIME:2025/05/03 17:42:02
+$END_TIME:2025/05/03 17:59:09
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++3948GI
+T8
+-3334FU
+T0
++6978KI
+T8
+-2233KA
+T0
++7968GI
+T8
+-8242HI
+T0
++5969OU
+T8
+-3132GI
+T0
++7776FU
+T19
+-4344FU
+T0
++6877GI
+T8
+-5162OU
+T0
++2726FU
+T9
+-7172GI
+T0
++2625FU
+T8
+-3243GI
+T0
++7786GI
+T399
+-4352GI
+T0
++8977KE
+T155
+-6271OU
+T0
++7675FU
+T149
+-7182OU
+T0
+%TIME_UP

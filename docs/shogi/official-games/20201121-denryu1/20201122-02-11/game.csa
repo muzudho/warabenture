@@ -1,0 +1,70 @@
+V2.2
+N+きのあ将棋
+N-きふわらぎょく
+$EVENT:dr1prd+sr2pb-2_qinoa_kifuwaragyoku-600-2F+qinoa+kifuwaragyoku+20201122105857
+$START_TIME:2020/11/22 10:58:57
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T0
+-8242HI
+T0
++2625FU
+T0
+-4344FU
+T0
++2524FU
+T21
+-2324FU
+T0
++2824HI
+T21
+-3334FU
+T0
++5968OU
+T21
+-2233KA
+T0
++2421RY
+T20
+-3132GI
+T1
++2125RY
+T20
+-3243GI
+T1
++0024FU
+T21
+-0023FU
+T1
++2423TO
+T20
+-7374FU
+T1
++2333TO
+T21
+-8173KE
+T1
++3342TO
+T20
+-5142OU
+T0
++2522RY
+T21
+-4251OU
+T0
++0033KA
+T0
+-4142KI
+T0
++2242RY
+T0
+%TORYO

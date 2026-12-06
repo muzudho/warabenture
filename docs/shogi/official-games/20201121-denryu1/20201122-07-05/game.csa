@@ -1,0 +1,50 @@
+V2.2
+N+スーパーうさぴょん2X
+N-きふわらすと
+$EVENT:dr1prd+sr2pb-7_superusa2x_kifuwarust-600-2F+superusa2x+kifuwarust+20201122153013
+$START_TIME:2020/11/22 15:30:11
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T1
+-6152KI
+T0
++2625FU
+T5
+-1112KY
+T0
++2524FU
+T6
+-5162OU
+T0
++2423TO
+T12
+-6251OU
+T0
++2322TO
+T7
+-8384FU
+T0
++2231TO
+T8
+-8292HI
+T0
++3141TO
+T6
+-5141OU
+T0
++2821RY
+T1
+-4142OU
+T0
++0032KI
+T0
+%TORYO

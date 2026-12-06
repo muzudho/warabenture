@@ -1,0 +1,75 @@
+V2.2
+N+きふわらね
+N-Miacis
+$EVENT:dr1prd+sr2pb-6_kifuwarane_miacis-600-2F+kifuwarane+miacis+20201122144511
+$START_TIME:2020/11/22 14:45:10
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++5958OU
+T0
+-8384FU
+T9
++4948KI
+T0
+-3334FU
+T8
++7978GI
+T2
+-8485FU
+T8
++1918KY
+T1
+-7172GI
+T8
++8879KA
+T1
+-3132GI
+T8
++4746FU
+T2
+-7283GI
+T8
++2726FU
+T2
+-8384GI
+T8
++2827HI
+T2
+-8475GI
+T8
++6766FU
+T2
+-8586FU
+T8
++4645FU
+T2
+-8687TO
+T8
++4849KI
+T2
+-8778TO
+T8
++3938GI
+T2
+-7869TO
+T8
++9998KY
+T2
+-6979TO
+T8
++4948KI
+T2
+-8289RY
+T8
++5859OU
+T2
+-0068KI
+T0

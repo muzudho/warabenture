@@ -1,0 +1,76 @@
+V2
+N+messiah
+N-kifuwarabe
+$EVENT:yosen+1_round_14-900-10+messiah+kifuwarabe+20171111105035
+$START_TIME:2017/11/11 10:50:36
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++9796FU
+T22
+-8292HI
+T2
++2726FU
+T22
+-9282HI
+T3
++8897KA
+T24
+-8292HI
+T1
++9753UM
+T24
+-9282HI
+T4
++2625FU
+T24
+-8292HI
+T3
++2524FU
+T24
+-2324FU
+T4
++0023FU
+T24
+-0058FU
+T1
++5958OU
+T26
+-9282HI
+T3
++2824HI
+T22
+-8292HI
+T2
++5343UM
+T24
+-9282HI
+T1
++4321UM
+T24
+-8292HI
+T4
++2322TO
+T24
+-9222HI
+T1
++2122UM
+T27
+-3122GI
+T3
++2422RY
+T22
+-0031KA
+T3
++0043KE
+T1
+'ILLEGAL_MOVE(-3122KA)
+'summary:oute_kaihimore:messiah win:kifuwarabe lose
+'$END_TIME:2017/11/11 10:56:54

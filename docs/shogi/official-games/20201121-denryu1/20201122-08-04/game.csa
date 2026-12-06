@@ -1,0 +1,74 @@
+V2.2
+N+Fluke
+N-きふわらぎょく
+$EVENT:dr1prd+sr2pb-8_fluke_kifuwaragyoku-600-2F+fluke+kifuwaragyoku+20201122161517
+$START_TIME:2020/11/22 16:15:14
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++4958KI
+T0
+-8242HI
+T0
++6978KI
+T15
+-4344FU
+T0
++5969OU
+T23
+-5152OU
+T0
++7776FU
+T27
+-5243OU
+T0
++7968GI
+T19
+-4354OU
+T0
++6766FU
+T22
+-5455OU
+T0
++9796FU
+T24
+-5564OU
+T0
++5867KI
+T16
+-6474OU
+T0
++7675FU
+T3
+-7485OU
+T0
++8977KE
+T6
+-8594OU
+T0
++7765KE
+T35
+-9484OU
+T0
++6553KE
+T5
+-8485OU
+T0
++5341NK
+T8
+-4241HI
+T1
++6776KI
+T0
+-8576OU
+T0
++0086KI
+T0
+%TORYO

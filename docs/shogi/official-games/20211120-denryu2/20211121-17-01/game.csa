@@ -1,0 +1,62 @@
+V2.2
+N+python-dlshogi2
+N-電子政府きふわらべ
+$EVENT:dr2prod+dr2prdc-17_pythondlshogi_kifuwarabe-600-2F+pythondlshogi+kifuwarabe+20211121195518
+$START_TIME:2021/11/21 19:55:13
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T14
+-3334FU
+T82
++2726FU
+T9
+-4132KI
+T74
++2625FU
+T10
+-4344FU
+T43
++2524FU
+T9
+-2324FU
+T54
++2824HI
+T0
+-3233KI
+T63
++2428HI
+T11
+-0024FU
+T51
++3938GI
+T13
+-8242HI
+T50
++9796FU
+T20
+-9394FU
+T42
++3736FU
+T0
+-3132GI
+T63
++2937KE
+T19
+-3323KI
+T40
++5968OU
+T18
+-2133KE
+T44
++6878OU
+T49
+%TIME_UP

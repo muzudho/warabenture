@@ -1,0 +1,32 @@
+(;
+GM[1]FF[4]AP[NNGS:1.1.22]
+EV[The 10th computer Go UEC Cup]
+RE[W+F]GC[White wins by abort.]
+PW[Igoppy]
+PB[Kifuwarabe]
+
+DT[2017-03-18]
+
+SZ[19]TM[1800]KM[6.5]
+;B[oo];W[dd];B[io];W[no];B[hk];W[pn];B[jd];W[dq];B[ih];W[qd];B[ok];W[on]
+;B[id];W[op];B[po];W[mm];B[np];W[pq];B[oq];W[rq];B[kd];W[pp];B[hh];W[ge]
+;B[qo];W[hg];B[mo];W[nk];B[nn];W[ml];B[di];W[qj];B[qn];W[ro];B[ki];W[pm]
+;B[oh];W[kf];B[hd];W[je];B[qm];W[mh];B[nh];W[om];B[qp];W[mf];B[ke];W[li]
+;B[qq];W[lq];B[pr];W[ff];B[lh];W[mi];B[dh];W[dk];B[ie];W[il];B[jf];W[ik]
+;B[so];W[kg];B[he];W[jl];B[kq];W[qc];B[kk];W[hi];B[rp];W[fd];B[ni];W[kl]
+;B[rn];W[kh];B[lg];W[nr];B[jh];W[mg];B[jg];W[kr];B[lf];W[hl];B[lr];W[mr]
+;B[ls];W[jq];B[kp];W[ms];B[or];W[jr];B[nq];W[mc];B[mq];W[fl];B[ns];W[ei]
+;B[lp];W[in];B[jp];W[cf];B[ks];W[ir];B[js];W[is];B[gd];W[iq];B[ip];W[hr]
+;B[df];W[de];B[gf];W[dg];B[fe];W[ch];B[ef];W[hp];B[fg];W[ho];B[eh];W[fi]
+;B[hf];W[ci];B[od];W[oc];B[fh];W[gh];B[ed];W[ec];B[fc];W[db];B[gg];W[gi]
+;B[ig];W[qh];B[sq];W[rr];B[ii];W[rl];B[ij];W[ng];B[hj];W[gj];B[gk];W[fk]
+;B[gl];W[gm];B[pd];W[pe];B[ph];W[pg];B[eb];W[dc];B[pf];W[fb];B[ea];W[gc]
+;B[fd];W[gb];B[qg];W[rg];B[og];W[qe];B[rh];W[pi];B[qi];W[pj];B[oi];W[oj]
+;B[hc];W[rf];B[hb];W[da];B[ee];W[ri];B[qh];W[rk];B[nj];W[pk];B[ol];W[nl]
+;B[mj];W[md];B[lj];W[nf];B[of];W[oe];B[mk];W[me];B[ld];W[lb];B[lc];W[jb]
+;B[le];W[jo];B[qf];W[mn];B[dp];W[ep];B[jn];W[do];B[ko];W[cp];B[eo];W[ql]
+;B[hn];W[im];B[kh];W[gn];B[pc];W[pb];B[nd];W[rm];B[si];W[rj];B[qr];W[en]
+;B[fo];W[ib];B[go];W[kb];B[fn];W[km];B[kn];W[ln];B[lo];W[dj];B[fm];W[hm]
+;B[dn];W[em];B[co];W[dp];B[dm];W[el];B[sr];W[cn];B[rs];W[bo]
+)
+

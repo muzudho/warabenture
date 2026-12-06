@@ -1,0 +1,62 @@
+V2.2
+N+うさぴょんの育ての親
+N-きふわらすと
+$EVENT:dr1prd+sr1p-9_usapyon_kifuwarust-600-2F+usapyon+kifuwarust+20201121170014
+$START_TIME:2020/11/21 17:00:12
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T5
+-8292HI
+T0
++2726FU
+T25
+-3132GI
+T0
++2625FU
+T1
+-2324FU
+T0
++2524FU
+T1
+-9272HI
+T0
++2423TO
+T2
+-3334FU
+T0
++8822UM
+T10
+-1314FU
+T0
++2211UM
+T2
+-6152KI
+T0
++2332TO
+T5
+-1415FU
+T0
++2821RY
+T4
+-5161OU
+T0
++3241TO
+T3
+-5242KI
+T0
++4142TO
+T4
+-6162OU
+T0
++2151RY
+T2
+%TORYO

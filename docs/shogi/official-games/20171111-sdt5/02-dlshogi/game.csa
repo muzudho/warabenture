@@ -1,0 +1,70 @@
+V2
+N+kifuwarabe
+N-dlshogi
+$EVENT:yosen+2_round_18-900-10+kifuwarabe+dlshogi+20171111120249
+$START_TIME:2017/11/11 12:03:16
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2878HI
+T3
+-8384FU
+T1
++7868HI
+T5
+-8485FU
+T8
++6878HI
+T4
+-8586FU
+T11
++8786FU
+T1
+-8286HI
+T7
++0082FU
+T1
+-8682HI
+T9
++7868HI
+T1
+-0087FU
+T9
++6878HI
+T4
+-8788TO
+T10
++7888HI
+T1
+-0087FU
+T16
++8887HI
+T1
+-8287RY
+T10
++0082FU
+T1
+-8782RY
+T19
++0083FU
+T1
+-8283RY
+T13
++6978KI
+T1
+-8389RY
+T14
++7888KI
+T1
+-8979RY
+T11
+%TORYO
+'summary:toryo:kifuwarabe lose:dlshogi win
+'$END_TIME:2017/11/11 12:06:22

@@ -85,17 +85,16 @@
 .shogi-hand-tray[data-side="white"] .shogi-hand-piece { transform: rotate(180deg); }
 .shogi-hand-count {
   position: absolute;
-  inset-inline-end: 0;
+  inset-inline-end: -.1rem;
   inset-block-end: 0;
   display: flex;
   align-items: center;
   gap: 1px;
   max-inline-size: 100%;
-  padding: 2px clamp(1px, .45vw, 3px);
-  border: 1px solid #a67945;
-  border-radius: 5px;
-  background: #fff3da;
+  z-index: 2;
   color: #172c39;
+  filter: drop-shadow(.65px 0 #fff) drop-shadow(-.65px 0 #fff)
+    drop-shadow(0 .65px #fff) drop-shadow(0 -.65px #fff);
   pointer-events: none;
 }
 .shogi-hand-tray[data-side="white"] .shogi-hand-count {

@@ -1,0 +1,57 @@
+V2.2
+N+芝浦将棋Softmax
+N-きふわらけい
+$EVENT:dr1prd+sr1p-8_shibaura_kifuwarakei-600-2F+shibaura+kifuwarakei+20201121161512
+$START_TIME:2020/11/21 16:15:11
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T0
+-1314FU
+T1
++6978KI
+T4
+-1415FU
+T1
++7776FU
+T7
+-1516FU
+T1
++1716FU
+T4
+-9394FU
+T0
++1615FU
+T6
+-8193KE
+T2
++1514FU
+T6
+-4344FU
+T1
++2625FU
+T5
+-2324FU
+T1
++2524FU
+T4
+-4445FU
+T0
++2423TO
+T5
+-5152OU
+T1
++2322TO
+T4
+-3122GI
+T2
++2822RY
+T4

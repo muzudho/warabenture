@@ -1,0 +1,97 @@
+V2.2
+N+KifuuuuuuWarabe Beginning
+N-十六式いろは煌（きらめき）
+$EVENT:第35回世界コンピュータ将棋選手権一次予選2回戦
+$START_TIME:2025/05/03 11:17:40
+$END_TIME:2025/05/03 11:20:04
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T0
+-4142KI
+T7
++8877KA
+T0
+-4344FU
+T7
++2868HI
+T0
+-7172GI
+T7
++3938GI
+T0
+-1314FU
+T7
++5948OU
+T0
+-2113KE
+T7
++7978GI
+T0
+-1112KY
+T7
++6958KI
+T0
+-7374FU
+T7
++5859KI
+T0
+-1325KE
+T7
++6766FU
+T0
+-2213KA
+T7
++7869GI
+T0
+-5141OU
+T7
++4839OU
+T0
+-1357KA
+T7
++3928OU
+T0
+-7475FU
+T7
++3736FU
+T0
+-5739KA
+T7
++4939KI
+T0
+-7576FU
+T7
++3837GI
+T0
+-8384FU
+T7
++2726FU
+T0
+-2537NK
+T7
++2937KE
+T0
+-0048GI
+T7
++1918KY
+T0
+-4839NG
+T7
++6838HI
+T0
+-3938NG
+T7
++2819OU
+T0
+-0029KI
+T0
+%TORYO

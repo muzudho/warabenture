@@ -1,0 +1,54 @@
+V2.2
+N+Daigo
+N-きふわらすと
+$EVENT:dr1prd+sr1p-1_daigo_kifuwarust-600-2F+daigo+kifuwarust+20201121100030
+$START_TIME:2020/11/21 10:00:22
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T3
+-6162KI
+T0
++2625FU
+T0
+-8272HI
+T0
++2524FU
+T0
+-6252KI
+T0
++2423TO
+T0
+-5162OU
+T0
++2322TO
+T1
+-6364FU
+T0
++2221TO
+T1
+-4344FU
+T0
++2131TO
+T0
+-3334FU
+T0
++3141TO
+T0
+-5263KI
+T0
++2822RY
+T2
+-6261OU
+T0
++0051KI
+T2
+%TORYO

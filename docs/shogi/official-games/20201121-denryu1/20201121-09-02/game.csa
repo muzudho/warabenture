@@ -1,0 +1,74 @@
+V2.2
+N+カツ丼将棋
+N-きふわらび
+$EVENT:dr1prd+sr1p-9_katsudon_kifuwarabi-600-2F+katsudon+kifuwarabi+20201121170010
+$START_TIME:2020/11/21 17:00:09
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++5968OU
+T5
+-8292HI
+T5
++2726FU
+T10
+-9282HI
+T1
++7776FU
+T11
+-8292HI
+T4
++2625FU
+T10
+-9282HI
+T1
++2524FU
+T10
+-2324FU
+T4
++2824HI
+T10
+-0023FU
+T3
++2423RY
+T10
+-8292HI
+T0
++2328RY
+T10
+-9282HI
+T3
++0023FU
+T10
+-8292HI
+T1
++2322TO
+T10
+-9222HI
+T2
++0024FU
+T10
+-2224HI
+T1
++2824RY
+T10
+-0022FU
+T1
++0065KA
+T10
+-6172KI
+T5
++6543UM
+T10
+-0042FU
+T2
++0061HI
+T0
+%TORYO

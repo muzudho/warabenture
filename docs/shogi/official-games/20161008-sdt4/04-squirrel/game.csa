@@ -1,0 +1,86 @@
+V2
+N+kifuwarabe
+N-squirrel
+$EVENT:yosen+4_round_17-900-10+kifuwarabe+squirrel+20161008145917
+$START_TIME:2016/10/08 15:00:44
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T1
+-3334FU
+T26
++8822UM
+T1
+-3122GI
+T26
++2726FU
+T1
+-2233GI
+T26
++3948GI
+T1
+-0044KA
+T25
++0077KA
+T1
+-4477UM
+T25
++8977KE
+T1
+-5142OU
+T25
++7785KE
+T1
+-0077KA
+T24
++6968KI
+T1
+-7799UM
+T24
++8573NK
+T1
+-8173KE
+T24
++6869KI
+T1
+-9977UM
+T24
++6968KI
+T1
+-7787UM
+T23
++6869KI
+T1
+-7385KE
+T23
++7988GI
+T1
+-8788UM
+T23
++0087FU
+T2
+-8887UM
+T22
++5756FU
+T2
+-0078GI
+T22
++6978KI
+T1
+-8778UM
+T22
++0088GI
+T3
+-0068KI
+T1
+%TORYO
+'summary:toryo:kifuwarabe lose:squirrel win
+'$END_TIME:2016/10/08 15:07:46

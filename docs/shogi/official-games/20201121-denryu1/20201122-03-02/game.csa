@@ -1,0 +1,64 @@
+V2.2
+N+きふわらぎょく
+N-ナナ将棋
+$EVENT:dr1prd+sr2pb-3_kifuwaragyoku_nanashogi-600-2F+kifuwaragyoku+nanashogi+20201122113010
+$START_TIME:2020/11/22 11:30:09
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T0
+-8384FU
+T26
++2726FU
+T0
+-4132KI
+T16
++8833UM
+T0
+-2233KA
+T18
++3948GI
+T1
+-3399UM
+T13
++7988GI
+T1
+-9988UM
+T13
++6766FU
+T1
+-0067KY
+T16
++5756FU
+T1
+-6769NY
+T11
++5969OU
+T0
+-0078KA
+T13
++6959OU
+T0
+-0069KI
+T13
++5958OU
+T0
+-0067GI
+T1
++5857OU
+T0
+-8879UM
+T0
++0068KY
+T0
+-7968UM
+T0
+%TORYO

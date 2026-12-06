@@ -1,0 +1,64 @@
+V2.2
+N+きふわらすと
+N-koron
+$EVENT:dr1prd+sr2pb-2_kifuwarust_koron-600-2F+kifuwarust+koron+20201122104529
+$START_TIME:2020/11/22 10:45:22
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++6958KI
+T0
+-3334FU
+T0
++7978GI
+T0
+-8384FU
+T0
++2838HI
+T0
+-7172GI
+T20
++3928GI
+T0
+-8485FU
+T5
++2839GI
+T0
+-7283GI
+T5
++1716FU
+T0
+-8384GI
+T23
++3736FU
+T0
+-8475GI
+T21
++7869GI
+T0
+-8586FU
+T5
++6766FU
+T0
+-8687TO
+T5
++4948KI
+T0
+-8788TO
+T6
++6978GI
+T0
+-8878TO
+T9
++3828HI
+T0
+-8289RY
+T0
+%TORYO

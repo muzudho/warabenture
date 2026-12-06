@@ -1,0 +1,77 @@
+V2.2
+N+二番絞り
+N-きふわらび
+$EVENT:dr1prd+sr1p-8_nibanshibori_kifuwarabi-600-2F+nibanshibori+kifuwarabi+20201121161526
+$START_TIME:2020/11/21 16:15:19
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2726FU
+T15
+-8292HI
+T1
++2625FU
+T9
+-9282HI
+T4
++2524FU
+T9
+-2324FU
+T4
++2824HI
+T2
+-0023FU
+T4
++2423RY
+T10
+-8292HI
+T1
++2328RY
+T18
+-9282HI
+T2
++0023FU
+T17
+-8292HI
+T4
++2322TO
+T15
+-9222HI
+T3
++0023FU
+T15
+-2223HI
+T1
++2823RY
+T13
+-0022FU
+T2
++2328RY
+T17
+-6172KI
+T1
++7776FU
+T22
+-4152KI
+T3
++0032KA
+T17
+-3132GI
+T4
++2822RY
+T12
+-0095KA
+T2
++5948OU
+T22
+-0023FU
+T5
++0031HI
+T11

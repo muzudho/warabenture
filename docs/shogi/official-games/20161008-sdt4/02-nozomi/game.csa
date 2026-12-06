@@ -1,0 +1,84 @@
+V2
+N+nozomi
+N-kifuwarabe
+$EVENT:yosen+2_round_16-900-10+nozomi+kifuwarabe+20161008121048
+$START_TIME:2016/10/08 12:13:38
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++4958KI
+T1
+-8242HI
+T1
++2726FU
+T46
+-4344FU
+T1
++2625FU
+T42
+-3334FU
+T1
++2524FU
+T46
+-2233KA
+T1
++2423TO
+T50
+-3132GI
+T1
++0024FU
+T48
+-3223GI
+T1
++2423TO
+T40
+-5162OU
+T1
++2333TO
+T41
+-2133KE
+T1
++2821RY
+T9
+-3325KE
+T1
++2125RY
+T45
+-6272OU
+T1
++0033KA
+T61
+-7282OU
+T1
++3342UM
+T55
+-4142KI
+T1
++0031HI
+T49
+-4241KI
+T2
++3141RY
+T31
+-8272OU
+T3
++2522RY
+T15
+-6152KI
+T1
++4152RY
+T13
+-7162GI
+T1
++5262RY
+T1
+%TORYO
+'summary:toryo:nozomi win:kifuwarabe lose
+'$END_TIME:2016/10/08 12:23:51

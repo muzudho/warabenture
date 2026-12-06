@@ -1,0 +1,41 @@
+V2.2
+N+ECLIPSE
+N-きふわらけい
+$EVENT:dr1prd+sr1p-10_eclipse_kifuwarakei-600-2F+eclipse+kifuwarakei+20201121174515
+$START_TIME:2020/11/21 17:45:12
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++7776FU
+T0
+-4344FU
+T2
++8844KA
+T9
+-6152KI
+T1
++3948GI
+T8
+-1112KY
+T2
++7978GI
+T14
+-5354FU
+T1
++4471UM
+T7
+-3142GI
+T1
++7182UM
+T5
+-2231KA
+T2
++0071HI
+T0
