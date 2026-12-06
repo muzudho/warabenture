@@ -3,6 +3,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { updateCreationHistory } from './creation-history.mjs';
+import { articleNames } from './article-names.mjs';
+import { addLessonReferences } from './lesson-references.mjs';
+import { addArticleData } from './article-data.mjs';
+import { addSelfPlayLink, articleCategoryLinks } from './article-category-links.mjs';
+import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
+import { researchWorld } from './research-world.mjs';
+import { engineBuildLabels } from './engine-build-labels.mjs';
+import { formatGoGameIndex, goGamePlayers } from './go-game-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeGoPolypropylene/docs/ref'));
@@ -36,6 +44,7 @@ async function walk(dir) {
 const files = await walk(source);
 const mapping = new Map();
 const articles = [];
+const games = new Map();
 for (const file of files) {
   const rel = path.relative(source, file).split(path.sep).join('/');
   let target = rel;
@@ -52,7 +61,8 @@ for (const file of files) {
     const slug = `${date[1]}${date[2]}${date[3]}-${date[4]}${date[5]}-${players}`;
     target = registry[rel] || `game-analysis/${slug}/index.html`;
     registry[rel] = target;
-    articles.push({ title: html.match(/<title>(.*?)\s*\|/s)[1], url: `/go/${target.replace(/index\.html$/, '')}`, date: `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}` });
+    articles.push({ title: articleNames(html.match(/<title>(.*?)\s*\|/s)[1]), url: `/go/${target.replace(/index\.html$/, '')}`, date: `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}` });
+    games.set(articles.at(-1).url, goGamePlayers(html, blackKifu, opponent));
   }
   mapping.set(rel, target);
 }
@@ -68,8 +78,17 @@ for (const file of files) {
     const local = await readFile(output).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
     if (local !== null) continue;
   }
-  if (!rel.endsWith('.html')) { await managedWrite(output, await readFile(file)); continue; }
-  let html = await readFile(file, 'utf8');
+  if (!rel.endsWith('.html')) {
+    await managedWrite(output, rel === 'cards.json' ? articleNames(await readFile(file, 'utf8')) : await readFile(file));
+    continue;
+  }
+  let html = engineBuildLabels(articleNames(await readFile(file, 'utf8')), 'go', target);
+  const articleList = /^(lessons|tactics)\/index\.html$/.exec(rel);
+  if (articleList) {
+    html = html.replace(/<p class="eyebrow">(気づきメモ|作戦ノート)<\/p>\s*(?=<h1>\1一覧<\/h1>)/, '');
+    html = html.replace('<ol class="card-list">', '<ol class="card-list takeaway-list" role="list">');
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/takeaway-list.css">\n</head>');
+  }
   html = html.replace(/\b(href|src)="([^"<>]+)"/g, (all, attr, value) => {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) return all;
     const original = new URL(value, `https://source.invalid/${rel}`);
@@ -80,10 +99,23 @@ for (const file of files) {
     if (mapped.endsWith('index.html')) relative = relative.replace(/index\.html$/, '') || './';
     return `${attr}="${relative}${original.search}${original.hash}"`;
   });
+  if (articleList) html = articleListBadges(html, articleList[1]);
+  if (rel === 'game-analysis/index.html') html = formatGoGameIndex(html, games, mapping.values());
   const canonical = `https://warabenture.com/go/${target.replace(/index\.html$/, '')}`;
   html = html.replace('</head>', `<link rel="canonical" href="${canonical}"></head>`);
   html = html.replace(/<header>/, '<header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a>');
-  await managedWrite(output, html);
+  if (rel === 'index.html') {
+    html = addSelfPlayLink(articleCategoryLinks(html))
+      .replace(/<h2>図の読み方<\/h2>\s*<ul>[\s\S]*?<\/ul>/, '')
+      .replace(/<h2>記事の読み方<\/h2>(?:\s*<p>[\s\S]*?<\/p>)+/, '');
+  }
+  html = articleMasthead(html, 'go', target);
+  html = html.replace(/<h2>例外と注意点<\/h2>(\s*(?:<p\b[^>]*>[\s\S]*?<\/p>\s*)+)(?=<(?:details|h[2-6]|nav|\/main)\b)/g,
+    '<details class="article-note"><summary>例外と注意点</summary>$1</details>');
+  if (html.includes('class="go-copy"')) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script></head>');
+  }
+  await managedWrite(output, addArticleData(addLessonReferences(researchWorld(html, 'go'), 'go', target), target));
   if (target !== rel) {
     const alias = path.join(dest, rel);
     await mkdir(path.dirname(alias), { recursive: true });

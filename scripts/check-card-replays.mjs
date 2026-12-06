@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../docs/go/', import.meta.url));
-let cards = 0, timelines = 0, comparisons = 0, moves = 0;
+let cards = 0, timelines = 0, comparisons = 0, staticBoards = 0, moves = 0;
 for (const kind of ['lessons', 'tactics']) {
   for (const entry of await readdir(path.join(root, kind), { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
@@ -11,7 +11,14 @@ for (const kind of ['lessons', 'tactics']) {
     cards++;
     assert(html.includes('盤図の使い方') && html.includes('マークダウン盤面図の凡例'));
     const payloads = [...html.matchAll(/<script type="application\/json" id="(card-replay-\d+)">(.*?)<\/script>/gs)];
-    if (!payloads.length) { assert(html.includes('class="go-comparison"')); comparisons++; }
+    if (!payloads.length) {
+      assert(!html.includes('class="go-replay"'), `Missing replay data in ${kind}/${entry.name}`);
+      if (html.includes('class="go-comparison"')) comparisons++;
+      else {
+        assert(html.includes('class="go-board') && html.includes('class="go-text"'), `Missing static board in ${kind}/${entry.name}`);
+        staticBoards++;
+      }
+    }
     for (const [, id, payload] of payloads) {
       assert(html.includes(`data-replay-id="${id}"`));
       const data = JSON.parse(payload);
@@ -44,4 +51,4 @@ for (const kind of ['lessons', 'tactics']) {
     }
   }
 }
-console.log(`Verified ${cards} cards: ${timelines} timelines, ${comparisons} comparisons, ${moves} legal non-pass transitions.`);
+console.log(`Verified ${cards} cards: ${timelines} timelines, ${comparisons} comparisons, ${staticBoards} static boards, ${moves} legal non-pass transitions.`);

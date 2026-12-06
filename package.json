@@ -7,6 +7,8 @@
     "start": "node scripts/serve.mjs",
     "import:go": "node scripts/import-go.mjs",
     "build:news": "node scripts/build-news.mjs",
+    "update:gym-joseki": "node scripts/update-gym-joseki.mjs",
+    "preview:gym-dialogue": "node scripts/preview-gym-dialogue.mjs",
     "check:news": "node scripts/check-creation-history.mjs",
     "check": "node scripts/check-links.mjs",
     "check:cards": "node scripts/check-card-replays.mjs",
@@ -14,5 +16,8 @@
     "publish:now": "node scripts/publish.mjs --now",
     "publish:check": "node scripts/publish.mjs --check",
     "import:shogi": "node scripts/import-shogi.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.0.3"
   }
 }

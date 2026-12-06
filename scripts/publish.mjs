@@ -4,12 +4,14 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateCreationHistory } from './creation-history.mjs';
+import { updateArticlePagers } from './article-pagers.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const config = JSON.parse(await readFile(path.join(root, '.deploy/vps.json'), 'utf8'));
 const { host, livePath, deployPath } = config;
 if (!/^[a-zA-Z0-9_.@-]+$/.test(host) || ![livePath, deployPath].every(p => /^\/[a-zA-Z0-9_./-]+$/.test(p) && !p.split('/').includes('..'))) throw new Error('Invalid deployment configuration');
 const options = ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=15'];
 const immediate = process.argv.includes('--now'); // Explicit user-requested site fixes only; scheduled batches omit this.
+const privateIntake = 'owner-muzudho/きふわらべ公式戦全局集';
 function run(bin, args, input) {
   const r = spawnSync(bin, args, { cwd: root, input, encoding: 'utf8', timeout: 180000, windowsHide: true });
   if (r.error || r.status !== 0) throw new Error(`${bin}: ${r.error?.message || r.stderr || r.stdout}`);
@@ -21,14 +23,17 @@ async function digest(dir) {
     const entries = (await readdir(current, { withFileTypes: true })).sort((a,b) => a.name.localeCompare(b.name, 'en'));
     for (const e of entries) {
       const file = path.join(current, e.name);
+      const relative = path.relative(dir, file).split(path.sep).join('/');
+      if (relative === privateIntake) continue;
       if (e.isSymbolicLink()) throw new Error('Public tree must not contain symlinks');
       if (e.isDirectory()) await walk(file);
-      else { h.update(path.relative(dir, file).split(path.sep).join('/')); h.update('\0'); h.update(await readFile(file)); h.update('\0'); }
+      else { h.update(relative); h.update('\0'); h.update(await readFile(file)); h.update('\0'); }
     }
   }
   await walk(dir); return h.digest('hex');
 }
 await updateCreationHistory();
+await updateArticlePagers({ root });
 run(process.execPath, ['scripts/check-links.mjs']);
 const contentHash = await digest(path.join(root, 'docs'));
 const remoteState = `${deployPath}/publication.json`;
@@ -38,7 +43,7 @@ if (!immediate && state.lastPublishedAt && Date.now() - Date.parse(state.lastPub
 if (process.argv.includes('--check')) { console.log('Changes are ready; hourly publication is due.'); process.exit(0); }
 await mkdir(path.join(root, '.deploy'), { recursive: true });
 const archive = path.join(root, '.deploy/publication.tar.gz');
-run('tar', ['-czf', archive, '-C', 'docs', '.']);
+run('tar', ['-czf', archive, `--exclude=./${privateIntake}`, '-C', 'docs', '.']);
 if (await digest(path.join(root, 'docs')) !== contentHash) throw new Error('Site changed during packaging; retry next cycle.');
 const archiveHash = createHash('sha256').update(await readFile(archive)).digest('hex');
 const id = Date.now().toString();

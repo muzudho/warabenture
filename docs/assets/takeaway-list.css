@@ -1,0 +1,49 @@
+.takeaway-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.takeaway-list > li > p {
+  padding-inline-start: 1.25em;
+}
+
+.takeaway-list .takeaway-title {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .55rem;
+  text-decoration: none;
+}
+
+.takeaway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  color: #5b354d;
+  background: #f8e3eb;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+.takeaway-badge[data-series-parity="even"] {
+  color: #234e60;
+  background: #e0f1f8;
+}
+
+.takeaway-badge :is(img, svg) {
+  display: block;
+  width: 3.3rem;
+  height: auto;
+}
+
+.takeaway-title-text {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+
+.takeaway-title:hover .takeaway-title-text {
+  background: #dbf0fc;
+}

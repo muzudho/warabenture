@@ -1,0 +1,80 @@
+.replay-reader__commentary:focus-visible { outline: 2px solid #206252; outline-offset: 3px; }
+
+@media screen and (min-width: 880px) and (min-height: 560px) {
+  .replay-reader {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 32px);
+    margin-block: 2rem;
+  }
+  .replay-reader[data-resized] {
+    --reader-used-width: min(var(--reader-width), calc(100vw - 40px));
+    --reader-used-height: min(var(--reader-height), calc(100svh - 24px));
+    inline-size: max(100%, var(--reader-used-width));
+    margin-inline: min(0px, calc((100% - var(--reader-used-width)) / 2));
+    min-block-size: var(--reader-used-height);
+  }
+  .replay-reader__board { min-width: 0; container-type: inline-size; }
+  .replay-reader__board > figure { margin: 0; }
+  .replay-reader__board .shogi-board-frame { --shogi-board-width: clamp(13rem, calc(100svh - 26rem), 27rem); }
+  .replay-reader__board .shogi-board-frame, .replay-reader__board .shogi-lesson-seek { margin-inline-start: 0; }
+  .replay-reader__board > figure:has(.shogi-piece-switch) { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: .65rem; }
+  .replay-reader__board > figure:has(.shogi-piece-switch) > * { grid-column: 1 / -1; }
+  .replay-reader__board > figure:has(.shogi-piece-switch) > .shogi-piece-switch { grid-area: 1 / 1; margin: 0 0 .35rem; padding: 3px; }
+  .replay-reader__board > figure:has(.shogi-piece-switch) > :is(.shogi-coordinates, p:not(.shogi-move-legend):has(+ .shogi-board-frame)) { grid-area: 1 / 2; margin: 0 0 .35rem; font-size: .8rem; }
+  .replay-reader__board .shogi-piece-switch button { width: 36px; height: 36px; padding: 4px; font-size: 21px; }
+  .replay-reader__board .shogi-piece-switch button svg { height: 25px; }
+  .replay-reader__board .shogi-move-legend { margin: 0 0 .35rem; line-height: 1.4; }
+  .replay-reader__board .shogi-hand-tray { padding-block: .25rem; line-height: 1.35; }
+  .replay-reader__board .shogi-hand-items { block-size: 37px; }
+  .replay-reader__board .shogi-hand-piece { max-height: 33px; }
+  .replay-reader__board .shogi-lesson-seek { margin-block: .3rem; }
+  .replay-reader__board figcaption { margin-top: .35rem; line-height: 1.5; }
+  .replay-reader__board .go-board { --cell: min(30px, calc((100cqi - 58px) / var(--columns)), calc((100svh - 14rem) / var(--columns))); }
+  .replay-reader[data-resized] .shogi-board-frame { --shogi-board-width: clamp(13rem, calc(var(--reader-used-height) - 21rem), 38rem); }
+  .replay-reader[data-resized] .go-board { --cell: min(43px, calc((100cqi - 58px) / var(--columns)), calc((var(--reader-used-height) - 11rem) / var(--columns))); }
+  .replay-reader__sidebar { position: relative; min-height: 12rem; }
+  .replay-reader__commentary {
+    position: absolute;
+    inset: 0;
+    padding: clamp(.8rem, 2vw, 1.35rem);
+    padding-bottom: 2rem;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overflow-anchor: none;
+    border: 1px solid #d4d8ce;
+    border-radius: 10px;
+    background: #ffffff62;
+  }
+  .replay-reader__commentary > :first-child { margin-top: 0; }
+  .replay-reader__commentary > :last-child { margin-bottom: 0; }
+  .replay-reader__commentary .position-focus:not([data-reader-active]) { background: transparent; }
+  .replay-reader__commentary [data-reader-active] {
+    background: #deebe0;
+    border-radius: .2em;
+    box-decoration-break: clone;
+  }
+  .replay-reader__resize {
+    position: absolute;
+    inset: auto 3px 3px auto;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #bdcbbf;
+    border-radius: 6px;
+    color: #386856;
+    background: #f2f6ef;
+    cursor: nwse-resize;
+    touch-action: none;
+  }
+  .replay-reader__resize::before {
+    content: '';
+    display: block;
+    margin: 5px auto 0;
+    width: 13px;
+    height: 13px;
+    background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 5px);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  .replay-reader__resize:is(:hover, :focus-visible) { color: #184e3d; background: #e0ede3; }
+}

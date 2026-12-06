@@ -1,0 +1,40 @@
+body[data-research-world] {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-research-world]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: clamp(6px, 1.5vw, 24px);
+  inset-inline-start: clamp(6px, 1.7vw, 28px);
+  width: clamp(144px, 18vw, 245px);
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--research-world-image) center / contain no-repeat;
+  opacity: .19;
+}
+
+body[data-research-world="go"] {
+  --research-world-image: url("research-world-go.png");
+}
+
+body[data-research-world="shogi"] {
+  --research-world-image: url("research-world-shogi.png");
+}
+
+body[data-research-world="shogi"]::before {
+  filter: sepia(.8);
+}
+
+@media (max-width: 600px) {
+  body[data-research-world]::before {
+    width: clamp(112px, 30vw, 160px);
+    opacity: .13;
+  }
+}
+
+@media print, (forced-colors: active) {
+  body[data-research-world]::before { display: none; }
+}

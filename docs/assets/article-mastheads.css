@@ -1,0 +1,51 @@
+.article-masthead {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 1rem 0 .2rem;
+}
+
+.article-masthead[data-series-parity] {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: .35rem 1.25rem;
+  border-radius: 50%;
+  background: #f8e3eb;
+}
+
+.article-masthead[data-series-parity="even"] {
+  background: #e0f1f8;
+}
+
+.article-masthead-logo {
+  display: block;
+  min-width: 0;
+  width: auto;
+  max-width: min(100%, 15rem);
+  height: auto;
+  max-height: 3.6rem;
+  object-fit: contain;
+}
+
+svg.article-masthead-logo {
+  overflow: hidden;
+}
+
+.article-masthead-number {
+  display: inline-flex;
+  align-items: center;
+  gap: .12rem;
+  flex: none;
+}
+
+.article-masthead-number svg {
+  display: block;
+  overflow: hidden;
+  width: auto;
+  height: 1.45rem;
+}
+
+.article-masthead + h1 {
+  margin-top: .2rem;
+}

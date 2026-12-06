@@ -8,3 +8,35 @@
 
 /* Artwork geometry comes from portal.css, unchanged since a5ca135 (2026-12-01). */
 @media(max-width:760px){.world-go .world-layout{gap:35px}}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+@media (max-width: 760px) {
+  .about { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .about-portrait { width: min(100%, 260px); }
+}
+
+.world-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  justify-items: start;
+}
+
+@media (max-width: 360px) {
+  .world-links { grid-template-columns: 1fr; }
+}
+
+@media (width > 760px) {
+  .world-go .adventure,
+  .world-shogi .world-copy { order: -1; }
+}

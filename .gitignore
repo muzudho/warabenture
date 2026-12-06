@@ -1,6 +1,7 @@
 .deploy/
 scripts/activate-vps.sh
 docs-internal/*
+docs/owner-muzudho/きふわらべ公式戦全局集/
 !docs-internal/owner-muzudho/
 docs-internal/owner-muzudho/*
 !docs-internal/owner-muzudho/［ノートPC-ASUS］-チャット.md

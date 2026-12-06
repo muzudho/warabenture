@@ -1,0 +1,22 @@
+.shogi-official-feature {
+  margin-block: 24px 38px;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid #dec5a0;
+  border-radius: 14px;
+  background: #fff1db;
+}
+.shogi-official-feature p { margin: .35rem 0 0; }
+.shogi-official-feature h2 { font-size: clamp(20px, 3.5vw, 28px); }
+.shogi-game-index a, .shogi-official-feature a {
+  color: #195370;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  text-decoration-thickness: .08em;
+}
+.shogi-game-index a:hover, .shogi-official-feature a:hover { background: #d9eff8; }
+.shogi-game-list { list-style: none; margin: .8rem 0 1.5rem; padding: 0; border-top: 1px solid var(--line); }
+.shogi-game-list li { padding: .9rem .2rem; border-bottom: 1px solid var(--line); }
+.shogi-game-list p { margin: 0; }
+.shogi-game-title { font-size: 1.1rem; font-weight: 700; overflow-wrap: anywhere; }
+.shogi-game-meta, .shogi-game-result { font-size: .875rem; color: var(--muted); }
+.shogi-game-meta { font-variant-numeric: tabular-nums; }

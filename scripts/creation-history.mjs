@@ -43,7 +43,7 @@ export async function updateCreationHistory({ root = defaultRoot, now = new Date
         if (entry.isDirectory()) { await walk(file); continue; }
         if (!entry.name.endsWith('.html')) continue;
         const html = await readFile(file,'utf8');
-        if (/<meta[^>]+http-equiv\s*=\s*["']?refresh/i.test(html)) continue;
+        if (/<meta[^>]+http-equiv\s*=\s*["']?refresh|<html\b[^>]*\bdata-legacy-redirect\b/i.test(html)) continue;
         const relative = path.relative(docs,file).split(path.sep).join('/');
         if (relative === 'news/index.html') continue;
         const url = '/' + relative.replace(/index\.html$/,'').split('/').map(encodeURIComponent).join('/');
@@ -58,7 +58,7 @@ export async function updateCreationHistory({ root = defaultRoot, now = new Date
     const entries = [...added,...history.entries.filter(entry => pages.has(entry.url)).map(entry => ({...entry,title:pages.get(entry.url)}))]
       .sort((a,b) => b.recordedAt.localeCompare(a.recordedAt) || a.url.localeCompare(b.url,'en')).slice(0,30);
     for (const url of pages.keys()) known.add(url);
-    const preview = `<section class="latest-pages wrap" aria-labelledby="latest-pages-title"><div class="section-head"><div><p class="eyebrow">LATEST PAGES</p><h2 id="latest-pages-title">最近できたページ</h2></div><a class="all-link" href="news/">新規作成の履歴を見る</a></div>${headlines(entries.slice(0,5))}<p class="news-note">新しく加わったページのヘッドライン。記事の更新は含めません。</p></section>`;
+    const preview = `<section class="latest-pages wrap" aria-labelledby="latest-pages-title"><div class="section-head"><div><p class="eyebrow">LATEST PAGES</p><h2 id="latest-pages-title">最近できたページ</h2></div></div>${headlines(entries.slice(0,5))}<a class="text-link" href="news/" aria-label="最近できたページをもっと見る">もっと見る</a></section>`;
     const portalFile = path.join(docs,'index.html');
     const portal = await readFile(portalFile,'utf8');
     const marker = /<!-- creation-history:start -->[\s\S]*?<!-- creation-history:end -->/;

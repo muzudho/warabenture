@@ -1,0 +1,11 @@
+.self-play-page { max-width: 880px; }
+.self-play-page .self-play-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-block: 0 1.5rem; }
+.self-play-progress { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #c5d5c9; border-radius: .85rem; background: #edf3ec; }
+[data-research-world="shogi"] .self-play-progress { border-color: #dec5a0; background: #fff1db; }
+.self-play-progress h2, .self-play-entry h3 { margin: 0; }
+.self-play-progress p { margin-block: .4rem 0; }
+.self-play-entry { margin-block: 1rem; padding-block: 1rem; border-block: 1px solid #d8ddd6; }
+.self-play-entry > time { font-size: .875rem; color: #4d595d; font-variant-numeric: tabular-nums; }
+.self-play-entry dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; }
+.self-play-entry dt { font-weight: 700; }
+.self-play-entry dd { margin: 0; }

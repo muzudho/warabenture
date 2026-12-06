@@ -2,154 +2,154 @@
   "version": 1,
   "entries": [
     {
-      "url": "/shogi/design/helmets-v2/",
-      "title": "金の兜アイコン・追加50案",
-      "recordedAt": "2026-12-03T10:59:08.438Z"
+      "url": "/about/",
+      "title": "このサイトについて",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/design/helmets/",
-      "title": "兜アイコン50案",
-      "recordedAt": "2026-12-03T10:54:32.436Z"
+      "url": "/go/game-analysis/20261206-0200-kifuwarabe-vs-gnugo/",
+      "title": "下辺の黒６石を取られる前に、上辺のJ9へ",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/go/development/20261203-finite-capture-review/",
-      "title": "終局図の白二石に、取られる手順を確認した",
-      "recordedAt": "2026-12-03T10:28:51.750Z"
+      "url": "/go/game-analysis/20261206-0634-gnugo-vs-kifuwarabe/",
+      "title": "白12石が取られる前に、自分でふさいだ呼吸点",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/go/development/20261203-exposed-pass-comparison/",
-      "title": "悪い手しか残らないとき、パスも比べる",
-      "recordedAt": "2026-12-03T04:00:13.439Z"
+      "url": "/go/official-games/20160319-uec9/",
+      "title": "第９回UEC杯コンピュータ囲碁大会",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/go/development/20261203-static-life-move-comparison/",
-      "title": "生きていると分かると、次の一手はどう変わるか",
-      "recordedAt": "2026-12-02T23:11:57.518Z"
+      "url": "/go/self-play/",
+      "title": "囲碁の自己対局分析",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/game-analysis/20261203-043002-go-test16n1536sb-vs-kifuwarabe/",
-      "title": "実戦分析：二手読んでも、詰みを駒損として扱っていた",
-      "recordedAt": "2026-12-02T20:12:45.229Z"
+      "url": "/go/self-play/20261201-reentry-baseline/",
+      "title": "９路自己対局・変更前｜黒81手目にD3へ打つ",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/lessons/3/",
-      "title": "戦訓3：最後の受けを直すだけでは、間に合わない",
-      "recordedAt": "2026-12-02T19:28:05.645Z"
+      "url": "/go/self-play/20261201-reentry-trial/",
+      "title": "９路自己対局・試作｜黒81手目でパスを選ぶ",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/tactics/3/",
-      "title": "戦術3：相手の取り返しまで、一手ずつ比較する",
-      "recordedAt": "2026-12-02T18:57:55.881Z"
+      "url": "/shogi/game-analysis/20150503-1032-gasho-vs-kifuwarabe/",
+      "title": "対GA将!!!!!!!!｜２筋の飛車が竜になり、４三の金打ちで詰む",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/game-analysis/20261203-010004-kifuwarabe-vs-suisho5/",
-      "title": "実戦分析：８八の捕獲連鎖と、取り返しを見ない評価",
-      "recordedAt": "2026-12-02T17:09:07.303Z"
+      "url": "/shogi/game-analysis/20150503-1118-kifuwarabe-vs-libshogi/",
+      "title": "対libshogi｜８四の角打ちから、馬が飛車と香を取る",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/lessons/2/",
-      "title": "戦訓2：捕獲の連鎖は区切りをそろえて数える",
-      "recordedAt": "2026-12-02T17:09:07.303Z"
+      "url": "/shogi/game-analysis/20150503-1202-garyu-vs-kifuwarabe/",
+      "title": "対臥龍｜竜で角を取り、前へ出た玉を追う",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/tactics/2/",
-      "title": "戦術2：王手の直後に取られる打ち駒を調べる",
-      "recordedAt": "2026-12-02T17:09:07.303Z"
+      "url": "/shogi/game-analysis/20150503-1340-kifuwarabe-vs-hakusasho/",
+      "title": "対白砂将棋｜９筋の馬が駒を取り、最後は２六金打ち",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/go/development/20261203-static-life-regions/",
-      "title": "一目の眼だけでは見えなかった37石の生存を調べる",
-      "recordedAt": "2026-12-02T15:42:13.640Z"
+      "url": "/shogi/game-analysis/20150503-1425-kifuwarabe-vs-narikinshogi/",
+      "title": "対なり金将棋｜角を打ち直し、終盤に２枚目の馬を作る",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/",
-      "title": "きふわらべの将棋研究",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/game-analysis/20150503-1510-katsudonshogi-vs-kifuwarabe/",
+      "title": "対カツ丼将棋｜飛車が８一で成り、取った駒で玉を追う",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/development/20261203-maple-first-step/",
-      "title": "末弟メープル、まずは合法な一手から",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/game-analysis/20150503-1556-kifuwarabe-vs-komaasobi/",
+      "title": "対こまあそび｜８九で桂を取った馬が、最後に６八へ戻る",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/game-analysis/",
-      "title": "将棋の実戦棋譜分析",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/official-games/20141101-denou-t2/",
+      "title": "第２回将棋電王トーナメント",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/lessons/",
-      "title": "将棋の戦訓カード",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/official-games/201505-wcsc25/",
+      "title": "第25回世界コンピュータ将棋選手権",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/lessons/1/",
-      "title": "戦訓1：駒を取った直後の点数だけでは、取り返しが見えない",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/self-play/",
+      "title": "将棋の自己対局分析",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/tactics/",
-      "title": "将棋の戦術カード",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/self-play/20261205-maple8-vs-maple9/",
+      "title": "先手メープル＃８、後手メープル＃９｜王手を受けた局面から",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/shogi/tactics/1/",
-      "title": "戦術1：王手の狙いと、安全性を分けて考える",
-      "recordedAt": "2026-12-02T15:36:20.253Z"
+      "url": "/shogi/self-play/20261205-maple9-vs-maple8/",
+      "title": "先手メープル＃９、後手メープル＃８｜王手を受けた局面から",
+      "recordedAt": "2026-12-05T22:14:50.541Z"
     },
     {
-      "url": "/go/development/20261202-final-position-life-review/",
-      "title": "終局図の73石を、生きていると確認できた",
-      "recordedAt": "2026-12-02T05:53:16.142Z"
+      "url": "/dev-journal/features/joseki/",
+      "title": "定跡",
+      "recordedAt": "2026-12-05T10:58:48.336Z"
     },
     {
-      "url": "/go/development/20261202-rollout-survival-counterexample/",
-      "title": "模擬対局で残った石は、本当に助かったのか",
-      "recordedAt": "2026-12-01T22:07:11.889Z"
+      "url": "/dev-journal/",
+      "title": "きふわらべ開発通信",
+      "recordedAt": "2026-12-05T07:36:34.570Z"
     },
     {
-      "url": "/go/development/20261202-same-board-scoring/",
-      "title": "同じ終局図を、２つの採点で比べる",
-      "recordedAt": "2026-12-01T15:09:11.392Z"
+      "url": "/dev-journal/2026/12/",
+      "title": "2026年12月の練習日誌",
+      "recordedAt": "2026-12-05T07:36:34.570Z"
     },
     {
-      "url": "/go/development/20261201-dumpling-rescue/",
-      "title": "団子石でも、助ける価値はあるのか",
-      "recordedAt": "2026-12-01T12:23:07.593Z"
+      "url": "/go/game-analysis/20261205-0603-gnugo-vs-kifuwarabe/",
+      "title": "D9で救った白６石が、あとで取られた理由",
+      "recordedAt": "2026-12-04T21:14:38.256Z"
     },
     {
-      "url": "/go/development/",
-      "title": "開発の読み物",
-      "recordedAt": "2026-12-01T11:33:36.566Z"
+      "url": "/shogi/lessons/5/",
+      "title": "気づき#5｜王手を受けたら、次の王手まで読む",
+      "recordedAt": "2026-12-04T19:57:59.700Z"
     },
     {
-      "url": "/go/development/20261201-local-defense/",
-      "title": "生きた石が一つできても、別の場所を塗り始めてよいわけではない",
-      "recordedAt": "2026-12-01T11:33:36.566Z"
+      "url": "/go/official-games/",
+      "title": "囲碁の公式戦全局集（予定）",
+      "recordedAt": "2026-12-04T17:52:48.845Z"
     },
     {
-      "url": "/go/development/20261201-three-liberty-reentry/",
-      "title": "三呼吸点からの再侵入を、五手で読み直す研究",
-      "recordedAt": "2026-12-01T11:33:36.566Z"
+      "url": "/go/official-games/20160319-uec9/01-igoppy/",
+      "title": "対Igoppy｜右辺の７子が、P9の一手で消える",
+      "recordedAt": "2026-12-04T17:52:48.845Z"
     },
     {
-      "url": "/go/game-analysis/2026/12/",
-      "title": "2026年12月の実戦棋譜分析",
-      "recordedAt": "2026-12-01T11:33:36.566Z"
+      "url": "/go/official-games/20160319-uec9/02-gnugo/",
+      "title": "対GNU GO｜左下のA1が、二つの連の最後の呼吸点になる",
+      "recordedAt": "2026-12-04T17:52:48.845Z"
     },
     {
-      "url": "/go/game-analysis/20261201-1325-kifuwarabe-vs-plum/",
-      "title": "取られた５子は、直前の一手で救えたのか",
-      "recordedAt": "2026-12-01T11:33:36.566Z"
+      "url": "/go/official-games/20160319-uec9/03-shrike/",
+      "title": "対shrike｜大きくつながった黒15子を、右辺で取られる",
+      "recordedAt": "2026-12-04T17:52:48.845Z"
     },
     {
-      "url": "/go/definitions/empty-triangle/",
-      "title": "空き三角の定義の版一覧",
-      "recordedAt": "2026-11-30T21:26:50.058Z"
+      "url": "/go/official-games/20160319-uec9/04-deepesper/",
+      "title": "対Deep Esper｜左上の隅を取ったあと、取り返される",
+      "recordedAt": "2026-12-04T17:52:48.845Z"
     },
     {
-      "url": "/go/definitions/empty-triangle/2026-11-29/",
-      "title": "空き三角の定義（2026-11-29版）",
-      "recordedAt": "2026-11-30T21:26:50.058Z"
+      "url": "/go/official-games/20160319-uec9/05-kugutsu/",
+      "title": "対Kugutsu｜左辺の５子と上辺の８子、二か所で捕まる",
+      "recordedAt": "2026-12-04T17:52:48.845Z"
     }
   ]
 }
