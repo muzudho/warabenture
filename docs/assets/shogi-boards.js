@@ -1,6 +1,6 @@
 // Shared presentation for static positions and legacy interactive game replays.
 (async () => {
-  const [{pieceIcon}, {showBoardCrop, addBoardCoordinates}, {prepareArticleNotation, iconNotation}, {setupLessonReplay}, {addReplayNavigation, replayKeyframes, seekReplay}, {numberGlyph}] = await Promise.all([
+  const [{pieceIcon}, {showBoardCrop, addBoardCoordinates, createShogiReplayGuide}, {prepareArticleNotation, iconNotation}, {setupLessonReplay}, {addReplayNavigation, replayKeyframes, seekReplay}, {numberGlyph}] = await Promise.all([
     import('./shogi-piece-icons.js'),
     import('./shogi-board-crop.js?v=20261205-notation'),
     import('./shogi-notation.js'),
@@ -154,6 +154,15 @@
       const whiteHand = document.getElementById('white-hand');
       const blackHand = document.getElementById('black-hand');
       labelRanks.push(addBoardCoordinates(board, undefined, {whiteHand, blackHand}));
+      const cells = [...board.querySelectorAll(':scope > div')];
+      if (legacy && typeof game !== 'undefined' && Array.isArray(game.frames) && cells.length === 81) {
+        const guideMove = createShogiReplayGuide(board, cells, game.frames);
+        const updateGuide = () => guideMove(Number(legacy.value));
+        legacy.addEventListener('input', updateGuide);
+        previous?.addEventListener('click', updateGuide);
+        next?.addEventListener('click', updateGuide);
+        updateGuide();
+      }
       continue;
     }
     const crop = showBoardCrop(board);

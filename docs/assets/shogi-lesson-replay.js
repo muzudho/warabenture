@@ -1,6 +1,7 @@
 import {linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
+import {createShogiReplayGuide} from "./shogi-board-crop.js?v=20261205-notation";
 
 const glyphs = {
   P: "歩", L: "香", N: "桂", S: "銀", G: "金", B: "角", R: "飛", K: "玉",
@@ -22,6 +23,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   const notes = linkedPositionNotes(article, 'data-shogi-at', id);
   const focusNotes = positionNotes(notes);
   const followReader = connectReplayReader(figure, notes);
+  const guideMove = createShogiReplayGuide(board, cells, frames);
   const bar = document.createElement("div");
   bar.className = "shogi-lesson-seek";
   const previous = document.createElement("button");
@@ -76,6 +78,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
       updateHands(frame.hands.map(hand => Object.entries(hand).filter(([, count]) => count).map(([code, count]) => `${glyphs[code]}${count}`).join(" ")));
       repaint();
     }
+    guideMove(selected);
     focusNotes(selected);
     slider.value = String(selected);
     previous.disabled = selected === 0;

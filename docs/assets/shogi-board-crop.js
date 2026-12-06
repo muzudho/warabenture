@@ -1,4 +1,5 @@
 import {shogiFileLabels, shogiRankLabels} from "./shogi-notation.js";
+import {createBoardGuide} from "./board-guide.js";
 
 const files = [9, 8, 7, 6, 5, 4, 3, 2, 1];
 const ranks = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -96,6 +97,7 @@ export function addBoardCoordinates(board, crop, {whiteHand, blackHand} = {}) {
   for (const {value} of crop?.columns ?? files.map(value => ({value}))) {
     const label = document.createElement('span');
     label.textContent = value ? shogiFileLabels[value - 1] : '';
+    if (value) label.dataset.file = value;
     top.append(label);
   }
   for (const {value} of crop?.rows ?? ranks.map(value => ({value}))) {
@@ -116,6 +118,22 @@ export function addBoardCoordinates(board, crop, {whiteHand, blackHand} = {}) {
   return mode => {
     const labels = shogiRankLabels[mode];
     for (const label of right.querySelectorAll('[data-rank]')) label.textContent = labels[Number(label.dataset.rank) - 1];
+  };
+}
+
+export function createShogiReplayGuide(board, cells, frames) {
+  const frame = board.closest('.shogi-board-frame');
+  const markMove = createBoardGuide({
+    cells, columns: 9,
+    files: files.map(value => frame.querySelector(`[data-file="${value}"]`)),
+    ranks: ranks.map(value => frame.querySelector(`[data-rank="${value}"]`)),
+  });
+  return step => {
+    const previous = frames[step - 1]?.board;
+    const current = frames[step]?.board;
+    // A move changes one occupied destination, including drops, promotions, and captures.
+    const destinations = previous && current ? current.flatMap((piece, i) => piece && piece !== previous[i] ? [i] : []) : [];
+    markMove(destinations.length === 1 ? destinations[0] : -1);
   };
 }
 

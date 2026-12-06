@@ -178,6 +178,17 @@ document.querySelectorAll('.go-board').forEach(board => {
     const skipNotice = controls.querySelector(".go-skip-notice");
     const status = controls.querySelector(".go-replay-status");
     if (points.length !== cells.length) return;
+    const coordinates = new Map([...board.querySelectorAll(".go-coordinate")].map(cell => [cell.textContent.trim(), cell]));
+    let guideIndex = -1;
+    let markMove;
+    import('/assets/board-guide.js').then(({ createBoardGuide }) => {
+      markMove = createBoardGuide({
+        cells, columns: labels.length,
+        files: labels.map(label => coordinates.get(label)),
+        ranks: rows.map(row => coordinates.get(String(row))),
+      });
+      markMove(guideIndex);
+    });
     function show(ply, skipped = false) {
       ply = Math.max(start, Math.min(end, ply));
       const state = data.frames[ply];
@@ -206,7 +217,10 @@ document.querySelectorAll('.go-board').forEach(board => {
       // 死石認定は局面ごとの注記。次のフレームへ勝手に引き継がない。
       const deadPoints = data.deadStones?.[String(ply)] ?? (ply === origin ? JSON.parse(board.dataset.deadPoints || "[]") : []);
       KfwBoardAppearance.dead(board, deadPoints);
-      const outside = move && move.point !== null && !points.includes(move.point);
+      const moveIndex = points.indexOf(move?.point);
+      guideIndex = moveIndex;
+      markMove?.(moveIndex);
+      const outside = move && move.point !== null && moveIndex === -1;
       status.textContent = ply + "手目" + (move ? "：" + move.color + " " + move.vertex : "：開始局面") + (outside ? "（図の範囲外）" : "") + (ply === origin ? "（解説の局面）" : "") + (data.incomplete && ply === data.frames.length - 1 ? "（復元記録の末尾・未終局）" : "");
       if (skipped) status.textContent += " ／ 図の範囲外の手はスキップしました";
       board.setAttribute("aria-label", status.textContent + "。マークダウン形式でコピーできます");
