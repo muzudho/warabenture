@@ -17,7 +17,7 @@
 body { margin: 0; }
 a { color: #145749; text-underline-offset: .17em; }
 a:hover { background: #d9edf1; }
-button, input, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button {
   border: 1px solid #98afa2;
   border-radius: 7px;
@@ -30,7 +30,7 @@ button {
 button:hover, button[aria-pressed="true"], button[aria-current="true"] { background: #dcecdf; border-color: #5f8e7b; }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: .48; cursor: default; }
-button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible {
+button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid #367a66;
   outline-offset: 2px;
 }
@@ -189,9 +189,20 @@ main { margin-block: 1rem 2.5rem; }
   padding: .5rem;
 }
 .commentary-board-operation h3 { margin: 0 0 .45rem; font-size: .85rem; }
+.commentary-board-hint { color: #4d5b51; font-size: .74rem; font-weight: 500; }
 .commentary-coordinate-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
 .commentary-coordinate-row .commentary-field { display: flex; align-items: center; white-space: nowrap; }
 .commentary-coordinate-row input { flex: 1 1 0; padding-inline: .2rem; text-align: center; }
+.commentary-board-actions select {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: .35rem .45rem;
+  border: 1px solid #98afa2;
+  border-radius: 7px;
+  background: #fffcf4;
+  color: var(--ink);
+  font-size: .8rem;
+}
 #insert-link { min-height: 32px; font-size: .8rem; }
 .commentary-editor-body details { border-top: 1px solid var(--line); padding-block: .5rem; }
 .commentary-editor-body details > :not(summary) { margin-top: .45rem; }
