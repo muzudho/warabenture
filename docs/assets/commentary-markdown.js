@@ -3,7 +3,7 @@ import markdownIt from './markdown-it-15.esm.min.js';
 export const boardId = 'replay-board';
 export const replayKey = 'game';
 const coordinate = String.raw`[\p{L}\p{N}]{1,8}`;
-const spanStart = new RegExp(String.raw`^<span data-replay-at="(game:\d+(?: game:\d+)*|)"(?: data-replay-file="(${coordinate})")?(?: data-replay-rank="(${coordinate})")?>`, 'u');
+const spanStart = new RegExp(String.raw`^<span data-replay-at="(game:\d+(?: game:\d+)*|)"(?: data-replay-file="(${coordinate})")?(?: data-replay-rank="(${coordinate})")?(?: data-replay-keyframe="(\d+)")?>`, 'u');
 const linkStart = /^<a href="#replay-board" data-replay-ply="(\d+)">/;
 const markdown = markdownIt('commonmark', { html: false }).disable('image');
 const previewPointStart = /^<commentary-point (\d+)\/>/;
@@ -59,7 +59,9 @@ function readPieces(text) {
     if (end <= start) return;
     const steps = scope?.at.length ? scope.at : [];
     if (!steps.length && link !== null) steps.push(link);
-    pieces.push({ text: text.slice(start, end), at: steps, file: scope?.file, rank: scope?.rank, jump: link ?? undefined });
+    const piece = { text: text.slice(start, end), at: steps, file: scope?.file, rank: scope?.rank, jump: link ?? undefined };
+    if (steps.includes(scope?.keyframe)) piece.keyframe = scope.keyframe;
+    pieces.push(piece);
   };
   for (const { content, meta } of tags) {
     append(meta.start);
@@ -67,7 +69,7 @@ function readPieces(text) {
     const anchor = linkStart.exec(content);
     if (span && !scope && link === null) scope = {
       at: span[1].split(' ').filter(Boolean).map(point => Number(point.slice(replayKey.length + 1))),
-      file: span[2], rank: span[3],
+      file: span[2], rank: span[3], keyframe: Number(span[4]),
     };
     else if (content === '</span>' && scope && link === null) scope = null;
     else if (anchor && link === null) link = Number(anchor[1]);
@@ -109,6 +111,32 @@ export function readCommentary(source) {
   return { title, pieces };
 }
 
+export function commentaryHeading(pieces, index) {
+  if (pieces[index]?.kind !== 'heading') return [];
+  let first = index;
+  while (pieces[first].continuesHeading && pieces[first - 1]?.kind === 'heading') first -= 1;
+  let last = index + 1;
+  while (pieces[last]?.kind === 'heading' && pieces[last].continuesHeading) last += 1;
+  return pieces.slice(first, last);
+}
+
+export function headingNavigation(heading, max) {
+  const steps = [...new Set(heading.flatMap(piece => piece.at))].filter(step => step <= max);
+  const marked = heading.find(piece => piece.at.includes(piece.keyframe) && steps.includes(piece.keyframe));
+  return { steps, keyframe: marked?.keyframe ?? steps[0] };
+}
+
+export function commentaryKeyframes(pieces, max) {
+  const keyframes = [];
+  for (let index = 0; index < pieces.length;) {
+    const heading = commentaryHeading(pieces, index);
+    const { keyframe } = headingNavigation(heading, max);
+    if (keyframe != null) keyframes.push(keyframe);
+    index += heading.length || 1;
+  }
+  return keyframes;
+}
+
 function writePiece(piece) {
   let text = piece.text.replaceAll('<', '&lt;');
   const singleLine = piece.at.length || piece.jump != null || piece.file || piece.rank;
@@ -117,7 +145,8 @@ function writePiece(piece) {
   if (piece.at.length || piece.file || piece.rank) {
     const file = piece.file ? ` data-replay-file="${piece.file}"` : '';
     const rank = piece.rank ? ` data-replay-rank="${piece.rank}"` : '';
-    text = `<span data-replay-at="${piece.at.map(step => `${replayKey}:${step}`).join(' ')}"${file}${rank}>${text}</span>`;
+    const keyframe = piece.kind === 'heading' && piece.at.includes(piece.keyframe) ? ` data-replay-keyframe="${piece.keyframe}"` : '';
+    text = `<span data-replay-at="${piece.at.map(step => `${replayKey}:${step}`).join(' ')}"${file}${rank}${keyframe}>${text}</span>`;
   }
   return text;
 }

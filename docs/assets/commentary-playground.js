@@ -1,5 +1,5 @@
 import { mountCommentaryBoard } from './commentary-board.js';
-import { emptyPiece, readCommentary, renderCommentary, replayKey, writeCommentary } from './commentary-markdown.js';
+import { commentaryHeading, commentaryKeyframes, emptyPiece, headingNavigation, readCommentary, renderCommentary, replayKey, writeCommentary } from './commentary-markdown.js';
 import { parseCsa, parseSgf } from './commentary-records.js';
 import { samples } from './commentary-samples.js';
 import { decodeGameRecord, loadSharedCommentary, maxInput } from './commentary-shared-files.js';
@@ -24,6 +24,7 @@ const exampleParams = new URLSearchParams({
     ? '/shogi/game-analysis/20150503-1032-gasho-vs-kifuwarabe/WCSC25_L1_GAS_KFW.csa'
     : '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
   commentary: `${examplePath}example.md`,
+  teme: isShogi ? '7' : '4',
 });
 
 app.innerHTML = `
@@ -64,7 +65,10 @@ app.innerHTML = `
       </section>
       <fieldset id="passage-fields">
         <legend id="passage-legend">編集</legend>
-        <label class="commentary-heading-toggle"><input id="passage-heading" type="checkbox">見出しにする</label>
+        <div class="commentary-heading-options">
+          <label class="commentary-heading-toggle"><input id="passage-heading" type="checkbox">見出しにする</label>
+          <label class="commentary-heading-toggle" id="mark-heading-option" hidden><input id="mark-heading-step" type="checkbox" disabled><span id="mark-heading-label">こっちを◆に変える</span></label>
+        </div>
         <section class="commentary-board-operation" id="board-operation" aria-labelledby="board-operation-title">
           <h3 id="board-operation-title">盤図操作 <span class="commentary-board-hint">（盤クリックでも可）</span></h3>
           <div class="commentary-coordinate-row">
@@ -108,7 +112,8 @@ app.innerHTML = `
           <li>このページのURLに <code>kifu</code> と <code>commentary</code> を付け、２つのファイルのURLを渡して共有します。</li>
         </ol>
         <p>同じサイトにファイルを置いた場合の例</p>
-        <p><code>?kifu=${exampleRecord}&amp;commentary=/games/example.md</code></p>
+        <p><code>?kifu=${exampleRecord}&amp;commentary=/games/example.md&amp;teme=4</code></p>
+        <p><code>&amp;teme=4</code> を付けると４手目から開きます。<code>teme=0</code> は開始局面です。棋譜にない手数を指定した場合は、通常の初期局面を表示します。</p>
         <p><a href="${examplePath}?${exampleParams.toString().replaceAll('&', '&amp;')}" target="_blank" rel="noopener">動く共有URLを見てみる</a></p>
         <p>閲覧用のURLに <code>&amp;mode=editor</code> を足すと、同じファイルを編集画面で開けます。ファイルのURLに <code>&amp;</code> や <code>#</code> がある場合は、値をURLエンコードしてください。</p>
         <p>別サイトのファイルには、ブラウザーからの読み込み許可（CORS）が必要です。</p>
@@ -183,9 +188,20 @@ function paint(reveal = false, link) {
   slider?.setAttribute('aria-valuetext', label);
   if (editorMode) {
     const button = get('insert-link');
-    button.textContent = `本文の前に ${linkPly()} 手目リンクを挿入`;
-    button.disabled = selected()?.kind !== 'text'
-      || get('passage-steps').getAttribute('aria-invalid') === 'true';
+    const piece = selected();
+    const invalid = get('passage-steps').getAttribute('aria-invalid') === 'true';
+    const target = piece?.kind === 'heading' ? '見出しのこの部分' : '本文';
+    button.textContent = `${target}の前に ${linkPly()} 手目リンクを挿入`;
+    button.disabled = !piece || piece.kind === 'markdown' || invalid;
+    const marker = get('mark-heading-step');
+    const heading = commentaryHeading(model.pieces, pieceIndex);
+    const { steps, keyframe } = headingNavigation(heading, record.frames.length - 1);
+    const candidate = piece?.at[0];
+    const available = steps.length > 1 && steps.includes(candidate);
+    get('mark-heading-option').hidden = !available;
+    marker.checked = available && candidate === keyframe;
+    marker.disabled = !available || invalid || marker.checked;
+    get('mark-heading-label').textContent = marker.checked ? '◆に設定済み' : 'こっちを◆に変える';
   }
   if (!reveal || !desktop.matches) return;
   const area = preview.getBoundingClientRect();
@@ -228,7 +244,7 @@ function rebuildNavigation(keyframes) {
   });
 }
 
-function renderPreview(reset = false, revealSelection = false) {
+function renderPreview(reset = false, revealSelection = false, initialStep) {
   const scroll = preview.scrollTop;
   const piece = selected();
   preview.innerHTML = editorMode ? renderCommentary(model, piece, editorIds, endEditorId) : renderCommentary(model);
@@ -236,10 +252,10 @@ function renderPreview(reset = false, revealSelection = false) {
   if (!reset) preview.scrollTop = scroll;
   notes = linkedPositionNotes(preview, replayKey);
   activateNotes = positionNotes(notes);
-  const keyframes = replayKeyframes(notes.filter(note => note.heading).flatMap(note => note.steps),
+  const keyframes = replayKeyframes(commentaryKeyframes(model.pieces, record.frames.length - 1),
     { min: 0, max: record.frames.length - 1 });
   const signature = JSON.stringify([record.frames.length, keyframes, icons]);
-  if (reset) current = keyframes[0] ?? 0;
+  if (reset) current = initialStep ?? keyframes[0] ?? 0;
   if (reset || keyframeSignature !== signature) {
     keyframeSignature = signature;
     rebuildNavigation(keyframes);
@@ -318,7 +334,7 @@ function updateForm(focus = false) {
   if (focus) textField.focus({ preventScroll: true });
 }
 
-function refresh(focus = false, reset = false) {
+function refresh(focus = false, reset = false, initialStep) {
   if (editorMode) {
     for (const piece of model.pieces) {
       if (!editorIds.has(piece)) editorIds.set(piece, nextEditorId++);
@@ -326,7 +342,7 @@ function refresh(focus = false, reset = false) {
     endEditorId ??= nextEditorId++;
     updateForm(focus);
   }
-  renderPreview(reset, focus);
+  renderPreview(reset, focus, initialStep);
 }
 
 get('insert-passage').addEventListener('click', () => {
@@ -343,15 +359,22 @@ get('passage-heading').addEventListener('change', event => {
   const piece = selected();
   if (event.target.checked && piece.at.length > 1) {
     event.target.checked = false;
-    get('field-status').textContent = '見出しの手数は１つです。';
+    get('field-status').textContent = '見出しの各部分に指定できる手数は１つです。';
     return;
   }
   piece.kind = event.target.checked ? 'heading' : 'text';
-  piece.continuesHeading = false;
-  if (!event.target.checked) {
+  const previous = model.pieces[pieceIndex - 1];
+  const next = model.pieces[pieceIndex + 1];
+  if (event.target.checked) {
+    piece.continuesHeading = previous?.kind === 'heading';
+    piece.level = (piece.continuesHeading ? previous.level : next?.level) || 2;
+    if (next?.kind === 'heading') next.continuesHeading = true;
+  } else {
+    delete piece.keyframe;
+    piece.continuesHeading = false;
     piece.paragraphStart = false;
-    const next = model.pieces[pieceIndex + 1];
     if (next?.kind === 'text') next.paragraphStart = false;
+    if (next?.kind === 'heading') next.continuesHeading = false;
   }
   refresh();
 });
@@ -370,6 +393,7 @@ function editPiece(updateSteps = false) {
   stepsField.setAttribute('aria-invalid', String(!validSteps));
   if (validSteps && updateSteps) {
     piece.at = [...new Set(parts.map(Number))];
+    if (!piece.at.includes(piece.keyframe)) delete piece.keyframe;
     // Keep the link while the editor briefly empties the field to replace its value.
     piece.linked ??= piece.jump != null;
     if (piece.linked) {
@@ -387,7 +411,7 @@ function editPiece(updateSteps = false) {
     if (valid) piece[axis] = value || undefined;
   }
   renderPreview(false, true);
-  if (!validSteps) get('field-status').textContent = '手数は０以上の整数で指定してください。見出しの手数は１つです。';
+  if (!validSteps) get('field-status').textContent = '手数は０以上の整数で指定してください。見出しの各部分に指定できる手数は１つです。';
 }
 textField.addEventListener('input', () => editPiece());
 get('passage-steps').addEventListener('input', () => editPiece(true));
@@ -436,12 +460,20 @@ get('reuse-board').addEventListener('change', event => {
   event.target.value = '';
 });
 get('clear-board').addEventListener('click', () => applyBoardOperation({}));
+get('mark-heading-step').addEventListener('change', () => {
+  const piece = selected();
+  for (const part of commentaryHeading(model.pieces, pieceIndex)) delete part.keyframe;
+  piece.keyframe = piece.at[0];
+  renderPreview(false, true);
+});
 get('insert-link').addEventListener('click', () => {
   const original = selected();
   const jump = linkPly();
   if (!original.at.length) original.at = [jump];
   const link = { ...original, text: `${jump}手目`, jump, linked: true };
+  delete link.keyframe;
   original.paragraphStart = false;
+  if (original.kind === 'heading') original.continuesHeading = true;
   model.pieces.splice(pieceIndex, 0, link);
   pieceIndex += 1;
   refresh(true);
@@ -588,7 +620,10 @@ async function initContent() {
   get('article-title').value = model.title;
   app.hidden = false;
   mountBoard();
-  refresh(false, true);
+  const teme = pageUrl.searchParams.get('teme') ?? '';
+  const step = /^\d+$/.test(teme) ? Number(teme) : NaN;
+  const initialStep = shareStatus.hidden && Number.isSafeInteger(step) && step < record.frames.length ? step : undefined;
+  refresh(false, true, initialStep);
 }
 
 initView();

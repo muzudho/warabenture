@@ -127,8 +127,22 @@ main { margin-block: 1rem 2.5rem; }
 #commentary-preview > :first-child { margin-top: 0; }
 #commentary-preview > :last-child { margin-bottom: 0; }
 #commentary-preview h1 { font-size: 1.32rem; }
-#commentary-preview h2 { font-size: 1.1rem; margin: 1.25em 0 .35em; }
+#commentary-preview > :is(h2, h3, h4, h5, h6) {
+  margin: 1.35em 0 .45em;
+  padding: .35em .58em;
+  border-inline-start: 3px solid #9a6d40;
+  border-radius: 0 5px 5px 0;
+  background: #f4eddd;
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.55;
+}
+#commentary-preview > h2 { font-size: 1.18rem; }
 #commentary-preview p { margin: .65rem 0; }
+#commentary-preview > :is(h2, h3, h4, h5, h6) ~ :is(p, ul, ol, blockquote, pre):not(.commentary-end-point) {
+  margin-inline-start: clamp(.35rem, 2vw, .85rem);
+}
 #commentary-preview .position-focus { background: #dcead9; }
 #commentary-preview .commentary-edit-mark {
   display: inline-flex;
@@ -221,6 +235,7 @@ main { margin-block: 1rem 2.5rem; }
 #passage-fields { border: 1px solid var(--line); min-width: 0; margin: .5rem 0; border-radius: 7px; padding: .5rem; }
 #passage-fields > :not(legend) + * { margin-top: .43rem; }
 #passage-fields legend { padding-inline: .3rem; font-size: .86rem; font-weight: 750; }
+.commentary-heading-options { display: flex; flex-wrap: wrap; gap: .4rem .85rem; }
 .commentary-heading-toggle { display: flex; align-items: center; gap: .32rem; font-size: .82rem; }
 .commentary-board-operation {
   border: 1px solid var(--line);
