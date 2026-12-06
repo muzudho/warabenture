@@ -214,9 +214,6 @@ main { margin-block: 1rem 2.5rem; }
 .commentary-field-row, .commentary-actions { display: flex; flex-wrap: wrap; gap: .38rem; }
 .commentary-field-row { align-items: end; }
 .commentary-field-row > .commentary-field { flex: 1 1 7rem; }
-.commentary-move-field, .commentary-step-label { display: flex; align-items: center; gap: .35rem; white-space: nowrap; }
-.commentary-step-label input { width: clamp(2.45rem, 8vw, 3.5rem); padding-inline: .3rem; text-align: center; }
-.commentary-move-field button { font-size: .8rem; flex-shrink: 0; }
 .commentary-actions { margin-block: .5rem; }
 .commentary-actions button, .commentary-field-row button { font-size: .8rem; }
 .commentary-primary { background: var(--green); color: white; border-color: var(--green); font-weight: 700; }

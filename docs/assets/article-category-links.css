@@ -98,6 +98,16 @@
   --edge: #9a6b36;
 }
 
+.article-category-mark--commentary {
+  --face: #f3e8ff;
+  --highlight: #faf1ff;
+  --edge: #86669c;
+}
+
+.article-category-mark--commentary > img {
+  display: block;
+}
+
 .article-category-mark--trophy > span {
   position: relative;
   width: 13px;

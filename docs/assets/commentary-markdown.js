@@ -56,8 +56,10 @@ function readPieces(text) {
   let start = 0;
   const pieces = [];
   const append = end => {
-    if (end > start) pieces.push({ text: text.slice(start, end), at: scope?.at || [],
-      file: scope?.file, rank: scope?.rank, jump: link ?? undefined });
+    if (end <= start) return;
+    const steps = scope?.at.length ? scope.at : [];
+    if (!steps.length && link !== null) steps.push(link);
+    pieces.push({ text: text.slice(start, end), at: steps, file: scope?.file, rank: scope?.rank, jump: link ?? undefined });
   };
   for (const { content, meta } of tags) {
     append(meta.start);

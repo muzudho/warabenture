@@ -65,19 +65,10 @@ app.innerHTML = `
       <fieldset id="passage-fields">
         <legend id="passage-legend">編集</legend>
         <label class="commentary-heading-toggle"><input id="passage-heading" type="checkbox">見出しにする</label>
-        <div class="commentary-move-field" id="passage-step-row">
-          <label class="commentary-field commentary-step-label">
-            <input id="passage-steps" type="text" inputmode="numeric" aria-labelledby="passage-step-label">
-            <span id="passage-step-label">手目の解説</span>
-          </label>
-          <button type="button" id="use-position">表示中の手数</button>
-        </div>
-        <div class="commentary-field"><textarea id="passage-text" aria-label="文章" rows="4" maxlength="20000"></textarea></div>
-        <button type="button" id="insert-link">手数リンクを挿入</button>
         <section class="commentary-board-operation" id="board-operation" aria-labelledby="board-operation-title">
           <h3 id="board-operation-title">盤図操作 <span class="commentary-board-hint">（盤クリックでも可）</span></h3>
           <div class="commentary-coordinate-row">
-            <label class="commentary-field"><input id="passage-jump" type="text" inputmode="numeric" aria-label="頭出し先の手数"><span>手目</span></label>
+            <label class="commentary-field"><input id="passage-steps" type="text" inputmode="numeric" aria-label="手目"><span>手目</span></label>
             <label class="commentary-field"><input id="passage-file" type="text" maxlength="8"><span>筋</span></label>
             <label class="commentary-field"><input id="passage-rank" type="text" maxlength="8"><span>段</span></label>
           </div>
@@ -86,6 +77,8 @@ app.innerHTML = `
             <button type="button" id="clear-board">クリアー</button>
           </div>
         </section>
+        <div class="commentary-field"><textarea id="passage-text" aria-label="文章" rows="4" maxlength="20000"></textarea></div>
+        <button type="button" id="insert-link">手数リンクを挿入</button>
       </fieldset>
       <p id="field-status" class="commentary-warning" role="status"></p>
       <details>
@@ -304,11 +297,9 @@ function updateForm(focus = false) {
   get('passage-legend').textContent = `#${id} 編集`;
   get('passage-heading').checked = heading;
   get('passage-heading').disabled = !annotated;
-  get('passage-step-label').textContent = heading ? '手目の見出し' : '手目の解説';
-  get('passage-step-row').hidden = !annotated;
   textField.value = piece.text;
   get('passage-steps').value = piece.at.join(', ');
-  get('passage-jump').value = piece.jump ?? '';
+  get('passage-steps').removeAttribute('aria-invalid');
   get('passage-file').value = piece.file ?? '';
   get('passage-rank').value = piece.rank ?? '';
   selectBoardPoint(piece.file, piece.rank);
@@ -360,7 +351,7 @@ get('article-title').addEventListener('input', event => {
   renderPreview();
 });
 
-function editPiece() {
+function editPiece(updateSteps = false) {
   const piece = selected();
   piece.text = textField.value;
   const stepsField = get('passage-steps');
@@ -368,12 +359,17 @@ function editPiece() {
   const validSteps = parts.every(step => /^\d+$/.test(step) && Number.isSafeInteger(Number(step)))
     && (piece.kind !== 'heading' || parts.length <= 1);
   stepsField.setAttribute('aria-invalid', String(!validSteps));
-  if (validSteps) piece.at = [...new Set(parts.map(Number))];
-  const jumpField = get('passage-jump');
-  const jump = jumpField.value.trim();
-  const validJump = !jump || (/^\d+$/.test(jump) && Number.isSafeInteger(Number(jump)));
-  jumpField.setAttribute('aria-invalid', String(!validJump));
-  if (validJump) piece.jump = jump ? Number(jump) : undefined;
+  if (validSteps && updateSteps) {
+    piece.at = [...new Set(parts.map(Number))];
+    // Keep the link while the editor briefly empties the field to replace its value.
+    piece.linked ??= piece.jump != null;
+    if (piece.linked) {
+      piece.jump = piece.at[0];
+      if (piece.jump != null && /^[\d０-９]+手目$/u.test(piece.text)) {
+        textField.value = piece.text = `${piece.jump}手目`;
+      }
+    }
+  }
   for (const axis of ['file', 'rank']) {
     const input = get(`passage-${axis}`);
     const value = input.value.trim();
@@ -382,9 +378,10 @@ function editPiece() {
     if (valid) piece[axis] = value || undefined;
   }
   renderPreview(false, true);
-  if (!validSteps || !validJump) get('field-status').textContent = '手数は０以上の整数で指定してください。見出しの手数は１つです。';
+  if (!validSteps) get('field-status').textContent = '手数は０以上の整数で指定してください。見出しの手数は１つです。';
 }
-for (const id of ['passage-text', 'passage-steps', 'passage-jump']) get(id).addEventListener('input', editPiece);
+textField.addEventListener('input', () => editPiece());
+get('passage-steps').addEventListener('input', () => editPiece(true));
 function selectBoardPoint(file, rank) {
   const point = board.resolve(file?.trim(), rank?.trim())?.point;
   pickedPoint = point >= 0 ? point : undefined;
@@ -394,21 +391,18 @@ for (const id of ['passage-file', 'passage-rank']) get(id).addEventListener('inp
   selectBoardPoint(get('passage-file').value, get('passage-rank').value);
   editPiece();
 });
-get('use-position').addEventListener('click', () => {
-  get('passage-steps').value = String(current);
-  editPiece();
-});
 function updateBoardChoices(currentPiece) {
   const select = get('reuse-board');
   const used = new Set();
   const choices = [];
   for (const [index, piece] of model.pieces.entries()) {
-    const { jump, file, rank } = piece;
-    if (piece === currentPiece || (jump == null && !file && !rank)) continue;
-    const key = JSON.stringify([jump ?? null, file ?? '', rank ?? '']);
+    const { at, file, rank } = piece;
+    if (piece === currentPiece || (!at.length && !file && !rank)) continue;
+    if (currentPiece.kind === 'heading' && at.length > 1) continue;
+    const key = JSON.stringify([at, file ?? '', rank ?? '']);
     if (used.has(key)) continue;
     used.add(key);
-    const label = `#${editorIds.get(piece)}  ${jump ?? '—'}手目・${file ?? '—'}筋・${rank ?? '—'}段`;
+    const label = `#${editorIds.get(piece)}  ${at.join('、') || '—'}手目・${file ?? '—'}筋・${rank ?? '—'}段`;
     choices.push(new Option(label, String(index)));
   }
   const prompt = new Option(choices.length ? 'ほかの盤図指定を選ぶ' : 'ほかの盤図指定はまだありません', '');
@@ -418,12 +412,12 @@ function updateBoardChoices(currentPiece) {
   select.disabled = !choices.length;
 }
 
-function applyBoardOperation({ jump, file, rank }) {
-  get('passage-jump').value = jump ?? '';
+function applyBoardOperation({ at = [], file, rank }) {
+  get('passage-steps').value = at.join(', ');
   get('passage-file').value = file ?? '';
   get('passage-rank').value = rank ?? '';
   selectBoardPoint(file, rank);
-  editPiece();
+  editPiece(true);
 }
 
 get('reuse-board').addEventListener('change', event => {
@@ -434,16 +428,21 @@ get('reuse-board').addEventListener('change', event => {
 });
 get('clear-board').addEventListener('click', () => applyBoardOperation({}));
 get('insert-link').addEventListener('click', () => {
+  if (get('passage-steps').getAttribute('aria-invalid') === 'true') {
+    get('passage-steps').focus();
+    return;
+  }
   const original = selected();
   const start = textField.selectionStart, end = textField.selectionEnd;
   const before = original.text.slice(0, start);
   const picked = original.text.slice(start, end);
   const after = original.text.slice(end);
-  const jump = original.jump ?? current;
-  const link = { ...original, text: picked || `${jump}手目`, jump, paragraphStart: !before && original.paragraphStart };
+  const at = original.at.length ? original.at : [current];
+  const [jump] = at;
+  const link = { ...original, at, text: picked || `${jump}手目`, jump, linked: true, paragraphStart: !before && original.paragraphStart };
   editorIds.set(link, editorIds.get(original));
-  model.pieces.splice(pieceIndex, 1, ...(before ? [{ ...original, text: before }] : []), link,
-    ...(after ? [{ ...original, text: after, paragraphStart: false }] : []));
+  model.pieces.splice(pieceIndex, 1, ...(before ? [{ ...original, at, text: before }] : []), link,
+    ...(after ? [{ ...original, at, text: after, paragraphStart: false }] : []));
   pieceIndex += Number(Boolean(before));
   refresh(true);
 });
@@ -467,7 +466,7 @@ function mountBoard() {
     onPick: editorMode ? point => {
       const piece = selected();
       if (piece && piece.kind !== 'markdown') {
-        applyBoardOperation({ jump: current, ...board.coordinates(point) });
+        applyBoardOperation({ at: [current], ...board.coordinates(point) });
       } else {
         pickedPoint = point;
         board.selectPoint(point);
