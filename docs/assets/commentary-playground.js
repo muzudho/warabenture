@@ -30,7 +30,7 @@ app.innerHTML = `
   </div>
   <section class="commentary-panel commentary-preview-panel" id="preview-panel" aria-labelledby="preview-title">
     <div class="commentary-panel-head"><h2 id="preview-title">解説プレビュー</h2><span class="commentary-edit-hint">鉛筆番号で文章を選択</span></div>
-    <div id="commentary-preview" tabindex="0" aria-label="解説本文"></div>
+    <div id="commentary-preview" tabindex="0" aria-label="解説"></div>
   </section>
   <section class="commentary-panel commentary-editor-panel" id="editor-panel" aria-labelledby="editor-title">
     <div class="commentary-panel-head"><h2 id="editor-title">解説を書く</h2></div>
@@ -44,8 +44,7 @@ app.innerHTML = `
       <section class="commentary-editor-group commentary-editor-group--add" aria-labelledby="edit-structure-title">
         <h3 class="commentary-editor-group-title" id="edit-structure-title">挿入・削除</h3>
         <div class="commentary-actions">
-          <button type="button" id="insert-paragraph" class="commentary-primary">段落挿入</button>
-          <button type="button" id="insert-passage">本文挿入</button>
+          <button type="button" id="insert-passage" class="commentary-primary">挿入</button>
           <button type="button" id="remove-passage">削除</button>
         </div>
       </section>
@@ -59,7 +58,7 @@ app.innerHTML = `
           </label>
           <button type="button" id="use-position">表示中の手数</button>
         </div>
-        <label class="commentary-field">本文<textarea id="passage-text" rows="4" maxlength="20000"></textarea></label>
+        <div class="commentary-field"><textarea id="passage-text" aria-label="文章" rows="4" maxlength="20000"></textarea></div>
         <div class="commentary-field-row">
           <label class="commentary-field">頭出し先<input id="passage-jump" type="number" min="0" step="1"></label>
           <button type="button" id="insert-link">手数リンクを挿入</button>
@@ -71,10 +70,6 @@ app.innerHTML = `
             <label class="commentary-field">段<input id="passage-rank" type="text" maxlength="8"></label>
           </div>
         </details>
-        <div class="commentary-actions">
-          <button type="button" id="split-paragraph">ここで段落を分ける</button>
-          <button type="button" id="merge-paragraph">前の段落とつなぐ</button>
-        </div>
       </fieldset>
       <p id="field-status" class="commentary-warning" role="status"></p>
       <details>
@@ -113,7 +108,6 @@ let editorIds = new WeakMap();
 let nextEditorId = 1;
 let endEditorId;
 let current = 0;
-let blockIndex = 0;
 let pieceIndex = 0;
 let board;
 let icons = isShogi && document.cookie.split(';').some(value => value.trim() === 'warabenture_shogi_pieces=icons');
@@ -136,8 +130,7 @@ for (const name of ['preview', 'editor']) get(`show-${name}`).addEventListener('
 desktop.addEventListener('change', updatePanels);
 
 function selected() {
-  const block = model.blocks[blockIndex];
-  return [block, block?.pieces[pieceIndex]];
+  return model.pieces[pieceIndex];
 }
 
 function moveTo(step, link) {
@@ -197,7 +190,7 @@ function rebuildNavigation(keyframes) {
 
 function renderPreview(reset = false, revealSelection = false) {
   const scroll = preview.scrollTop;
-  const [, piece] = selected();
+  const piece = selected();
   preview.innerHTML = renderCommentary(model, piece, editorIds, endEditorId);
   if (!reset) preview.scrollTop = scroll;
   notes = linkedPositionNotes(preview, replayKey);
@@ -234,15 +227,13 @@ function renderPreview(reset = false, revealSelection = false) {
 
 preview.addEventListener('click', event => {
   if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const point = event.target.closest('button[data-edit-block][data-edit-piece]');
+  const point = event.target.closest('button[data-edit-piece]');
   if (point) {
-    blockIndex = Number(point.dataset.editBlock);
     pieceIndex = Number(point.dataset.editPiece);
     panel = 'editor';
     updatePanels();
     refresh(true);
-    const [, piece] = selected();
-    const target = piece ? textField : get('insert-paragraph');
+    const target = selected() ? textField : get('insert-passage');
     target.scrollIntoView({ block: 'nearest' });
     return;
   }
@@ -259,23 +250,21 @@ preview.addEventListener('click', event => {
 });
 
 function updateForm(focus = false) {
-  const [block, piece] = selected();
+  const piece = selected();
   const id = piece ? editorIds.get(piece) : endEditorId;
-  get('insert-paragraph').textContent = `✏︎ #${id} の前に段落挿入`;
-  get('insert-passage').textContent = `✏︎ #${id} の前に本文挿入`;
+  get('insert-passage').textContent = `✏︎ #${id} の前に挿入`;
   get('remove-passage').textContent = `✏︎ #${id} 削除`;
   get('remove-passage').disabled = !piece;
   fields.hidden = !piece;
   if (!piece) {
-    if (focus) get('insert-paragraph').focus({ preventScroll: true });
+    if (focus) get('insert-passage').focus({ preventScroll: true });
     return;
   }
-  const paragraph = block.kind === 'paragraph';
-  const heading = block.kind === 'heading';
-  const annotated = block.kind !== 'markdown';
+  const heading = piece.kind === 'heading';
+  const annotated = piece.kind !== 'markdown';
   get('passage-legend').textContent = `#${id} 編集`;
   get('passage-heading').checked = heading;
-  get('passage-heading').disabled = !annotated || block.pieces.length !== 1;
+  get('passage-heading').disabled = !annotated;
   get('passage-step-label').textContent = heading ? '手目の見出し' : '手目の解説';
   get('passage-step-row').hidden = !annotated;
   textField.value = piece.text;
@@ -285,14 +274,12 @@ function updateForm(focus = false) {
   get('passage-rank').value = piece.rank ?? '';
   get('point-fields').open ||= Boolean(piece.file || piece.rank);
   for (const id of ['passage-steps', 'use-position', 'passage-jump', 'point-fields', 'passage-file', 'passage-rank']) get(id).disabled = !annotated;
-  get('insert-link').disabled = !paragraph;
-  get('split-paragraph').disabled = !paragraph || pieceIndex === 0;
-  get('merge-paragraph').disabled = !paragraph || model.blocks[blockIndex - 1]?.kind !== 'paragraph';
+  get('insert-link').disabled = piece.kind !== 'text';
   if (focus) textField.focus({ preventScroll: true });
 }
 
 function refresh(focus = false, reset = false) {
-  for (const block of model.blocks) for (const piece of block.pieces) {
+  for (const piece of model.pieces) {
     if (!editorIds.has(piece)) editorIds.set(piece, nextEditorId++);
   }
   endEditorId ??= nextEditorId++;
@@ -300,35 +287,30 @@ function refresh(focus = false, reset = false) {
   renderPreview(reset, focus);
 }
 
-function insertParagraph() {
-  const [block] = selected();
-  if (block?.kind === 'paragraph' && pieceIndex > 0) {
-    const following = block.pieces.splice(pieceIndex);
-    model.blocks.splice(++blockIndex, 0, { kind: 'paragraph', pieces: following });
-  }
-  pieceIndex = 0;
-  model.blocks.splice(blockIndex, 0, { kind: 'paragraph', pieces: [emptyPiece()] });
-  refresh(true);
-}
-get('insert-paragraph').addEventListener('click', insertParagraph);
 get('insert-passage').addEventListener('click', () => {
-  let [block] = selected();
-  if (!block && model.blocks.at(-1)?.kind === 'paragraph') {
-    block = model.blocks[--blockIndex];
-    pieceIndex = block.pieces.length;
+  const after = selected();
+  const piece = emptyPiece();
+  if (after?.kind === 'text' && after.paragraphStart) {
+    piece.paragraphStart = true;
+    after.paragraphStart = false;
   }
-  if (block?.kind !== 'paragraph') return insertParagraph();
-  block.pieces.splice(pieceIndex, 0, emptyPiece());
+  model.pieces.splice(pieceIndex, 0, piece);
   refresh(true);
 });
 get('passage-heading').addEventListener('change', event => {
-  const [block, piece] = selected();
+  const piece = selected();
   if (event.target.checked && piece.at.length > 1) {
     event.target.checked = false;
     get('field-status').textContent = '見出しの手数は１つです。';
     return;
   }
-  block.kind = event.target.checked ? 'heading' : 'paragraph';
+  piece.kind = event.target.checked ? 'heading' : 'text';
+  piece.continuesHeading = false;
+  if (!event.target.checked) {
+    piece.paragraphStart = false;
+    const next = model.pieces[pieceIndex + 1];
+    if (next?.kind === 'text') next.paragraphStart = false;
+  }
   refresh();
 });
 get('article-title').addEventListener('input', event => {
@@ -337,12 +319,12 @@ get('article-title').addEventListener('input', event => {
 });
 
 function editPiece() {
-  const [block, piece] = selected();
+  const piece = selected();
   piece.text = textField.value;
   const stepsField = get('passage-steps');
   const parts = stepsField.value.trim().split(/[\s,、]+/).filter(Boolean);
   const validSteps = parts.every(step => /^\d+$/.test(step) && Number.isSafeInteger(Number(step)))
-    && (block.kind !== 'heading' || parts.length <= 1);
+    && (piece.kind !== 'heading' || parts.length <= 1);
   stepsField.setAttribute('aria-invalid', String(!validSteps));
   if (validSteps) piece.at = [...new Set(parts.map(Number))];
   const jumpField = get('passage-jump');
@@ -365,44 +347,30 @@ get('use-position').addEventListener('click', () => {
   editPiece();
 });
 get('insert-link').addEventListener('click', () => {
-  const [block, original] = selected();
+  const original = selected();
   const start = textField.selectionStart, end = textField.selectionEnd;
   const before = original.text.slice(0, start);
   const picked = original.text.slice(start, end);
   const after = original.text.slice(end);
   const jump = original.jump ?? current;
-  const link = { ...original, text: picked || `${jump}手目`, jump };
+  const link = { ...original, text: picked || `${jump}手目`, jump, paragraphStart: !before && original.paragraphStart };
   editorIds.set(link, editorIds.get(original));
-  block.pieces.splice(pieceIndex, 1, ...(before ? [{ ...original, text: before }] : []), link,
-    ...(after ? [{ ...original, text: after }] : []));
+  model.pieces.splice(pieceIndex, 1, ...(before ? [{ ...original, text: before }] : []), link,
+    ...(after ? [{ ...original, text: after, paragraphStart: false }] : []));
   pieceIndex += Number(Boolean(before));
   refresh(true);
 });
-get('split-paragraph').addEventListener('click', () => {
-  const [block] = selected();
-  const pieces = block.pieces.splice(pieceIndex);
-  model.blocks.splice(++blockIndex, 0, { kind: 'paragraph', pieces });
-  pieceIndex = 0;
-  refresh(true);
-});
-get('merge-paragraph').addEventListener('click', () => {
-  const [block] = selected();
-  const before = model.blocks[blockIndex - 1];
-  pieceIndex += before.pieces.length;
-  before.pieces.push(...block.pieces);
-  model.blocks.splice(blockIndex--, 1);
-  refresh(true);
-});
-
 get('remove-passage').addEventListener('click', () => {
-  const [block] = selected();
-  if (!block) return;
-  block.pieces.splice(pieceIndex, 1);
-  if (!block.pieces.length) {
-    model.blocks.splice(blockIndex, 1);
-    pieceIndex = 0;
+  const piece = selected();
+  if (!piece) return;
+  model.pieces.splice(pieceIndex, 1);
+  const next = selected();
+  if (piece.kind === 'text' && piece.paragraphStart && next?.kind === 'text') {
+    next.paragraphStart = true;
   }
-  pieceIndex = Math.max(0, Math.min(pieceIndex, (model.blocks[blockIndex]?.pieces.length ?? 1) - 1));
+  if (piece.kind === 'heading' && !piece.continuesHeading && next?.kind === 'heading' && next.continuesHeading) {
+    next.continuesHeading = false;
+  }
   refresh(true);
 });
 
@@ -458,7 +426,7 @@ get('load-markdown').addEventListener('click', () => {
     editorIds = new WeakMap();
     nextEditorId = 1;
     endEditorId = undefined;
-    blockIndex = pieceIndex = 0;
+    pieceIndex = 0;
     get('article-title').value = model.title;
     refresh(false, true);
     get('markdown-status').textContent = '解説を読み込んだ。';
