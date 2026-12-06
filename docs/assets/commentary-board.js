@@ -8,7 +8,7 @@ function element(tag, className, content) {
   return node;
 }
 
-export function mountCommentaryBoard(root, record, icons = false) {
+export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   const { game, size, files, ranks, names } = record;
   const shogi = game === 'shogi';
   const frame = element('div', shogi ? 'shogi-board-frame' : 'commentary-go-frame');
@@ -24,7 +24,7 @@ export function mountCommentaryBoard(root, record, icons = false) {
   grid.setAttribute('role', 'group');
   const cells = Array.from({ length: size * size }, (_, index) => {
     const cell = element('span', shogi ? 'commentary-shogi-square' : 'go-point');
-    cell.setAttribute('role', shogi ? 'cell' : 'img');
+    if (shogi) cell.setAttribute('role', 'cell');
     if (!shogi) {
       const x = index % size, y = Math.floor(index / size);
       if (x === 0) cell.classList.add('go-edge-left');
@@ -36,6 +36,40 @@ export function mountCommentaryBoard(root, record, icons = false) {
     }
     return cell;
   });
+  const targets = cells.map((cell, index) => {
+    const button = element('button', 'commentary-board-target');
+    button.type = 'button';
+    button.tabIndex = index === 0 ? 0 : -1;
+    button.setAttribute('aria-pressed', 'false');
+    cell.append(button);
+    return button;
+  });
+  let tabPoint = 0;
+  let pickedPoint;
+  function setTabPoint(index) {
+    targets[tabPoint].tabIndex = -1;
+    targets[index].tabIndex = 0;
+    tabPoint = index;
+  }
+  for (const [index, button] of targets.entries()) {
+    button.addEventListener('focus', () => setTabPoint(index));
+    button.addEventListener('click', () => onPick(index));
+    button.addEventListener('keydown', event => {
+      const column = index % size;
+      const row = Math.floor(index / size);
+      const destinations = {
+        ArrowLeft: column ? index - 1 : index,
+        ArrowRight: column < size - 1 ? index + 1 : index,
+        ArrowUp: row ? index - size : index,
+        ArrowDown: row < size - 1 ? index + size : index,
+        Home: index - column,
+        End: index - column + size - 1,
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      targets[destinations[event.key]].focus({ preventScroll: true });
+    });
+  }
   grid.append(...cells);
   frame.append(fileAxis, grid, rankAxis);
   const trays = {};
@@ -79,19 +113,33 @@ export function mountCommentaryBoard(root, record, icons = false) {
     return { file: x, rank: y, point: x < 0 || y < 0 ? -1 : y * size + x };
   }
 
+  function coordinates(index) {
+    if (!targets[index]) return null;
+    return { file: files[index % size], rank: rankLabels[Math.floor(index / size)].textContent };
+  }
+
+  function selectPoint(index) {
+    targets[pickedPoint]?.setAttribute('aria-pressed', 'false');
+    targets[index]?.setAttribute('aria-pressed', 'true');
+    if (targets[index]) setTabPoint(index);
+    pickedPoint = index;
+  }
+
   let previous;
-  return { resolve, show(step, location) {
+  function show(step, location) {
     const current = record.frames[step];
     if (current !== previous) {
       for (const [index, cell] of cells.entries()) {
         const code = current.board[index];
         if (previous && code === previous.board[index]) continue;
         const label = code ? (shogi ? `${code[0] === '+' ? '先手' : '後手'} ${record.pieces[code.slice(1)]}` : code === 'B' ? '黒石' : '白石') : '空';
-        cell.setAttribute('aria-label', `${files[index % size]}${rankLabels[Math.floor(index / size)].textContent} ${label}`);
-        if (shogi) cell.replaceChildren(...(code ? [piece(code)] : []));
-        else {
-          cell.querySelector('.commentary-stone')?.remove();
-          if (code) cell.append(element('i', `commentary-stone stone-${code}`));
+        const { file, rank } = coordinates(index);
+        targets[index].setAttribute('aria-label', `${file}${rank} ${label}`);
+        cell.querySelector(shogi ? '.shogi-board-piece' : '.commentary-stone')?.remove();
+        if (code) {
+          const token = shogi ? piece(code) : element('i', `commentary-stone stone-${code}`);
+          token.setAttribute('aria-hidden', 'true');
+          cell.append(token);
         }
       }
       if (shogi) for (const side of ['-', '+']) {
@@ -112,5 +160,6 @@ export function mountCommentaryBoard(root, record, icons = false) {
     }
     if (location) guide(location.point, location);
     else guide(current.point ?? -1);
-  } };
+  }
+  return { resolve, coordinates, selectPoint, show };
 }

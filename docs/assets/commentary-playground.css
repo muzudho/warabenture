@@ -182,6 +182,17 @@ main { margin-block: 1rem 2.5rem; }
 #passage-fields > :not(legend) + * { margin-top: .43rem; }
 #passage-fields legend { padding-inline: .3rem; font-size: .86rem; font-weight: 750; }
 .commentary-heading-toggle { display: flex; align-items: center; gap: .32rem; font-size: .82rem; }
+.commentary-board-operation {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #edf1e7;
+  padding: .5rem;
+}
+.commentary-board-operation h3 { margin: 0 0 .45rem; font-size: .85rem; }
+.commentary-coordinate-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.commentary-coordinate-row .commentary-field { display: flex; align-items: center; white-space: nowrap; }
+.commentary-coordinate-row input { flex: 1 1 0; padding-inline: .2rem; text-align: center; }
+#insert-link { min-height: 32px; font-size: .8rem; }
 .commentary-editor-body details { border-top: 1px solid var(--line); padding-block: .5rem; }
 .commentary-editor-body details > :not(summary) { margin-top: .45rem; }
 .commentary-editor-body summary { cursor: pointer; font-size: .85rem; font-weight: 700; }
@@ -216,6 +227,26 @@ main { margin-block: 1rem 2.5rem; }
   box-shadow: inset 0 0 1.2rem #9d743f29;
 }
 .commentary-go-grid .go-point { position: relative; display: grid; place-items: center; }
+.commentary-shogi-square { position: relative; }
+#board-position .commentary-board-target {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 0;
+  border-radius: 0;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  cursor: crosshair;
+  transform: none;
+}
+#board-position .commentary-board-target[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #175b69, inset 0 0 0 4px #e8fcff;
+}
+#board-position .commentary-board-target:focus-visible {
+  outline: 2px dashed #173f37;
+  outline-offset: -3px;
+}
 .commentary-go-grid .go-point::before, .commentary-go-grid .go-point::after { content: ''; position: absolute; background: #5e472a; }
 .commentary-go-grid .go-point::before { width: 100%; height: 1px; top: 50%; }
 .commentary-go-grid .go-point::after { height: 100%; width: 1px; left: 50%; }

@@ -59,17 +59,19 @@ app.innerHTML = `
           <button type="button" id="use-position">表示中の手数</button>
         </div>
         <div class="commentary-field"><textarea id="passage-text" aria-label="文章" rows="4" maxlength="20000"></textarea></div>
-        <div class="commentary-field-row">
-          <label class="commentary-field">頭出し先<input id="passage-jump" type="number" min="0" step="1"></label>
-          <button type="button" id="insert-link">手数リンクを挿入</button>
-        </div>
-        <details id="point-fields">
-          <summary>盤上の場所を指定</summary>
-          <div class="commentary-field-row">
-            <label class="commentary-field">筋<input id="passage-file" type="text" maxlength="8"></label>
-            <label class="commentary-field">段<input id="passage-rank" type="text" maxlength="8"></label>
+        <button type="button" id="insert-link">手数リンクを挿入</button>
+        <section class="commentary-board-operation" id="board-operation" aria-labelledby="board-operation-title">
+          <h3 id="board-operation-title">盤図操作</h3>
+          <div class="commentary-coordinate-row">
+            <label class="commentary-field"><input id="passage-jump" type="text" inputmode="numeric" aria-label="頭出し先の手数"><span>手目</span></label>
+            <label class="commentary-field"><input id="passage-file" type="text" maxlength="8"><span>筋</span></label>
+            <label class="commentary-field"><input id="passage-rank" type="text" maxlength="8"><span>段</span></label>
           </div>
-        </details>
+          <div class="commentary-actions">
+            <button type="button" id="use-board">現在の盤図を使う</button>
+            <button type="button" id="clear-board">クリアー</button>
+          </div>
+        </section>
       </fieldset>
       <p id="field-status" class="commentary-warning" role="status"></p>
       <details>
@@ -110,6 +112,7 @@ let endEditorId;
 let current = 0;
 let pieceIndex = 0;
 let board;
+let pickedPoint;
 let icons = isShogi && document.cookie.split(';').some(value => value.trim() === 'warabenture_shogi_pieces=icons');
 let slider;
 let notes = [];
@@ -141,9 +144,9 @@ function moveTo(step, link) {
 function paint(reveal = false, link) {
   activateNotes(current);
   const matches = notes.filter(note => note.steps.includes(current));
-  const marked = (link && matches.find(note => note.node.contains(link)))
-    ?? matches.find(note => note.node.dataset.replayFile || note.node.dataset.replayRank);
-  const guide = marked && board.resolve(marked.node.dataset.replayFile, marked.node.dataset.replayRank);
+  const marked = link?.closest('[data-replay-file], [data-replay-rank]')
+    ?? matches.find(note => note.node.dataset.replayFile || note.node.dataset.replayRank)?.node;
+  const guide = marked && board.resolve(marked.dataset.replayFile, marked.dataset.replayRank);
   board.show(current, guide);
   get('move-label').textContent = record.frames[current].label;
   slider?.setAttribute('aria-valuetext', record.frames[current].label);
@@ -209,8 +212,8 @@ function renderPreview(reset = false, revealSelection = false) {
     invalid.add(Number(link.dataset.replayPly));
     link.setAttribute('aria-disabled', 'true');
   }
-  const badLocations = notes.some(({ node }) => (node.dataset.replayFile || node.dataset.replayRank)
-    && !board.resolve(node.dataset.replayFile, node.dataset.replayRank));
+  const badLocations = [...preview.querySelectorAll('[data-replay-file], [data-replay-rank]')]
+    .some(node => !board.resolve(node.dataset.replayFile, node.dataset.replayRank));
   get('field-status').textContent = [
     invalid.size && `棋譜の範囲外の手数があります（${[...invalid].join('、')}）。`,
     badLocations && '盤にない筋または段を指定した解説があります。',
@@ -272,8 +275,7 @@ function updateForm(focus = false) {
   get('passage-jump').value = piece.jump ?? '';
   get('passage-file').value = piece.file ?? '';
   get('passage-rank').value = piece.rank ?? '';
-  get('point-fields').open ||= Boolean(piece.file || piece.rank);
-  for (const id of ['passage-steps', 'use-position', 'passage-jump', 'point-fields', 'passage-file', 'passage-rank']) get(id).disabled = !annotated;
+  get('board-operation').hidden = !annotated;
   get('insert-link').disabled = piece.kind !== 'text';
   if (focus) textField.focus({ preventScroll: true });
 }
@@ -328,9 +330,10 @@ function editPiece() {
   stepsField.setAttribute('aria-invalid', String(!validSteps));
   if (validSteps) piece.at = [...new Set(parts.map(Number))];
   const jumpField = get('passage-jump');
-  const validJump = jumpField.validity.valid && (!jumpField.value || Number.isSafeInteger(Number(jumpField.value)));
+  const jump = jumpField.value.trim();
+  const validJump = !jump || (/^\d+$/.test(jump) && Number.isSafeInteger(Number(jump)));
   jumpField.setAttribute('aria-invalid', String(!validJump));
-  if (validJump) piece.jump = jumpField.value === '' ? undefined : Number(jumpField.value);
+  if (validJump) piece.jump = jump ? Number(jump) : undefined;
   for (const axis of ['file', 'rank']) {
     const input = get(`passage-${axis}`);
     const value = input.value.trim();
@@ -341,9 +344,33 @@ function editPiece() {
   renderPreview(false, true);
   if (!validSteps || !validJump) get('field-status').textContent = '手数は０以上の整数で指定してください。見出しの手数は１つです。';
 }
-for (const id of ['passage-text', 'passage-steps', 'passage-jump', 'passage-file', 'passage-rank']) get(id).addEventListener('input', editPiece);
+for (const id of ['passage-text', 'passage-steps', 'passage-jump']) get(id).addEventListener('input', editPiece);
+for (const id of ['passage-file', 'passage-rank']) get(id).addEventListener('input', () => {
+  const point = board.resolve(get('passage-file').value.trim(), get('passage-rank').value.trim())?.point;
+  pickedPoint = point >= 0 ? point : undefined;
+  board.selectPoint(pickedPoint);
+  editPiece();
+});
 get('use-position').addEventListener('click', () => {
   get('passage-steps').value = String(current);
+  editPiece();
+});
+function fillCoordinates(coordinates) {
+  get('passage-file').value = coordinates?.file ?? '';
+  get('passage-rank').value = coordinates?.rank ?? '';
+}
+
+get('use-board').addEventListener('click', () => {
+  get('passage-jump').value = String(current);
+  const coordinates = board.coordinates(pickedPoint);
+  if (coordinates) fillCoordinates(coordinates);
+  editPiece();
+});
+get('clear-board').addEventListener('click', () => {
+  pickedPoint = undefined;
+  board.selectPoint(pickedPoint);
+  get('passage-jump').value = '';
+  fillCoordinates(null);
   editPiece();
 });
 get('insert-link').addEventListener('click', () => {
@@ -375,7 +402,19 @@ get('remove-passage').addEventListener('click', () => {
 });
 
 function mountBoard() {
-  board = mountCommentaryBoard(get('board-position'), record, icons);
+  board = mountCommentaryBoard(get('board-position'), record, {
+    icons,
+    onPick(point) {
+      pickedPoint = point;
+      board.selectPoint(point);
+      const piece = selected();
+      if (piece && piece.kind !== 'markdown') {
+        fillCoordinates(board.coordinates(point));
+        editPiece();
+      }
+    },
+  });
+  board.selectPoint(pickedPoint);
   get('piece-mode')?.setAttribute('aria-pressed', String(icons));
 }
 get('piece-mode')?.addEventListener('click', () => {
@@ -388,6 +427,7 @@ function loadRecord() {
   try {
     if (recordInput.value.length > maxInput) throw Error('棋譜テキストは100万文字までです。');
     record = parseRecord(recordInput.value);
+    pickedPoint = undefined;
     mountBoard();
     renderPreview(true);
     get('record-status').textContent = `${record.frames.length - 1}手の棋譜を読み込んだ。`;
