@@ -80,7 +80,18 @@ for (const file of files) {
     if (local !== null) continue;
   }
   if (!rel.endsWith('.html')) {
-    await managedWrite(output, rel === 'cards.json' ? articleNames(await readFile(file, 'utf8')) : await readFile(file));
+    let value = await readFile(file);
+    if (rel === 'cards.json') value = articleNames(value.toString());
+    if (rel === 'articles.css') {
+      // サイトでは碁と将棋の盤図ツールを共通のスタイルで表示する。
+      const copyStyles = /^\.go-copy \{[^\n]*\n[\s\S]*?^\.go-copy-status \{[^\n]*\n/m;
+      const standalone = value.toString().replace(/\r\n/g, '\n');
+      if (!copyStyles.test(standalone)) throw new Error('Go board copy styles changed; reconcile with the shared stylesheet.');
+      value = '@import url("../assets/replay-board-tools.css");\n'
+        + '@import url("../assets/commentary-board.css");\n'
+        + standalone.replace(copyStyles, '');
+    }
+    await managedWrite(output, value);
     continue;
   }
   let html = engineBuildLabels(articleNames(await readFile(file, 'utf8')), 'go', target);

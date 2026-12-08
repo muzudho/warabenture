@@ -127,7 +127,7 @@
       // The original text is replaced, while the ID used by replay scripts stays intact.
       while (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) el.firstChild.remove();
     }
-    for (const piece of document.querySelectorAll('.shogi-hand-piece')) paint(piece);
+    for (const piece of document.querySelectorAll('.shogi-hand-piece:not(.commentary-hand *)')) paint(piece);
     for (const el of observed) observer.observe(el,{childList:true,subtree:true});
     for (const board of boards) observer.observe(board,{childList:true,subtree:true});
   }
@@ -199,4 +199,8 @@
     guide.hidden = mode !== 'icons';
   }
   update();
+  if (boards.length) {
+    const { useSharedShogiBoards } = await import('./article-board-adapter.js');
+    useSharedShogiBoards(boards, { '+': playerNames[0], '-': playerNames[1] });
+  }
 })();

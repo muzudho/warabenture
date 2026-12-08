@@ -1,6 +1,24 @@
 import { addReplayNavigation, replayKeyframes, seekReplay } from './replay-navigation.js';
 import { commentaryKeyframes } from './commentary-markdown.js';
 import { shogiBoardDiagram } from './replay-board-tools.js';
+import { iconNotation } from './shogi-notation.js';
+
+function formatClockTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  const formatted = remainder.toLocaleString('ja-JP', { maximumFractionDigits: 6, useGrouping: false });
+  return `${minutes ? `${minutes}分` : ''}${remainder || !minutes ? `${formatted}秒` : ''}`;
+}
+
+export function replayMoveLabel(frame, icons = false) {
+  const label = icons ? iconNotation(frame.label) : frame.label;
+  const time = [];
+  if (frame.elapsedSeconds !== undefined) time.push(`消費 ${formatClockTime(frame.elapsedSeconds)}`);
+  if (frame.remainingSeconds !== undefined) {
+    time.push(`${frame.inOvertime ? '秒読み残り' : '残り'} ${formatClockTime(frame.remainingSeconds)}`);
+  }
+  return time.length ? `${label}（${time.join('・')}）` : label;
+}
 
 export function boardDiagram(record, current) {
   const { files, ranks, frames, size } = record;

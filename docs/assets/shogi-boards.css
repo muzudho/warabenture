@@ -10,6 +10,7 @@
   isolation: isolate;
   box-sizing: border-box;
   padding-bottom: min(3px, .1em);
+  background: transparent;
   filter: drop-shadow(var(--shogi-shadow-offset, .5px 1.5px) .9px rgb(65 35 13 / 48%));
 }
 .shogi-board-piece::before, .shogi-board-piece::after {

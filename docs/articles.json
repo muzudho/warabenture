@@ -1,11 +1,101 @@
 [
   {
+    "title": "黒J3でつなぐと、残る呼吸点がJ1とF3に減った",
+    "url": "/go/game-analysis/20261208-1802-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-08 18:02"
+  },
+  {
+    "title": "白A8で先に眼を作り、白B2であとから黒8石を取った",
+    "url": "/go/game-analysis/20261208-1424-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-08 14:24"
+  },
+  {
+    "title": "白A5でつないでから取る。白A3の取り返しが消える",
+    "url": "/go/game-analysis/20261208-1237-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-08 12:37"
+  },
+  {
+    "title": "自分のA3を残すと、D2で黒12石を取れる",
+    "url": "/go/game-analysis/20261208-1113-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-08 11:13"
+  },
+  {
+    "title": "黒２石を取ったあと、上辺の白16石は助かったか",
+    "url": "/go/game-analysis/20261208-0418-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-08 04:18"
+  },
+  {
+    "title": "白21石の呼吸点を減らす前に",
+    "url": "/go/game-analysis/20261207-1905-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-07 19:05"
+  },
+  {
+    "title": "白72手、下辺と左側の二つの連が狙われた",
+    "url": "/go/game-analysis/20261207-1809-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-07 18:09"
+  },
+  {
+    "title": "黒73手A8で、左の連にも短い取りが生じた",
+    "url": "/go/game-analysis/20261207-1735-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-07 17:35"
+  },
+  {
+    "title": "１目差で選んだ白A9と、応手で評価が変わる白J3",
+    "url": "/go/game-analysis/20261207-0941-sai-vs-kifuwarabe/",
+    "date": "2026-12-07 09:41"
+  },
+  {
+    "title": "盤を回すと、終局の白５石の判定が変わった",
+    "url": "/go/game-analysis/20261207-0923-fuego-vs-kifuwarabe/",
+    "date": "2026-12-07 09:23"
+  },
+  {
+    "title": "コスミでつなぐつもりの白A1、黒A2で何が起きるか",
+    "url": "/go/game-analysis/20261207-0829-plum-vs-kifuwarabe/",
+    "date": "2026-12-07 08:29"
+  },
+  {
+    "title": "終局図でまだ取れる三つの黒連",
+    "url": "/go/game-analysis/20261207-0755-kifuwarabe-vs-klent/",
+    "date": "2026-12-07 07:55"
+  },
+  {
+    "title": "つなぐ前にアタリを掛ける ― 白44手C9の検討",
+    "url": "/go/game-analysis/20261207-0708-plum-vs-kifuwarabe/",
+    "date": "2026-12-07 07:08"
+  },
+  {
+    "title": "白２目勝ちの終局図に残った、右上の黒６石",
+    "url": "/go/game-analysis/20261207-0649-kifuwarabe-vs-klent/",
+    "date": "2026-12-07 06:49"
+  },
+  {
+    "title": "白が３目リードに見える一手を、取られるまで読む",
+    "url": "/go/game-analysis/20261207-0523-klent-vs-kifuwarabe/",
+    "date": "2026-12-07 05:23"
+  },
+  {
+    "title": "黒J3で反撃を消してから、白18石を取る",
+    "url": "/go/game-analysis/20261207-0457-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-07 04:57"
+  },
+  {
+    "title": "コウを埋めても大石が取られる。白B2からの狙い",
+    "url": "/go/game-analysis/20261207-0123-kifuwarabe-vs-klent/",
+    "date": "2026-12-07 01:23"
+  },
+  {
     "title": "呼吸点を詰める前にJ5へ。黒７石を守った一手",
     "url": "/go/game-analysis/20261206-2032-gnugo-vs-kifuwarabe/",
     "date": "2026-12-06 20:32"
   },
   {
-    "title": "パスの前にA6へ。白15石に残っていた応手",
+    "title": "アタリを救ったあと、右上の空き角へ向かうか",
+    "url": "/go/game-analysis/20261206-1836-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-06 18:36"
+  },
+  {
+    "title": "白70手A6の反撃と、黒A7からの取り",
     "url": "/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/",
     "date": "2026-12-06 15:23"
   },
@@ -73,5 +163,15 @@
     "title": "六石と六石、別々に見たら救出を見落とす――Maru戦",
     "url": "/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/",
     "date": "2026-11-29 10:03"
+  },
+  {
+    "title": "同じ二つの呼吸点でも、先につなぐ場所がある",
+    "url": "/go/game-analysis/20261128-1802-mayoigo-vs-kifuwarabe/",
+    "date": "2026-11-28 18:02"
+  },
+  {
+    "title": "白六石へのアタリに、白Q14が間に合う",
+    "url": "/go/game-analysis/20261128-1658-kifuwarabe-vs-kojigo/",
+    "date": "2026-11-28 16:58"
   }
 ]

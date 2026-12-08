@@ -1,0 +1,30 @@
+.renju-illustration {
+  --panel-offset: 6;
+  position: relative;
+  aspect-ratio: 708 / 646;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.renju-illustration--veranda { --panel-offset: 1456; }
+.renju-illustration.renju-commentary-icon {
+  display: block;
+  width: 32px;
+  border-radius: 4px;
+}
+.renju-illustration img {
+  position: absolute;
+  inset-block-start: calc(-9 / 646 * 100%);
+  left: calc(var(--panel-offset) / 708 * -100%);
+  width: calc(2172 / 708 * 100%);
+  max-width: none;
+  height: auto;
+  display: block;
+}
+.renju-page {
+  max-width: 760px;
+  padding-block: clamp(28px, 5vw, 58px);
+}
+.renju-page .intro { margin: 0 0 1rem; }
+.renju-links { margin-block: 1rem; }
+.renju-links .article-category-link { margin-inline-end: 1rem; }
+.renju-sample { margin-block: 1.5rem; }

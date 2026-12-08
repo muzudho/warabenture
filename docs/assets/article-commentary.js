@@ -1,17 +1,18 @@
-import { mountCommentaryBoard } from './commentary-board.js';
+import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './commentary-board.js';
 import { readCommentary, renderCommentary, replayKey } from './commentary-markdown.js';
-import { boardDiagram, mountReplayControls, replayPieceIcons, replayStart, showReplayFrame, viewerKeyframes } from './commentary-player.js';
-import { parseCsa, parseSgf } from './commentary-records.js';
+import { boardDiagram, mountReplayControls, replayMoveLabel, replayPieceIcons, replayStart, showReplayFrame, viewerKeyframes } from './commentary-player.js';
+import { parseCsa, parseRenjuSgf, parseSgf } from './commentary-records.js';
 import { loadSharedCommentary } from './commentary-shared-files.js';
 import { linkedPositionNotes, positionNotes } from './position-notes.js';
 import { replayBoardCopy, replayBoardHelp } from './replay-board-tools.js';
 import { connectReplayReader } from './replay-reader.js';
-import { iconNotation, prepareArticleNotation } from './shogi-notation.js';
+import { prepareArticleNotation } from './shogi-notation.js';
 import { createShogiPieceSwitch, readShogiPieceMode } from './shogi-piece-switch.js';
 
 function mount(section, { record, notes }, pageUrl) {
-  const shogi = section.dataset.articleReplay === 'shogi';
-  const game = (shogi ? parseCsa : parseSgf)(record);
+  const type = section.dataset.articleReplay;
+  const shogi = type === 'shogi';
+  const game = (shogi ? parseCsa : type === 'renju' ? parseRenjuSgf : parseSgf)(record);
   const model = readCommentary(notes);
   const oldFigure = section.querySelector('figure[id]');
   if (!oldFigure || !game.frames.length || !model.pieces.some(piece => piece.at.length)) {
@@ -41,7 +42,7 @@ function mount(section, { record, notes }, pageUrl) {
   const shareLine = document.createElement('p');
   shareLine.append(share);
   help.append(shareLine);
-  const shareUrl = new URL(`/play-ground/${shogi ? 'shogi' : 'go'}-commentary/v1/`, pageUrl);
+  const shareUrl = new URL(`/play-ground/${type}-commentary/v1/`, pageUrl);
   for (const key of ['kifu', 'commentary']) {
     const source = new URL(section.dataset[key], pageUrl);
     shareUrl.searchParams.set(key, source.origin === pageUrl.origin ? source.pathname + source.search : source.href);
@@ -61,7 +62,7 @@ function mount(section, { record, notes }, pageUrl) {
   let current = replayStart(pageUrl, max, marks[0] ?? 0);
   let icons = shogi && replayPieceIcons(pageUrl, readShogiPieceMode());
   let board = mountCommentaryBoard(boardRoot, game, { icons });
-  const labelFor = step => icons ? iconNotation(game.frames[step].label) : game.frames[step].label;
+  const labelFor = step => replayMoveLabel(game.frames[step], icons);
   const copy = replayBoardCopy(() => boardDiagram(game, current));
   section.replaceChildren(figure, prose.content);
   section.dataset.activeCommentary = '';
@@ -110,6 +111,7 @@ function mount(section, { record, notes }, pageUrl) {
 export async function mountArticleCommentaries(root) {
   const sections = [...root.querySelectorAll('[data-article-replay][data-kifu][data-commentary]')];
   if (!sections.length) return;
+  ensureCommentaryBoardStyles();
   const pageUrl = new URL(location.href);
   await Promise.all(sections.map(async section => {
     const sources = new URL(pageUrl);

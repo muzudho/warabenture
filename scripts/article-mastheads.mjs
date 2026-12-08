@@ -5,6 +5,7 @@ const series = {
   lessons: {name: '気づき', image: 'kizuki-shooting-star.png', width: 1818, height: 720},
   tactics: {name: '作戦', image: 'sakusen.png', width: 2172, height: 724, crop: '394 0 1575 724'},
   'go-record': {name: '実戦棋譜', image: 'jissen-kifu-go-corrected.png', width: 2172, height: 724},
+  'shogi-record': {name: '実戦棋譜', image: 'jissen-kifu-shogi-corrected.png', width: 2172, height: 724},
 };
 
 function articleNumber(number) {
@@ -18,6 +19,10 @@ function mastheadLogo({name, image, width, height, crop}) {
     return `<svg class="article-masthead-logo" role="img" aria-label="${name}" viewBox="${crop}" width="${cropWidth}" height="${cropHeight}"><image href="${src}" width="${width}" height="${height}"/></svg>`;
   }
   return `<img class="article-masthead-logo" src="${src}" alt="${name}" width="${width}" height="${height}">`;
+}
+
+export function shogiRecordLogo() {
+  return mastheadLogo(series['shogi-record']);
 }
 
 export function articleListBadges(html, seriesName) {
@@ -38,11 +43,7 @@ export function articleMasthead(html, game, file) {
   const record = /^game-analysis\/\d{8}-\d{4,6}-[^/]+\/index\.html$/.test(file);
   if (!card && !record) return html;
 
-  const logo = card
-    ? series[card[1]]
-    : game === 'shogi'
-      ? {name: '実戦棋譜', image: 'jissen-kifu-shogi-corrected.png', width: 2172, height: 724}
-      : series['go-record'];
+  const logo = series[card ? card[1] : game === 'shogi' ? 'shogi-record' : 'go-record'];
   const heading = /(?:<p class="eyebrow">([^<]*)<\/p>\s*)?(<h1\b[^>]*>)([\s\S]*?)<\/h1>/i;
   if (!heading.test(html)) return html;
 

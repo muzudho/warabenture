@@ -26,7 +26,7 @@ const readEntries = async () => JSON.parse(await readFile(path.join(root,'conten
 const entries = await readEntries();
 assert(!entries.some(e=>e.url==='/old/' || e.url==='/redirect/'));
 const portal = await readFile(path.join(root,'docs/index.html'),'utf8');
-assert.equal((portal.match(/<li>/g)||[]).length,5);
+assert.equal((portal.match(/<li>/g)||[]).length,3);
 const page = await readFile(path.join(root,'docs/news/index.html'),'utf8');
 assert(page.includes('2026年12月1日 00:05'));
 assert.equal((page.match(/<li>/g)||[]).length,30);
@@ -42,4 +42,4 @@ assert.equal(third.added,1); assert.equal(third.recent,30);
 assert.equal((await readEntries())[0].url,'/new-page/');
 const fourth = await updateCreationHistory({root,now:new Date('2026-12-02T00:00:00Z')});
 assert.equal(fourth.added,0); assert.equal(fourth.recent,30);
-console.log('Verified new pages only, 30-item cap, no reappearance of older pages, stable timestamps on edits, top 5, redirects excluded, JST midnight and HTML escaping.');
+console.log('Verified new pages only, 30-item cap, no reappearance of older pages, stable timestamps on edits, top 3, redirects excluded, JST midnight and HTML escaping.');

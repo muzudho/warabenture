@@ -8,10 +8,16 @@
 <script src="../../boards.js" defer></script>
 <script src="../../article-links.js" defer></script>
 <link rel="canonical" href="https://warabenture.com/go/game-analysis/20261206-0634-gnugo-vs-kifuwarabe/"><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body data-research-world="go">
 <header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="../../">きふわらべの囲碁研究</a></header>
 <main>
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/game-analysis/20261206-0200-kifuwarabe-vs-gnugo/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/game-analysis/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 <nav aria-label="パンくず"><a href="../../">囲碁研究</a> / <a href="../">実戦棋譜分析</a></nav>
 <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-go-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
 <h1>白12石が取られる前に、自分でふさいだ呼吸点</h1>
@@ -52,6 +58,11 @@
 <p>白66手を<span data-replay-at="comparison-h1:66" data-replay-mark>H1</span>に変え、黒が実戦と同じ<span data-replay-at="comparison-h1:67" data-replay-mark>D5</span>に打つと、D4はまだ呼吸点として残る。白が<span data-replay-at="comparison-h1:68" data-replay-mark>B5</span>に先着した局面では、A3、B4、D4が空点。ここから黒の二着手以内に、この連を強制的に取る手順は見つからなかった。</p>
 <p>この局面を回帰テストに加えた後の試作では、白66手にH1を選んだ。相手の短い取りを防げても、白の連が最後まで生きるかは、さらに読む必要がある。</p>
 <details class="article-note"><summary>検証条件</summary><p>実戦と検討は同じ65手目までの履歴を使い、捕獲・自殺手・単純コウを検査した。白66手の合法手13通りにはパスを含む。黒D5を仮定した比較では、続くB5の攻めに短い取りを外す応手が見つからなかったのがD4だった。黒の全手順に対する白の生存や、H1が全局で最善かどうかは未判定。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/game-analysis/20261206-0200-kifuwarabe-vs-gnugo/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/game-analysis/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/game-analysis/20261206-1523-gnugo-vs-kifuwarabe/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer>きふわらべの囲碁研究</footer>
 </body>

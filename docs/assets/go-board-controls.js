@@ -2,6 +2,7 @@ import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./positio
 import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js";
 import {replayBoardHelp} from "./replay-board-tools.js";
+import {useSharedGoBoards} from "./article-board-adapter.js";
 
 (async () => {
   if (document.querySelector('[data-article-replay]')) {
@@ -152,4 +153,5 @@ import {replayBoardHelp} from "./replay-board-tools.js";
     });
     placeControls();
   }
+  useSharedGoBoards(article);
 })();

@@ -1,7 +1,9 @@
 const desktop = matchMedia('screen and (min-width: 880px) and (min-height: 560px)');
+const landscape = matchMedia('screen and (orientation: landscape) and (min-width: 560px) and (max-width: 1050px) and (max-height: 559px)');
+const layoutMode = () => desktop.matches ? 'desktop' : landscape.matches ? 'landscape' : '';
 const readers = [];
 let queued = false;
-let wideLayout = desktop.matches;
+let currentLayout = layoutMode();
 
 function commentBlock(node, parent) {
   while (node && node.parentElement !== parent) node = node.parentElement;
@@ -107,9 +109,10 @@ function addResizeHandle(reader) {
   });
 }
 
-function mount(reader, blocks) {
+function mount(reader, blocks, mode) {
   const wrapper = document.createElement('div');
   wrapper.className = 'replay-reader';
+  wrapper.dataset.layout = mode;
   const board = document.createElement('div');
   board.className = 'replay-reader__board';
   const sidebar = document.createElement('div');
@@ -131,10 +134,24 @@ function mount(reader, blocks) {
   reader.wrapper = wrapper;
   reader.pane = pane;
   reader.baseHeight = null;
-  addResizeHandle(reader);
+  if (mode === 'desktop') addResizeHandle(reader);
+  else {
+    const toolbar = reader.figure.querySelector(':scope > :is(.replay-board-toolbar, .go-replay)');
+    if (toolbar) {
+      const footer = document.createElement('div');
+      footer.className = 'replay-reader__toolbar';
+      wrapper.append(footer);
+      for (const node of reader.figure.querySelectorAll(':scope > :is(.replay-board-toolbar, .go-replay, .replay-board-help, .article-commentary-move, .go-position-note)')) {
+        const marker = document.createComment('replay-reader toolbar');
+        node.before(marker);
+        footer.append(node);
+        reader.moved.push([node, marker]);
+      }
+    }
+  }
   requestAnimationFrame(() => {
     if (reader.wrapper !== wrapper || !wrapper.isConnected) return;
-    if (reader.size && !wrapper.hasAttribute('data-resized')) {
+    if (mode === 'desktop' && reader.size && !wrapper.hasAttribute('data-resized')) {
       reader.baseHeight = wrapper.getBoundingClientRect().height;
       resizeReader(reader, reader.size.width, reader.size.height);
     }
@@ -144,9 +161,9 @@ function mount(reader, blocks) {
 
 function layout() {
   queued = false;
-  wideLayout = desktop.matches;
+  currentLayout = layoutMode();
   readers.forEach(restore);
-  if (!wideLayout) return;
+  if (!currentLayout) return;
 
   const groups = Map.groupBy(readers, reader => reader.figure.parentElement);
   for (const [parent, group] of groups) {
@@ -170,16 +187,17 @@ function layout() {
     }
     for (const reader of group) {
       const blocks = siblings.filter(block => owners.get(block)?.reader === reader);
-      if (blocks.length) mount(reader, blocks);
+      if (blocks.length) mount(reader, blocks, currentLayout);
     }
   }
 }
 
 function syncLayout() {
-  if (wideLayout !== desktop.matches) layout();
+  if (currentLayout !== layoutMode()) layout();
 }
 
 desktop.addEventListener('change', syncLayout);
+landscape.addEventListener('change', syncLayout);
 window.addEventListener('resize', syncLayout);
 
 export function connectReplayReader(figure, notes) {
@@ -194,7 +212,7 @@ export function connectReplayReader(figure, notes) {
   if (readers.length === 1) {
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('replay-reader.css?v=plain', import.meta.url).href;
+    stylesheet.href = new URL('replay-reader.css?v=landscape-hand-trays', import.meta.url).href;
     document.head.append(stylesheet);
   }
   if (!queued) {

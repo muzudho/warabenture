@@ -12,6 +12,14 @@ const csaIndex = square => (Number(square[1]) - 1) * 9 + 9 - Number(square[0]);
 const shogiFiles = [...'987654321'];
 const shogiRanks = [...'一二三四五六七八九'];
 
+export const shogiBoardRecord = { game: 'shogi', size: 9, files: shogiFiles, ranks: shogiRanks, pieces: csaPieces, handOrder };
+
+function recordedSeconds(value) {
+  if (value == null || !/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim())) return;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return seconds;
+}
+
 function standardShogi() {
   return [
     '-KY -KE -GI -KI -OU -KI -GI -KE -KY',
@@ -57,7 +65,14 @@ export function parseCsa(source) {
 
   for (const [i, raw] of lines.entries()) {
     const line = raw.trim();
-    if (!line || /^[V'$]/.test(line) || /^T\d+$/.test(line)) continue;
+    if (!line || /^[V'$]/.test(line)) continue;
+    if (/^T\d+$/.test(line)) {
+      const frame = frames.at(-1);
+      if (!end && frames.length > 1 && frame.elapsedSeconds === undefined) {
+        frame.elapsedSeconds = recordedSeconds(line.slice(1));
+      }
+      continue;
+    }
     try {
       if (line === '/') throw Error('一度に読み込める棋譜は１局です。');
       if (line.startsWith('%')) {
@@ -139,7 +154,7 @@ export function parseCsa(source) {
     }
   }
   start();
-  return { game: 'shogi', size: 9, files: shogiFiles, ranks: shogiRanks, frames, names, pieces: csaPieces, handOrder, end };
+  return { ...shogiBoardRecord, frames, names, end };
 }
 
 function sgfMainLine(source) {
@@ -199,12 +214,24 @@ function sgfMainLine(source) {
 }
 
 export function parseSgf(source) {
+  return parseStoneSgf(source, 'go');
+}
+
+export function parseRenjuSgf(source) {
+  return parseStoneSgf(source, 'renju');
+}
+
+function parseStoneSgf(source, game) {
   const nodes = sgfMainLine(source.replace(/^\uFEFF/, ''));
-  const game = nodes[0].get('GM')?.[0] || '1';
-  if (game !== '1') throw Error('囲碁のSGFを貼り付けてください。');
-  const size = Number(nodes[0].get('SZ')?.[0] || 19);
+  const renju = game === 'renju';
+  const gameId = nodes[0].get('GM')?.[0] || '1';
+  if (renju ? gameId !== '4' : gameId !== '1') {
+    throw Error(renju ? '連珠のSGF（GM[4]）を貼り付けてください。' : '囲碁のSGFを貼り付けてください。');
+  }
+  const size = Number(nodes[0].get('SZ')?.[0] || (renju ? 15 : 19));
+  if (renju && size !== 15) throw Error('連珠の盤は15路（SZ[15]）です。');
   if (!Number.isInteger(size) || size < 2 || size > 25) throw Error('２〜25路の正方形の盤に対応しています。');
-  const files = [...'ABCDEFGHJKLMNOPQRSTUVWXYZ'].slice(0, size);
+  const files = [...(renju ? 'ABCDEFGHIJKLMNO' : 'ABCDEFGHJKLMNOPQRSTUVWXYZ')].slice(0, size);
   const ranks = Array.from({ length: size }, (_, index) => String(size - index));
   const board = Array(size * size).fill('');
   const frames = [{ board: [...board], point: null, label: '開始局面' }];
@@ -254,19 +281,27 @@ export function parseSgf(source) {
     if ((black && white) || move.length !== 1) throw Error('SGFの１ノードにつき１手を指定してください。');
     const color = black ? 'B' : 'W';
     const label = `${frames.length}手目 ${black ? '黒' : '白'}`;
-    const target = move[0] === '' || (move[0] === 'tt' && size <= 19) ? null : point(move[0]);
+    const target = move[0] === '' || (!renju && move[0] === 'tt' && size <= 19) ? null : point(move[0]);
     if (target !== null) {
       if (board[target]) throw Error(`${label}の着手先に石があります。`);
       board[target] = color;
-      for (const next of adjacent(target)) if (board[next] && board[next] !== color) {
-        const enemy = group(next);
-        if (!enemy.live) for (const stone of enemy.stones) board[stone] = '';
+      if (!renju) {
+        for (const next of adjacent(target)) if (board[next] && board[next] !== color) {
+          const enemy = group(next);
+          if (!enemy.live) for (const stone of enemy.stones) board[stone] = '';
+        }
+        const own = group(target);
+        if (!own.live) for (const stone of own.stones) board[stone] = '';
       }
-      const own = group(target);
-      if (!own.live) for (const stone of own.stones) board[stone] = '';
     }
-    frames.push({ board: [...board], point: target, label: target === null ? label + ' パス' : `${label} ${files[target % size]}${ranks[Math.floor(target / size)]}` });
+    const frame = { board: [...board], point: target, label: target === null ? label + ' パス' : `${label} ${files[target % size]}${ranks[Math.floor(target / size)]}` };
+    const remaining = recordedSeconds(node.get(black ? 'BL' : 'WL')?.[0]);
+    if (remaining !== undefined) {
+      frame.remainingSeconds = remaining;
+      frame.inOvertime = node.has(black ? 'OB' : 'OW');
+    }
+    frames.push(frame);
     if (frames.length > maxMoves + 1) throw Error(`着手は${maxMoves}手まで読み込めます。`);
   }
-  return { game: 'go', size, files, ranks, frames, names: { B: nodes[0].get('PB')?.[0], W: nodes[0].get('PW')?.[0] } };
+  return { game, size, files, ranks, frames, names: { B: nodes[0].get('PB')?.[0], W: nodes[0].get('PW')?.[0] } };
 }

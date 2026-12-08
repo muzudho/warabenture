@@ -1,30 +1,30 @@
 import { mountCommentaryBoard } from './commentary-board.js';
 import { commentaryHeading, emptyPiece, headingNavigation, readCommentary, renderCommentary, replayKey, writeCommentary } from './commentary-markdown.js';
-import { parseCsa, parseSgf } from './commentary-records.js';
+import { parseCsa, parseRenjuSgf, parseSgf } from './commentary-records.js';
 import { samples } from './commentary-samples.js';
 import { decodeGameRecord, loadSharedCommentary, maxInput } from './commentary-shared-files.js';
 import { linkedPositionNotes, positionNotes } from './position-notes.js';
 import { seekReplay } from './replay-navigation.js';
-import { boardDiagram, mountReplayControls, replayPieceIcons, replayStart, showReplayFrame, viewerKeyframes } from './commentary-player.js';
+import { boardDiagram, mountReplayControls, replayMoveLabel, replayPieceIcons, replayStart, showReplayFrame, viewerKeyframes } from './commentary-player.js';
 import { replayBoardCopy, replayBoardHelp } from './replay-board-tools.js';
 import { createShogiPieceSwitch, readShogiPieceMode } from './shogi-piece-switch.js';
-import { iconNotation, prepareArticleNotation } from './shogi-notation.js';
+import { prepareArticleNotation } from './shogi-notation.js';
 
 const app = document.querySelector('[data-commentary-app]');
 const game = app.dataset.commentaryApp;
 const pageUrl = new URL(location.href);
-const editorMode = pageUrl.searchParams.get('mode') === 'editor';
-app.dataset.viewMode = editorMode ? 'editor' : 'reader';
+let editorMode = pageUrl.searchParams.get('mode') === 'editor';
 const isShogi = game === 'shogi';
+const isRenju = game === 'renju';
 const format = isShogi ? 'CSA' : 'SGF';
-const parseRecord = isShogi ? parseCsa : parseSgf;
+const parseRecord = isShogi ? parseCsa : isRenju ? parseRenjuSgf : parseSgf;
 const desktop = matchMedia('(min-width: 1050px)');
 const exampleRecord = `/games/example.${format.toLowerCase()}`;
 const examplePath = `/play-ground/${game}-commentary/v1/`;
 const exampleParams = new URLSearchParams({
   kifu: isShogi
     ? '/shogi/game-analysis/20150503-1032-gasho-vs-kifuwarabe/WCSC25_L1_GAS_KFW.csa'
-    : '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
+    : isRenju ? `${examplePath}example.sgf` : '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
   commentary: `${examplePath}example.md`,
   teme: isShogi ? '7' : '4',
 });
@@ -44,13 +44,16 @@ app.innerHTML = `
     <button type="button" id="show-editor" aria-controls="editor-panel" aria-pressed="false">編集</button>
   </div>
   <section class="commentary-panel commentary-preview-panel" id="preview-panel" aria-labelledby="preview-title">
-    <div class="commentary-panel-head"><h2 id="preview-title">${editorMode ? '解説プレビュー' : '解説'}</h2>
-      ${editorMode ? '<span class="commentary-edit-hint">鉛筆番号で文章を選択</span>' : ''}
+    <div class="commentary-panel-head"><h2 id="preview-title">解説</h2>
+      <span id="commentary-edit-hint" class="commentary-edit-hint" hidden>鉛筆番号で文章を選択</span>
+      <a id="open-commentary-editor" class="commentary-view-link commentary-view-link--edit" href="?mode=editor" hidden>編集する</a>
     </div>
     <div id="commentary-preview" tabindex="0" aria-label="解説"></div>
   </section>
   <section class="commentary-panel commentary-editor-panel" id="editor-panel" aria-labelledby="editor-title">
-    <div class="commentary-panel-head"><h2 id="editor-title">解説を書く</h2></div>
+    <div class="commentary-panel-head"><h2 id="editor-title">解説を書く</h2>
+      <a id="open-commentary-reader" class="commentary-view-link commentary-view-link--read" href="./" hidden>記事表示</a>
+    </div>
     <div class="commentary-editor-body">
       <section class="commentary-editor-group commentary-editor-group--title" aria-labelledby="article-title-label">
         <label class="commentary-field">
@@ -89,6 +92,7 @@ app.innerHTML = `
       <p id="field-status" class="commentary-warning" role="status"></p>
       <details>
         <summary>棋譜を入れ替える（${format}）</summary>
+        ${isRenju ? '<p>連珠のSGF（GM[4]、15路）を読み込めます。</p>' : ''}
         <label class="commentary-field">棋譜テキスト<textarea id="record-input" rows="7" maxlength="${maxInput}" spellcheck="false"></textarea></label>
         <label class="commentary-field">ファイルから開く<input id="record-file" type="file" accept=".${format.toLowerCase()},.txt,text/plain"></label>
         <div class="commentary-actions">
@@ -132,8 +136,15 @@ const fields = get('passage-fields');
 const recordInput = get('record-input');
 const markdownInput = get('markdown-input');
 const shareStatus = get('commentary-share-status');
-let record = parseRecord(samples[game].record);
-let model = readCommentary(samples[game].notes);
+const sample = isRenju
+  ? await loadSharedCommentary(new URL(`${examplePath}?${exampleParams}`, pageUrl)).catch(error => {
+    shareStatus.hidden = false;
+    shareStatus.textContent = error.message;
+    return { record: '(;FF[4]GM[4]SZ[15])', notes: '# 連珠' };
+  })
+  : samples[game];
+let record = parseRecord(sample.record);
+let model = readCommentary(sample.notes);
 let editorIds = new WeakMap();
 let nextEditorId = 1;
 let endEditorId;
@@ -146,7 +157,7 @@ let slider;
 let notes = [];
 let activateNotes = () => {};
 let keyframeSignature;
-let panel = 'preview';
+let panel = 'editor';
 
 function updatePanels() {
   get('commentary-tabs').hidden = !editorMode;
@@ -176,8 +187,7 @@ function moveTo(step, link) {
 }
 
 function moveLabel(step) {
-  const label = record.frames[step].label;
-  return icons ? iconNotation(label) : label;
+  return replayMoveLabel(record.frames[step], icons);
 }
 
 function paint(reveal = false, link) {
@@ -488,7 +498,7 @@ function mountBoard() {
       }
     } : undefined,
   });
-  board.selectPoint(pickedPoint);
+  board.selectPoint(editorMode ? pickedPoint : undefined);
 }
 if (isShogi) {
   const controls = createShogiPieceSwitch(icons ? 'icons' : 'kanji', mode => {
@@ -512,7 +522,7 @@ function loadRecord() {
 }
 get('load-record').addEventListener('click', loadRecord);
 get('sample-record').addEventListener('click', () => {
-  recordInput.value = samples[game].record;
+  recordInput.value = sample.record;
   loadRecord();
 });
 let fileRead = 0;
@@ -570,20 +580,51 @@ get('download-markdown').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 });
 
-function initView() {
-  if (editorMode) {
-    get('commentary-editor-intro').hidden = false;
-    return;
-  }
-  const editUrl = new URL(pageUrl);
-  editUrl.searchParams.set('mode', 'editor');
-  get('open-commentary-editor').href = editUrl.href;
-  get('open-commentary-editor').hidden = false;
+const editLink = get('open-commentary-editor');
+const readerLink = get('open-commentary-reader');
+
+function updateView() {
+  app.dataset.viewMode = editorMode ? 'editor' : 'reader';
+  get('commentary-editor-intro').hidden = !editorMode;
+  get('commentary-edit-hint').hidden = !editorMode;
+  get('preview-title').textContent = editorMode ? '解説プレビュー' : '解説';
+
+  const url = new URL(location.href);
+  url.searchParams.delete('mode');
+  readerLink.href = url.href;
+  url.searchParams.set('mode', 'editor');
+  editLink.href = url.href;
+  readerLink.hidden = !editorMode;
+  editLink.hidden = editorMode;
+  updatePanels();
 }
 
+function syncView() {
+  const nextMode = new URL(location.href).searchParams.get('mode') === 'editor';
+  if (nextMode === editorMode) return;
+  editorMode = nextMode;
+  updateView();
+  if (board) {
+    mountBoard();
+    refresh();
+  }
+}
+
+for (const link of [editLink, readerLink]) {
+  link.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link === editLink) panel = 'editor';
+    history.pushState(null, '', link.href);
+    syncView();
+    (editorMode ? readerLink : editLink).focus({ preventScroll: true });
+  });
+}
+window.addEventListener('popstate', syncView);
+
 async function initContent() {
-  recordInput.value = samples[game].record;
-  markdownInput.value = samples[game].notes;
+  recordInput.value = sample.record;
+  markdownInput.value = sample.notes;
   if (pageUrl.searchParams.has('kifu') || pageUrl.searchParams.has('commentary')) {
     shareStatus.hidden = false;
     shareStatus.textContent = '指定された棋譜と解説を読み込み中です。';
@@ -606,6 +647,5 @@ async function initContent() {
   refresh(false, true, shareStatus.hidden ? replayStart(pageUrl, record.frames.length - 1) : undefined);
 }
 
-initView();
-updatePanels();
+updateView();
 void initContent();

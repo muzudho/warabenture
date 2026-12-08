@@ -10,10 +10,16 @@ function element(tag, className, content) {
 }
 
 export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
-  const { game, size, files, ranks, names } = record;
+  const { game, size, files, ranks, names, edges } = record;
+  const columns = files.length;
+  const rows = ranks.length;
   const shogi = game === 'shogi';
+  const renju = game === 'renju';
   const frame = element('div', shogi ? 'shogi-board-frame' : 'commentary-go-frame');
+  if (renju) frame.classList.add('commentary-renju-frame');
   frame.style.setProperty('--board-size', size);
+  frame.style.setProperty('--board-columns', columns);
+  frame.style.setProperty('--board-rows', rows);
   const fileAxis = element('div', shogi ? 'shogi-file-labels' : 'commentary-go-files');
   const rankAxis = element('div', shogi ? 'shogi-rank-labels' : 'commentary-go-ranks');
   const fileLabels = files.map(file => element('span', '', file));
@@ -21,20 +27,25 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   fileAxis.append(...fileLabels);
   rankAxis.append(...rankLabels);
   const grid = element('div', shogi ? 'shogi-static' : 'commentary-go-grid');
-  grid.setAttribute('aria-label', shogi ? '将棋盤' : '碁盤');
+  grid.setAttribute('aria-label', shogi ? '将棋盤' : renju ? '15路の連珠盤' : '碁盤');
   grid.setAttribute('role', 'group');
-  const cells = Array.from({ length: size * size }, (_, index) => {
+  const cells = Array.from({ length: columns * rows }, (_, index) => {
     const cell = element('span', shogi ? 'commentary-shogi-square' : 'go-point');
     if (shogi) cell.setAttribute('role', 'cell');
     else if (!onPick) cell.setAttribute('role', 'img');
     if (!shogi) {
-      const x = index % size, y = Math.floor(index / size);
-      if (x === 0) cell.classList.add('go-edge-left');
-      if (x === size - 1) cell.classList.add('go-edge-right');
-      if (y === 0) cell.classList.add('go-edge-top');
-      if (y === size - 1) cell.classList.add('go-edge-bottom');
+      const x = index % columns, y = Math.floor(index / columns);
+      if (x === 0 && (edges?.left ?? true)) cell.classList.add('go-edge-left');
+      if (x === columns - 1 && (edges?.right ?? true)) cell.classList.add('go-edge-right');
+      if (y === 0 && (edges?.top ?? true)) cell.classList.add('go-edge-top');
+      if (y === rows - 1 && (edges?.bottom ?? true)) cell.classList.add('go-edge-bottom');
       const axes = size === 19 ? [3, 9, 15] : size === 13 ? [3, 6, 9] : size === 9 ? [2, 4, 6] : [];
-      if (axes.includes(x) && axes.includes(y)) cell.append(element('i', 'commentary-hoshi'));
+      const fileIndex = 'ABCDEFGHJKLMNOPQRST'.indexOf(files[x]);
+      const rankIndex = size - Number(ranks[y]);
+      const star = renju
+        ? (x === 7 && y === 7) || ([3, 11].includes(x) && [3, 11].includes(y))
+        : axes.includes(fileIndex) && axes.includes(rankIndex);
+      if (star) cell.append(element('i', 'commentary-hoshi'));
     }
     return cell;
   });
@@ -90,7 +101,7 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
     }
   }
   root.replaceChildren(frame);
-  const guide = createBoardGuide({ cells, columns: size, files: fileLabels, ranks: rankLabels });
+  const guide = createBoardGuide({ cells, columns, files: fileLabels, ranks: rankLabels });
 
   function piece(code) {
     const label = record.pieces[code.slice(1)];
@@ -112,12 +123,12 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
     if (shogi && y < 0 && /^[1-9]$/.test(rank || '')) y = Number(rank) - 1;
     if (shogi && y < 0 && /^[a-i]$/i.test(rank || '')) y = String(rank).toLowerCase().charCodeAt(0) - 97;
     if ((file && x < 0) || (rank && y < 0) || (!file && !rank)) return null;
-    return { file: x, rank: y, point: x < 0 || y < 0 ? -1 : y * size + x };
+    return { file: x, rank: y, point: x < 0 || y < 0 ? -1 : y * columns + x };
   }
 
   function coordinates(index) {
     if (!cells[index]) return null;
-    return { file: files[index % size], rank: rankLabels[Math.floor(index / size)].textContent };
+    return { file: files[index % columns], rank: rankLabels[Math.floor(index / columns)].textContent };
   }
 
   function selectPoint(index) {
@@ -164,5 +175,14 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
     if (location) guide(location.point, location);
     else guide(current.point ?? -1);
   }
-  return { resolve, coordinates, selectPoint, show };
+  return { frame, grid, cells, resolve, coordinates, selectPoint, show };
+}
+
+export function ensureCommentaryBoardStyles() {
+  const href = new URL('./commentary-board.css', import.meta.url).href;
+  if ([...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href === href)) return;
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = href;
+  document.head.append(style);
 }

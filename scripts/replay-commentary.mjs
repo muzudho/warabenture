@@ -23,7 +23,8 @@ export function addSharedArticleReplay(html, game, article) {
   }
   if (game === 'shogi' && article === 'lessons/2/index.html') {
     return html.replace(/<figure id="reference-board-1"[\s\S]*?data-replay-at="capture:20"[^>]*>[\s\S]*?<\/p>/,
-      '<div data-article-replay="shogi" data-kifu="/shogi/game-analysis/20261203-010004-kifuwarabe-vs-suisho5/kifuwarabe-vs-suisho5.csa" data-commentary="commentary.md">\n$&\n</div>');
+      '<div data-article-replay="shogi" data-kifu="/shogi/game-analysis/20261203-010004-kifuwarabe-vs-suisho5/kifuwarabe-vs-suisho5.csa" data-commentary="commentary.md">\n$&\n</div>')
+      .replace('</head>', '<link rel="stylesheet" href="/assets/commentary-board.css"></head>');
   }
   return html;
 }

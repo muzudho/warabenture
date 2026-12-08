@@ -44,13 +44,14 @@ export function connectReplayLinks(article) {
     const link = event.target.closest('a[data-replay-ply][href^="#"]');
     if (!link) return;
     const board = document.getElementById(link.hash.slice(1));
-    const slider = board?.querySelector('[data-replay-slider]');
+    const reader = board?.closest('.replay-reader');
+    const slider = board?.querySelector('[data-replay-slider]')
+      ?? reader?.querySelector(':scope > .replay-reader__toolbar [data-replay-slider]');
     if (!/^\d+$/.test(link.dataset.replayPly)) return;
     const ply = Number(link.dataset.replayPly);
     if (!slider || !Number.isInteger(ply) || ply < Number(slider.min) || ply > Number(slider.max)) return;
     event.preventDefault();
     seekReplay(slider, ply);
-    const reader = board.closest('.replay-reader');
     const figure = board.closest('figure');
     if (figure?.closest('[data-active-commentary]') || reader?.contains(link)) {
       figure?.dispatchEvent(new CustomEvent('replay-link', { detail: { ply, link } }));

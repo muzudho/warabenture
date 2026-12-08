@@ -1,5 +1,137 @@
 .replay-reader__commentary:focus-visible { outline: 2px solid #206252; outline-offset: 3px; }
 
+.replay-reader[data-layout="landscape"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem .85rem;
+  margin-block: 1rem;
+}
+.replay-reader[data-layout="landscape"] .replay-reader__board {
+  --reader-viewport-height: 100svh;
+  min-width: 0;
+  container-type: inline-size;
+}
+@supports (height: 100dvh) {
+  .replay-reader[data-layout="landscape"] .replay-reader__board {
+    --reader-viewport-height: 100dvh;
+  }
+}
+.replay-reader[data-layout="landscape"] figure { margin: 0; }
+.replay-reader[data-layout="landscape"] .commentary-go-frame,
+.replay-reader[data-layout="landscape"] .article-board-adapter .commentary-go-frame:has(.go-crop-edge) {
+  --reader-go-axis-width: 1.65rem;
+  --reader-go-height: max(8rem, calc(var(--reader-viewport-height) - 7rem));
+  --reader-go-width: min(calc(100cqi - var(--reader-go-axis-width)), calc(var(--reader-go-height) * var(--board-columns) / var(--board-rows)), 25rem);
+  width: calc(var(--reader-go-width) + var(--reader-go-axis-width));
+  grid-template-columns: var(--reader-go-axis-width) var(--reader-go-width);
+  grid-template-rows: calc(var(--reader-go-width) * var(--board-rows) / var(--board-columns)) 1.45rem;
+  container-type: inline-size;
+}
+.replay-reader[data-layout="landscape"] :is(.commentary-go-files, .commentary-go-ranks) {
+  font-size: min(.78rem, calc((100cqi - var(--reader-go-axis-width)) / var(--board-columns) * .75));
+}
+.replay-reader[data-layout="landscape"] .commentary-go-grid {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.replay-reader[data-layout="landscape"] .go-board {
+  --cell: min(26px, calc((100cqi - 58px) / var(--columns)), calc((var(--reader-viewport-height) - 8rem) / var(--columns)));
+}
+.replay-reader[data-layout="landscape"] .shogi-board-frame {
+  --shogi-board-width: clamp(8rem, calc((var(--reader-viewport-height) - 10rem) * .96), 22rem);
+  --shogi-axis-size: 1.05rem;
+}
+.replay-reader[data-layout="landscape"] .shogi-board-frame > :is(.shogi-static, #board) {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+}
+.replay-reader[data-layout="landscape"] .shogi-rank-labels { min-height: 0; }
+.replay-reader[data-layout="landscape"] :is(.commentary-go-frame, .go-board, .shogi-board-frame) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.replay-reader[data-layout="landscape"] :is(.shogi-file-labels, .shogi-rank-labels) { font-size: .73rem; }
+.replay-reader[data-layout="landscape"] .shogi-piece-switch { margin: 0 auto .25rem; padding: 2px; }
+.replay-reader[data-layout="landscape"] .shogi-piece-switch button { width: 40px; height: 32px; font-size: 21px; padding: 3px; }
+.replay-reader[data-layout="landscape"] .shogi-piece-switch button svg { height: 23px; }
+.replay-reader[data-layout="landscape"] .shogi-board-hand { margin-block: .15rem; }
+.replay-reader[data-layout="landscape"] .shogi-hand-tray { padding: .15rem .3rem; line-height: 1.15; }
+.replay-reader[data-layout="landscape"] :is(.commentary-hand-row, .shogi-hand-items) { min-height: 23px; height: 23px; }
+.replay-reader[data-layout="landscape"] .commentary-hand-slot { height: 23px; }
+.replay-reader[data-layout="landscape"] :is(.commentary-hand-slot > i, .shogi-hand-piece) { max-height: 22px; }
+.replay-reader[data-layout="landscape"] .shogi-board-frame:has(.commentary-hand) {
+  --reader-hand-width: clamp(1.4rem, 4cqi, 2rem);
+  --shogi-board-width: clamp(8rem, calc((var(--reader-viewport-height) - 9rem) * .96), 22rem);
+  width: min(100%, calc(var(--shogi-board-width) + 2 * var(--reader-hand-width) + var(--shogi-axis-size)));
+  grid-template-columns: var(--reader-hand-width) minmax(0, 1fr) var(--shogi-axis-size) var(--reader-hand-width);
+}
+.replay-reader[data-layout="landscape"] .shogi-board-hand:has(.commentary-hand),
+.replay-reader[data-layout="landscape"] .commentary-hand { display: contents; }
+.replay-reader[data-layout="landscape"] .commentary-hand .shogi-hand-title {
+  grid-column: 2;
+  padding: .1rem .35rem;
+  border-radius: .2rem;
+  background: #e3c59b;
+  line-height: 1.35;
+}
+.replay-reader[data-layout="landscape"] .commentary-hand[data-side="white"] .shogi-hand-title { grid-row: 1; }
+.replay-reader[data-layout="landscape"] .commentary-hand[data-side="black"] .shogi-hand-title { grid-row: 4; }
+.replay-reader[data-layout="landscape"] .commentary-hand .commentary-hand-row {
+  grid-row: 3;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  height: min(100%, 8.75rem);
+  min-height: 0;
+  box-sizing: border-box;
+  contain: size;
+  padding: .12rem;
+  border: 1px solid #87663e;
+  border-radius: .25rem;
+  background: #dbb581;
+}
+.replay-reader[data-layout="landscape"] .commentary-hand[data-side="white"] .commentary-hand-row { grid-column: 1; align-self: start; }
+.replay-reader[data-layout="landscape"] .commentary-hand[data-side="black"] .commentary-hand-row { grid-column: 4; align-self: end; }
+.replay-reader[data-layout="landscape"] .commentary-hand .commentary-hand-slot { height: 100%; min-height: 0; }
+.replay-reader[data-layout="landscape"] .commentary-hand .shogi-hand-empty {
+  justify-self: center;
+  width: max-content;
+  writing-mode: vertical-rl;
+  font-size: .65rem;
+}
+.replay-reader[data-layout="landscape"] .replay-reader__sidebar { position: relative; min-width: 0; }
+.replay-reader[data-layout="landscape"] .replay-reader__commentary {
+  position: absolute;
+  inset: 0;
+  padding: .4rem .65rem 1rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+.replay-reader[data-layout="landscape"] .replay-reader__commentary > :first-child { margin-top: 0; }
+.replay-reader[data-layout="landscape"] .replay-reader__commentary [data-reader-active] { background: #deebe0; }
+.replay-reader__toolbar { grid-column: 1 / -1; min-width: 0; }
+.replay-reader__toolbar > :is(.replay-board-toolbar, .go-board-toolbar.go-replay) {
+  grid-template-columns: max-content minmax(0, 1fr) 44px;
+  align-items: start;
+  margin: 0;
+}
+.replay-reader__toolbar :is(.replay-seek, .go-board-toolbar > .go-seek) { grid-area: 1 / 2; }
+.replay-reader__toolbar :is(.replay-board-copy, .go-board-toolbar > .go-tools > .go-copy) { grid-area: 1 / 3; }
+.replay-reader__toolbar :is(.replay-navigation > button, .replay-board-copy, .go-copy.go-copy--icon) {
+  width: 44px;
+  height: 36px;
+  min-height: 36px;
+}
+.replay-reader__toolbar .replay-navigation > button { width: clamp(44px, 7vw, 64px); }
+.replay-reader__toolbar input[type="range"] { height: 36px; }
+.replay-reader__toolbar .replay-marks { height: 23px; }
+.replay-reader__toolbar .replay-mark { height: 22px; }
+.replay-reader__toolbar .go-skip-notice { grid-area: 1 / 2; }
+
 @media screen and (min-width: 880px) and (min-height: 560px) {
   .replay-reader {
     position: relative;

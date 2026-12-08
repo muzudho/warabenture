@@ -41,6 +41,17 @@
 .world-layout > :is(.adventure, .shogi-art, .gym-cover) { grid-area: art; }
 .world-actions .world-links { margin-top: 0; }
 
+.world-renju {
+  padding-block: clamp(28px, 5vw, 48px);
+  background: #f6f1df;
+}
+.world-renju .world-layout { min-height: 0; }
+.world-renju .renju-illustration { grid-area: art; }
+.world-renju p {
+  margin: .25rem 0 0;
+  color: var(--muted);
+}
+
 @media (max-width: 760px) {
   .world .world-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -56,7 +67,10 @@
     grid-template-rows: 1fr auto auto 1fr;
     row-gap: 0;
   }
-  .world-shogi .world-layout {
+  :is(.world-shogi, .world-journal) .world-layout {
     grid-template-areas: ". art" "copy art" "actions art" ". art";
+  }
+  .world-journal .world-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   }
 }

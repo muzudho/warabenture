@@ -1,13 +1,15 @@
+import { shogiRecordLogo } from './article-mastheads.mjs';
+
 const archive = '/shogi/official-games/';
 
-const archiveLink = `<section class="shogi-official-feature" id="denou-t2-20141101" aria-labelledby="official-title">
+const archiveLink = `<section class="shogi-official-feature" aria-labelledby="official-title">
 <h2 id="official-title"><a class="article-category-link" href="${archive}"><span class="article-category-label"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span><span>きふわらべ公式戦全局集</span></span></a></h2>
 <p>大会ごとの対局を、棋譜と解説で振り返る。</p>
 </section>`;
 
 export function formatGameIndex(html) {
   html = html
-    .replace(/<section id="denou-t2-20141101"[^>]*>[\s\S]*?<\/section>/, '')
+    .replace(/<section\b[^>]*\bid="denou-t2-20141101"[^>]*>[\s\S]*?<\/section>/, '')
     .replace('<p class="intro">一局の発見を、次の一局へ。</p>', '')
     .replace('<main class="news-page wrap">', '<main class="news-page wrap shogi-game-index">');
   html = withGameListStyles(html);
@@ -18,7 +20,7 @@ export function formatGameIndex(html) {
     return `<li><p class="shogi-game-meta">${timestamp}</p><p class="shogi-game-title"><a href="${href}">${title.replace(/^実戦分析：/, '')}</a></p><p class="shogi-game-result">${result}</p></li>`;
   });
   return html.replace(gameRow, '').replace('</h1>',
-    `</h1>\n${archiveLink}\n<h2 id="practice-games">練習対局</h2>\n<ul class="shogi-game-list" aria-labelledby="practice-games">\n${rows.join('\n')}\n</ul>\n`);
+    `</h1>\n<h2 id="practice-games">${shogiRecordLogo()}</h2>\n<ul class="shogi-game-list" aria-labelledby="practice-games">\n${rows.join('\n')}\n</ul>\n`);
 }
 
 export function addGamePlayers(html) {
@@ -50,7 +52,7 @@ export function linkOfficialGameBreadcrumb(html) {
 
 export function addOfficialGamesLink(html) {
   return withGameListStyles(html.replace(/(<div class="reading-grid">[\s\S]*?<\/div>)/,
-    `$1\n${archiveLink.replace(' id="denou-t2-20141101"', '')}\n`));
+    `$1\n${archiveLink}\n`));
 }
 
 function withGameListStyles(html) {

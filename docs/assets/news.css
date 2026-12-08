@@ -13,3 +13,23 @@
 .news-back { margin-top:32px; }
 .news-back a { text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:650px) { .news-headlines li { grid-template-columns:1fr; gap:6px; padding-block:18px; } .news-page { padding-top:26px; } .latest-pages { padding-bottom:40px; } }
+
+.welcome .latest-pages {
+  margin-top: 1.3rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: #fffdf6;
+}
+.welcome .latest-pages h2 { margin: 0 0 .4rem; font-size: 1rem; }
+.welcome .news-headlines li {
+  grid-template-columns: 1fr;
+  gap: .08rem;
+  padding: .35rem 0;
+}
+.welcome .news-headlines time { font-size: .72rem; line-height: 1.35; }
+.welcome .news-headlines a { font-size: .84rem; line-height: 1.45; text-underline-offset: .17em; }
+.welcome .latest-pages > .text-link { display: inline-block; margin-top: .4rem; font-size: .82rem; }
+@media (min-width: 1080px) {
+  .welcome .news-headlines li { grid-template-columns: max-content minmax(0, 1fr); gap: .6rem; }
+}

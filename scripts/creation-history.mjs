@@ -58,7 +58,9 @@ export async function updateCreationHistory({ root = defaultRoot, now = new Date
     const entries = [...added,...history.entries.filter(entry => pages.has(entry.url)).map(entry => ({...entry,title:pages.get(entry.url)}))]
       .sort((a,b) => b.recordedAt.localeCompare(a.recordedAt) || a.url.localeCompare(b.url,'en')).slice(0,30);
     for (const url of pages.keys()) known.add(url);
-    const preview = `<section class="latest-pages wrap" aria-labelledby="latest-pages-title"><div class="section-head"><div><p class="eyebrow">LATEST PAGES</p><h2 id="latest-pages-title">最近できたページ</h2></div></div>${headlines(entries.slice(0,5))}<a class="text-link" href="news/" aria-label="最近できたページをもっと見る">もっと見る</a></section>`;
+    const portalEntries = entries.slice(0,3).map(entry => /^\/play-ground\/(?:go|shogi|renju)-commentary\/(?:v1\/)?$/.test(entry.url)
+      ? {...entry, url: entry.url+'?mode=editor'} : entry);
+    const preview = `<section class="latest-pages" aria-labelledby="latest-pages-title"><h2 id="latest-pages-title">最近できたページ</h2>${headlines(portalEntries)}<a class="text-link" href="news/" aria-label="最近できたページをもっと見る">もっと見る</a></section>`;
     const portalFile = path.join(docs,'index.html');
     const portal = await readFile(portalFile,'utf8');
     const marker = /<!-- creation-history:start -->[\s\S]*?<!-- creation-history:end -->/;
