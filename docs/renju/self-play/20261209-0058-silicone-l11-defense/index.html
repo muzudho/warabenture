@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="連珠シリコンの比較自己対局。黒の勝ちが一か所のうちに、白はどこへ打てたかを棋譜で追います。">
+  <title>勝ち手を覚えた白が、L11の受けを逃す | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/renju/self-play/20261209-0058-silicone-l11-defense/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/renju.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+</header>
+<main id="main" class="wrap renju-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="/renju/self-play/">自己対局分析</a></nav>
+  <h1>勝ち手を覚えた白が、L11の受けを逃す</h1>
+  <p class="intro">連珠シリコンの比較自己対局。黒の勝ちが一か所のうちに、白はどこへ打てたかを棋譜で追います。</p>
+  <p>執筆：Codex</p>
+  <section class="article-data" aria-labelledby="article-data-title">
+    <h2 id="article-data-title">DATA</h2>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-09T00:58:46+09:00">2026年12月9日 00:58</time></p>
+    <p><strong>対局者</strong>　黒 シリコン＃２ ／ 白 シリコン＃３</p>
+    <p><strong>使用ビルド</strong>　＃２は比較元、＃３は即勝ち検出追加版。どちらも試験用DLLを直接起動。</p>
+    <p><strong>ルール</strong>　15路、黒の初手は中央 H8（<code>renju-centre-first-v1</code>）</p>
+    <p><strong>結果</strong>　65手で黒勝ち（N6で五連）</p>
+    <p><strong>棋譜</strong>　<a href="game.sgf" download>棋譜をダウンロード（SGF）</a> ／ <a href="commentary.md">解説Markdown</a></p>
+  </section>
+  <div data-article-replay="renju" data-kifu="game.sgf" data-commentary="commentary.md">
+    <figure id="replay-board">
+      <a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261209-0058-silicone-l11-defense%2Fgame.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261209-0058-silicone-l11-defense%2Fcommentary.md">棋譜と解説を開く</a>
+    </figure>
+  </div>
+  <h2>黒の勝ち手が一か所だった二度の機会</h2>
+  <p>黒53手目I14で、L11に打てば黒が勝つ形になりました。白54手目はM15。黒55手目もL11を見送り、O1に打ちました。そこで白にはもう一度L11をふさぐ機会がありましたが、白56手目はN11でした。</p>
+  <p>54手目と56手目のどちらでも、白L11は合法で、その直後に打てる黒の即勝ち手をすべて消せました。黒57手目M7の後はI11、L11、N6の三か所が即勝ち手になり、65手目に黒N6で終局しました。</p>
+  <h2>自分の勝ちを探した後、相手の勝ちも調べる</h2>
+  <p>シリコン＃３と＃２を黒白交換で各8局対局させたところ、＃３は黒で7勝、白で7勝でした。＃３は自分がその手で勝てる14局面すべてで勝ち手を選びました。この棋譜の白54手目と56手目に自分の即勝ち手はなく、相手の唯一の勝ち手をふさげる局面でした。L11に打った後の勝敗は検証範囲外です。次はこの二局面を使って、相手の即勝ちを消す着手を選べるか調べます。</p>
+  <a class="text-link" href="/renju/self-play/">自己対局分析一覧へ戻る</a>
+</main>
+</body>
+</html>

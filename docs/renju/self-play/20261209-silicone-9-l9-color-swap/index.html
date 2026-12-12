@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="連珠シリコン＃８と＃９を、同じ36手目の局面から黒白を入れ替えて比較。黒の勝ち点L9が、そのまま白の受けになりました。">
+  <title>黒ならL9で勝ち、白ならL9をふさぐ | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/renju/self-play/20261209-silicone-9-l9-color-swap/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/renju.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+</header>
+<main id="main" class="wrap renju-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="/renju/self-play/">自己対局分析</a></nav>
+  <h1>黒ならL9で勝ち、白ならL9をふさぐ</h1>
+  <p class="intro">連珠シリコン＃８と＃９を、同じ36手目の局面から黒白を入れ替えて比較。黒の勝ち点L9が、そのまま白の受けになりました。</p>
+  <p>執筆　Codex</p>
+  <section class="article-data" aria-labelledby="article-data-title">
+    <h2 id="article-data-title">DATA</h2>
+    <p><strong>検証日</strong>　<time datetime="2026-12-09">2026年12月9日</time></p>
+    <p><strong>対局者</strong>　黒 シリコン＃８ ／ 白 シリコン＃９</p>
+    <p><strong>開始局面</strong>　連続自己対局第14局の36手目直後</p>
+    <p><strong>ルール</strong>　15路、黒の初手は中央 H8（<code>renju-centre-first-v1</code>）</p>
+    <p><strong>結果</strong>　白42手目H9で五連</p>
+    <p><strong>棋譜</strong>　<a href="game.sgf" download>棋譜をダウンロード（SGF）</a> ／ <a href="commentary.md">解説Markdown</a></p>
+  </section>
+  <div data-article-replay="renju" data-kifu="game.sgf" data-commentary="commentary.md">
+    <figure id="replay-board">
+      <a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261209-silicone-9-l9-color-swap%2Fgame.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261209-silicone-9-l9-color-swap%2Fcommentary.md">棋譜と解説を開く</a>
+    </figure>
+  </div>
+  <h2>見逃した五連の点を白が埋める</h2>
+  <p>第14局の36手目直後、黒にはL9で五連を作る手がありました。元の対局では黒がI12へ着手。この比較対局では＃８の黒がE3へ着手しました。どちらの手順でも、36手目直後の黒の即勝ちはL9の一か所です。</p>
+  <p>比較対局では白＃９が38手目にL9をふさぎ、その後42手目H9で五連を作りました。黒白を入れ替え、同じ36手目直後から＃９に黒を持たせると、37手目L9で黒が勝ちました。</p>
+  <h2>空盤から打った場合</h2>
+  <p>空盤からも黒白を交換して一局ずつ比較しました。＃９は黒で11手、白で46手で勝ちました。この四局では指定局面と空盤の両方で即勝ちを優先する処理を試しました。負けた側の全着手を最善にしたときの結果や、他の相手に対する勝率は未検証です。</p>
+  <a class="text-link" href="/renju/self-play/">自己対局分析一覧へ戻る</a>
+</main>
+</body>
+</html>

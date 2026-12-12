@@ -1,0 +1,21 @@
+[Event "OasisChess Local Match"]
+[Site "?"]
+[Date "2026.12.12"]
+[Round "1"]
+[White "Kifuwarabe Chess Blik"]
+[Black "Kifuwarabe Chess Blik"]
+[Result "1-0"]
+[Termination "checkmate"]
+
+1. Nc3 c6 2. Ne4 d5 3. Nc3 Qa5 4. a3 d4 5. b4 Qe5 6. Nf3 Qf4 7. d3 Qf6 8. Ne4 Qf5
+9. Nxd4 Qe5 10. c3 Nd7 11. Nc2 f5 12. f4 Qc7 13. Ng3 e5 14. fxe5 Qxe5 15. d4 Qe6
+16. e3 f4 17. Ne2 fxe3 18. Qd3 Ngf6 19. Qxe3 Qe4 20. Bd2 Kd8 21. O-O-O Qxe3
+22. Nxe3 Kc7 23. Nf4 Nb6 24. g4 Nxg4 25. Rg1 Nf2 26. Re1 Ne4 27. Bg2 Nxd2
+28. Kxd2 Bd6 29. Rgf1 g5 30. Nd3 Bxh2 31. Rf7+ Kb8 32. Rd1 Bd6 33. Kc1 Re8
+34. Re1 h5 35. Nd1 Rxe1 36. Nxe1 Nc4 37. Bf1 Nxa3 38. Kb2 Bg4 39. Ne3 Nb5
+40. Rh7 a5 41. Bxb5 cxb5 42. Rh8+ Bc8 43. bxa5 h4 44. Nf5 Bg3 45. Nd3 Rxa5
+46. Ne7 Kc7 47. Nxc8 Ra8 48. Rh7+ Kb8 49. Ne7 Ra4 50. Nf5 Kc8 51. Rh8+ Kc7
+52. Nc5 Rc4 53. Ne6+ Kd7 54. d5 Bc7 55. Rh7+ Kc8 56. Nxc7 Rxc7 57. Nd6+ Kd8
+58. Nxb7+ Kc8 59. Nd6+ Kd8 60. Rh8+ Kd7 61. Ne4 Rc4 62. Rh7+ Kd8 63. Nxg5 Rg4
+64. Nf7+ Kc8 65. Nd6+ Kd8 66. Nxb5 Rg5 67. c4 Rg4 68. Kb3 Ke8 69. d6 Kd8
+70. c5 Rg5 71. Nd4 Rg3+ 72. Kc4 h3 73. Nc6+ Ke8 74. d7+ Kf8 75. d8=Q# 1-0

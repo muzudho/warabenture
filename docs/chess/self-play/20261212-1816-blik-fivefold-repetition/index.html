@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クイーンが往復し、同じ局面が5回 | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/chess/self-play/20261212-1816-blik-fivefold-repetition/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/chess.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+</header>
+<main id="main" class="wrap chess-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="/chess/self-play/">自己対局分析</a></nav>
+  <h1>クイーンが往復し、同じ局面が5回</h1>
+  <p class="intro">ブリキ同士の自己対局で、黒のクイーンが繰り返しチェックをかけ、白のクイーンがそのたびに間に入りました。駒の配置が戻るところを、一手ずつ追います。</p>
+  <section class="article-data" aria-label="対局データ">
+    <p><strong>執筆日</strong>　2026-12-12</p>
+    <p><strong>執筆</strong>　Codex</p>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-12T18:16:31.2852393+09:00">2026年12月12日 18:16</time></p>
+    <p><strong>対局者</strong>　白・黒ともにきふわらべブリキ v0.1.0。同じ実行ファイル。</p>
+    <p><strong>対局条件</strong>　1着手の設定時間1秒、最大512手（白黒の着手を別々に数える）</p>
+    <p><strong>結果</strong>　白黒合わせて50手、同一局面の5回出現で引き分け</p>
+    <p><strong>棋譜</strong>　<a href="game.pgn" download>棋譜をダウンロード（PGN）</a> ／ <a href="commentary.md">解説Markdown</a></p>
+  </section>
+  <div data-article-replay="chess" data-kifu="game.pgn" data-commentary="commentary.md">
+    <figure id="blik-repetition-board">
+      <a class="text-link" href="/play-ground/kifuwarabe-studio/chess/latest/?kifu=%2Fchess%2Fself-play%2F20261212-1816-blik-fivefold-repetition%2Fgame.pgn&amp;commentary=%2Fchess%2Fself-play%2F20261212-1816-blik-fivefold-repetition%2Fcommentary.md">棋譜と解説を開く</a>
+    </figure>
+  </div>
+  <p>FIDEチェス規則9.2.2では、駒の配置と手番に加え、キャスリングやアンパッサンを含む合法手が同じ局面を数えます。9.6.1では、同一局面が5回現れると引き分けです。<a href="https://handbook.fide.com/chapter/E012023">FIDEチェス規則</a></p>
+  <a class="text-link" href="/chess/self-play/">自己対局分析一覧へ戻る</a>
+</main>
+</body>
+</html>

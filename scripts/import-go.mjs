@@ -10,7 +10,7 @@ import { addSelfPlayLink, articleCategoryLinks } from './article-category-links.
 import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
-import { formatGoGameIndex, goGamePlayers } from './go-game-pages.mjs';
+import { addGoResearchArtwork, formatGoGameIndex, goGamePlayers } from './go-game-pages.mjs';
 import { addSharedArticleReplay, normalizeReplayCommentary } from './replay-commentary.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -117,14 +117,15 @@ for (const file of files) {
   html = html.replace('</head>', `<link rel="canonical" href="${canonical}"></head>`);
   html = html.replace(/<header>/, '<header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a>');
   if (rel === 'index.html') {
-    html = addSelfPlayLink(articleCategoryLinks(html))
+    html = addGoResearchArtwork(addSelfPlayLink(articleCategoryLinks(html)))
       .replace(/<h2>図の読み方<\/h2>\s*<ul>[\s\S]*?<\/ul>/, '')
       .replace(/<h2>記事の読み方<\/h2>(?:\s*<p>[\s\S]*?<\/p>)+/, '');
   }
   html = articleMasthead(html, 'go', target);
   html = html.replace(/<h2>例外と注意点<\/h2>(\s*(?:<p\b[^>]*>[\s\S]*?<\/p>\s*)+)(?=<(?:details|h[2-6]|nav|\/main)\b)/g,
     '<details class="article-note"><summary>例外と注意点</summary>$1</details>');
-  if (html.includes('class="go-copy"')) {
+  const needsBoardControls = html.includes('class="go-copy"') || /\bdata-article-replay=["']go["']/.test(html);
+  if (needsBoardControls && !html.includes('/assets/go-board-controls.js')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script></head>');
   }
   const page = normalizeReplayCommentary(addArticleData(addLessonReferences(researchWorld(html, 'go'), 'go', target), target));

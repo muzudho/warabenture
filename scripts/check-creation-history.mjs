@@ -20,6 +20,9 @@ for (let i=0;i<40;i++) {
 }
 await mkdir(path.join(root,'docs/redirect'),{recursive:true});
 await writeFile(path.join(root,'docs/redirect/index.html'),'<meta http-equiv="refresh" content="0;url=/old/">');
+const vendored = path.join(root, 'docs/assets/vendor/kifuwarabe-studio/shogi');
+await mkdir(vendored, { recursive: true });
+await writeFile(path.join(vendored, 'index.html'), '<title>Vendored Studio demo</title>');
 const first = await updateCreationHistory({root,now:new Date('2026-11-30T15:05:00Z')});
 assert.equal(first.added,41); assert.equal(first.recent,30);
 const readEntries = async () => JSON.parse(await readFile(path.join(root,'content/creation-history.json'),'utf8')).entries;

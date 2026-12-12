@@ -16,15 +16,17 @@ const pageUrl = new URL(location.href);
 let editorMode = pageUrl.searchParams.get('mode') === 'editor';
 const isShogi = game === 'shogi';
 const isRenju = game === 'renju';
-const format = isShogi ? 'CSA' : 'SGF';
-const parseRecord = isShogi ? parseCsa : isRenju ? parseRenjuSgf : parseSgf;
+const isChess = game === 'chess';
+const format = isShogi ? 'CSA' : isChess ? 'PGN' : 'SGF';
+const parseRecord = isChess ? (await import('./commentary-chess-records.js')).parseChessPgn
+  : isShogi ? parseCsa : isRenju ? parseRenjuSgf : parseSgf;
 const desktop = matchMedia('(min-width: 1050px)');
 const exampleRecord = `/games/example.${format.toLowerCase()}`;
 const examplePath = `/play-ground/${game}-commentary/v1/`;
 const exampleParams = new URLSearchParams({
   kifu: isShogi
     ? '/shogi/game-analysis/20150503-1032-gasho-vs-kifuwarabe/WCSC25_L1_GAS_KFW.csa'
-    : isRenju ? `${examplePath}example.sgf` : '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
+    : isChess || isRenju ? `${examplePath}example.${format.toLowerCase()}` : '/go/game-analysis/20261129-1003-maru-vs-kifuwarabe/maru-vs-kifuwarabe.sgf',
   commentary: `${examplePath}example.md`,
   teme: isShogi ? '7' : '4',
 });
@@ -92,7 +94,7 @@ app.innerHTML = `
       <p id="field-status" class="commentary-warning" role="status"></p>
       <details>
         <summary>棋譜を入れ替える（${format}）</summary>
-        ${isRenju ? '<p>連珠のSGF（GM[4]、15路）を読み込めます。</p>' : ''}
+        ${isRenju ? '<p>連珠のSGF（GM[4]、15路）を読み込めます。</p>' : isChess ? '<p>標準チェスのPGNを１局読み込み、主変化を再生します。白と黒の着手をそれぞれ１手として数えます。</p>' : ''}
         <label class="commentary-field">棋譜テキスト<textarea id="record-input" rows="7" maxlength="${maxInput}" spellcheck="false"></textarea></label>
         <label class="commentary-field">ファイルから開く<input id="record-file" type="file" accept=".${format.toLowerCase()},.txt,text/plain"></label>
         <div class="commentary-actions">
@@ -136,11 +138,11 @@ const fields = get('passage-fields');
 const recordInput = get('record-input');
 const markdownInput = get('markdown-input');
 const shareStatus = get('commentary-share-status');
-const sample = isRenju
+const sample = isRenju || isChess
   ? await loadSharedCommentary(new URL(`${examplePath}?${exampleParams}`, pageUrl)).catch(error => {
     shareStatus.hidden = false;
     shareStatus.textContent = error.message;
-    return { record: '(;FF[4]GM[4]SZ[15])', notes: '# 連珠' };
+    return isChess ? { record: '*', notes: '# チェス' } : { record: '(;FF[4]GM[4]SZ[15])', notes: '# 連珠' };
   })
   : samples[game];
 let record = parseRecord(sample.record);
@@ -228,6 +230,7 @@ function paint(reveal = false, link) {
 const boardCopy = replayBoardCopy(() => boardDiagram(record, current));
 get('replay-board').after(replayBoardHelp({ note: isShogi
   ? 'コピーした盤図では▲が先手、△が後手です。'
+  : isChess ? 'コピーした盤図には、駒の配置と手番を表すFENも含まれます。'
   : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' }));
 
 function rebuildNavigation(keyframes) {

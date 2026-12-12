@@ -3,6 +3,15 @@ const dateFormat = new Intl.DateTimeFormat('ja-JP', {
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
 
+export function addGoResearchArtwork(html) {
+  const artwork = `<figure class="chess-research-link">
+  <a class="chess-illustration chess-illustration--castle" href="/chess/"><img src="/assets/chess-illustrations.jpg" width="1774" height="887" decoding="async" alt="城とナイトを描いたチェスのイラスト。チェスのページへ"></a>
+  <figcaption><a href="/chess/">チェスのページへ</a></figcaption>
+</figure>`;
+  return html.replace('</head>', '<link rel="stylesheet" href="/assets/chess.css"></head>')
+    .replace('</h1>', `</h1>\n${artwork}\n`);
+}
+
 export function goGamePlayers(html, blackKifu, opponentSlug) {
   const opponent = html.match(/<strong>対局相手[：:]?\s*<\/strong>\s*([^<]+)/)?.[1];
   const pair = html.match(/<strong>対局[：:]\s*<\/strong>\s*黒\s*([^、<]+)、\s*白\s*([^。<]+)/);

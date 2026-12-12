@@ -1,0 +1,38 @@
+.chess-illustration {
+  --panel-start: 0;
+  --panel-width: 585;
+  position: relative;
+  aspect-ratio: var(--panel-width) / 827;
+  width: 100%;
+  max-width: 22rem;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.chess-illustration--castle { --panel-start: 600; --panel-width: 576; }
+.chess-illustration--knight { --panel-start: 1192; --panel-width: 582; }
+.chess-illustration img {
+  position: absolute;
+  top: 0;
+  left: calc(var(--panel-start) / var(--panel-width) * -100%);
+  width: calc(1774 / var(--panel-width) * 100%);
+  max-width: none;
+  height: auto;
+  display: block;
+}
+.world-chess { background: #eaf6f0; padding-block: clamp(28px, 5vw, 48px); }
+.world-chess .world-layout { min-height: 0; }
+.world-chess .chess-illustration { justify-self: center; }
+.chess-page { max-width: 760px; padding-block: clamp(28px, 5vw, 58px); }
+.chess-links { margin-block: 1rem; }
+.chess-commentary-icon { display: block; width: 22px; border-radius: 3px; }
+.chess-research-link {
+  float: right;
+  width: min(30%, 12rem);
+  margin: 0 0 1.25rem 1.5rem;
+}
+.chess-research-link .chess-illustration { display: block; }
+.chess-research-link figcaption { margin-top: .35rem; }
+.chess-research-link ~ .collections { clear: both; }
+@media (max-width: 560px) {
+  .chess-research-link { float: none; width: min(100%, 13rem); margin: 0 auto 1.25rem; }
+}

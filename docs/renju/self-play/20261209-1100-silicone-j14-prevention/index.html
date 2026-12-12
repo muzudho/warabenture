@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="白が黒の二つの勝ち点を一手前に防ぐ方法を、棋譜で比較します。">
+  <title>白の10手目なら、黒の二つの勝ち点を防げた | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/renju/self-play/20261209-1100-silicone-j14-prevention/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/renju.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+</header>
+<main id="main" class="wrap renju-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="/renju/self-play/">自己対局分析</a></nav>
+  <h1>白の10手目なら、黒の二つの勝ち点を防げた</h1>
+  <p class="intro">黒J14の一手前なら、白J14と白J10で攻めを防げました。</p>
+  <p>執筆：Codex</p>
+  <section class="article-data" aria-labelledby="article-data-title">
+    <h2 id="article-data-title">DATA</h2>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-09T11:00:17+09:00">2026年12月9日 11:00（日本時間）</time></p>
+    <p><strong>対局者</strong>　黒 シリコン＃８ ／ 白 シリコン＃８</p>
+    <p><strong>ルール</strong>　15路。黒初手は中央H8</p>
+    <p><strong>結果</strong>　145手で黒勝ち</p>
+    <p><strong>棋譜</strong>　<a href="game.sgf" download>実戦SGF</a> ／ <a href="game.md">解説Markdown</a></p>
+  </section>
+  <div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure id="replay-board"><a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261209-1100-silicone-j14-prevention%2Fgame.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261209-1100-silicone-j14-prevention%2Fgame.md">実戦の棋譜と解説を開く</a></figure></div>
+  <h2>黒J14を打たれると、白の受けは間に合わない</h2>
+  <p>実戦は白10手目L15、黒11手目J15でした。検討では黒11手目をJ14に変えました。黒は次にJ10かJ15で五連を作れます。白の合法な応手215通りを共通ルールで試すと、どの応手にも黒の勝ち手が残りました。盤図は白J10に黒J15と応じる枝です。</p>
+  <div data-article-replay="renju" data-kifu="fork.sgf" data-commentary="fork.md"><figure id="fork-board"><a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261209-1100-silicone-j14-prevention%2Ffork.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261209-1100-silicone-j14-prevention%2Ffork.md">検討の棋譜と解説を開く</a></figure></div>
+  <p><a href="fork.sgf" download>検討SGF</a></p>
+  <h2>白J14と白J10なら、一手前に防げた</h2>
+  <p>白10手目の合法手217通りを調べると、黒の即勝ちと、黒が次に二つの勝ち点を作る着手の両方を防げたのはJ14とJ10でした。先回りする隔離試作のシリコン＃１０は、この場面で白J14を選びました。</p>
+  <details class="position-note"><summary>試作の比較と検証範囲</summary><p>第19～22局から選んだ4局面を各32回比較し、相手の二択を防げたのは＃９が3回、＃１０が128回でした。＃９で二つの勝ち点を作れる105局面は、相手の合法応手のべ19,422通りを確認しました。＃１０はその105局面で同じ攻めを選び、即勝ち170局面でも勝ち手を選びました。＃１０は隔離試作で、先回りした後の勝敗は保留です。</p></details>
+  <a class="text-link" href="/renju/self-play/">自己対局分析一覧へ戻る</a>
+</main>
+</body>
+</html>

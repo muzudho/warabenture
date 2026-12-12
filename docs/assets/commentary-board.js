@@ -2,6 +2,8 @@ import { createBoardGuide } from './board-guide.js?v=commentary';
 import { pieceIcon } from './shogi-piece-icons.js?v=commentary';
 import { appendShogiHandCount } from './number-glyphs.js';
 
+const chessGlyphs = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+
 function element(tag, className, content) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -15,8 +17,10 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   const rows = ranks.length;
   const shogi = game === 'shogi';
   const renju = game === 'renju';
+  const chess = game === 'chess';
   const frame = element('div', shogi ? 'shogi-board-frame' : 'commentary-go-frame');
   if (renju) frame.classList.add('commentary-renju-frame');
+  if (chess) frame.classList.add('commentary-chess-frame');
   frame.style.setProperty('--board-size', size);
   frame.style.setProperty('--board-columns', columns);
   frame.style.setProperty('--board-rows', rows);
@@ -27,13 +31,17 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   fileAxis.append(...fileLabels);
   rankAxis.append(...rankLabels);
   const grid = element('div', shogi ? 'shogi-static' : 'commentary-go-grid');
-  grid.setAttribute('aria-label', shogi ? '将棋盤' : renju ? '15路の連珠盤' : '碁盤');
+  if (chess) grid.classList.add('commentary-chess-grid');
+  grid.setAttribute('aria-label', shogi ? '将棋盤' : chess ? 'チェス盤' : renju ? '15路の連珠盤' : '碁盤');
   grid.setAttribute('role', 'group');
   const cells = Array.from({ length: columns * rows }, (_, index) => {
-    const cell = element('span', shogi ? 'commentary-shogi-square' : 'go-point');
+    const cell = element('span', shogi ? 'commentary-shogi-square' : chess ? 'commentary-chess-square' : 'go-point');
     if (shogi) cell.setAttribute('role', 'cell');
     else if (!onPick) cell.setAttribute('role', 'img');
-    if (!shogi) {
+    if (chess) {
+      cell.dataset.squareColor = (index % columns + Math.floor(index / columns)) % 2 ? 'dark' : 'light';
+    }
+    if (!shogi && !chess) {
       const x = index % columns, y = Math.floor(index / columns);
       if (x === 0 && (edges?.left ?? true)) cell.classList.add('go-edge-left');
       if (x === columns - 1 && (edges?.right ?? true)) cell.classList.add('go-edge-right');
@@ -118,7 +126,7 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   }
 
   function resolve(file, rank) {
-    const x = file ? files.indexOf(String(file).toUpperCase()) : -1;
+    const x = file ? files.indexOf(chess ? String(file).toLowerCase() : String(file).toUpperCase()) : -1;
     let y = rank ? ranks.indexOf(String(rank).toUpperCase()) : -1;
     if (shogi && y < 0 && /^[1-9]$/.test(rank || '')) y = Number(rank) - 1;
     if (shogi && y < 0 && /^[a-i]$/i.test(rank || '')) y = String(rank).toLowerCase().charCodeAt(0) - 97;
@@ -142,15 +150,24 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
   function show(step, location) {
     const current = record.frames[step];
     if (current !== previous) {
+      if (chess) {
+        cells[previous?.from]?.classList.remove('chess-move-origin');
+        cells[current.from]?.classList.add('chess-move-origin');
+      }
       for (const [index, cell] of cells.entries()) {
         const code = current.board[index];
         if (previous && code === previous.board[index]) continue;
-        const label = code ? (shogi ? `${code[0] === '+' ? '先手' : '後手'} ${record.pieces[code.slice(1)]}` : code === 'B' ? '黒石' : '白石') : '空';
+        const chessCode = chess && code.toLowerCase();
+        const chessWhite = chess && code !== chessCode;
+        const label = code ? (shogi ? `${code[0] === '+' ? '先手' : '後手'} ${record.pieces[code.slice(1)]}`
+          : chess ? `${chessWhite ? '白' : '黒'}の${record.pieces[chessCode]}` : code === 'B' ? '黒石' : '白石') : '空';
         const { file, rank } = coordinates(index);
         (targets[index] ?? cell).setAttribute('aria-label', `${file}${rank} ${label}`);
-        cell.querySelector(shogi ? '.shogi-board-piece' : '.commentary-stone')?.remove();
+        cell.querySelector(shogi ? '.shogi-board-piece' : chess ? '.commentary-chess-piece' : '.commentary-stone')?.remove();
         if (code) {
-          const token = shogi ? piece(code) : element('i', `commentary-stone stone-${code}`);
+          const token = shogi ? piece(code) : chess
+            ? element('span', `commentary-chess-piece${chessWhite ? ' chess-piece-light' : ''}`, chessGlyphs[chessCode] + '\uFE0E')
+            : element('i', `commentary-stone stone-${code}`);
           token.setAttribute('aria-hidden', 'true');
           cell.append(token);
         }
@@ -172,8 +189,14 @@ export function mountCommentaryBoard(root, record, { icons = false, onPick }) {
       }
       previous = current;
     }
-    if (location) guide(location.point, location);
-    else guide(current.point ?? -1);
+    const point = location ? location.point : current.point ?? -1;
+    guide(point, location);
+    if (chess) {
+      const file = location?.file ?? point % columns;
+      const rank = location?.rank ?? Math.floor(point / columns);
+      grid.style.setProperty('--chess-guide-x', `${100 * (file + 0.5) / columns}%`);
+      grid.style.setProperty('--chess-guide-y', `${100 * (rank + 0.5) / rows}%`);
+    }
   }
   return { frame, grid, cells, resolve, coordinates, selectPoint, show };
 }

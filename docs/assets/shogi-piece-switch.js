@@ -1,10 +1,14 @@
 import { pieceIcon } from './shogi-piece-icons.js?v=commentary';
 
-const cookieName = 'warabenture_shogi_pieces';
+const cookieName = 'kifuwarabe_studio_shogi_pieces';
+const previousCookieName = 'warabenture_shogi_pieces';
 const choices = [['kanji', '漢字で表示 / Kanji'], ['icons', 'アイコンで表示 / Icons']];
 
 export function readShogiPieceMode() {
-  return document.cookie.split(';').some(value => value.trim() === `${cookieName}=icons`) ? 'icons' : 'kanji';
+  const cookies = document.cookie.split(';').map(value => value.trim());
+  const saved = cookies.find(value => value.startsWith(`${cookieName}=`))
+    ?? cookies.find(value => value.startsWith(`${previousCookieName}=`));
+  return saved?.endsWith('=icons') ? 'icons' : 'kanji';
 }
 
 export function createShogiPieceSwitch(initialMode, onModeChange) {

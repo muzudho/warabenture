@@ -38,7 +38,7 @@
 
 .world-copy { grid-area: copy; }
 .world-actions { grid-area: actions; }
-.world-layout > :is(.adventure, .shogi-art, .gym-cover) { grid-area: art; }
+.world-layout > :is(.adventure, .shogi-art, .gym-cover, .chess-illustration) { grid-area: art; }
 .world-actions .world-links { margin-top: 0; }
 
 .world-renju {
@@ -67,7 +67,7 @@
     grid-template-rows: 1fr auto auto 1fr;
     row-gap: 0;
   }
-  :is(.world-shogi, .world-journal) .world-layout {
+  :is(.world-shogi, .world-journal, .world-chess) .world-layout {
     grid-template-areas: ". art" "copy art" "actions art" ". art";
   }
   .world-journal .world-layout {

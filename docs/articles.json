@@ -1,5 +1,165 @@
 [
   {
+    "title": "白21石は、最初のパスの前に追い込まれていた",
+    "url": "/go/game-analysis/20261212-1518-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 15:18"
+  },
+  {
+    "title": "22石を取る四手で、黒地も四目減った",
+    "url": "/go/game-analysis/20261212-1408-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 14:08"
+  },
+  {
+    "title": "白A1をパスに替えると八手短い。日本式の目差はどうなったか",
+    "url": "/go/game-analysis/20261212-0837-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 08:37"
+  },
+  {
+    "title": "八子をつないで九子にしても、右辺は助からない",
+    "url": "/go/game-analysis/20261212-0805-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-12 08:05"
+  },
+  {
+    "title": "白J2を取らせて、同じJ2で黒10石を取る",
+    "url": "/go/game-analysis/20261212-0541-ipse-vs-kifuwarabe/",
+    "date": "2026-12-12 05:41"
+  },
+  {
+    "title": "白H8とH9で、右辺の十一子はどう変わるか",
+    "url": "/go/game-analysis/20261212-0454-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 04:54"
+  },
+  {
+    "title": "盤に残った白石を取り上げると、C5とパスの評価が逆転した",
+    "url": "/go/game-analysis/20261212-0237-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 02:37"
+  },
+  {
+    "title": "白C7を見送ると早く終わる。アゲハマが減っても目差が広がった理由",
+    "url": "/go/game-analysis/20261212-0145-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 01:45"
+  },
+  {
+    "title": "隅の一子が十八子につながる。黒A2から二眼まで",
+    "url": "/go/game-analysis/20261212-0120-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-12 01:20"
+  },
+  {
+    "title": "黒G1をつなぐ前に、H1を押さえる理由",
+    "url": "/go/game-analysis/20261212-0016-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-12 00:16"
+  },
+  {
+    "title": "白J7で黒地が11目消えた？　囲いの中で眼を探す",
+    "url": "/go/game-analysis/20261211-2251-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-11 22:51"
+  },
+  {
+    "title": "白が九石残った図と、全滅した図。どちらが損か",
+    "url": "/go/game-analysis/20261211-1857-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-11 18:57"
+  },
+  {
+    "title": "白の一石は離れているのに、なぜ切れない？",
+    "url": "/go/game-analysis/20261211-1733-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-11 17:33"
+  },
+  {
+    "title": "白を一石足すと、なぜ一目損するのか",
+    "url": "/go/game-analysis/20261211-1603-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-11 16:03"
+  },
+  {
+    "title": "黒二石を取り上げると、なぜ七目も変わるのか",
+    "url": "/go/game-analysis/20261211-1508-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-11 15:08"
+  },
+  {
+    "title": "白G8をやめたら、なぜ負け幅が一目増えたのか",
+    "url": "/go/game-analysis/20261211-1442-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-11 14:42"
+  },
+  {
+    "title": "取り返した石がまた取られても、負け幅は縮まるか",
+    "url": "/go/game-analysis/20261211-0501-plum-vs-kifuwarabe/",
+    "date": "2026-12-11 05:01"
+  },
+  {
+    "title": "右上にもう一石を足すか、パスするか",
+    "url": "/go/game-analysis/20261210-1027-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 10:27"
+  },
+  {
+    "title": "右下の八石を失ったあと、左辺に二眼が残った",
+    "url": "/go/game-analysis/20261210-0827-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 08:27"
+  },
+  {
+    "title": "上辺の七石を取って、左上のアタリを外す",
+    "url": "/go/game-analysis/20261210-0722-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 07:22"
+  },
+  {
+    "title": "白A5で残った七石を、黒C9から取り切る",
+    "url": "/go/game-analysis/20261210-0602-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 06:02"
+  },
+  {
+    "title": "同じ黒三子へのアタリでも、白D8とC9ではその後が変わる",
+    "url": "/go/game-analysis/20261210-0401-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 04:01"
+  },
+  {
+    "title": "15空点に入る白C3を見送り、二パスまでの手数を12手減らした",
+    "url": "/go/game-analysis/20261210-0219-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 02:19"
+  },
+  {
+    "title": "黒23子への取りに、反対側から20子を取り返す",
+    "url": "/go/game-analysis/20261210-0134-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-10 01:34"
+  },
+  {
+    "title": "白B5で一子を差し出し、左下の連に取り返しを残す",
+    "url": "/go/game-analysis/20261210-0103-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 01:03"
+  },
+  {
+    "title": "呼吸点が同じ二つの白連は、一手で取られる",
+    "url": "/go/game-analysis/20261210-0003-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-10 00:03"
+  },
+  {
+    "title": "パスの前に、白G9で取り返しを残す",
+    "url": "/go/game-analysis/20261209-2303-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-09 23:03"
+  },
+  {
+    "title": "黒J5でつないだ10子は、白J4から取れた",
+    "url": "/go/game-analysis/20261209-2147-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-09 21:47"
+  },
+  {
+    "title": "白がパスしたあと、黒A5と黒E6で結果が変わった",
+    "url": "/go/game-analysis/20261209-1915-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-09 19:15"
+  },
+  {
+    "title": "黒B5で石を足したら、呼吸点が一つ減った",
+    "url": "/go/game-analysis/20261209-1737-kifuwarabe-vs-gnugo/",
+    "date": "2026-12-09 17:37"
+  },
+  {
+    "title": "白B9で延びた一手を、黒D9で詰められた",
+    "url": "/go/game-analysis/20261209-1721-plum-vs-kifuwarabe/",
+    "date": "2026-12-09 17:21"
+  },
+  {
+    "title": "大石が取られても、白B4で負け幅が縮まった",
+    "url": "/go/game-analysis/20261209-1038-gnugo-vs-kifuwarabe/",
+    "date": "2026-12-09 10:38"
+  },
+  {
     "title": "黒J3でつなぐと、残る呼吸点がJ1とF3に減った",
     "url": "/go/game-analysis/20261208-1802-kifuwarabe-vs-gnugo/",
     "date": "2026-12-08 18:02"
@@ -123,6 +283,11 @@
     "title": "白19石は、どこから二眼を作れたか",
     "url": "/go/game-analysis/20261204-1458-gnugo-vs-kifuwarabe/",
     "date": "2026-12-04 14:58"
+  },
+  {
+    "title": "白A4はまだ盤上にいる。なぜ黒は逆転した？",
+    "url": "/go/game-analysis/20261203-2257-go11-vs-kifuwarabe/",
+    "date": "2026-12-03 22:57"
   },
   {
     "title": "取られた５子は、直前の一手で救えたのか",

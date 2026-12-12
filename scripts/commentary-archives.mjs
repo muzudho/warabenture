@@ -110,7 +110,7 @@ export async function updateCommentaryArchives() {
   for (const [game, label] of [['go', '囲碁'], ['shogi', '将棋']]) {
     const official = '/'+game+'/official-games/';
     const playground = '/play-ground/'+game+'-commentary/';
-    const viewer = playground+'v1/';
+    const viewer = '/play-ground/kifuwarabe-studio/'+game+'/latest/';
     const tournaments = archiveLinks(await readPage(official), official, new RegExp('^'+official+'[^/]+/$'));
     const sections = [];
     for (const tournament of tournaments) {

@@ -31,6 +31,10 @@ export function boardDiagram(record, current) {
       label: code => code ? `${code[0] === '+' ? '▲' : '△'}${record.pieces[code.slice(1)]}` : '',
     });
   }
+  if (record.game === 'chess') {
+    const rows = ranks.map((rank, row) => `${rank}  ${frame.board.slice(row * size, (row + 1) * size).map(piece => piece || '.').join(' ')}`);
+    return [...rows, `   ${files.join(' ')}`, '', `FEN: ${frame.fen}`].join('\n');
+  }
   const border = `   +${'-'.repeat(size * 2 + 1)}+`;
   const rows = ranks.map((rank, row) => `${String(rank).padStart(2)} | ${frame.board.slice(row * size, (row + 1) * size)
     .map((stone, column) => stone === 'B' ? (frame.point === row * size + column ? 'X' : 'x')
