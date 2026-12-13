@@ -2,10 +2,10 @@ import { appendShogiHandCount } from './number-glyphs.js';
 import { readShogiPieceMode } from './shogi-piece-switch.js';
 
 const games = {
-  chess: () => import('./vendor/kifuwarabe-studio-0.2.0/chess/config.js'),
-  go: () => import('./vendor/kifuwarabe-studio-0.2.0/go/config.js'),
-  renju: () => import('./vendor/kifuwarabe-studio-0.2.0/renju/config.js'),
-  shogi: () => import('./vendor/kifuwarabe-studio-0.2.0/shogi/config.js'),
+  chess: () => import('./vendor/kifuwarabe-studio-0.2.1/chess/config.js'),
+  go: () => import('./vendor/kifuwarabe-studio-0.2.1/go/config.js'),
+  renju: () => import('./vendor/kifuwarabe-studio-0.2.1/renju/config.js'),
+  shogi: () => import('./vendor/kifuwarabe-studio-0.2.1/shogi/config.js'),
 };
 
 export async function studioGameOptions(game) {

@@ -1,5 +1,6 @@
 import { shogiRecordLogo } from './article-mastheads.mjs';
 import { gameIndexTrail } from './game-index-navigation.mjs';
+import { addShogiLiveIntro } from './analysis-intro.mjs';
 
 const archive = '/shogi/official-games/';
 const gameIndex = '/shogi/game-analysis/';
@@ -60,7 +61,7 @@ export function shogiGameIndexPages(html) {
   const monthSection = /<h3 class="shogi-game-month" id="games-(\d{4})-(\d{2})">([^<]+)<\/h3>\s*<ul class="shogi-game-list" aria-labelledby="games-\1-\2">[^]*?<\/ul>/g;
   const groups = [...html.matchAll(monthSection)];
   const pages = new Map();
-  if (!groups.length) return { latest: html, months: pages };
+  if (!groups.length) return { latest: addShogiLiveIntro(html), months: pages };
 
   const first = groups[0].index;
   const last = groups.at(-1).index + groups.at(-1)[0].length;
@@ -93,7 +94,7 @@ export function shogiGameIndexPages(html) {
         return `${open}\n${rows.join('\n')}\n</ul>`;
       }));
   }
-  const latest = render('<p class="shogi-game-view">最新記事</p>\n' + latestSections.join('\n'), '');
+  const latest = addShogiLiveIntro(render('<p class="shogi-game-view">最新記事</p>\n' + latestSections.join('\n'), ''));
   return { latest, months: pages };
 }
 

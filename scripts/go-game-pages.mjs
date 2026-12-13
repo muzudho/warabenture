@@ -1,5 +1,6 @@
 import { goRecordLogo } from './article-mastheads.mjs';
 import { gameIndexTrail } from './game-index-navigation.mjs';
+import { goLiveIntro } from './analysis-intro.mjs';
 
 const dateFormat = new Intl.DateTimeFormat('ja-JP', {
   timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric',
@@ -117,6 +118,7 @@ ${gameIndexTrail('go', 'ページ上部の階層ナビゲーション')}
 </header>
 <main class="news-page wrap go-game-index">
 <p class="eyebrow">KIFUWARABE GO POLYPROPYLENE</p><h1>囲碁の実戦棋譜分析</h1>
+${month ? '' : goLiveIntro()}
 <div class="go-game-layout">
 <nav class="go-game-archive" aria-labelledby="go-months-title">
   <h2 id="go-months-title">月別一覧</h2>

@@ -1,9 +1,9 @@
-import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './vendor/kifuwarabe-studio-0.2.0/shared/commentary-board.js';
-import { readCommentary, renderCommentary, replayKey } from './vendor/kifuwarabe-studio-0.2.0/shared/commentary-markdown.js';
-import { boardDiagram, mountReplayControls, replayMoveLabel, replayStart, showReplayFrame, viewerKeyframes } from './vendor/kifuwarabe-studio-0.2.0/shared/commentary-player.js';
-import { loadSharedCommentary } from './vendor/kifuwarabe-studio-0.2.0/shared/commentary-shared-files.js';
-import { linkedPositionNotes, positionNotes } from './vendor/kifuwarabe-studio-0.2.0/shared/position-notes.js';
-import { replayBoardCopy, replayBoardHelp } from './vendor/kifuwarabe-studio-0.2.0/shared/replay-board-tools.js';
+import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './vendor/kifuwarabe-studio-0.2.1/shared/commentary-board.js';
+import { readCommentary, renderCommentary, replayKey } from './vendor/kifuwarabe-studio-0.2.1/shared/commentary-markdown.js';
+import { boardDiagram, mountReplayControls, replayMoveLabel, replayStart, showReplayFrame, viewerKeyframes } from './vendor/kifuwarabe-studio-0.2.1/shared/commentary-player.js';
+import { loadSharedCommentary } from './vendor/kifuwarabe-studio-0.2.1/shared/commentary-shared-files.js';
+import { linkedPositionNotes, positionNotes } from './vendor/kifuwarabe-studio-0.2.1/shared/position-notes.js';
+import { replayBoardCopy, replayBoardHelp } from './vendor/kifuwarabe-studio-0.2.1/shared/replay-board-tools.js';
 import { connectReplayReader } from './replay-reader.js';
 import { studioGameOptions } from './studio-game-options.js';
 

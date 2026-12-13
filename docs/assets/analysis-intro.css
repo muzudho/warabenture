@@ -1,0 +1,58 @@
+.analysis-dialogue {
+  display: grid;
+  gap: .8rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.analysis-dialogue__turn {
+  --speaker-ink: #793689;
+  --speaker-shadow: #b968c26b;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: .8rem;
+  align-items: start;
+}
+.analysis-dialogue__turn--kurokichi {
+  --speaker-ink: #534170;
+  --speaker-shadow: #7762a46b;
+}
+.analysis-dialogue__face {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin-top: .35rem;
+  object-fit: contain;
+}
+.analysis-dialogue__speaker {
+  margin: 0 0 .2rem .25rem;
+  color: var(--speaker-ink);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.analysis-dialogue__bubble {
+  position: relative;
+  width: fit-content;
+  margin: 0;
+  padding: .4rem .8rem;
+  background: white;
+  border-radius: .65rem;
+  filter: drop-shadow(0 2px 3px var(--speaker-shadow));
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+.analysis-dialogue__bubble::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -.65rem;
+  inset-block-start: .6rem;
+  width: .75rem;
+  height: .7rem;
+  background: white;
+  clip-path: polygon(0 10%, 100% 0, 100% 100%);
+}
+.analysis-dialogue__note {
+  display: block;
+  margin-top: .25rem;
+}

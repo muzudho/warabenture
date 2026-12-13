@@ -10,11 +10,21 @@
 <link rel="stylesheet" href="/assets/shogi-game-list.css">
 <link rel="stylesheet" href="/assets/research-world.css">
 <link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/official-game-index.css">
 </head>
 <body data-research-world="shogi">
-<header class="site-header wrap"><a href="/">ワラベンチャー</a> ／ <a href="/shogi/">将棋研究</a></header>
-<main class="news-page wrap shogi-game-index">
-<nav aria-label="パンくず"><a href="/shogi/official-games/">きふわらべ公式戦全局集</a></nav>
+<header class="site-header wrap">
+<nav class="game-index-trail game-index-trail--tournament" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/official-games/" aria-label="将棋の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main class="news-page wrap shogi-game-index official-game-index">
 <h1>第3回将棋電王トーナメント</h1>
 <section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2><p><time datetime="2015-11-21">2015年11月21日</time> · 予選リーグ · ３勝５敗</p></section>
 <p>大会成績表と棋譜サーバーの結果が異なる対局は、各記事で両方を記しています。</p>
@@ -30,6 +40,15 @@
 </ul>
 <p><a href="https://denou.jp/tournament2015/result.html">大会公式の予選成績表</a></p>
 </main>
-<footer class="site-footer wrap">きふわらべと、その作者の冒険。</footer>
+<footer class="site-footer wrap official-game-footer">
+<nav class="game-index-trail game-index-trail--tournament" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/official-games/" aria-label="将棋の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body>
 </html>

@@ -13,16 +13,28 @@
 <link rel="stylesheet" href="/assets/commentary-board.css">
 <script src="/assets/go-board-controls.js?v=position-notes" type="module"></script>
 <link rel="stylesheet" href="/assets/article-pager.css">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/news.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/official-game-index.css">
 </head>
 <body data-research-world="go">
-<header class="site-header wrap"><a class="brand" href="/">ワラベンチャー</a>　<a href="/go/">囲碁研究</a></header>
-<main>
+<header class="site-header wrap">
+<nav class="game-index-trail game-index-trail--tournament" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/official-games/" aria-label="囲碁の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main data-official-game-article>
 <nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
   <a class="article-pager__previous" href="/go/official-games/20221126-uec14/day1-2/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
   <a class="article-pager__index" href="/go/official-games/20221126-uec14/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
   <a class="article-pager__next" href="/go/official-games/20221126-uec14/day1-4/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
 </nav>
-<nav aria-label="パンくず"><a href="/go/official-games/">公式戦全局集</a> ／ <a href="/go/official-games/20221126-uec14/">第14回UEC杯コンピュータ囲碁大会</a></nav>
 <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-go-corrected.png" alt="実戦棋譜"></div>
 <h1>対迷ぃ子｜黒R1で白1子を取る</h1>
 <section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
@@ -70,4 +82,14 @@
   <a class="article-pager__next" href="/go/official-games/20221126-uec14/day1-4/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
 </nav>
 </main>
+<footer class="site-footer wrap official-game-footer">
+<nav class="game-index-trail game-index-trail--tournament" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/official-games/" aria-label="囲碁の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body></html>

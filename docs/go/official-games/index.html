@@ -6,14 +6,40 @@
   <title>囲碁の公式戦全局集 | ワラベンチャー</title>
   <link rel="canonical" href="https://warabenture.com/go/official-games/">
   <link rel="stylesheet" href="../articles.css">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/news.css">
+  <link rel="stylesheet" href="/assets/game-index-trail.css">
   <link rel="stylesheet" href="/assets/research-world.css">
+  <link rel="stylesheet" href="/assets/analysis-intro.css">
+  <link rel="stylesheet" href="/assets/official-game-index.css">
 </head>
 <body data-research-world="go">
-<header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="../">きふわらべの囲碁研究</a></header>
-<main>
+<header class="site-header wrap">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+</header>
+<main class="news-page wrap official-game-index">
   <h1>囲碁の公式戦全局集</h1>
-  <p class="lead">集められるだけ集めました。</p>
-  <p class="small">AI竜星戦2017とAI竜星戦2018の、きふわらべの棋譜は見つかりませんでした。</p>
+  <ol class="analysis-dialogue" role="list" aria-label="きふわらべと黒吉の対話">
+  <li class="analysis-dialogue__turn">
+    <img class="analysis-dialogue__face" src="/assets/analysis-face-kifuwarabe.png" width="48" height="48" alt="">
+    <div>
+      <p class="analysis-dialogue__speaker">きふわらべ</p>
+      <p class="analysis-dialogue__bubble">お父んに、大会に連れて行ってもらって打ったんだぜ。</p>
+    </div>
+  </li>
+  <li class="analysis-dialogue__turn analysis-dialogue__turn--kurokichi">
+    <img class="analysis-dialogue__face" src="/assets/analysis-face-kurokichi.png" width="48" height="48" alt="">
+    <div>
+      <p class="analysis-dialogue__speaker">黒吉</p>
+      <p class="analysis-dialogue__bubble">インターネット上からその棋譜を集めました。わたしが解説記事を書くぜ。<span class="analysis-dialogue__note">AI竜星戦2017とAI竜星戦2018の、きふわらべの棋譜は見つかりませんでした。</span></p>
+    </div>
+  </li>
+</ol>
+  <p class="official-game-badge"><img class="article-masthead-logo" src="/assets/article-mastheads/official-games.png" width="1080" height="216" alt=""></p>
   <!-- tournaments:start -->
   <!-- international-tournaments:start -->
 <h2 id="2026">2026年</h2>
@@ -57,5 +83,13 @@
   <!-- tournaments:end -->
   <p><a href="../game-analysis/">囲碁の実戦棋譜分析一覧へ</a></p>
 </main>
+<footer class="site-footer wrap official-game-footer">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body>
 </html>

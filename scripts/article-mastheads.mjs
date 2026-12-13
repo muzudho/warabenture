@@ -6,6 +6,7 @@ const series = {
   tactics: {name: '作戦', image: 'sakusen.png', width: 2172, height: 724, crop: '394 0 1575 724'},
   'go-record': {name: '実戦棋譜', image: 'jissen-kifu-go-corrected.png', width: 2172, height: 724},
   'shogi-record': {name: '実戦棋譜', image: 'jissen-kifu-shogi-corrected.png', width: 2172, height: 724},
+  'self-play': {name: '自己対局', image: 'self-play.png', width: 900, height: 300},
 };
 
 function articleNumber(number) {
@@ -27,6 +28,10 @@ export function shogiRecordLogo() {
 
 export function goRecordLogo() {
   return mastheadLogo(series['go-record']);
+}
+
+export function selfPlayLogo() {
+  return mastheadLogo(series['self-play']);
 }
 
 export function articleListBadges(html, seriesName) {

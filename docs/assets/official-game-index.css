@@ -1,0 +1,8 @@
+.official-game-footer { justify-content: space-between; }
+.official-game-footer p { margin: 0; }
+
+[data-research-world="go"] .official-game-index h2 { font-size: 1.25rem; margin: 2em 0 .6em; }
+[data-research-world="go"] .official-game-index a { color: #135f56; text-decoration: underline; }
+.official-game-badge { margin: 0 0 1rem; }
+.official-game-badge .article-masthead-logo { display: block; width: min(100%, 18rem); height: auto; }
+.official-game-index .official-game-badge + h2 { margin-top: 0; }

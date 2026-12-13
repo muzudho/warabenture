@@ -1,4 +1,4 @@
-import { mountStudio } from './vendor/kifuwarabe-studio-0.2.0/shared/studio.js';
+import { mountStudio } from './vendor/kifuwarabe-studio-0.2.1/shared/studio.js';
 import { studioGameOptions } from './studio-game-options.js';
 import { samples } from './commentary-samples.js';
 

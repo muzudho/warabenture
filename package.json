@@ -7,6 +7,7 @@
     "start": "node scripts/serve.mjs",
     "import:go": "node scripts/import-go.mjs",
     "build:news": "node scripts/build-news.mjs",
+    "build:self-play": "node scripts/self-play-indexes.mjs",
     "update:gym-joseki": "node scripts/update-gym-joseki.mjs",
     "preview:gym-dialogue": "node scripts/preview-gym-dialogue.mjs",
     "check:news": "node scripts/check-creation-history.mjs",

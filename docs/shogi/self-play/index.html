@@ -5,47 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>将棋の自己対局分析 | ワラベンチャー</title>
 <link rel="canonical" href="https://warabenture.com/shogi/self-play/">
-<link rel="stylesheet" href="/go/articles.css">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/news.css">
 <link rel="stylesheet" href="/assets/research-world.css">
 <link rel="stylesheet" href="/assets/self-play.css">
+<link rel="stylesheet" href="/assets/self-play-index.css">
 </head>
 <body data-research-world="shogi">
-<header><a href="/">ワラベンチャー</a></header>
-<main class="self-play-page">
-<nav class="self-play-nav" aria-label="将棋の記事"><a href="/shogi/">将棋の記事一覧</a><a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+</header>
+<main id="main" class="news-page wrap self-play-index">
 <h1>将棋の自己対局分析</h1>
-<p class="lead">メープル同士をローカルで対局させ、変更前後で読み筋や着手がどう変わるかを調べます。</p>
-<section class="self-play-progress" aria-labelledby="progress-title">
-<h2 id="progress-title">進捗</h2>
-<p>王手を受けた同じ局面から、メープル＃８と＃９の先後を入れ替えて２局を指しました。１手100ミリ秒を指定し、各局40手を記録しています。</p>
-</section>
-<section aria-labelledby="results-title">
-<h2 id="results-title">検証記録</h2>
-<article class="self-play-entry">
+<ol class="analysis-dialogue" role="list" aria-label="きふわらべと黒吉の対話">
+  <li class="analysis-dialogue__turn">
+    <img class="analysis-dialogue__face" src="/assets/analysis-face-kifuwarabe.png" width="48" height="48" alt="">
+    <div>
+      <p class="analysis-dialogue__speaker">きふわらべ</p>
+      <p class="analysis-dialogue__bubble">わたしが先手、後手の両方を持って、１人対局するぜ。</p>
+    </div>
+  </li>
+  <li class="analysis-dialogue__turn analysis-dialogue__turn--kurokichi">
+    <img class="analysis-dialogue__face" src="/assets/analysis-face-kurokichi.png" width="48" height="48" alt="">
+    <div>
+      <p class="analysis-dialogue__speaker">黒吉</p>
+      <p class="analysis-dialogue__bubble">その棋譜をください。わたしが中身を厳選して記事を書くぜ。</p>
+    </div>
+  </li>
+</ol>
+<div class="self-play-index-layout">
+<nav class="self-play-index-archive" aria-labelledby="self-play-months">
+  <h2 id="self-play-months">月別一覧</h2>
+  <ul><li><a href="/shogi/self-play/" aria-current="page">最新記事</a></li><li><a href="/shogi/self-play/2026/12/">2026年12月</a></li></ul>
+</nav>
+<section class="self-play-index-recent" aria-labelledby="results-title">
+<h2 id="results-title"><img class="article-masthead-logo" src="/assets/article-mastheads/self-play.png" alt="自己対局" width="900" height="300"></h2>
+<p class="self-play-index-view">最新記事</p>
+<section aria-labelledby="self-play-2026-12">
+  <h3 id="self-play-2026-12">2026年12月（日本時間）</h3>
+  <article class="self-play-entry">
 <time datetime="2026-12-13">2026年12月13日</time>
-<h3><a href="20261213-0315-maple-five-mates/">５八金打で詰み、飛車なら４か所から</a></h3>
+<h4><a href="/shogi/self-play/20261213-0315-maple-five-mates/">５八金打で詰み、飛車なら４か所から</a></h4>
 <p>メープル同士の自己対局を再生し、後手の金打ちと飛車打ち４通りが詰む理由を追います。</p>
 </article>
-<article class="self-play-entry">
+  <article class="self-play-entry">
 <time datetime="2026-12-13">2026年12月13日</time>
-<h3><a href="20261213-0515-maple-gold-escape/">金を動かすと詰む、２つの行き先</a></h3>
+<h4><a href="/shogi/self-play/20261213-0515-maple-gold-escape/">金を動かすと詰む、２つの行き先</a></h4>
 <p>後手が別の場所で角を使う間も、玉を守る金には二つの危険な移動先が残っていました。</p>
 </article>
-<article class="self-play-entry">
+  <article class="self-play-entry">
 <time datetime="2026-12-13">2026年12月13日</time>
-<h3><a href="20261213-0815-maple-fourfold-repetition/">角と金が往復して、53手で千日手</a></h3>
+<h4><a href="/shogi/self-play/20261213-0815-maple-fourfold-repetition/">角と金が往復して、53手で千日手</a></h4>
 <p>４手ごとに盤と手番が元に戻り、41・45・49・53手目で同じ局面が現れました。</p>
 </article>
-<article class="self-play-entry">
+  <article class="self-play-entry">
 <time datetime="2026-12-05">2026年12月5日</time>
-<h3>王手に対して、玉を引くか、歩を打つか</h3>
+<h4>王手に対して、玉を引くか、歩を打つか</h4>
 <p>同じ５七金の王手に、先手を担当した＃８は５九玉、＃９は６七歩打を選びました。</p>
 <ul>
-<li><a href="20261205-maple8-vs-maple9/">先手メープル＃８、後手メープル＃９</a></li>
-<li><a href="20261205-maple9-vs-maple8/">先手メープル＃９、後手メープル＃８</a></li>
+<li><a href="/shogi/self-play/20261205-maple8-vs-maple9/">先手メープル＃８、後手メープル＃９</a></li>
+<li><a href="/shogi/self-play/20261205-maple9-vs-maple8/">先手メープル＃９、後手メープル＃８</a></li>
 </ul>
 </article>
 </section>
+</section>
+</div>
 </main>
+<footer class="site-footer wrap self-play-index-footer">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body>
 </html>

@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { updateCreationHistory } from './creation-history.mjs';
 import { updateArticlePagers } from './article-pagers.mjs';
 import { updateCommentaryArchives } from './commentary-archives.mjs';
+import { updateSelfPlayIndexes } from './self-play-indexes.mjs';
+import { updateTournamentIndexes } from './tournament-indexes.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const config = JSON.parse(await readFile(path.join(root, '.deploy/vps.json'), 'utf8'));
 const { host, livePath, deployPath } = config;
@@ -34,8 +36,10 @@ async function digest(dir) {
   await walk(dir); return h.digest('hex');
 }
 await updateCommentaryArchives();
+await updateSelfPlayIndexes({ root });
 await updateCreationHistory();
 await updateArticlePagers({ root });
+await updateTournamentIndexes({ root });
 run(process.execPath, ['scripts/check-links.mjs']);
 const contentHash = await digest(path.join(root, 'docs'));
 const remoteState = `${deployPath}/publication.json`;

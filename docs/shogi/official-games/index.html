@@ -9,16 +9,37 @@
   <link rel="stylesheet" href="/assets/news.css">
   <link rel="stylesheet" href="/assets/research-world.css">
   <link rel="stylesheet" href="/assets/shogi-game-list.css">
+  <link rel="stylesheet" href="/assets/game-index-trail.css">
+  <link rel="stylesheet" href="/assets/analysis-intro.css">
+  <link rel="stylesheet" href="/assets/official-game-index.css">
 </head>
 <body data-research-world="shogi">
 <header class="site-header wrap">
-  <a class="brand" href="/">ワラベンチャー</a>
-  <nav aria-label="サイトの案内"><a href="/shogi/">将棋研究</a><a href="/go/">囲碁研究</a></nav>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
 </header>
-<main class="news-page wrap shogi-game-index">
+<main class="news-page wrap shogi-game-index official-game-index">
   <h1>きふわらべ公式戦全局集</h1>
-  <p class="intro">集められるだけ集めました。</p>
-  <nav aria-label="開催年"><a href="#2026">2026年</a> ／ <a href="#2025">2025年</a> ／ <a href="#2024">2024年</a> ／ <a href="#2023">2023年</a> ／ <a href="#2022">2022年</a> ／ <a href="#2021">2021年</a> ／ <a href="#2020">2020年</a> ／ <a href="#2019">2019年</a> ／ <a href="#2018">2018年</a> ／ <a href="#2017">2017年</a> ／ <a href="#2016">2016年</a> ／ <a href="#2015">2015年</a> ／ <a href="#2014">2014年</a></nav>
+  <ol class="analysis-dialogue" role="list" aria-label="きふわらべと黒吉の対話">
+  <li class="analysis-dialogue__turn">
+    <img class="analysis-dialogue__face" src="/assets/analysis-face-kifuwarabe.png" width="48" height="48" alt="">
+    <div>
+      <p class="analysis-dialogue__speaker">きふわらべ</p>
+      <p class="analysis-dialogue__bubble">お父んに、大会に連れて行ってもらって指したんだぜ。</p>
+    </div>
+  </li>
+  <li class="analysis-dialogue__turn analysis-dialogue__turn--kurokichi">
+    <img class="analysis-dialogue__face" src="/assets/analysis-face-kurokichi.png" width="48" height="48" alt="">
+    <div>
+      <p class="analysis-dialogue__speaker">黒吉</p>
+      <p class="analysis-dialogue__bubble">インターネット上からその棋譜を集めました。わたしが解説記事を書くぜ。</p>
+    </div>
+  </li>
+</ol>
+  <p class="official-game-badge"><img class="article-masthead-logo" src="/assets/article-mastheads/official-games.png" width="1080" height="216" alt=""></p>
   <!-- international-tournaments:start -->
 <h2 id="2026">2026年</h2>
 <ul class="shogi-game-list" role="list" aria-labelledby="2026">
@@ -88,8 +109,14 @@
       <p class="shogi-game-meta"><time datetime="2014-11-01">2014年11月1日</time> · 予選７局 · ２勝６敗（抜け番の１勝を含む）</p>
     </li>
   </ul>
-  <p class="news-back"><a href="/shogi/game-analysis/#practice-games">練習対局の分析へ</a></p>
 </main>
-<footer class="site-footer wrap">きふわらべと、その作者の冒険。</footer>
+<footer class="site-footer wrap official-game-footer">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body>
 </html>

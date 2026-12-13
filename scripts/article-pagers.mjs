@@ -38,7 +38,20 @@ export function articlePagerPlans(pages) {
       if (category === 'self-play') {
         // A local comparison can publish a pair with no comparable start times; keep the index order for that day.
         const order = [...new Set([...linkTargets(pages.get(index), index).filter(file => members.includes(file)), ...members.sort(chronological)])];
-        order.sort((a, b) => a.split('/')[2].slice(0, 8).localeCompare(b.split('/')[2].slice(0, 8)));
+        const dayOf = file => file.split('/')[2].slice(0, 8);
+        const timeOf = file => /\/\d{8}-((?:[01]\d|2[0-3])[0-5]\d)-/.exec(file)?.[1];
+        order.sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
+        const timedByDay = new Map();
+        order.forEach((file, position) => {
+          if (!timeOf(file)) return;
+          const day = dayOf(file);
+          if (!timedByDay.has(day)) timedByDay.set(day, []);
+          timedByDay.get(day).push({ file, position });
+        });
+        for (const timed of timedByDay.values()) {
+          const sorted = timed.map(entry => entry.file).sort((a, b) => timeOf(a).localeCompare(timeOf(b)));
+          timed.forEach(({ position }, i) => { order[position] = sorted[i]; });
+        }
         group(order, index, games);
       } else {
         group(members.sort(games ? chronological : byName), index, games);

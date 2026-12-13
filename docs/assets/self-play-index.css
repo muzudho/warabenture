@@ -1,0 +1,56 @@
+@import url("./game-index-trail.css");
+@import url("./analysis-intro.css");
+
+.self-play-index-layout { display: grid; gap: 1.5rem; }
+.self-play-index-recent { min-width: 0; }
+.self-play-index-archive {
+  align-self: start;
+  padding: .85rem 1.15rem;
+  border: 1px solid #c5d5c9;
+  border-radius: .8rem;
+  background: #eaf1e9;
+}
+[data-research-world="shogi"] .self-play-index-archive {
+  border-color: #dec5a0;
+  background: #fff1db;
+}
+.self-play-index-archive h2 { font-size: 1.15rem; }
+.self-play-index-archive ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding: 0;
+  margin: .35rem 0 0;
+  list-style: none;
+}
+.self-play-index-archive [aria-current="page"] { font-weight: 700; }
+.self-play-index-recent h2 { font-size: 1.35rem; }
+.self-play-index-recent .article-masthead-logo { display: block; width: min(100%, 14rem); height: auto; }
+.self-play-index-view { margin: .75rem 0 0; font-weight: 700; }
+.self-play-index-recent h3 { font-size: 1.05rem; }
+.self-play-index .self-play-entry {
+  margin: 0;
+  padding: .9rem .2rem;
+  border-block: 0;
+  border-block-start: 1px solid var(--line);
+}
+.self-play-index .self-play-entry:last-child { border-block-end: 1px solid var(--line); }
+.self-play-index .self-play-entry h4 { margin: 0; font-size: 1.1rem; }
+.self-play-index .self-play-entry p { margin: 0; color: var(--muted); font-size: .875rem; }
+.self-play-index .self-play-entry ul { margin-block: .2rem; }
+.self-play-index a {
+  color: #195370;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+.self-play-index a:hover { background: #d9eff8; }
+.self-play-index .self-play-progress { margin-bottom: 1.5rem; }
+.self-play-index-footer { justify-content: space-between; }
+.self-play-index-footer p { margin: 0; }
+
+@media (min-width: 760px) {
+  .self-play-index-layout { grid-template-columns: minmax(0, 1fr) 12rem; gap: clamp(1.5rem, 4vw, 3rem); }
+  .self-play-index-archive { grid-column: 2; grid-row: 1; }
+  .self-play-index-archive ul { display: grid; }
+  .self-play-index-recent { grid-column: 1; grid-row: 1; }
+}
