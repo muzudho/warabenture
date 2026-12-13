@@ -12,6 +12,8 @@
 .news-list-heading span { font-size:14px; color:var(--muted); }
 .news-back { margin-top:32px; }
 .news-back a { text-decoration:underline; text-underline-offset:4px; }
+.creation-history-footer { justify-content: space-between; }
+.creation-history-footer p { margin: 0; }
 @media(max-width:650px) { .news-headlines li { grid-template-columns:1fr; gap:6px; padding-block:18px; } .news-page { padding-top:26px; } .latest-pages { padding-bottom:40px; } }
 
 .welcome .latest-pages {

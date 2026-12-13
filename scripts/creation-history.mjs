@@ -1,6 +1,7 @@
 import { readFile, writeFile, readdir, mkdir, rename, open, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gameIndexTrail } from './game-index-navigation.mjs';
 
 const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -22,6 +23,42 @@ function dateLabel(iso) {
 }
 function headlines(entries) {
   return '<ol class="news-headlines">' + entries.map(entry => `<li><time datetime="${escape(entry.recordedAt)}">${dateLabel(entry.recordedAt)}</time><a href="${escape(entry.url)}">${escape(entry.title)}</a></li>`).join('') + '</ol>';
+}
+
+export function renderCreationHistoryPage(entries) {
+  return `<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ワラベンチャーに新しく加わったページを、最近30件まで紹介します。">
+  <title>最近の新規作成履歴 | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/news/">
+  <link rel="stylesheet" href="../assets/portal.css">
+  <link rel="stylesheet" href="../assets/news.css">
+  <link rel="stylesheet" href="../assets/game-index-trail.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap">
+${gameIndexTrail(null, 'ページ上部のナビゲーション')}
+</header>
+<main id="main" class="news-page wrap creation-history-page">
+  <p class="eyebrow">NEW ON WARABENTURE</p>
+  <h1>最近の新規作成履歴</h1>
+  <p class="intro">冒険の続きを、ヘッドラインで。<br>新しく加わったページを最近30件まで紹介します。</p>
+  <p class="news-note">日時は新規ページを最初に記録した時刻です（日本時間）。記事の更新・転送ページは含めません。履歴の導入前から公開されているページの日時は推測せず、この一覧には追加していません。</p>
+  <div class="news-list-heading"><h2>新しいページ</h2><span>${entries.length}件 / 最大30件</span></div>
+  ${headlines(entries)}
+  <p class="news-back"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site-footer wrap creation-history-footer">
+${gameIndexTrail(null, 'ページ下部のナビゲーション')}
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
+</body>
+</html>
+`;
 }
 
 export async function updateCreationHistory({ root = defaultRoot, now = new Date() } = {}) {
@@ -68,8 +105,7 @@ export async function updateCreationHistory({ root = defaultRoot, now = new Date
     const portal = await readFile(portalFile,'utf8');
     const marker = /<!-- creation-history:start -->[\s\S]*?<!-- creation-history:end -->/;
     if (!marker.test(portal)) throw new Error('The portal needs creation-history start/end markers.');
-    const page = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="ワラベンチャーに新しく加わったページを、最近30件まで紹介します。"><title>最近の新規作成履歴 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/news/"><link rel="stylesheet" href="../assets/portal.css"><link rel="stylesheet" href="../assets/news.css"></head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a><nav aria-label="メイン"><a href="/">トップページ</a><a href="/go/">囲碁の冒険</a></nav></header><main id="main" class="news-page wrap"><p class="eyebrow">NEW ON WARABENTURE</p><h1>最近の新規作成履歴</h1><p class="intro">冒険の続きを、ヘッドラインで。<br>新しく加わったページを最近30件まで紹介します。</p><p class="news-note">日時は新規ページを最初に記録した時刻です（日本時間）。記事の更新・転送ページは含めません。履歴の導入前から公開されているページの日時は推測せず、この一覧には追加していません。</p><div class="news-list-heading"><h2>新しいページ</h2><span>${entries.length}件 / 最大30件</span></div>${headlines(entries)}<p class="news-back"><a href="/">トップページへ戻る</a></p></main><footer class="wrap site-footer"><a class="footer-brand" href="/">WARABENTURE</a><span>きふわらべと、その作者の冒険。</span><a href="/go/">囲碁研究</a></footer></body></html>\n`;
-    await save(path.join(docs,'news/index.html'),page);
+    await save(path.join(docs,'news/index.html'),renderCreationHistoryPage(entries));
     await save(path.join(docs,'news/recent.json'),JSON.stringify({version:1,entries},null,2)+'\n');
     await save(portalFile,portal.replace(marker,`<!-- creation-history:start -->\n${preview}\n<!-- creation-history:end -->`));
     await save(historyFile,JSON.stringify({version:1,entries},null,2)+'\n');

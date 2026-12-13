@@ -1,4 +1,4 @@
-body:has(> main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-index)) {
+body:has(> main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-index, .creation-history-page)) {
   --game-index-paper-width: 960px;
   --game-index-paper-gutter: 32px;
 }
@@ -12,7 +12,7 @@ body:has(> main[data-official-game-article]:not(.wrap)) {
 .wrap:has(> .game-index-trail--tournament) {
   max-inline-size: 1160px;
 }
-main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-index) {
+main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-index, .creation-history-page) {
   max-inline-size: var(--game-index-paper-width);
   padding-inline: var(--game-index-paper-gutter);
 }
@@ -41,7 +41,7 @@ main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-inde
   inset-block-start: 0;
 }
 @media (max-width: 760px) {
-  body:has(> main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-index)) {
+  body:has(> main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-index, .creation-history-page)) {
     --game-index-paper-gutter: 22px;
   }
   body:has(> main[data-official-game-article]) {
@@ -57,6 +57,7 @@ main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-inde
   gap: 12px;
 }
 .game-index-trail .brand { white-space: nowrap; }
+.site-header .game-index-trail .brand { display: flex; }
 .game-index-trail__separator { color: var(--muted); font-size: 1.5rem; }
 .site-header .game-index-trail .game-index-trail__game,
 .game-index-trail .game-index-trail__game {
@@ -70,7 +71,10 @@ main:is(.go-game-index, .shogi-game-index, .self-play-index, .official-game-inde
 .game-index-trail__game:hover { background: #fff1db; }
 .site-footer .game-index-trail .brand span,
 .site-footer .game-index-trail__separator { width: auto; order: initial; }
-.site-footer .game-index-trail .brand-mark { width: 46px; }
+.site-footer .game-index-trail .brand .brand-mark {
+  width: 46px;
+  flex: none;
+}
 .site-footer .game-index-trail .article-category-mark { width: 36px; }
 @media (max-width: 480px) {
   .site-header .game-index-trail--tournament,
