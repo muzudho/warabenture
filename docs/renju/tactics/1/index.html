@@ -17,13 +17,18 @@
     import { mountArticleCommentaries } from '/assets/article-commentary.js';
     void mountArticleCommentaries(document);
   </script>
+<link rel="stylesheet" href="/assets/game-index-trail.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap">
+<header class="site-header wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
 </header>
-<main id="main" class="wrap renju-page">
+<main data-research-page="articles" id="main" class="wrap renju-page">
   <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">作戦ノート</a></nav>
   <p class="eyebrow">作戦#1</p>
   <h1>縦と斜めに、白の勝ち手を二つ作る</h1>
@@ -41,5 +46,13 @@
     <p><strong>棋譜</strong>　<a href="game.sgf" download>棋譜をダウンロード（SGF）</a> ／ <a href="commentary.md">解説Markdown</a></p>
   </section>
 </main>
+<footer class="site-footer wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body>
 </html>

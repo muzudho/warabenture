@@ -6,14 +6,20 @@
   <title>チェス　だれでも棋譜わらべ | ワラベンチャー</title>
   <link rel="stylesheet" href="/assets/vendor/kifuwarabe-studio-0.2.1/shared/commentary-playground.css">
   <script type="module" src="/assets/studio-playground.js"></script>
+<link rel="stylesheet" href="/assets/game-index-trail.css">
 </head>
 <body>
-  <nav class="commentary-site-head" aria-label="ナビゲーション">
-    <a class="commentary-home" href="/">ワラベンチャー</a>
-    <a href="/chess/">チェス</a>
+  <header class="site-header wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+</header>
+  <main data-research-page="studio">
+    <nav class="studio-related-links" aria-label="棋譜わらべの関連ページ">
     <a href="/play-ground/">試遊</a>
   </nav>
-  <main>
     <header class="commentary-page-head">
       <h1 class="commentary-illustrated-title">
         <span>チェス　だれでも棋譜わらべ</span>
@@ -24,10 +30,15 @@
     <p id="commentary-share-status" class="commentary-share-status" role="status" hidden></p>
     <div class="commentary-workspace" data-commentary-app="chess" hidden></div>
     <noscript><p>盤図を表示するにはJavaScriptを有効にしてください。</p></noscript>
-    <footer class="commentary-disclaimer">
-      このサービスは予告なく終了することがあります。本サービスの利用によって生じた損害について、このサイトの管理者は責任を負いません。
-      <div><a href="https://github.com/muzudho/kifuwarabe-studio">ソースコード（MIT ライセンス）</a> · <a href="/play-ground/commentary-license/">対象ファイルと同梱ライブラリー</a> · <a href="/assets/vendor/kifuwarabe-studio-0.2.1/chess/img/ATTRIBUTION.html">イラストのクレジット（CC BY 4.0）</a></div>
-    </footer>
   </main>
+<footer class="site-footer wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<div class="commentary-disclaimer">このサービスは予告なく終了することがあります。本サービスの利用によって生じた損害について、このサイトの管理者は責任を負いません。
+      <div><a href="https://github.com/muzudho/kifuwarabe-studio">ソースコード（MIT ライセンス）</a> · <a href="/play-ground/commentary-license/">対象ファイルと同梱ライブラリー</a> · <a href="/assets/vendor/kifuwarabe-studio-0.2.1/chess/img/ATTRIBUTION.html">イラストのクレジット（CC BY 4.0）</a></div></div>
+</footer>
 </body>
 </html>

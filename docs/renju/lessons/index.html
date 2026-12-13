@@ -8,13 +8,18 @@
   <link rel="stylesheet" href="/assets/portal.css">
   <link rel="stylesheet" href="/assets/news.css">
   <link rel="stylesheet" href="/assets/renju.css">
+<link rel="stylesheet" href="/assets/game-index-trail.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap">
+<header class="site-header wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
 </header>
-<main id="main" class="wrap renju-page">
+<main data-research-page="articles" id="main" class="wrap renju-page">
   <h1>連珠の気づきメモ一覧</h1>
   <p class="intro">対局で見つけた石の並びや、見落としやすい一手を振り返ります。</p>
   <ul class="news-headlines" role="list">
@@ -22,5 +27,13 @@
   </ul>
   <a class="text-link" href="/renju/">連珠へ戻る</a>
 </main>
+<footer class="site-footer wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
 </body>
 </html>
