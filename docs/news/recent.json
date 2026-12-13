@@ -2,6 +2,61 @@
   "version": 1,
   "entries": [
     {
+      "url": "/renju/self-play/20261213-0630-silicone-e6-open-four/",
+      "title": "白E6から両端を残せば、受けは間に合わない",
+      "recordedAt": "2026-12-12T23:20:45.950Z"
+    },
+    {
+      "url": "/shogi/self-play/20261213-0815-maple-fourfold-repetition/",
+      "title": "角と金が往復して、53手で千日手",
+      "recordedAt": "2026-12-12T23:20:45.950Z"
+    },
+    {
+      "url": "/chess/self-play/20261213-0445-blik-rook-pin/",
+      "title": "ビショップをピンして、二つのルークで詰む",
+      "recordedAt": "2026-12-12T22:24:45.541Z"
+    },
+    {
+      "url": "/chess/self-play/20261213-0545-blik-a4-diagonal/",
+      "title": "キングが戻った先に、対角線から一手詰め",
+      "recordedAt": "2026-12-12T22:24:45.541Z"
+    },
+    {
+      "url": "/chess/self-play/20261213-0645-blik-f2-knight/",
+      "title": "f2の一手詰めを、g4のナイトが支える",
+      "recordedAt": "2026-12-12T22:24:45.541Z"
+    },
+    {
+      "url": "/renju/self-play/20261213-0530-silicone-g6-l1/",
+      "title": "白の勝ち点が二つ残ったまま、黒I8で五連",
+      "recordedAt": "2026-12-12T22:24:45.541Z"
+    },
+    {
+      "url": "/shogi/self-play/20261213-0515-maple-gold-escape/",
+      "title": "金を動かすと詰む、２つの行き先",
+      "recordedAt": "2026-12-12T22:24:45.541Z"
+    },
+    {
+      "url": "/chess/self-play/20261212-1816-blik-fivefold-repetition/",
+      "title": "クイーンが往復し、同じ局面が5回",
+      "recordedAt": "2026-12-12T18:52:56.402Z"
+    },
+    {
+      "url": "/chess/self-play/20261212-2313-blik-promotion-mate/",
+      "title": "ポーンを成って詰み、ルークでもクイーンでも",
+      "recordedAt": "2026-12-12T18:52:56.402Z"
+    },
+    {
+      "url": "/shogi/game-analysis/20261212-172951-zengoma-v2-vs-kifuwarabe/",
+      "title": "４九に飛車を打つと、桂・銀・金で詰ませられた",
+      "recordedAt": "2026-12-12T18:52:56.402Z"
+    },
+    {
+      "url": "/shogi/self-play/20261213-0315-maple-five-mates/",
+      "title": "５八金打で詰み、飛車なら４か所から",
+      "recordedAt": "2026-12-12T18:52:56.402Z"
+    },
+    {
       "url": "/go/development/20261212-one-liberty-enclosures-19/",
       "title": "空点が一つの囲いを、19路の終局で見つける",
       "recordedAt": "2026-12-12T07:16:09.549Z"
@@ -95,61 +150,6 @@
       "url": "/go/game-analysis/20261212-0837-gnugo-vs-kifuwarabe/",
       "title": "白A1をパスに替えると八手短い。日本式の目差はどうなったか",
       "recordedAt": "2026-12-12T00:00:15.465Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0805-kifuwarabe-vs-gnugo/",
-      "title": "八子をつないで九子にしても、右辺は助からない",
-      "recordedAt": "2026-12-11T23:15:50.029Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0120-kifuwarabe-vs-gnugo/",
-      "title": "隅の一子が十八子につながる。黒A2から二眼まで",
-      "recordedAt": "2026-12-11T22:30:44.393Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0454-gnugo-vs-kifuwarabe/",
-      "title": "白H8とH9で、右辺の十一子はどう変わるか",
-      "recordedAt": "2026-12-11T21:32:35.432Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0541-ipse-vs-kifuwarabe/",
-      "title": "白J2を取らせて、同じJ2で黒10石を取る",
-      "recordedAt": "2026-12-11T20:46:30.932Z"
-    },
-    {
-      "url": "/shogi/game-analysis/20261212-023005-zengoma-v2-vs-kifuwarabe/",
-      "title": "６八の金を取れるようにしても、１五から角が来る",
-      "recordedAt": "2026-12-11T18:27:02.585Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0237-gnugo-vs-kifuwarabe/",
-      "title": "盤に残った白石を取り上げると、C5とパスの評価が逆転した",
-      "recordedAt": "2026-12-11T18:27:00.704Z"
-    },
-    {
-      "url": "/shogi/game-analysis/20261212-020008-kifuwarabe-vs-mimizuku-a002b/",
-      "title": "５九に金を寄せると、４九に玉の逃げ道ができる",
-      "recordedAt": "2026-12-11T17:27:03.314Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0145-gnugo-vs-kifuwarabe/",
-      "title": "白C7を見送ると早く終わる。アゲハマが減っても目差が広がった理由",
-      "recordedAt": "2026-12-11T17:27:01.457Z"
-    },
-    {
-      "url": "/shogi/game-analysis/20261211-232952-kifuwarabe-vs-yukashitaou/",
-      "title": "ただで取れた金を、合駒に使っても助からない理由",
-      "recordedAt": "2026-12-11T15:31:35.128Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0016-gnugo-vs-kifuwarabe/",
-      "title": "黒G1をつなぐ前に、H1を押さえる理由",
-      "recordedAt": "2026-12-11T15:31:33.244Z"
-    },
-    {
-      "url": "/go/game-analysis/20261211-2251-gnugo-vs-kifuwarabe/",
-      "title": "白J7で黒地が11目消えた？　囲いの中で眼を探す",
-      "recordedAt": "2026-12-11T14:30:01.063Z"
     }
   ]
 }

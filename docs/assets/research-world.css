@@ -24,6 +24,14 @@ body[data-research-world="shogi"] {
   --research-world-image: url("research-world-shogi.png");
 }
 
+body[data-research-world="renju"] {
+  --research-world-image: url("research-world-renju.png");
+}
+
+body[data-research-world="chess"] {
+  --research-world-image: url("research-world-chess.png");
+}
+
 body[data-research-world="shogi"]::before {
   filter: sepia(.8);
 }

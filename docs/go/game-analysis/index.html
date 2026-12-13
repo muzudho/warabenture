@@ -1,338 +1,68 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>実戦棋譜分析 | きふわらべの囲碁研究</title><link rel="stylesheet" href="../articles.css"><link rel="stylesheet" href="/assets/go-game-list.css"><link rel="canonical" href="https://warabenture.com/go/game-analysis/"><link rel="stylesheet" href="/assets/research-world.css"></head>
-<body data-research-world="go"><header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="../">きふわらべの囲碁研究</a></header><main class="go-game-index"><p class="eyebrow">対局から学ぶ</p><h1>実戦棋譜分析</h1><p class="lead">対局の流れをたどり、実戦の手と別の候補を盤図で比較する読み物です。分かったことと、まだ読めていないことを分けて記録します。</p><div class="go-game-layout">
-<nav class="go-game-archive" aria-labelledby="game-archive-title">
-  <h2 id="game-archive-title">年別の一覧</h2>
-  <ul><li><a href="2026/">2026年</a><ul><li><a href="2026/12/">12月</a></li><li><a href="2026/11/">11月</a></li></ul></li></ul>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>囲碁の実戦棋譜分析 | ワラベンチャー</title>
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/news.css">
+<link rel="stylesheet" href="/assets/go-game-list.css"><link rel="stylesheet" href="/assets/research-world.css">
+<link rel="canonical" href="https://warabenture.com/go/game-analysis/"></head><body data-research-world="go">
+<header class="site-header wrap">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
-<section class="go-game-recent" aria-labelledby="recent-games-title">
-<h2 id="recent-games-title">新しい分析</h2>
-<p class="small">対局日時の新しい順（日本時間）</p>
-<ul class="go-game-list" role="list">
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-12T08:37:55+09:00">2026年12月12日 08:37</time></p>
-    <p class="go-game-title"><a href="20261212-0837-gnugo-vs-kifuwarabe/">白A1をパスに替えると八手短い。日本式の目差はどうなったか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">打ち直す手とパスで、手数と日本式の目差を比較。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-12T08:05:46+09:00">2026年12月12日 08:05</time></p>
-    <p class="go-game-title"><a href="20261212-0805-kifuwarabe-vs-gnugo/">八子をつないで九子にしても、右辺は助からない</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>白はGNU Go（Gnugo-3.7.10-a1）</strong></span></p>
-    <p class="go-game-summary">右辺の八子について、パスとつなぎのアゲハマを比べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-12T05:41:28+09:00">2026年12月12日 05:41</time></p>
-    <p class="go-game-title"><a href="20261212-0541-ipse-vs-kifuwarabe/">白J2を取らせて、同じJ2で黒10石を取る</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はipse-go-18s</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">黒が一石を取る手にも、取らずに回る手にも、白の取り返しが残る。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-12T04:54:59+09:00">2026年12月12日 04:54</time></p>
-    <p class="go-game-title"><a href="20261212-0454-gnugo-vs-kifuwarabe/">白H8とH9で、右辺の十一子はどう変わるか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白G9のあと、H8とH9で右辺十一子の取り返しが変わる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-12T01:20:35+09:00">2026年12月12日 01:20</time></p>
-    <p class="go-game-title"><a href="20261212-0120-kifuwarabe-vs-gnugo/">隅の一子が十八子につながる。黒A2から二眼まで</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>白はGNU Go（Gnugo-3.7.10-a1）</strong></span></p>
-    <p class="go-game-summary">黒A2でつないだ連が、一目と三点の眼で生きた検討。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T22:51:52+09:00">2026年12月11日 22:51</time></p>
-    <p class="go-game-title"><a href="20261211-2251-gnugo-vs-kifuwarabe/">白J7で黒地が11目消えた？　囲いの中で眼を探す</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGnugo-3.7.10-a1</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">黒の壁から離れた一点に打った白。地が11目戻る理由と、パスとの差が1目になる理由を比べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T18:57:20+09:00">2026年12月11日 18:57</time></p>
-    <p class="go-game-title"><a href="20261211-1857-gnugo-vs-kifuwarabe/">白が九石残った図と、全滅した図。どちらが損か</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGnugo-3.7.10-a1</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白84手目の18候補を比較。右の七石と左の二石を取り上げると、黒のリードが46目から69目に変わった。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T17:33:14+09:00">2026年12月11日 17:33</time></p>
-    <p class="go-game-title"><a href="20261211-1733-kifuwarabe-vs-gnugo/">白の一石は離れているのに、なぜ切れない？</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>白はGNU Go（Gnugo-3.7.10-a1）</strong></span></p>
-    <p class="go-game-summary">黒の打ち込み先からはたどれない、白のもう一つの連絡点を探す。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T16:03:43+09:00">2026年12月11日 16:03</time></p>
-    <p class="go-game-title"><a href="20261211-1603-gnugo-vs-kifuwarabe/">白を一石足すと、なぜ一目損するのか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">黒がパスした後、白もパスする場合と、もう一石足す場合を比べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T15:08:17+09:00">2026年12月11日 15:08</time></p>
-    <p class="go-game-title"><a href="20261211-1508-kifuwarabe-vs-gnugo/">黒二石を取り上げると、なぜ七目も変わるのか</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>白はGNU Go（Gnugo-3.7.10-a1）</strong></span></p>
-    <p class="go-game-summary">二つの白い壁に囲われた黒石を、実戦から分かれた検討図で数える。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T14:42:55+09:00">2026年12月11日 14:42</time></p>
-    <p class="go-game-title"><a href="20261211-1442-gnugo-vs-kifuwarabe/">白G8をやめたら、なぜ負け幅が一目増えたのか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白G8を取るのに黒が費やした手数から、アゲハマと地の関係を考える。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-11T05:01:16+09:00">2026年12月11日 05:01</time></p>
-    <p class="go-game-title"><a href="20261211-0501-plum-vs-kifuwarabe/">取り返した石がまた取られても、負け幅は縮まるか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はplum</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白C2で取り返した石が取られても、パスからの進行より面積差が縮まった。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T10:27:06.289+09:00">2026年12月10日 10:27</time></p>
-    <p class="go-game-title"><a href="20261210-1027-gnugo-vs-kifuwarabe/">右上にもう一石を足すか、パスするか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白は三度パスを選んだ。候補のH8を打っても、黒H9から右上の二石を取れる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T08:27:18.923+09:00">2026年12月10日 08:27</time></p>
-    <p class="go-game-title"><a href="20261210-0827-gnugo-vs-kifuwarabe/">右下の八石を失ったあと、左辺に二眼が残った</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">右下の八石はいずれも取られたが、白J1からの打ち継ぎでは左辺に二眼が残り、点差が縮まった。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T07:22:10.594+09:00">2026年12月10日 07:22</time></p>
-    <p class="go-game-title"><a href="20261210-0722-gnugo-vs-kifuwarabe/">上辺の七石を取って、左上のアタリを外す</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">黒E6で白七石が消えると、離れた黒五石の呼吸点が増えました。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T06:02:51.423+09:00">2026年12月10日 06:02</time></p>
-    <p class="go-game-title"><a href="20261210-0602-gnugo-vs-kifuwarabe/">白A5で残った七石を、黒C9から取り切る</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白A5からの自己対局では七石が残りました。黒C9を先に打つと、白のどの応手にも捕獲がありました。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T04:01:10+09:00">2026年12月10日 04:01</time></p>
-    <p class="go-game-title"><a href="20261210-0401-gnugo-vs-kifuwarabe/">同じ黒三子へのアタリでも、白D8とC9ではその後が変わる</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">同じ黒三子にアタリをかけるD8とC9を、全11応手から比べます。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T02:19:29+09:00">2026年12月10日 02:19</time></p>
-    <p class="go-game-title"><a href="20261210-0219-gnugo-vs-kifuwarabe/">15空点に入る白C3を見送り、二パスまでの手数を12手減らした</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">実戦の白C3と、同じ局面から打ち込みを見送った試作の継続を比べます。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T01:34:34+09:00">2026年12月10日 01:34</time></p>
-    <p class="go-game-title"><a href="20261210-0134-kifuwarabe-vs-gnugo/">黒23子への取りに、反対側から20子を取り返す</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>白はGNU Go（Gnugo-3.7.10-a1）</strong></span></p>
-    <p class="go-game-summary">黒B9を先に打つと、白A2に黒B6で白20子を取れる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-10T01:03:58+09:00">2026年12月10日 01:03</time></p>
-    <p class="go-game-title"><a href="20261210-0103-gnugo-vs-kifuwarabe/">白B5で一子を差し出し、左下の連に取り返しを残す</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はGNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白B5の一子を取る手と、左下の白9子を攻める手を比べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-09T17:37:50+09:00">2026年12月9日 17:37</time></p>
-    <p class="go-game-title"><a href="20261209-1737-kifuwarabe-vs-gnugo/">黒B5で石を足したら、呼吸点が一つ減った</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>gnugo</strong></span></p>
-    <p class="go-game-summary">黒B5・パス・E1を指定し、取りの早さと終局までの手数を比べます。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-09T17:21:12+09:00">2026年12月9日 17:21</time></p>
-    <p class="go-game-title"><a href="20261209-1721-plum-vs-kifuwarabe/">白B9で延びた一手を、黒D9で詰められた</a></p>
-    <p class="go-game-players"><span>黒 <strong>plum</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白48手目の三候補と、パスに入る前の左上の取りを棋譜で比べます。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-09T10:38:41+09:00">2026年12月9日 10:38</time></p>
-    <p class="go-game-title"><a href="20261209-1038-gnugo-vs-kifuwarabe/">大石が取られても、白B4で負け幅が縮まった</a></p>
-    <p class="go-game-players"><span>黒 <strong>GNU Go</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白B4で短い取りを逃れた枝と、二連続パスまでの点差がどう変わったかを比較します。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-08T18:02:07+09:00">2026年12月8日 18:02</time></p>
-    <p class="go-game-title"><a href="20261208-1802-kifuwarabe-vs-gnugo/">黒J3でつなぐと、残る呼吸点がJ1とF3に減った</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>GNU Go</strong></span></p>
-    <p class="go-game-summary">黒J3でつないだ場合と、J3を空けたままの短い取りを比較します。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-08T14:24:27+09:00">2026年12月8日 14:24</time></p>
-    <p class="go-game-title"><a href="20261208-1424-kifuwarabe-vs-gnugo/">白A8で先に眼を作り、白B2であとから黒8石を取った</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>GNU Go</strong></span></p>
-    <p class="go-game-summary">白がA8で二眼を確保した時点で、別の囲いに黒8石が残っていました。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-08T04:18:37+09:00">2026年12月8日 04:18</time></p>
-    <p class="go-game-title"><a href="20261208-0418-gnugo-vs-kifuwarabe/">黒２石を取ったあと、上辺の白16石は助かったか</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒GNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白F8で黒２石を取ったあと、白G9はもう１石を取れる。しかし黒F9の打って返しで白17石を失う。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T19:05:52+09:00">2026年12月7日 19:05</time></p>
-    <p class="go-game-title"><a href="20261207-1905-gnugo-vs-kifuwarabe/">白21石の呼吸点を減らす前に</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒GNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白21石の呼吸点と、呼吸点の外からの黒H1を調べた。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T18:09:58+09:00">2026年12月7日 18:09</time></p>
-    <p class="go-game-title"><a href="20261207-1809-gnugo-vs-kifuwarabe/">白72手、下辺と左側の二つの連が狙われた</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒GNU Go（Gnugo-3.7.10-a1）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白72手の12候補を比べ、下辺と左側の連にどう取りが生じたかを調べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T17:35:30+09:00">2026年12月7日 17:35</time></p>
-    <p class="go-game-title"><a href="20261207-1735-kifuwarabe-vs-gnugo/">黒73手A8で、左の連にも短い取りが生じた</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>白GNU Go（Gnugo-3.7.10-a1）</strong></span></p>
-    <p class="go-game-summary">黒73手の全８候補で右の17石に取りがあり、実戦のA8では左の連にも取りが生じた。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T09:41:01+09:00">2026年12月7日 09:41</time></p>
-    <p class="go-game-title"><a href="20261207-0941-sai-vs-kifuwarabe/">１目差で選んだ白A9と、応手で評価が変わる白J3</a></p>
-    <p class="go-game-players"><span>黒 <strong>sai_S1_9461_p1000</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白A9とJ3を読み比べ、黒の応手で残る石と暫定得点がどう変わるかを確かめる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T09:23:55+09:00">2026年12月7日 09:23</time></p>
-    <p class="go-game-title"><a href="20261207-0923-fuego-vs-kifuwarabe/">盤を回すと、終局の白５石の判定が変わった</a></p>
-    <p class="go-game-players"><span>黒 <strong>fuego2038_10k</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">盤の向きによって変わった白５石の判定を、八方向の比較と短い取り方で確かめる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T08:29:42+09:00">2026年12月7日 08:29</time></p>
-    <p class="go-game-title"><a href="20261207-0829-plum-vs-kifuwarabe/">コスミでつなぐつもりの白A1、黒A2で何が起きるか</a></p>
-    <p class="go-game-players"><span>黒 <strong>plum</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">左下の白A1は一手でつながるように見えても、黒A2から取りがあった。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T07:55:15+09:00">2026年12月7日 07:55</time></p>
-    <p class="go-game-title"><a href="20261207-0755-kifuwarabe-vs-klent/">終局図でまだ取れる三つの黒連</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>klent_os_i476p100</strong></span></p>
-    <p class="go-game-summary">右辺に残る黒３連を、終局レビューと実際の取り方で確かめる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T07:08:34+09:00">2026年12月7日 07:08</time></p>
-    <p class="go-game-title"><a href="20261207-0708-plum-vs-kifuwarabe/">つなぐ前にアタリを掛ける ― 白44手C9の検討</a></p>
-    <p class="go-game-players"><span>黒 <strong>plum</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白A8でつないでも、呼吸点の外から取られる。先に白C9で黒B9にアタリを掛ける変化を並べた。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T06:49:52+09:00">2026年12月7日 06:49</time></p>
-    <p class="go-game-title"><a href="20261207-0649-kifuwarabe-vs-klent/">白２目勝ちの終局図に残った、右上の黒６石</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>klent_os_i476p100</strong></span></p>
-    <p class="go-game-summary">白２目勝ちの終局図には、白が二着手で取れる黒６石が残っていた。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T05:23:58+09:00">2026年12月7日 05:23</time></p>
-    <p class="go-game-title"><a href="20261207-0523-klent-vs-kifuwarabe/">白が３目リードに見える一手を、取られるまで読む</a></p>
-    <p class="go-game-players"><span>黒 <strong>klent_os_i476p1000</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白G1で面積差は一時白有利に。黒が二手で白石を取ると、黒２目有利に戻った。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T04:57:56+09:00">2026年12月7日 04:57</time></p>
-    <p class="go-game-title"><a href="20261207-0457-gnugo-vs-kifuwarabe/">黒J3で反撃を消してから、白18石を取る</a></p>
-    <p class="go-game-players"><span>黒 <strong>Gnugo-3.7.10-a1</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">黒H6を急ぐと白J3で黒４石が取られる。先にJ3をつないだGNU Goの攻めを追う。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-07T01:23:25+09:00">2026年12月7日 01:23</time></p>
-    <p class="go-game-title"><a href="20261207-0123-kifuwarabe-vs-klent/">コウを埋めても大石が取られる。白B2からの狙い</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>klent_os_i476p1000</strong></span></p>
-    <p class="go-game-summary">黒A9でコウを取り返したあと、白はD8から八つ離れたB2。黒がコウを埋める変化まで並べ、近くの手だけでは読めなかった理由を振り返る。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-06T20:32:56+09:00">2026年12月6日 20:32</time></p>
-    <p class="go-game-title"><a href="20261206-2032-gnugo-vs-kifuwarabe/">呼吸点を詰める前にJ5へ。黒７石を守った一手</a></p>
-    <p class="go-game-players"><span>黒 <strong>GNU Go（Gnugo-3.7.10-a1、黒）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">先にF9を詰めると、白J5に黒７石を取られる。GNU Goは先にJ5でつなぎ、あとで白13石を取った。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-06T18:36:01+09:00">2026年12月6日 18:36</time></p>
-    <p class="go-game-title"><a href="20261206-1836-kifuwarabe-vs-gnugo/">アタリを救ったあと、右上の空き角へ向かうか</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>Gnugo-3.7.10-a1</strong></span></p>
-    <p class="go-game-summary">アタリを救ったあと、F7とG6へ向かう場合を比べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-06T15:23:35+09:00">2026年12月6日 15:23</time></p>
-    <p class="go-game-title"><a href="20261206-1523-gnugo-vs-kifuwarabe/">白70手A6の反撃と、黒A7からの取り</a></p>
-    <p class="go-game-players"><span>黒 <strong>GNU Go（Gnugo-3.7.10-a1、黒）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白70手A6は黒C2に白B4の反撃を残す。黒A7から先に周りの３石を取ると、左下の15石も取れる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-06T06:34:02+09:00">2026年12月6日 06:34</time></p>
-    <p class="go-game-title"><a href="20261206-0634-gnugo-vs-kifuwarabe/">白12石が取られる前に、自分でふさいだ呼吸点</a></p>
-    <p class="go-game-players"><span>黒 <strong>GNU Go（Gnugo-3.7.10-a1、黒）</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">GNU Go戦の白66手D4から、白12石が取られるまでを再生。D4を空けておくと、黒D5・B5への応手が変わる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-05T06:03:01+09:00">2026年12月5日 06:03</time></p>
-    <p class="go-game-title"><a href="20261205-0603-gnugo-vs-kifuwarabe/">D9で救った白６石が、あとで取られた理由</a></p>
-    <p class="go-game-players"><span>黒 <strong>Gnugo-3.7.10-a1</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">D9の取り返しで黒の短い取り筋を外した。黒がE9を詰めたあと、白６石は再び逃げられなくなった。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-04T21:04:07+09:00">2026年12月4日 21:04</time></p>
-    <p class="go-game-title"><a href="20261204-2104-gnugo-vs-kifuwarabe/">二眼を一手止めたあと、黒が別の場所で生きた</a></p>
-    <p class="go-game-players"><span>黒 <strong>Gnugo-3.7.10-a1</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">ポリプロピレン＃２が実戦で白H4を選び、黒の一手二眼を防いだ。黒は９手後に別の場所で二眼を作った。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-04T14:58:20+09:00">2026年12月4日 14:58</time></p>
-    <p class="go-game-title"><a href="20261204-1458-gnugo-vs-kifuwarabe/">白19石は、どこから二眼を作れたか</a></p>
-    <p class="go-game-players"><span>黒 <strong>Gnugo-3.7.10-a1</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白の大石が取られた実戦から、黒69手の応手を変えると二眼ができる二つの進行を追う。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-03T22:57:39+09:00">2026年12月3日 22:57</time></p>
-    <p class="go-game-title"><a href="20261203-2257-go11-vs-kifuwarabe/">白A4はまだ盤上にいる。なぜ黒は逆転した？</a></p>
-    <p class="go-game-players"><span>黒 <strong>黒はgo11_10k</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白A4を取る前に黒C5が変えた六点と、日本式なら打たずに済む七手を比べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-12-01T13:25:27+09:00">2026年12月1日 13:25</time></p>
-    <p class="go-game-title"><a href="20261201-1325-kifuwarabe-vs-plum/">取られた５子は、直前の一手で救えたのか</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>plum</strong></span></p>
-    <p class="go-game-summary">助けようとしてつないだら、失う石が５子から９子へ増えた。plum戦の一場面から、救出を考える時点を見直す。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T17:10:37+09:00">2026年11月29日 17:10</time></p>
-    <p class="go-game-title"><a href="20261129-1710-mayoigo-vs-kifuwarabe/">石が多くても、日本式では勝ちとは限らない――MayoiGo戦</a></p>
-    <p class="go-game-players"><span>黒 <strong>MayoiGo</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">石数と面積計算が示す勝ちを、日本式の敗戦と区別する。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T16:10:59+09:00">2026年11月29日 16:10</time></p>
-    <p class="go-game-title"><a href="20261129-1610-kifuwarabe-vs-daigo/">32石を失った後、取り跡をまた埋める――DaIGo戦</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>DaIGo</strong></span></p>
-    <p class="go-game-summary">32石を失う前の連絡と、その取り跡へ並べ直した11石を追う。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T15:18:27+09:00">2026年11月29日 15:18</time></p>
-    <p class="go-game-title"><a href="20261129-1518-gnugo-vs-kifuwarabe/">つないだ17石が、逃げ場を失うまで――GNUGo戦</a></p>
-    <p class="go-game-players"><span>黒 <strong>GNUGo</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">連絡した17石・12石が逃げ場を失う手順を、実戦と検討分岐から追う。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T14:10:47+09:00">2026年11月29日 14:10</time></p>
-    <p class="go-game-title"><a href="20261129-1410-kifuwarabe-vs-kojigo/">22石をつないでも助からない――KojiGo戦の大量捕獲を遡る</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>KojiGo</strong></span></p>
-    <p class="go-game-summary">2026年11月29日・対局129。救出に見える連絡と、取り跡への再侵入を盤図で考える。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T13:11:07+09:00">2026年11月29日 13:11</time></p>
-    <p class="go-game-title"><a href="20261129-1311-engawa-vs-kifuwarabe/">勝った一局にも、救出と再侵入の宿題が残る――Engawa戦</a></p>
-    <p class="go-game-players"><span>黒 <strong>Engawa</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">白87.5目勝ちの実戦から、連絡しても助からない分岐と再侵入を調べる。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T11:06:37.533+09:00">2026年11月29日 11:06</time></p>
-    <p class="go-game-title"><a href="20261129-1106-kifuwarabe-vs-ringo/">空き三角しか残らないとき、何を比べるか――RinGo戦</a></p>
-    <p class="go-game-players"><span>黒 <strong>きふわらべ</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>RinGo</strong></span></p>
-    <p class="go-game-summary">未完の復元棋譜。悪形だけが残る候補群と、実戦の手数制限を分けて考える。</p>
-  </li>
-  <li>
-    <p class="go-game-date"><time datetime="2026-11-29T10:03:37+09:00">2026年11月29日 10:03</time></p>
-    <p class="go-game-title"><a href="20261129-1003-maru-vs-kifuwarabe/">六石と六石、別々に見たら救出を見落とす――Maru戦</a></p>
-    <p class="go-game-players"><span>黒 <strong>Maru</strong></span> <span class="go-game-versus">vs</span> <span>白 <strong>きふわらべ</strong></span></p>
-    <p class="go-game-summary">二つの6石連が共有する急所から、救出候補の見落としを調べる。</p>
-  </li>
+</header>
+<main class="news-page wrap go-game-index">
+<p class="eyebrow">KIFUWARABE GO POLYPROPYLENE</p><h1>囲碁の実戦棋譜分析</h1>
+<div class="go-game-layout">
+<nav class="go-game-archive" aria-labelledby="go-months-title">
+  <h2 id="go-months-title">月別一覧</h2>
+  <ul><li><a href="/go/game-analysis/" aria-current="page">最新記事</a></li><li><a href="/go/game-analysis/2026/12/">2026年12月</a></li><li><a href="/go/game-analysis/2026/11/">2026年11月</a></li></ul>
+</nav>
+<section class="go-game-recent" aria-labelledby="go-recent-title">
+<h2 id="go-recent-title"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-go-corrected.png" alt="実戦棋譜" width="2172" height="724"></h2>
+<p class="go-game-view">最新記事</p>
+<h3 id="games-2026-12">2026年12月（日本時間）</h3>
+<ul class="go-game-list" aria-labelledby="games-2026-12">
+<li><p class="go-game-date"><time datetime="2026-12-13T10:57:38+09:00">2026年12月13日 10:57</time></p><p class="go-game-title"><a href="/go/game-analysis/20261213-1057-kifuwarabe-vs-gnugo/">右上の黒６石を、E9のアタリから助ける</a></p><p class="go-game-result">CGOS ／ 9路、92手で白40点勝ち（CGOSの面積採点） ／ 黒 きふわらべ vs 白 <strong>GNU Go 3.7.10</strong></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T15:18:22+09:00">2026年12月12日 15:18</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-1518-gnugo-vs-kifuwarabe/">白21石は、最初のパスの前に追い込まれていた</a></p><p class="go-game-result">CGOS ／ 9路、黒74点勝ち ／ 黒 <strong>GNU Go</strong> vs 白 きふわらべ</p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T14:08:37+09:00">2026年12月12日 14:08</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-1408-gnugo-vs-kifuwarabe/">22石を取る四手で、黒地も四目減った</a></p><p class="go-game-result">CGOS ／ 9路、黒74点勝ち ／ 黒 <strong>GNU Go</strong> vs 白 きふわらべ</p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T08:37:55+09:00">2026年12月12日 08:37</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0837-gnugo-vs-kifuwarabe/">白A1をパスに替えると八手短い。日本式の目差はどうなったか</a></p><p class="go-game-result">CGOS ／ 9路、黒74点勝ち（CGOS面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">打ち直す手とパスで、手数と日本式の目差を比較。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T08:05:46+09:00">2026年12月12日 08:05</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0805-kifuwarabe-vs-gnugo/">八子をつないで九子にしても、右辺は助からない</a></p><p class="go-game-result">CGOS ／ 9路、白42点勝ち（CGOS面積採点） ／ 黒 きふわらべ vs 白 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> ／ <span class="go-game-summary">右辺の八子について、パスとつなぎのアゲハマを比べる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T05:41:28+09:00">2026年12月12日 05:41</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0541-ipse-vs-kifuwarabe/">白J2を取らせて、同じJ2で黒10石を取る</a></p><p class="go-game-result">CGOS ／ 9路、白50点勝ち（CGOSの面積採点） ／ 黒 ipse-go-18s vs 白 <strong>きふわらべ</strong> ／ <span class="go-game-summary">黒が一石を取る手にも、取らずに回る手にも、白の取り返しが残る。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T04:54:59+09:00">2026年12月12日 04:54</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0454-gnugo-vs-kifuwarabe/">白H8とH9で、右辺の十一子はどう変わるか</a></p><p class="go-game-result">CGOS ／ 9路、黒74点勝ち（CGOS面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白G9のあと、H8とH9で右辺十一子の取り返しが変わる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T02:37:31+09:00">2026年12月12日 02:37</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0237-gnugo-vs-kifuwarabe/">盤に残った白石を取り上げると、C5とパスの評価が逆転した</a></p><p class="go-game-result">CGOS ／ 9路、黒74点勝ち（CGOS面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">二パス時の盤と、死に石を取り上げたあとの盤で、白C5とパスを比べる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T01:45:07+09:00">2026年12月12日 01:45</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0145-gnugo-vs-kifuwarabe/">白C7を見送ると早く終わる。アゲハマが減っても目差が広がった理由</a></p><p class="go-game-result">CGOS ／ 9路、黒74点勝ち（CGOS面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白C7をパスに変え、短く終わった分とアゲハマ、地の増減を比べる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T01:20:35+09:00">2026年12月12日 01:20</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0120-kifuwarabe-vs-gnugo/">隅の一子が十八子につながる。黒A2から二眼まで</a></p><p class="go-game-result">CGOS ／ 9路、白88点勝ち（CGOS面積採点） ／ 黒 きふわらべ vs 白 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> ／ <span class="go-game-summary">黒A2でつないだ連が、一目と三点の眼で生きた検討。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-12T00:16:27+09:00">2026年12月12日 00:16</time></p><p class="go-game-title"><a href="/go/game-analysis/20261212-0016-gnugo-vs-kifuwarabe/">黒G1をつなぐ前に、H1を押さえる理由</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOS面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白が隅のJ2へ入ったとき、黒は左と右のどちらへ伸びるか。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T22:51:52+09:00">2026年12月11日 22:51</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-2251-gnugo-vs-kifuwarabe/">白J7で黒地が11目消えた？　囲いの中で眼を探す</a></p><p class="go-game-result">CGOS ／ 9路、黒50点勝ち（CGOS面積採点） ／ 黒 <strong>Gnugo-3.7.10-a1</strong> vs 白 きふわらべ ／ <span class="go-game-summary">黒の壁から離れた一点に打った白。地が11目戻る理由と、パスとの差が1目になる理由を比べる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T18:57:20+09:00">2026年12月11日 18:57</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-1857-gnugo-vs-kifuwarabe/">白が九石残った図と、全滅した図。どちらが損か</a></p><p class="go-game-result">CGOS ／ 9路 ／ 黒 Gnugo-3.7.10-a1 vs 白 きふわらべ ／ <span class="go-game-summary">白84手目の18候補を比較。右の七石と左の二石を取り上げると、黒のリードが46目から69目に変わった。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T17:33:14+09:00">2026年12月11日 17:33</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-1733-kifuwarabe-vs-gnugo/">白の一石は離れているのに、なぜ切れない？</a></p><p class="go-game-result">CGOS ／ 9路 ／ 黒 きふわらべ vs 白 GNU Go（Gnugo-3.7.10-a1） ／ <span class="go-game-summary">黒の打ち込み先からはたどれない、白のもう一つの連絡点を探す。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T16:03:43+09:00">2026年12月11日 16:03</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-1603-gnugo-vs-kifuwarabe/">白を一石足すと、なぜ一目損するのか</a></p><p class="go-game-result">CGOS ／ 9路 ／ 黒 GNU Go（Gnugo-3.7.10-a1） vs 白 きふわらべ ／ <span class="go-game-summary">黒がパスした後、白もパスする場合と、もう一石足す場合を比べる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T15:08:17+09:00">2026年12月11日 15:08</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-1508-kifuwarabe-vs-gnugo/">黒二石を取り上げると、なぜ七目も変わるのか</a></p><p class="go-game-result">CGOS ／ 9路 ／ 黒 きふわらべ vs 白 GNU Go（Gnugo-3.7.10-a1） ／ <span class="go-game-summary">二つの白い壁に囲われた黒石を、実戦から分かれた検討図で数える。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T14:42:55+09:00">2026年12月11日 14:42</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-1442-gnugo-vs-kifuwarabe/">白G8をやめたら、なぜ負け幅が一目増えたのか</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOS面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白G8を取るのに黒が費やした手数から、アゲハマと地の関係を考える。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-11T05:01:16+09:00">2026年12月11日 05:01</time></p><p class="go-game-title"><a href="/go/game-analysis/20261211-0501-plum-vs-kifuwarabe/">取り返した石がまた取られても、負け幅は縮まるか</a></p><p class="go-game-result">CGOS ／ 9路、黒40目勝ち（CGOS面積採点） ／ 黒 <strong>plum</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白C2で取り返した石が取られても、パスからの進行より面積差が縮まった。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T10:27:06.289+09:00">2026年12月10日 10:27</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-1027-gnugo-vs-kifuwarabe/">右上にもう一石を足すか、パスするか</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（サーバー記録） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白は三度パスを選んだ。候補のH8を打っても、黒H9から右上の二石を取れる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T08:27:18.923+09:00">2026年12月10日 08:27</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0827-gnugo-vs-kifuwarabe/">右下の八石を失ったあと、左辺に二眼が残った</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（サーバー記録） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">右下の八石はいずれも取られたが、白J1からの打ち継ぎでは左辺に二眼が残り、点差が縮まった。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T07:22:10.594+09:00">2026年12月10日 07:22</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0722-gnugo-vs-kifuwarabe/">上辺の七石を取って、左上のアタリを外す</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">黒E6で白七石が消えると、離れた黒五石の呼吸点が増えました。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T06:02:51.423+09:00">2026年12月10日 06:02</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0602-gnugo-vs-kifuwarabe/">白A5で残った七石を、黒C9から取り切る</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白A5からの自己対局では七石が残りました。黒C9を先に打つと、白のどの応手にも捕獲がありました。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T04:01:10+09:00">2026年12月10日 04:01</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0401-gnugo-vs-kifuwarabe/">同じ黒三子へのアタリでも、白D8とC9ではその後が変わる</a></p><p class="go-game-result">CGOS ／ 9路、黒36目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">同じ黒三子にアタリをかけるD8とC9を、全11応手から比べます。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T02:19:29+09:00">2026年12月10日 02:19</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0219-gnugo-vs-kifuwarabe/">15空点に入る白C3を見送り、二パスまでの手数を12手減らした</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">実戦の白C3と、同じ局面から打ち込みを見送った試作の継続を比べます。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T01:34:34+09:00">2026年12月10日 01:34</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0134-kifuwarabe-vs-gnugo/">黒23子への取りに、反対側から20子を取り返す</a></p><p class="go-game-result">CGOS ／ 9路、白88目勝ち（CGOSの面積採点） ／ 黒 きふわらべ vs 白 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> ／ <span class="go-game-summary">黒B9を先に打つと、白A2に黒B6で白20子を取れる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T01:03:58+09:00">2026年12月10日 01:03</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0103-gnugo-vs-kifuwarabe/">白B5で一子を差し出し、左下の連に取り返しを残す</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白B5の一子を取る手と、左下の白9子を攻める手を比べる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-10T00:03:00+09:00">2026年12月10日 00:03</time></p><p class="go-game-title"><a href="/go/game-analysis/20261210-0003-gnugo-vs-kifuwarabe/">呼吸点が同じ二つの白連は、一手で取られる</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白J3のあと、別々の白6子と2子が同時にアタリになる。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-09T23:03:55+09:00">2026年12月9日 23:03</time></p><p class="go-game-title"><a href="/go/game-analysis/20261209-2303-gnugo-vs-kifuwarabe/">パスの前に、白G9で取り返しを残す</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>GNU Go（Gnugo-3.7.10-a1）</strong> vs 白 きふわらべ ／ <span class="go-game-summary">白11子を狙われた局面で、上辺から呼吸点を増やす手を調べた。</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-09T21:47:17+09:00">2026年12月9日 21:47</time></p><p class="go-game-title"><a href="/go/game-analysis/20261209-2147-kifuwarabe-vs-gnugo/">黒J5でつないだ10子は、白J4から取れた</a></p><p class="go-game-result">CGOS ／ 9路、白88目勝ち（CGOSの面積採点） ／ 黒 きふわらべ vs 白 <strong>gnugo</strong> ／ <span class="go-game-summary">GNU Go戦（CGOS）</span></p></li>
+<li><p class="go-game-date"><time datetime="2026-12-09T19:15:09+09:00">2026年12月9日 19:15</time></p><p class="go-game-title"><a href="/go/game-analysis/20261209-1915-gnugo-vs-kifuwarabe/">白がパスしたあと、黒A5と黒E6で結果が変わった</a></p><p class="go-game-result">CGOS ／ 9路、黒74目勝ち（CGOSの面積採点） ／ 黒 <strong>gnugo</strong> vs 白 きふわらべ ／ <span class="go-game-summary">GNU Go戦（CGOS）</span></p></li>
 </ul>
 </section>
-</div><p><a href="../">研究記事の入口へ</a></p></main><footer>2026-11-29 ／ きふわらべポリプロピレンの実戦研究</footer></body></html>
+</div>
+</main>
+<footer class="site-footer wrap go-game-footer">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
+</body></html>

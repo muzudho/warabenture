@@ -13,7 +13,7 @@ import { researchWorld } from './research-world.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
 import { normalizeShogiReplayRecords } from './shogi-replay-records.mjs';
 import { addSharedArticleReplay, normalizeReplayCommentary } from './replay-commentary.mjs';
-import { addGamePlayers, addOfficialGamesLink, formatGameIndex, linkOfficialGameBreadcrumb } from './shogi-game-pages.mjs';
+import { addGameIndexDetails, addGamePlayers, addOfficialGamesLink, formatGameIndex, linkOfficialGameBreadcrumb, shogiGameIndexPages } from './shogi-game-pages.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeShogiMaple/docs/ref'));
 const dest = path.join(root, 'docs/shogi');
@@ -44,7 +44,8 @@ async function walk(dir) {
     if(e.isDirectory()) { await walk(file); continue; }
     const rel = path.relative(source,file);
     const key = rel.split(path.sep).join('/');
-    if(!/\.(html|css|js|json|svg)$/i.test(rel)) throw new Error(`Unsupported public asset: ${rel}`);
+    const replayAsset = /^self-play\/\d{8}-[a-z0-9-]+\/(?:game\.csa|commentary\.md)$/.test(key);
+    if (!replayAsset && !/\.(html|css|js|json|svg)$/i.test(rel)) throw new Error(`Unsupported public asset: ${rel}`);
     const raw = await readFile(file);
     let html = /\.html$/i.test(rel) ? engineBuildLabels(articleNames(expandBoardDetails(raw.toString('utf8'))), 'shogi', key) : null;
     if (html) {
@@ -55,7 +56,13 @@ async function walk(dir) {
         (_, extension) => `/assets/shogi-boards.${extension}?v=20261205-side-colors"`);
     }
     if (html && key === 'index.html') html = addSelfPlayLink(addOfficialGamesLink(articleCategoryLinks(html)), { card: true });
-    if (html && key === 'game-analysis/index.html') html = formatGameIndex(html);
+    if (html && key === 'game-analysis/index.html') {
+      html = await addGameIndexDetails(formatGameIndex(html), href =>
+        readFile(path.join(source, 'game-analysis', href, 'index.html'), 'utf8').catch(error => {
+          if (error.code === 'ENOENT') return '';
+          throw error;
+        }));
+    }
     if (html && /^(lessons|tactics)\/index\.html$/.test(key)) html = articleListBadges(html, key.split('/')[0]);
     if (html && /^game-analysis\/\d{8}-[^/]+\/index\.html$/.test(key)) {
       html = linkOfficialGameBreadcrumb(addGamePlayers(html));
@@ -66,12 +73,24 @@ async function walk(dir) {
       html = html.replace(/<main\b/, '<main data-shogi-article');
     }
     if (html) html = addArticleData(addLessonReferences(researchWorld(articleMasthead(html, 'shogi', key), 'shogi'), 'shogi', key), key);
-    const data = html === null ? raw : Buffer.from(addSharedArticleReplay(normalizeReplayCommentary(html), 'shogi', key));
-    const target = path.join(dest,rel);
-    const old = await readFile(target).catch(e => {if(e.code === 'ENOENT') return null; throw e;});
-    if(old && hash(old)!==hash(data) && hash(old)!==tracking[key]) throw new Error(`Local edit protected: ${key}`);
-    pending.push({target,key,data});
+    const rendered = html === null ? null : addSharedArticleReplay(normalizeReplayCommentary(html), 'shogi', key);
+    if (key === 'game-analysis/index.html') {
+      const { latest, months } = shogiGameIndexPages(rendered);
+      await queue(key, Buffer.from(latest));
+      for (const [month, page] of months) await queue(`game-analysis/${month}index.html`, Buffer.from(page));
+    } else {
+      await queue(key, rendered === null ? raw : Buffer.from(rendered));
+    }
   }
+}
+async function queue(key, data) {
+  const target = path.join(dest, key);
+  const old = await readFile(target).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (old && hash(old) !== hash(data) && hash(old) !== tracking[key]) throw new Error(`Local edit protected: ${key}`);
+  pending.push({ target, key, data });
 }
 await walk(source);
 for(const {target,key,data} of pending) { await mkdir(path.dirname(target),{recursive:true}); await writeFile(target,data); tracking[key]=hash(data); }

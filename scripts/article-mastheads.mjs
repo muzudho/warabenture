@@ -25,6 +25,10 @@ export function shogiRecordLogo() {
   return mastheadLogo(series['shogi-record']);
 }
 
+export function goRecordLogo() {
+  return mastheadLogo(series['go-record']);
+}
+
 export function articleListBadges(html, seriesName) {
   const logo = series[seriesName];
   return html

@@ -1,6 +1,6 @@
 {
   "development/20261203-maple-first-step/index.html": "a6d9cce297e81826fddd67aa561c0acb785ee598d3b69faca63547aae6723ffb",
-  "game-analysis/index.html": "b2273eeed520326ddb4f2f0bfc3f0a6cf708c9121933db8dcf3445b3848a9bf2",
+  "game-analysis/index.html": "12c9ff63949a5a908a79fd50b996d0041d6b9c9b6684017173b9524ef7328f9a",
   "index.html": "640aa480a34b2d33ad6b78740a0caecb4e0c62aa7855925b3e93ab5a7fdada53",
   "lessons/1/index.html": "6c24cf687df754074adacbd8468b9a45e290732796199f8ec81923113bb3dc15",
   "lessons/index.html": "cc3f73900f50a6563a57a364c5d3f99b57533c7b160b6532c294066da834c880",
@@ -66,5 +66,15 @@
   "game-analysis/20261212-103028-gikou2-1c-vs-kifuwarabe/index.html": "8b538412a8b9b4dc1ac32d27c4b45869296bb59ef25d869113169ba482686757",
   "game-analysis/20261212-103028-gikou2-1c-vs-kifuwarabe/moves.json": "0d041e1e9ba91d1d4226ed8dad1b151e418244f2fd4a91320be0d085c65fcf47",
   "game-analysis/20261212-111010-kifuwarabe-vs-owlet-v2/index.html": "4341e7367ca40e8f97c40ba203c6d8e2891d5abae090344fdc343a0cf5533a9d",
-  "game-analysis/20261212-111010-kifuwarabe-vs-owlet-v2/moves.json": "18ffb2b13d17f052eb42beb93c9476a63bd305d9bf5859cac2592b0ed7b835b6"
+  "game-analysis/20261212-111010-kifuwarabe-vs-owlet-v2/moves.json": "18ffb2b13d17f052eb42beb93c9476a63bd305d9bf5859cac2592b0ed7b835b6",
+  "self-play/20261213-0315-maple-five-mates/commentary.md": "315af21d88387b9672bbe246fe6d1095c981c3799003d19b3e93b1d897b943e8",
+  "self-play/20261213-0315-maple-five-mates/game.csa": "d946ac7f20760d6f737830240e611cd9bbce82906c830f57a72774bfd657b063",
+  "self-play/20261213-0315-maple-five-mates/index.html": "a55ed0fb4cb8f7e65ee3341e1e6043c136359f3febb32539925bf81e4b8a3c5a",
+  "self-play/20261213-0515-maple-gold-escape/commentary.md": "2096cfe916cc24990d14bbb89ae1ee05137cf46802ea185995c63f9a8f228002",
+  "self-play/20261213-0515-maple-gold-escape/game.csa": "7ad848f64334e411fdd48ac9fc2b0e9d9737ed81a528c69e62c715a166ba5144",
+  "self-play/20261213-0515-maple-gold-escape/index.html": "a17d5a7b2810183acb884c54717932dace5f8e2b8c7b9c4c706f6506258d5e31",
+  "self-play/20261213-0815-maple-fourfold-repetition/commentary.md": "6f053bde374065a83592e6630ee8218513252cce3541fa15a1b643f5d7c7746b",
+  "self-play/20261213-0815-maple-fourfold-repetition/game.csa": "706bfdd96dc8a663aa20c8b419c333df71b23e7ac8daa0bf50fa74c7e8d955e0",
+  "self-play/20261213-0815-maple-fourfold-repetition/index.html": "53f2cd3d22ec89a75a01e07806f8782f28e27ab7541a949be1614b0df1469805",
+  "game-analysis/2026/12/index.html": "3303763c13ab96c45ef496a2ee26c9f6e32cd4f8ab65ed115c2d6cec14dfd69b"
 }

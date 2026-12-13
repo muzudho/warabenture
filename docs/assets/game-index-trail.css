@@ -1,0 +1,20 @@
+.site-header .game-index-trail,
+.site-footer .game-index-trail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.game-index-trail .brand { white-space: nowrap; }
+.game-index-trail__separator { color: var(--muted); font-size: 1.5rem; }
+.site-header .game-index-trail .game-index-trail__game,
+.game-index-trail .game-index-trail__game {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 8px;
+}
+.game-index-trail__game:hover { background: #fff1db; }
+.site-footer .game-index-trail span { width: auto; order: initial; }
+.site-footer .game-index-trail .brand-mark { width: 46px; }

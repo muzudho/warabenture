@@ -10,7 +10,7 @@ import { addSelfPlayLink, articleCategoryLinks } from './article-category-links.
 import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
-import { addGoResearchArtwork, formatGoGameIndex, goGamePlayers } from './go-game-pages.mjs';
+import { addGoArchiveEntries, addGoResearchArtwork, formatGoGameIndex, goGameDetails, goGameIndexEntries, goGamePlayers } from './go-game-pages.mjs';
 import { addSharedArticleReplay, normalizeReplayCommentary } from './replay-commentary.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -49,25 +49,48 @@ const games = new Map();
 for (const file of files) {
   const rel = path.relative(source, file).split(path.sep).join('/');
   let target = rel;
-  if (/^game-analysis\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel)) {
+  const nestedGame = /^game-analysis\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel);
+  const directGame = /^game-analysis\/\d{8}-\d{4,6}-(?:kifuwarabe-vs-([^/]+)|([^/]+)-vs-kifuwarabe)\/index\.html$/.exec(rel);
+  if (nestedGame || directGame) {
     const html = await readFile(file, 'utf8');
     const date = html.match(/<time\s+datetime="(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
     const text = html.replace(/<[^>]*>/g, '');
-    const opponent = rel.split('/')[3].split('-')[1];
+    const opponent = directGame ? directGame[1] || directGame[2] : rel.split('/')[3].split('-')[1];
     const intro = text.slice(0, 1800);
-    const blackKifu = /黒(?:は)?きふわらべ[、，,]/.test(intro);
-    const whiteKifu = /白(?:は)?きふわらべ/.test(intro) || /きふわらべ（思考エンジン・白）/.test(intro);
+    const blackKifu = directGame ? Boolean(directGame[1]) : /黒(?:は)?きふわらべ[、，,]/.test(intro);
+    const whiteKifu = directGame ? Boolean(directGame[2]) : /白(?:は)?きふわらべ/.test(intro) || /きふわらべ（思考エンジン・白）/.test(intro);
     if (!date || blackKifu === whiteKifu) throw new Error(`Confirm date / colors: ${rel}`);
     const players = blackKifu ? `kifuwarabe-vs-${opponent}` : `${opponent}-vs-kifuwarabe`;
     const slug = `${date[1]}${date[2]}${date[3]}-${date[4]}${date[5]}-${players}`;
-    target = registry[rel] || `game-analysis/${slug}/index.html`;
-    registry[rel] = target;
+    if (nestedGame) {
+      target = registry[rel] || `game-analysis/${slug}/index.html`;
+      registry[rel] = target;
+    }
     articles.push({ title: articleNames(html.match(/<title>(.*?)\s*\|/s)[1]), url: `/go/${target.replace(/index\.html$/, '')}`, date: `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}` });
-    games.set(articles.at(-1).url, goGamePlayers(html, blackKifu, opponent));
+    games.set(articles.at(-1).url, goGameDetails(html, goGamePlayers(html, blackKifu, opponent)));
   }
   mapping.set(rel, target);
 }
 if (new Set(mapping.values()).size !== mapping.size) throw new Error('URL collision: keep seconds or add a stable suffix.');
+const archives = new Map();
+const summaries = new Map();
+let recent = [];
+for (const rel of mapping.keys()) {
+  const month = /^game-analysis\/(\d{4}\/\d{2}\/)index\.html$/.exec(rel)?.[1];
+  if (!month && rel !== 'game-analysis/index.html') continue;
+  const html = articleNames(await readFile(path.join(source, rel), 'utf8'));
+  const entries = goGameIndexEntries(html, new URL(rel, 'https://warabenture.com/go/')).map(entry => {
+    const original = decodeURIComponent(entry.href.slice('/go/'.length));
+    const mapped = mapping.get(original) || mapping.get(original.replace(/\/$/, '') + '/index.html');
+    return mapped ? { ...entry, href: '/go/' + mapped.replace(/index\.html$/, '') } : entry;
+  });
+  if (month) archives.set(month, entries);
+  else {
+    recent = entries;
+    for (const {href, description} of entries) summaries.set(href, description);
+  }
+}
+addGoArchiveEntries(archives, recent);
 function escape(text) { return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
 for (const file of files) {
   const rel = path.relative(source, file).split(path.sep).join('/');
@@ -112,7 +135,8 @@ for (const file of files) {
     return `${attr}="${relative}${original.search}${original.hash}"`;
   });
   if (articleList) html = articleListBadges(html, articleList[1]);
-  if (rel === 'game-analysis/index.html') html = formatGoGameIndex(html, games, mapping.values());
+  const month = /^game-analysis\/(\d{4}\/\d{2}\/)index\.html$/.exec(rel)?.[1];
+  if (rel === 'game-analysis/index.html' || month) html = formatGoGameIndex(games, archives, summaries, month);
   const canonical = `https://warabenture.com/go/${target.replace(/index\.html$/, '')}`;
   html = html.replace('</head>', `<link rel="canonical" href="${canonical}"></head>`);
   html = html.replace(/<header>/, '<header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a>');
