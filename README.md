@@ -25,7 +25,7 @@ npm run check
 取り込み済みの内容はコミット対象なので、このリポジトリーだけでも表示できます。
 
 公開対象は `docs/` のみ。`docs-internal/`、`content/`、秘密鍵などは公開しません。
-VPS 公開済み。通常更新は `npm run publish:due` で、前回成功から1時間以上かつ変更がある場合だけ公開します。
+VPS 公開済み。通常更新は `npm run publish:due` で、前回の公開確認から1時間を目安に確認します。変更がある回はサイトを公開し、変更がない回は新規作成履歴の公開確認結果だけを更新します。
 `publish:check` は確認のみです。接続設定は `content/vps.example.json` を `.deploy/vps.json` にコピーし、実環境の値を設定します。
 利用者が個別に依頼したサイト修正をすぐ公開する場合だけ `npm run publish:now` を使います。定期の記事公開では使いません。
 `.deploy/` は Git の対象外です。SSH 鍵は OS の ssh-agent で管理し、鍵や認証情報をリポジトリーに置きません。

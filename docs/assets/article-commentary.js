@@ -25,6 +25,8 @@ async function mount(section, oldFigure, { record, notes }, pageUrl) {
   const shogi = type === 'shogi';
   const game = parseRecord(record);
   const model = readCommentary(notes);
+  const deadStones = type === 'go' && section.dataset.deadStones ? JSON.parse(section.dataset.deadStones) : null;
+  const interruptedStones = type === 'go' && section.dataset.interruptedStones ? JSON.parse(section.dataset.interruptedStones) : null;
   if (!oldFigure || !game.frames.length || !model.pieces.some(piece => piece.at.length)) {
     throw Error('盤図または解説データがありません。');
   }
@@ -47,6 +49,11 @@ async function mount(section, oldFigure, { record, notes }, pageUrl) {
     : type === 'chess' ? 'コピーした盤図には、駒の配置と手番を表すFENも含まれます。'
     : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' });
   if (legend) help.append(legend.cloneNode(true));
+  if (interruptedStones) {
+    const note = document.createElement('p');
+    note.textContent = '灰色の？印は、時間切れで死活判定を中断した石です。';
+    help.append(note);
+  }
   const caption = oldFigure.querySelector('figcaption');
   const share = document.createElement('a');
   share.textContent = 'この局面をだれでも棋譜わらべで開く';
@@ -84,6 +91,20 @@ async function mount(section, oldFigure, { record, notes }, pageUrl) {
 
   function paint(link, motion) {
     showReplayFrame(board, positions, current, link, motion);
+    if (deadStones || interruptedStones) {
+      const marked = new Set(deadStones?.[current]);
+      const interrupted = new Set(interruptedStones?.[current]);
+      for (const [point, cell] of board.cells.entries()) {
+        const stone = cell.querySelector('.commentary-stone');
+        if (!stone) continue;
+        const dead = marked.has(point);
+        const timedOut = !dead && interrupted.has(point);
+        const label = cell.getAttribute('aria-label').replace(/(?:（死に石）|（判定を中断した石）)$/u, '');
+        stone.classList.toggle('go-dead', dead);
+        stone.classList.toggle('go-review-interrupted', timedOut);
+        cell.setAttribute('aria-label', label + (dead ? '（死に石）' : timedOut ? '（判定を中断した石）' : ''));
+      }
+    }
     status.textContent = labelFor(current);
     highlight(current);
     follow(current);

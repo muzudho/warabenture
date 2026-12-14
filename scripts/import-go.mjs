@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { updateCreationHistory } from './creation-history.mjs';
 import { articleNames } from './article-names.mjs';
 import { addLessonReferences } from './lesson-references.mjs';
-import { addArticleData } from './article-data.mjs';
+import { addArticleData, collectArticleBacklinks, setArticleBacklinks } from './article-data.mjs';
 import { addSelfPlayLink, articleCategoryLinks } from './article-category-links.mjs';
 import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
@@ -22,15 +22,26 @@ const trackingFile = path.join(root, 'content/go-import-hashes.json');
 const tracking = JSON.parse(await readFile(trackingFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
 const rawHash = value => createHash('sha256').update(value).digest('hex');
 const hash = (value, file) => rawHash(/\.(html|css|js|json|txt|svg)$/i.test(file) ? value.toString().replace(/\r\n/g, '\n') : value);
-async function managedWrite(file, value) {
+const backlinks = await collectArticleBacklinks();
+
+async function managedWrite(file, value, links) {
   const key = path.relative(root, file).split(path.sep).join('/');
   const previous = await readFile(file).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
-  const incoming = hash(value, file);
-  if (previous && hash(previous, file) !== incoming && (!tracking[key] || (hash(previous, file) !== tracking[key] && rawHash(previous) !== tracking[key]))) {
+  const rendered = links?.length ? setArticleBacklinks(value, links) : value;
+  let previousBase = previous;
+  if (previous && links?.length) {
+    const withoutLinks = setArticleBacklinks(previous.toString());
+    if (hash(setArticleBacklinks(withoutLinks, links), file) === hash(previous, file)) {
+      previousBase = withoutLinks;
+    }
+  }
+  const known = tracking[key];
+  if (previous && hash(previous, file) !== hash(rendered, file) &&
+      (!known || ![hash(previous, file), rawHash(previous), hash(previousBase, file)].includes(known))) {
     throw new Error(`Local edit protected: ${key}. Reconcile the source / site edit before importing.`);
   }
-  await writeFile(file, value);
-  tracking[key] = incoming;
+  await writeFile(file, rendered);
+  tracking[key] = hash(value, file);
 }
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -153,7 +164,7 @@ for (const file of files) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script></head>');
   }
   const page = normalizeReplayCommentary(addArticleData(addLessonReferences(researchWorld(html, 'go'), 'go', target), target));
-  await managedWrite(output, addSharedArticleReplay(page, 'go', target));
+  await managedWrite(output, addSharedArticleReplay(page, 'go', target), backlinks.get('/go/' + target.slice(0, -'index.html'.length)));
   if (target !== rel) {
     const alias = path.join(dest, rel);
     await mkdir(path.dirname(alias), { recursive: true });

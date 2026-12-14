@@ -2,6 +2,16 @@
   "version": 1,
   "entries": [
     {
+      "url": "/go/lessons/9/",
+      "title": "気づき#9：死活判定をすると、黒石はもう死んでいた？",
+      "recordedAt": "2026-12-13T16:37:43.420Z"
+    },
+    {
+      "url": "/go/tactics/51/",
+      "title": "作戦#51：餡子詰めするよりパスをしよう",
+      "recordedAt": "2026-12-13T16:37:43.420Z"
+    },
+    {
       "url": "/renju/self-play/20261213-0630-silicone-e6-open-four/",
       "title": "白E6から両端を残せば、受けは間に合わない",
       "recordedAt": "2026-12-12T23:20:45.950Z"
@@ -140,16 +150,6 @@
       "url": "/go/development/20261212-three-liberties-short-capture/",
       "title": "同じ三呼吸点でも、取るまでの手数は違う",
       "recordedAt": "2026-12-12T01:31:51.108Z"
-    },
-    {
-      "url": "/shogi/game-analysis/20261212-085951-kifuwarabe-vs-oyama0-2/",
-      "title": "４九で竜を取っても、３九から詰む",
-      "recordedAt": "2026-12-12T00:15:33.261Z"
-    },
-    {
-      "url": "/go/game-analysis/20261212-0837-gnugo-vs-kifuwarabe/",
-      "title": "白A1をパスに替えると八手短い。日本式の目差はどうなったか",
-      "recordedAt": "2026-12-12T00:00:15.465Z"
     }
   ]
 }

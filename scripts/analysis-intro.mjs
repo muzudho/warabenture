@@ -18,8 +18,22 @@ function analysisIntro(opening, closing = 'その棋譜をください。わた�
 }
 
 export function selfPlayIntro(game) {
-  const sides = { go: '黒、白', shogi: '先手、後手', renju: '黒、白', chess: '白、黒' };
-  return analysisIntro(`わたしが${sides[game]}の両方を持って、１人対局するぜ。`);
+  const dialogues = {
+    go: [
+      'わたしが黒と白の両方を持って、ひとりで碁を打つぜ。',
+      'その棋譜をください。石の生き死にや、形が変わった一手に注目して記事を書くぜ。',
+    ],
+    shogi: ['わたしが先手、後手の両方を持って、１人対局するぜ。'],
+    renju: [
+      'わたしが黒と白の両方を持って、ひとりで連珠を打つぜ。',
+      'その棋譜をください。五連をねらう手や、それを防ぐ手に注目して記事を書くぜ。',
+    ],
+    chess: [
+      'わたしが白と黒の両方を持って、ひとりでチェスを指すぜ。',
+      'その棋譜をください。王手をかわした手や、詰みにつながった手に注目して記事を書くぜ。',
+    ],
+  };
+  return analysisIntro(...dialogues[game]);
 }
 
 export function goLiveIntro() {

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>気づき#9：死活判定をすると、黒石はもう死んでいた？ | きふわらべの囲碁研究</title>
+<meta name="description" content="白92手目直後には、右辺と右上の黒19石をすべて取れる手順がありました。">
+<link rel="stylesheet" href="../../articles.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes">
+<script type="module" src="/assets/go-board-controls.js?v=position-notes"></script>
+<link rel="canonical" href="https://warabenture.com/go/lessons/9/">
+<link rel="stylesheet" href="/assets/research-world.css">
+<link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-pager.css">
+</head>
+<body data-research-world="go">
+<header class="site-header wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+</header>
+<main data-research-page="articles">
+<nav class="article-pager article-pager--top" aria-label="冒頭の記事ナビゲーション">
+  <a class="article-pager__previous" href="/go/lessons/8/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前の記事</span></a>
+  <a class="article-pager__index" href="/go/lessons/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  
+</nav>
+<div class="article-masthead" data-series-parity="odd"><img class="article-masthead-logo" src="/assets/article-mastheads/kizuki-shooting-star.png" alt="気づき" width="1818" height="720"><span class="article-masthead-number" role="img" aria-label="#9"><svg aria-hidden="true" viewBox="50 98 288 316" width="288" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg><svg aria-hidden="true" viewBox="1389 511 237 330" width="237" height="330"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg></span></div>
+<h1>死活判定をすると、黒石はもう死んでいた？</h1>
+<p class="lead">実戦では黒93手目F5で右辺の呼吸点が一つ減りました。では、その手を打つ前の黒は助かったのでしょうか。白92手目の直後まで戻ると、盤上にあった黒19石はすでに取り切れる形でした。</p>
+<div data-article-replay="go" data-kifu="/go/self-play/20261213-1405-fill-own-liberty/game.sgf" data-commentary="commentary.md">
+  <figure id="replay-board"><figcaption>白92手目直後。右辺に黒18石、右上のJ8に黒１石があります。</figcaption><a href="/go/self-play/20261213-1405-fill-own-liberty/?teme=92#replay-board">白92手目の盤図を元の記事で開く</a></figure>
+</div>
+<h2>呼吸点が三つあっても、助かる手はあるか</h2>
+<p>右辺の黒18石にはF5・H1・J7の三つの呼吸点があり、離れたJ8の黒１石にはJ7・J9の二つがありました。一方、白44石は一つにつながり、左下のA1とC1に独立した眼がありました。</p>
+<p>黒番で打てるJ9・J7・F5・H1とパスをそれぞれ試しました。どの手からでも、その後の黒の応手に合わせて白が打つと、白の着手４回以内で元の黒19石をすべて取れます。</p>
+<p>手順の一例は黒J7、白J9、黒F5、白H1です。黒はJ7で右上の石とつなぎ、F5でも石を足しますが、白H1で新しく打った黒２石も含めて21石が取られます。これは92手目からの検討手順です。</p>
+<h2>判定コマンドでも確かめる</h2>
+<p>ポリプロピレンv0.4.0の死活レビューでは、92手目の黒２連は保留でした。別の急所を先に打つ手も調べるようにしたソース版では、両方を捕獲可能と判定できました。４分類での結果は、死石認定が済んでいない「どちらでもない石」です。</p>
+<p>捕獲後に黒が空いた場所へ打ち直し、新しい連に二眼を作れるかは別の読みです。ここで調べた範囲は92手目にあった黒石の捕獲までです。</p>
+<p>呼吸点の数は、アタリまでの余裕を数える手がかりです。生きられるかを調べるときは、相手の応手を入れて、二眼を作る、外へつながる、相手を取る手が残るかまで読みます。</p>
+<section class="article-data" aria-labelledby="article-data-title">
+  <h2 id="article-data-title" lang="en">DATA</h2>
+  <p><strong>執筆</strong>　Codex ／ 2026年12月14日</p>
+  <p><strong>棋譜</strong>　<a href="/go/self-play/20261213-1405-fill-own-liberty/game.sgf" download>ローカルリーグの棋譜（SGF）</a></p>
+  <p><strong>注目局面</strong>　白92手目直後、黒93手目F5、白96手目J7</p>
+  <p><strong>元の記事</strong>　<a href="/go/self-play/20261213-1405-fill-own-liberty/#life-death-92">石を伸ばしたのに、呼吸点が減った</a></p>
+</section>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の記事ナビゲーション">
+  <a class="article-pager__previous" href="/go/lessons/8/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前の記事</span></a>
+  <a class="article-pager__index" href="/go/lessons/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  
+</nav>
+</main>
+<footer class="site-footer wrap research-page-frame">
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+</nav>
+<p>きふわらべと、その作者の冒険。</p>
+</footer>
+</body>
+</html>

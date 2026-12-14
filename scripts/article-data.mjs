@@ -6,6 +6,81 @@ const downloads = {
   'game-analysis/20261129-1003-maru-vs-kifuwarabe/index.html': 'maru-vs-kifuwarabe.sgf',
   'game-analysis/20261203-010004-kifuwarabe-vs-suisho5/index.html': 'kifuwarabe-vs-suisho5.csa',
 };
+const docsRoot = fileURLToPath(new URL('../docs/', import.meta.url));
+const origin = 'https://warabenture.com';
+const matchPage = /^\/(?:go|shogi|renju|chess)\/(?:game-analysis|self-play)\/\d{8}-[\w-]+\/?$/;
+const dataPanel = /<section\b[^>]*\bclass="article-data"[^>]*>[\s\S]*?<\/section>/;
+const relatedRow = /[ \t]*<p class="article-data-related">[^\r\n]*<\/p>\r?\n?/;
+
+export async function collectArticleBacklinks(docs = docsRoot) {
+  const backlinks = new Map();
+  for (const game of Object.keys(gameNames)) {
+    for (const [category, label] of [['lessons', '気づきメモ'], ['tactics', '作戦ノート']]) {
+      const directory = path.join(docs, game, category);
+      const articles = await readdir(directory, { withFileTypes: true });
+      for (const article of articles.sort((a, b) => Number(a.name) - Number(b.name))) {
+        if (!article.isDirectory() || !/^\d+$/.test(article.name)) continue;
+        const href = `/${game}/${category}/${article.name}/`;
+        const html = await readFile(path.join(directory, article.name, 'index.html'), 'utf8');
+        const title = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').trim();
+        if (!title) continue;
+        const targets = new Set();
+        for (const [, link] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)) {
+          const url = URL.parse(link, origin + href);
+          if (!url || url.origin !== origin) continue;
+          const match = url.pathname.replace(/\/index\.html$/, '/');
+          if (matchPage.test(match)) targets.add(match.endsWith('/') ? match : match + '/');
+        }
+        for (const target of targets) {
+          if (!backlinks.has(target)) backlinks.set(target, []);
+          backlinks.get(target).push({ href, label, title });
+        }
+      }
+    }
+  }
+  return backlinks;
+}
+
+export function setArticleBacklinks(html, links = []) {
+  const eol = html.includes('\r\n') ? '\r\n' : '\n';
+  const row = links.length ? '  <p class="article-data-related"><strong>関連記事：</strong> ' +
+    links.map(({ href, label, title }) => `<a href="${href}">${label}「${title}」</a>`).join(' ／ ') + '</p>' + eol : '';
+  if (dataPanel.test(html)) {
+    return html.replace(dataPanel, panel =>
+      panel.replace(relatedRow, '').replace(/[ \t]*<\/section>$/, closing => row + closing));
+  }
+  if (!row) return html;
+  const panel = '<section class="article-data" aria-labelledby="article-data-title">' + eol +
+    '<h2 id="article-data-title" lang="en">DATA</h2>' + eol + row + '</section>';
+  const withPanel = html.replace('</h1>', '</h1>' + eol + panel);
+  return html.includes('/assets/article-data.css') ? withPanel :
+    withPanel.replace('</head>', '<link rel="stylesheet" href="/assets/article-data.css">' + eol + '</head>');
+}
+
+export async function updateArticleBacklinks({ docs = docsRoot } = {}) {
+  const backlinks = await collectArticleBacklinks(docs);
+  for (const game of Object.keys(gameNames)) {
+    for (const category of ['game-analysis', 'self-play']) {
+      const directory = path.join(docs, game, category);
+      const entries = await readdir(directory, { withFileTypes: true }).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+        return [];
+      });
+      for (const entry of entries) {
+        const href = `/${game}/${category}/${entry.name}/`;
+        if (!entry.isDirectory() || !matchPage.test(href)) continue;
+        const file = path.join(directory, entry.name, 'index.html');
+        const html = await readFile(file, 'utf8').catch(error => {
+          if (error.code !== 'ENOENT') throw error;
+          return null;
+        });
+        if (html === null) continue;
+        const updated = setArticleBacklinks(html, backlinks.get(href));
+        if (updated !== html) await writeFile(file, updated);
+      }
+    }
+  }
+}
 
 export function addArticleData(html, page) {
   if (html.includes('id="article-data-title"')) return html;
@@ -41,3 +116,7 @@ export function addArticleData(html, page) {
   });
   return data.length ? html.replace('</head>', '<link rel="stylesheet" href="/assets/article-data.css">\n</head>') : html;
 }
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gameNames } from './game-index-navigation.mjs';

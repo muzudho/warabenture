@@ -1,6 +1,31 @@
 @import url("./position-notes.css");
 @import url("./replay-navigation.css");
 
+.commentary-stone.go-review-interrupted {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.commentary-stone.go-review-interrupted::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #252723;
+  opacity: .38;
+}
+.commentary-stone.stone-W.go-review-interrupted::before { background: #fffefa; }
+.commentary-stone.go-review-interrupted::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #484848;
+  text-shadow: 0 0 2px #fff;
+  font: 800 clamp(.55rem, 1.55vw, 1.1rem)/1 sans-serif;
+}
+
 .go-board-toolbar.go-replay, .go-board-toolbar.go-comparison-controls {
   display: grid;
   grid-template-columns: 44px 44px minmax(0, 1fr) 44px;

@@ -1,13 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>白を一石足すと、なぜ一目損するのか | きふわらべの囲碁研究</title><link rel="stylesheet" href="../../articles.css"><script src="../../boards.js" defer></script><script src="../../article-links.js" defer></script><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261211-1603-gnugo-vs-kifuwarabe/"><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-data.css">
-<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body data-research-world="go"><header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="../../">きふわらべの囲碁研究</a></header><main>
-<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
-  <a class="article-pager__previous" href="/go/game-analysis/20261211-1508-kifuwarabe-vs-gnugo/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
-  <a class="article-pager__index" href="/go/game-analysis/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
-  <a class="article-pager__next" href="/go/game-analysis/20261211-1733-kifuwarabe-vs-gnugo/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
-</nav>
 <nav aria-label="パンくず"><a href="../">実戦棋譜分析</a> / <a href="../2026/12/">2026年12月</a></nav>
 <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-go-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
 <h1>白を一石足すと、なぜ一目損するのか</h1>
@@ -80,9 +74,5 @@
 <p>同じ黒95手目のパスまで戻して、改良前後の思考エンジンに白の次の一手を選ばせた。改良前はH4。改良後はパスを選び、そこで終局した。相手がパスし、大きな壁に独立した二眼があり、内側の一団が持つ四つの呼吸点がすべて壁に接し、ほかに逃げ道がないときに、その呼吸点を埋める手を候補から外した。盤のほかの場所に打つ手があれば、そちらは引き続き検討する。</p>
 <p>回転・反転と黒白の入れ替えで作った16通りすべてで、改良後はパスを選んだ。これは一つの局面を違う向きや色で試した結果だ。保存していた9路の831局を調べた範囲では、パス直後に同じ条件がそろう別の例は見つからなかった。</p>
 <details class="article-note"><summary>研究用の判定をどう変えたか</summary><p>以前は黒の三着までしか読まなかったため、六石のほうだけに参考得点が出た。今回は9路で、外に独立した二眼がある一つの壁に囲まれ、内側が侵入側の一連と四つの呼吸点だけで、四つとも壁に接しているときに、四着まで読むようにした。侵入側の局所の合法手とパスを調べ、どちらの手番からでも取り切れる場合だけ参考値を出す。回転・反転と黒白交換でも差を照合した。</p><p>参考値は通常の採点や公式の死石認定には使っていない。白86手目にG6を選ぶこと自体の損得や、すべての打ち込みが無駄かどうかは、この比較だけでは決まらない。</p></details>
-<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
-  <a class="article-pager__previous" href="/go/game-analysis/20261211-1508-kifuwarabe-vs-gnugo/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
-  <a class="article-pager__index" href="/go/game-analysis/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
-  <a class="article-pager__next" href="/go/game-analysis/20261211-1733-kifuwarabe-vs-gnugo/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
-</nav>
+<p><a href="../2026/12/">2026年12月の実戦棋譜分析へ戻る</a></p>
 </main><footer>きふわらべの囲碁研究</footer></body></html>

@@ -37,6 +37,8 @@ export function renderCreationHistoryPage(entries) {
   <link rel="stylesheet" href="../assets/portal.css">
   <link rel="stylesheet" href="../assets/news.css">
   <link rel="stylesheet" href="../assets/game-index-trail.css">
+  <link rel="stylesheet" href="../assets/analysis-intro.css">
+  <script type="module" src="../assets/news-publication-status.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -46,6 +48,15 @@ ${gameIndexTrail(null, 'ページ上部のナビゲーション')}
 <main id="main" class="news-page wrap creation-history-page">
   <p class="eyebrow">NEW ON WARABENTURE</p>
   <h1>最近の新規作成履歴</h1>
+  <section class="analysis-dialogue" aria-label="前回の公開確認と次回の目安">
+    <div class="analysis-dialogue__turn analysis-dialogue__turn--kurokichi">
+      <img class="analysis-dialogue__face" src="../assets/analysis-face-kurokichi.png" width="48" height="48" alt="">
+      <div>
+        <p class="analysis-dialogue__speaker">黒吉</p>
+        <p class="analysis-dialogue__bubble" id="news-publication-status">公開確認の結果は、記録ができ次第ここで知らせるぜ。</p>
+      </div>
+    </div>
+  </section>
   <p class="intro">冒険の続きを、ヘッドラインで。<br>新しく加わったページを最近30件まで紹介します。</p>
   <p class="news-note">日時は新規ページを最初に記録した時刻です（日本時間）。記事の更新・転送ページは含めません。履歴の導入前から公開されているページの日時は推測せず、この一覧には追加していません。</p>
   <div class="news-list-heading"><h2>新しいページ</h2><span>${entries.length}件 / 最大30件</span></div>
