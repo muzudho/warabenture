@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外側の連を１頂点にすると、七空点107形を約３秒で調べられた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1407-compact-eye-space-graph/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>外側の連を１頂点にすると、七空点107形を約３秒で調べられた</h1>
+<p class="lead">空点の周りが一つの黒連で埋まっている場合、黒石には共通した呼吸点があります。盤上の外側の黒連を一つの頂点として扱い、局所の空点だけを詳細に読む計算を作りました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　六・七空点は９路盤、八空点は11路盤。空点は盤内の連結形、他の交点はすべて同一黒連。単純コウ・自殺手禁止、パス可。</p>
+<p><a href="rectangle.sgf" download>八空点の長方形</a> ／ <a href="excluded-ring.sgf" download>対象外の中央孤立石</a>（SGF）</p></section>
+<h2>黒連の外側が同じなら、81交点全部を操作する必要がない</h2>
+<p>七空点では連結する七つの交点に番号を振り、外側の黒連は八つ目の頂点に集約します。空点同士の上下左右の隣接も、黒連への隣接も保存します。黒・白の占有をビットで記録し、同色の連、呼吸点、捕獲、独立の一目眼を求めます。コウの検査には前の盤面も保持します。</p>
+<p>盤内の各空点から外側へ隣接する方向は複数ありえますが、それらは同じ黒連です。外側が取られた時点を探索の終点と定めています。外へ出られる実戦局面、または外側に別の黒連や眼が存在する局面には、追加のモデルが必要です。</p>
+<h2>計算の比較</h2>
+<p>以前の全盤計算と縮約計算を、六空点35形の233,490状態で比較しました。結果・各合法初手・状態数がすべて一致し、同じノートPCでプロセス起動と出力を含む１回の比較では全盤11.263秒、縮約0.725秒でした。七空点の適用条件を満たす107形でも、全盤計算と各初手評価・状態数まで一致しました。</p>
+<table><thead><tr><th scope="col">空点数</th><th scope="col">全形数</th><th scope="col">対象形</th><th scope="col">到達状態数</th><th scope="col">縮約計算時間</th></tr></thead><tbody>
+<tr><td>6</td><td>35</td><td>35</td><td>233,490</td><td>約0.35秒</td></tr>
+<tr><td>7</td><td>108</td><td>107</td><td>2,194,930</td><td>約2.76秒</td></tr>
+<tr><td>8</td><td>369</td><td>363</td><td>22,964,150</td><td>約43.39秒</td></tr>
+</tbody></table>
+<p>表は各計算に要した参考実測時間です。八空点では状態数が最大と最小になる二形を元の全盤計算でも検査し、各々93,878状態・57,342状態で結果と合法初手の評価が一致しました。</p>
+<h2>八空点まで広げた結果</h2>
+<p>七空点の107形では黒先で全形に二眼保証手があり、白先では106形で黒が二眼を保証できました。一形だけ前回調べた共有呼吸点の形で未確定でした。八空点の条件を満たした363形では黒先・白先いずれも黒が二眼を保証できました。</p>
+<div data-article-replay="go" data-kifu="rectangle.sgf" data-commentary="rectangle.md"><figure><figcaption>２×４の八空点。白C9に黒C10で応じ、12着手後にB10とC8の二眼。</figcaption></figure></div>
+<h2>外側が複数の連に分かれる形は別に調べる</h2>
+<p>八空点では六形が、空点に囲まれた黒石を外連から切り離していました。図の中央C9の黒石には周囲４つの呼吸点がありますが、外側の黒連とはつながっていません。この二つを同じ頂点と見なすと捕獲条件が違ってしまいます。七空点でも同様の一形を除外しました。</p>
+<div data-article-replay="go" data-kifu="excluded-ring.sgf" data-commentary="excluded-ring.md"><figure><figcaption>中央黒C9が外側の連と切れているため、縮約の適用条件外。</figcaption></figure></div>
+<details><summary>検証方法と範囲</summary><p>全合法枝を列挙し、同一黒連の独立一目二眼または黒外連捕獲を目標とする固定点計算です。二パス・循環は保留です。八空点の長方形の12着手後を死活判定CLI日本式・中国式各３秒で確認し、黒119石の独立二眼の生き石判定、両方時間切れなし。八空点の全形は縮約計算による結果であり、元の全盤計算で照合済みなのは代表二形と長方形の証明手順です。試作は囲碁エンジンの本体にまだ組み込んでいません。</p></details>
+<p><a href="../20261218-1322-six-point-capture-shape/">六空点の全形比較</a> ／ <a href="../20261218-1352-seven-point-seki-candidate/">七空点の共有呼吸点</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

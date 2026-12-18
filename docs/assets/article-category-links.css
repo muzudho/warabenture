@@ -62,6 +62,41 @@
 }
 .article-category-mark--self-play > span::after { inset: auto 0 2px; transform: rotate(180deg); }
 
+/* A magnifying glass over an intersection. */
+.article-category-mark--experiment {
+  --ink: #265253;
+  --face: #bfe9e5;
+  --highlight: #d8f8f4;
+  --edge: #497f7b;
+}
+.article-category-mark--experiment > span {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  margin: -4px 4px 0 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.article-category-mark--experiment > span::before,
+.article-category-mark--experiment > span::after {
+  position: absolute;
+  content: '';
+}
+.article-category-mark--experiment > span::before {
+  inset: 3px;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+              linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+.article-category-mark--experiment > span::after {
+  inset: 11px auto auto 11px;
+  width: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+  transform-origin: 1px 50%;
+}
+
 .article-category-mark--dialogue {
   --ink: #57336e;
   --face: #e9d8f5;

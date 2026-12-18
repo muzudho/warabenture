@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>４二銀で、玉が斜め後ろなら不成、横なら成りで詰む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261218-1237-silver-retreat-or-side/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>４二銀で、玉が斜め後ろなら不成、横なら成りで詰む</h1>
+<p class="lead">先手の銀を３三から４二へ動かす二つの作成局面を比べます。玉が５三にいるときは銀不成、玉が５二にいるときは銀成で王手をかけられます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　先手番。銀の出発点３三、着手点４二を固定し、後手玉と周辺の支えの駒を変えた二局面。持ち駒なし。</p>
+<p><a href="backward-unpromoted.csa" download>５三玉・銀不成</a> ／ <a href="backward-promoted.csa" download>５三玉・銀成</a> ／ <a href="sideways-unpromoted.csa" download>５二玉・銀不成</a> ／ <a href="sideways-promoted.csa" download>５二玉・銀成</a>（CSA）</p></section>
+<h2>５三玉には、斜め後ろへ利く銀が必要</h2>
+<p>先手の３三銀は４二に進めます。成らない銀は斜め後ろの５三に利くため、後手玉に王手をかけます。飛車・金・桂が周囲を押さえており、後手には合法応手がありません。</p>
+<div data-article-replay="shogi" data-kifu="backward-unpromoted.csa" data-commentary="backward-unpromoted.md"><figure><figcaption>▲４二銀不成。５三玉が詰む。</figcaption></figure></div>
+<p>同じ４二に銀が成ると金の動きになります。５三には利かず、王手が消えます。後手は１三の歩を１四へ進められます。</p>
+<div data-article-replay="shogi" data-kifu="backward-promoted.csa" data-commentary="backward-promoted.md"><figure><figcaption>▲４二銀成。△１四歩が残る。</figcaption></figure></div>
+<h2>５二玉なら、横に利く成銀が必要</h2>
+<p>後手玉を５二へ移し、逃げ道を押さえる配置も変えます。銀のまま４二へ進めると横の５二に利かないので、後手は１四歩を指せます。４二で成ると成銀の横の利きが５二玉に届き、後手の応手がなくなります。</p>
+<div data-article-replay="shogi" data-kifu="sideways-unpromoted.csa" data-commentary="sideways-unpromoted.md"><figure><figcaption>▲４二銀不成。△１四歩の余裕がある。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="sideways-promoted.csa" data-commentary="sideways-promoted.md"><figure><figcaption>▲４二銀成。５二玉が詰む。</figcaption></figure></div>
+<details><summary>検証方法と参考</summary><p>きふわらべ将棋メープルの合法手生成器で、二局面の合法手58手と77手を調べました。どちらも初期の先手玉・後手玉には王手がかかっていません。４二銀の成・不成は両方合法であり、王手と後手の全応手を検証しました。各局面には他の駒による一手詰めもあります。銀と成銀の動きは <a href="https://www.shogi.or.jp/knowledge/shogi/03.php">日本将棋連盟「駒の動きと特徴」</a> を参照しました。</p></details>
+<p><a href="../20261218-0337-knight-promote-or-jump/">関連記事。桂の成・不成で詰む位置を比べる</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三つのアタリ。取る順番を変えても31石 | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-1728-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>三つのアタリ。取る順番を変えても31石</h1><p class="lead">白82手目J3で、黒の15石・11石・５石が同時にアタリになりました。白はどの順に取っても、黒の合法手では三つとも救えません。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T17:28:18+09:00">2026-12-17 17:28（日本時間）</time><br>
+<strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go<br>
+<strong>対局条件</strong>　CGOS第1716913局、９路、コミ７<br><strong>結果</strong>　118手、白88点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="large-first.sgf" download>15石から先に取る検討</a>（SGF）</p>
+</section>
+<h2>白はアタリにする手を三つ続けた</h2>
+<p>白78手目J9で上辺の黒11石はG8だけ、白80手目B3で左側の黒15石はD4だけが呼吸点になりました。白82手目J3で、右下の黒５石もJ1だけになります。この直後の黒の合法手はA8・A9・パス。どの手でも三つのアタリは残りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白は右下の５石を先に取り、次に左側の15石を取りました。上辺の11石を取ったのは108手目です。</figcaption></figure></div>
+<h2>大きい連から取ると、取られ跡が早く空く</h2>
+<p>検討では、黒83手目をA8に替え、白はD4から15石を取ります。黒がパスすれば、白G8で11石、黒パスに白J1で５石を取れます。黒がパス以外を選ぶ場合も含め、白の取る順番６通りをすべて調べました。どの順番でも、白は三着手で元の31石を取り切れます。</p>
+<div data-article-replay="go" data-kifu="large-first.sgf" data-commentary="large-first.md"><figure><figcaption>検討。実戦と異なり、白が15石、11石、５石の順で取ります。</figcaption></figure></div>
+<h2>救出を探すなら、アタリになる前まで戻る</h2>
+<p>三つの連がアタリになったあとには救出手がありませんでした。そこから少し戻って左側を見ると、黒67手目は実戦のA9だと白の三着手以内に黒C4を取る手順があります。黒がA7またはB9を選んだ場合は、同じ長さの読みでは捕獲を強制できませんでした。</p>
+<details><summary>黒67手目からの継続比較</summary><p>現行のきふわらべを両側に使い、黒67手目だけをA9・A7・B9に指定して比較しました。A9とA7では白74手目に黒C4を含む連が取られ、両方とも二パスで白88点勝ちでした。B9では白80手目まで捕獲が遅れましたが、56着手を追加した打ち切り時点の暫定面積差は白88点でした。模擬対局は各手200ミリ秒で行いました。</p></details>
+<details><summary>検証範囲と採点</summary><p>実戦118手と図の検討を、単純コウ・自殺手禁止で合法再生しました。捕獲順の比較では黒の全合法手とパスを調べ、82手目の黒石が取られた時点を追っています。黒67手目の二つの代替手の長期的な生死や、対局全体の結果は未検証です。最終図は白58石・黒０石・白の空点23。コミ７を加えた白の面積差は88点でCGOSの記録と一致します。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

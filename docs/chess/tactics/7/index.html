@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クイーンを取れるのに別の手を選ぶなら、４着手まで比べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/7/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦#7　クイーンを取れるのに別の手を選ぶなら、４着手まで比べる</h1>
+<p class="intro">クイーンを取り返せるのに、別の王手を選んで損をした実戦がありました。クイーンを取る手を含めて、少し深い通常探索で比べ直す試作です。</p>
+<section class="article-data" aria-label="作戦データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>エンジンオプション</strong>　<code>DeepQueenCaptureReview</code>（既定オフ）<br><strong>検証版</strong>　ブリキ v0.1.0 開発版。隔離検証を経てソース反映済み。ローカルリーグ配備は未実施。</p></section>
+<h2>クイーンを取る手があるときに比較し直す</h2>
+<p>第42局の18...Qxe1のあと、白は19.Bxg4+から三回の王手をかけ、最後にはナイトとビショップを失いました。通常の４着手読みでは19.Rxe1を選べます。</p>
+<p>浅い探索（深さ1〜2）で、自分のクイーンが盤上になく、相手のクイーンを取る合法手があり、選んだ手がその捕獲でない場合を調べます。王手を受けていない、合法候補2〜36手の範囲で、クイーンを取る手を含めた全候補について通常の４着手読みを行います。既に詰みの評価を得ている場合は除外します。120ミリ秒または残り時間の半分、12,000節点または残り節点の半分を上限とし、途中で時間や節点を使い切った場合は元の着手を維持します。</p>
+<h2>元の実戦局面と反転比較</h2>
+<p>第40〜43局から候補対象と通常局面を計67条件選び、旧版・試作オフ・試作オンの計201応答を確認しました。オフは旧版と全着手一致。オンは第42局36・38・40着手後の9条件でRxe1を選び、それ以外は一致しました。上下の色反転を含む追加30条件でも全合法。非常に短い20ミリ秒の条件では、旧版と試作オフの一回で着手の違いがありました。探索完了時間の変動を含む短時間条件では同一結果を保証しません。</p>
+<p>第42局36着手後を同じエンジン・設定・1着手1000ミリ秒で継続したところ、オフは元向き40着手、色反転52着手で詰みました。オンはどちらもRxe1から60着手の上限まで詰みませんでした。続きの勝敗と、他の対局への棋力効果は未確定です。</p>
+<p>既存の詰み対策にも残り予算を確保し、追加比較は全候補が読み終わったときだけ採用します。長い読みを追加できない場合も合法な着手を返します。次は追加局面での比較と実際のリーグでの試験が必要です。</p>
+<p><a href="/chess/self-play/20261218-1652-blik-recapture-before-checks/">元の第42局・取り返しと連続王手の比較棋譜</a> ／ <a href="../5/">作戦#5　駒の取り合いが続く局面を、もう少し読む</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

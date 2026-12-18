@@ -1,0 +1,6 @@
+[Event "The Rg2 defense"]
+[SetUp "1"]
+[FEN "r5r1/pp1kb2p/7n/3p4/8/4q3/5R2/5K2 w - - 0 30"]
+[Result "0-1"]
+
+30. Rg2 Raf8+ 31. Rf2 Rxf2# 0-1

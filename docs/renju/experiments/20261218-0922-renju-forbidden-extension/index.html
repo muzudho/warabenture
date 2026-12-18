@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三を伸ばす先が四々なら、三々にならないことがある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261218-0922-renju-forbidden-extension/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav>
+<h1>三を伸ばす先が四々なら、三々にならないことがある</h1>
+<p class="intro">黒G8は横と縦に三つの黒石を並べる手です。横の三を伸ばすにはF8が必要ですが、F8は四々の禁手になります。ところがF5の黒石を離れた所へ移すと、黒G8自体が三々の禁手に変わります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　15路の中央H8から始めた作成局面。初期の黒石７個・白石７個。白石は各比較で共通。</p>
+<p><a href="vertical.sgf" download>縦の三を伸ばす棋譜</a> ／ <a href="before.sgf" download>G8を置く前にF8</a> ／ <a href="both-threes.sgf" download>三々になる直前図</a> ／ <a href="horizontal.sgf" download>横の三を伸ばす対照</a>（SGF）</p></section>
+<h2>横の穴F8を埋めると四々になる</h2>
+<p>黒G8を置く前、横にはE8とH8、縦にはG7とG9があります。G8を置くと、横にはE8・G8・H8の三石、縦にはG7・G8・G9の三石が並びます。</p>
+<p>横の三はF8を埋めて初めて両端が空いた四になります。しかし縦のF5・F6・F7もあるので、黒F8には横のE8～H8と縦のF5～F8という二つの四ができます。F8は四々です。横の三石を合法な一手で両端が空いた四に伸ばすことができません。</p>
+<div data-article-replay="renju" data-kifu="vertical.sgf" data-commentary="vertical.md"><figure><figcaption>黒G8は合法。縦のG6への延長は合法で、G5とG10が勝ち点になる。</figcaption></figure></div>
+<p>縦の三はG6・G10のどちらからも四へ伸ばせます。黒G8が作る有効な三は一本だけです。</p>
+<h2>G8を打つ前なら、F8は合法</h2>
+<p>同じ初期配置から先にF8へ置くと、F5～F8の四はできますが、G8がまだ空いているので横の四はできません。黒F8は合法です。手順によって禁手になる交点が変化します。</p>
+<div data-article-replay="renju" data-kifu="before.sgf" data-commentary="before.md"><figure><figcaption>初期配置からF8を先に打つ検討。縦に四連を作った。</figcaption></figure></div>
+<h2>F5の一石を離すと、G8が三々になる</h2>
+<p>F5の黒石をJ3へ移すと、F8を置いたときの縦はF6～F8の三石です。横の四を伸ばすためのF8が四々になる条件がなくなります。G8には縦と横の二つの三が生じるため、今度はG8が三々です。</p>
+<div data-article-replay="renju" data-kifu="both-threes.sgf" data-commentary="both-threes.md"><figure><figcaption>F5が空いた局面。禁手のG8を指す手前で棋譜を止めた。</figcaption></figure></div>
+<p>さらにG9の黒石をK3へ移した対照では、縦の三がなくなるためG8は合法です。次にF8に伸ばすとD8・I8の二つの勝ち点ができます。</p>
+<div data-article-replay="renju" data-kifu="horizontal.sgf" data-commentary="horizontal.md"><figure><figcaption>横の三だけを残した対照。黒F8に合法に伸ばせる。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>ゲームオアシスの連珠共通ルールを使い、中央初手から全着手を再生しました。４種類の比較配置を回転・反転した８方向の計32局面で、目標着手、延長と勝ち点の検査を152件行い、すべて想定と一致しました。検討図では白をパスさせて黒の延長を調べています。これは黒の三々の合法性に関する比較で、対局中の最善手は未検証です。シリコンと共通ルールのソース変更はありません。<a href="https://www.renju.net/rifrules/">国際連珠連盟「International Rules of Renju」第3条・9.2・9.3</a></p></details>
+<p>関連する研究 <a href="../20261218-0407-edge-changes-double-three/">盤端の横三連は、三々の「三」に数えない</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,8 @@
+(;GM[1]FF[4]CA[UTF-8]SZ[9]
+N[黒壁に接していない交点を探す]
+AB[aa][ba][ca][da][ea][fa][ga][ab][gb][ac][gc][ad][gd][ae][be][ce][de][ee][fe][ge]
+LB[bb:1][cb:2][db:3][eb:4][fb:5][bc:6][cc:7][dc:8][ec:9][fc:10][bd:11][cd:12][dd:13][ed:14][fd:15]
+SQ[cc][dc][ec]
+;N[二眼を作るために白石で埋める]
+AW[bb][cb][db][eb][fb][bc][dc][fc][bd][cd][dd][ed][fd]
+LB[cc:7][ec:9]TW[cc][ec])

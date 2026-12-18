@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中央の孤立石も別頂点にすると、八空点の残り六形を読める | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1652-isolated-stone-graph/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>中央の孤立石も別頂点にすると、八空点の残り六形を読める</h1>
+<p class="lead">外側の黒連のほかに、空点に囲まれた黒石が一つあると、その石の呼吸点は外連の呼吸点と分かれます。この石を独立した頂点として残した計算を試しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　11路盤。七空点の一形、八空点の六形。空点以外は黒石。単純コウ、自殺手禁止、パス可。</p><p><a href="connect.sgf" download>中心石をつなぐ検討</a> ／ <a href="outer-capture.sgf" download>中心石と外連が取られる検討</a>（SGF）</p></section>
+<h2>中心C9は、外連と呼吸点を共有していない</h2>
+<p>前回の計算は、すべての黒石が一つの連のときに外側を一頂点へまとめました。空点の中央に黒石が孤立した形では、外連とは別の頂点にして、取られたあとにはそこへ着手できるようにします。</p>
+<p>八空点の3×3の輪では、中央に黒C9があります。白C10のあと黒C8へ打てば外側の黒連につながり、白の応手を含めて黒の二眼を作る手順が見つかりました。図の8手目でC10とB8が独立した一目眼です。</p>
+<div data-article-replay="go" data-kifu="connect.sgf" data-commentary="connect.md"><figure id="connect"><figcaption>白C10に黒C8とつなぐと、外側の黒連と中央の黒石が同じ連になる。8手目に二眼完成。</figcaption></figure></div>
+<h2>中心石を取られると、外連も危ない</h2>
+<p>黒が3回パスすると、白C10・B9・D9・C8で中心石C9を取れます。外側にはまだ黒112石が残っていますが、この7手目の直後からは黒の合法手5通り（B10・D10・B8・D8・パス）のいずれにも、白が外連を捕獲する手順を保証できました。</p>
+<div data-article-replay="go" data-kifu="outer-capture.sgf" data-commentary="outer-capture.md"><figure id="outer-capture"><figcaption>検討。黒がパスを続けると中央1石が先に取られ、15手目には外連112石も取られる。</figcaption></figure></div>
+<p>中央の黒石を外側と初めから一つの連と見なすと、白C8の時点でこの捕獲が起きることを表せません。着手後の連のつながりと呼吸点を毎回更新する必要があります。</p>
+<h2>七空点・八空点の適用外だった全七形を調べた</h2>
+<p>これらの初期局面ではすべて黒先・白先とも、黒の外連が独立した一目二眼を作る手順を保証する結果になりました。外連が捕獲された場合を白の成功とする限定的な目標で、二パス・循環は保留です。各形の全合法着手評価と到達状態数を、盤全体を使う別のプログラムでも照合し、7形で一致しました。</p>
+<table><thead><tr><th>形</th><th>輪郭（.は空点）</th><th>孤立石</th><th>到達状態数</th></tr></thead><tbody><tr><td>1</td><td><code>..x / .x. / ...</code></td><td>C9</td><td>69,430</td></tr>
+<tr><td>2</td><td><code>..x / .x. / ... / x.x</code></td><td>C9</td><td>227,656</td></tr>
+<tr><td>3</td><td><code>..xx / .x.. / ...x</code></td><td>C9</td><td>226,670</td></tr>
+<tr><td>4</td><td><code>.xx / ... / .x. / ..x</code></td><td>C8</td><td>218,118</td></tr>
+<tr><td>5</td><td><code>.xx / ... / .x. / x..</code></td><td>C8</td><td>219,412</td></tr>
+<tr><td>6</td><td><code>.xx / ..x / .x. / ...</code></td><td>C8</td><td>219,412</td></tr>
+<tr><td>7</td><td><code>... / .x. / ...</code></td><td>C9</td><td>258,094</td></tr></tbody></table>
+<p>計143万8792状態。中央石が取られた7手目からの追加検証も118,767状態で一致しました。前回の計算と合わせると、七空点108形のうち黒先108形・白先107形で二眼保証（白先1形は保留）、八空点369形では黒先・白先とも全形で二眼保証となります。</p>
+<details><summary>検証方法と範囲</summary><p>盤全体の黒連を一頂点へ縮約する際、外側の連に属さない石は元の交点を保持します。捕獲後の空点も合法手の候補に戻します。前の盤面・手番・連続パス数を含めた状態グラフを列挙して固定点計算。独立した11路全盤計算で、各初手の結果と到達状態数を照合しました。外に別の呼吸点やコウ材のある局面には、そのまま適用できません。死活判定CLIでも日本式・中国式各3秒、初期・二眼完成・中央捕獲後・外連捕獲後の計8ケースを検査しました。すべて時間切れなし。初期の黒2連と中央捕獲後の外連は判定保留、二眼完成後の黒117石は生き石判定でした。外連捕獲後には黒石が残っていません。試作はエンジン本体に未反映です。</p></details>
+<p><a href="../20261218-1407-compact-eye-space-graph/">前回の局所グラフ縮約</a> ／ <a href="../20261218-1352-seven-point-seki-candidate/">七空点の共有呼吸点</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九石と十八石、どちらから取っても両方を取れる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261218-0240-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>九石と十八石、どちらから取っても両方を取れる</h1><p class="lead">右上の白九石と左側の白十八石が、別々にアタリになりました。黒が先に取る連を入れ替えても、白の全応手にもう一方の取りが残ります。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-18T02:40:09+09:00">2026年12月18日 02:40</time>（日本時間）<br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br>
+<strong>対局条件</strong>　CGOS第1717194局、９路、コミ７<br><strong>結果</strong>　119手、黒74点勝ち（CGOS記録）。きふわらべは負け。</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="d4-first.sgf" download>黒D4を先に打つ検討</a>（SGF）</p>
+</section>
+<h2>黒A4のあと、白にはパスだけが残る</h2>
+<p>黒83手目A4で、左側の白十八石にはD4しか残りません。右上の白九石にもJ8しか残っていません。白には盤上に合法手がなく、84手目はパスでした。黒は85手目J8で九石を取り、そのあと白が何度か取り跡に打ったのち、95手目D4で十八石を取りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。J8で白九石、D4で白十八石を取る。</figcaption></figure></div>
+<h2>先に十八石を取っても、右上の取りが残る</h2>
+<p>黒が85手目D4で先に十八石を取ると、白は左側の取り跡に打てます。白F3を一例として再生すると、黒は次にJ8で九石を取れます。白の合法手はパスを含め19通りあり、いずれにも黒J8が残りました。</p>
+<div data-article-replay="go" data-kifu="d4-first.sgf" data-commentary="d4-first.md"><figure><figcaption>検討。黒D4、白F3、黒J8で、両方の白石が盤上から消える。</figcaption></figure></div>
+<p>実戦と同じく黒が先にJ8で取る場合も、白の合法手10通りすべてに黒D4が残ります。石数の差だけでなく、先に取った跡から相手がもう一方を助けられるかを確かめると、この局面ではどちらの順でも黒が二つの連を取れると分かります。</p>
+<details><summary>検証条件</summary><p>棋譜を単純コウ・自殺手禁止で119手すべて再生しました。死活判定CLIは中国式、3秒上限で84手目とそれぞれの85手目を比較。時間切れはなく、残っている対象連に有限捕獲の根拠が出ました。公式の死石認定は保留です。実戦の二パス直後は盤上に黒59石、黒だけが囲う空点22、白は盤上０石。コミ７を加えた面積差74点がCGOS記録と一致しました。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

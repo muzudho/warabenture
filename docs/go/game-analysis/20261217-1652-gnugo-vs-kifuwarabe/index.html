@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の呼吸点を埋めると、取られるのが早まる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-1652-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>自分の呼吸点を埋めると、取られるのが早まる</h1><p class="lead">白D5で左辺が12石に増え、呼吸点は４つから３つに減りました。黒が左辺と右辺の両方をアタリにするまでを、白がD5を見送る手順と比べます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T16:52:29+09:00">2026-12-17 16:52（日本時間）</time><br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go<br>
+<strong>対局条件</strong>　CGOS第1716894局、９路、コミ７<br><strong>結果</strong>　97手、黒74点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="skip-d5.sgf" download>D5を見送る検討</a> ／ <a href="fill-b5.sgf" download>B5へ足す検討</a>（SGF）</p>
+</section>
+<h2>白D5には、新しく増える呼吸点がなかった</h2>
+<p>黒71手目A9のあと、左辺の白11石にはB5・B6・D5・D6の四つの呼吸点があります。白72手目D5は白石を一つ増やしますが、相手の石を取らず、新しい呼吸点も開きません。続く黒73手目D6で、左辺の白12石の呼吸点はB5とB6だけになりました。この局面の白の合法手10通りを調べると、どの手でも黒は二着手以内に左辺の白を取れます。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白D5のあと、黒D6とB6で詰め、黒B5で左辺の白12石を取ります。</figcaption></figure></div>
+<h2>先に空けておけば、同じD6でも呼吸点が一つ多い</h2>
+<p>白72手目にD5を見送ってパスし、黒が同じD6に打つと、左辺の白11石にはB5・B6・D5が残ります。白72手目をD5にした場合は、黒の三着手以内に左辺の捕獲を強制できます。白がパスした場合は、黒の三着手までの読みでは左辺の捕獲を強制できませんでした。</p>
+<div data-article-replay="go" data-kifu="skip-d5.sgf" data-commentary="skip-d5.md"><figure><figcaption>検討。白がD5を空けておけば、黒D6の直後も呼吸点は三つです。</figcaption></figure></div>
+<h2>二つになってから足すと、かえってすぐ取られる</h2>
+<p>白76手目の時点でB5に足すと、最後に残る呼吸点はB6だけです。黒B6で13石が取られます。実戦の白はパスし、黒77手目B6のあと、B5に白が打つ手は自殺手になりました。黒79手目F5で右辺の白10石もH5だけのアタリになり、左辺は黒81手目B5、右辺は黒89手目H5で取られました。</p>
+<div data-article-replay="go" data-kifu="fill-b5.sgf" data-commentary="fill-b5.md"><figure><figcaption>検討。白B5で一石を足すと、黒B6が白13石を取ります。</figcaption></figure></div>
+<details><summary>思考エンジンでの比較</summary><p>現行ソースの隔離版は実戦と同じ白D5を選びました。短い読みで取られる四呼吸点の手を後回しにする試作では、白E1に変わりました。実戦の白72手目から自然に打ち継いだ比較では、どちらも連続パスで終局して黒74点勝ちでした。黒73手目をD6にそろえた比較でも、36着手で打ち切った時点の面積差は同じでした。この試作は採用していません。</p></details>
+<details><summary>検証範囲と採点</summary><p>実戦97手と検討２本を、自殺手禁止・単純コウで合法再生しました。局所の石を取る手順も、盤全体の合法手とパスを候補にしています。左辺の捕獲を遅らせても、右辺の白10石を救えるとは限りません。最終図は黒48石・白０石・黒の空点33。コミ７を差し引いた黒の面積差は74点で、記録と一致します。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

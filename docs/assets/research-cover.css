@@ -1,0 +1,10 @@
+.research-cover {
+  margin: 1rem 0 1.5rem;
+}
+
+.research-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+}

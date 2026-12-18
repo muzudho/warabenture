@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ局面の５回目に、駒得の評価が消える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-1452-blik-fivefold-score/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>同じ局面の５回目に、駒得の評価が消える</h1>
+<p class="intro">前局で勝った試験版が、色を替えた今回の対局では引き分けました。黒は駒得していましたが、キングの往復で同じ局面が５回に達しました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 14:52 JST<br><strong>対局者</strong>　黒・ブリキ試験03（六系）<br><strong>対局相手</strong>　白・ブリキ試験08（一系）<br><strong>結果</strong>　96着手、1/2-1/2（同一局面５回）<br><strong>条件</strong>　1着手1000ミリ秒、白MaxDepth=7、黒MaxDepth=2</p>
+<p><a href="game.pgn" download>実戦棋譜（PGN）</a> ／ <a href="variation.pgn" download>履歴を使った検討棋譜（PGN）</a></p></section>
+<h2>白ルークと黒キングの往復</h2>
+<p>40...g6の直後、白にはルークと４ポーン、黒にはビショップ・ナイトと５ポーンが残っていました。以降、白はRe2・Re1、黒はKc7・Kc8を繰り返します。80・84・88・92・96着手の直後で盤面と手番が一致し、96着手目の48...Kc8で引き分けました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。40...g6の後、同じ局面が５回現れるまでを再生できます。</figcaption></figure></div>
+<h2>対局の履歴を加えると、評価が変わる</h2>
+<p>48...Kc8に限定して、黒の実戦と同じ深さ２、駒の取り合いの追加探索を使って比較しました。従来の評価は黒側から＋366セントポーンでした。対局履歴から５回目になると確認した試作では０になりました。盤面FENだけを渡した場合は、前の４回を知ることができず、従来と同じ評価になりました。</p>
+<p>試作オプション <code>ScoreFivefoldRepetition</code> は、UCIで受け取った着手履歴を保存し、探索中に過去４回の局面が現れれば引き分けとして評価します。既定はオフ。黒の全48手番で、オフは実戦と同じ48手を選び、オンで変化したのは最後の48...Bd5だけでした。</p>
+<h2>引き分けを先送りした場合</h2>
+<p>48...Bd5からの検討では、黒50手目にBxa2、51手目にe2、53手目にa2とポーンを進められました。白のルークは両ポーンの昇格を防いでおり、32着手で打ち切ったため勝敗は未確定です。</p>
+<div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md"><figure><figcaption>検討。48...Bd5から黒の二つのポーンが２段目へ進む。</figcaption></figure></div>
+<p>95着手直後から黒白を入れ替えた条件も含め、オフ２継続は１着手で引き分け、オン２継続は32着手まで続きました。引き分けが確定する着手への評価を正すことはできましたが、別の手で勝てるかは今後の検証課題です。</p>
+<details><summary>検証範囲</summary><p>第40局の96着手を独立した合法手生成器で再生しました。作戦#5のCaptureQuiescenceだけを切り替えた黒48手番の比較では、オン48一致、オフ17一致。今回の履歴評価は既定オフでソースへ反映しました。試験03の５系へオン設定で次局用に配備しました。使用版の確認は次局で行います。</p></details>
+<p><a href="/chess/tactics/5/">作戦#5 駒の取り合いが続く局面を、もう少し読む</a> ／ <a href="/chess/self-play/20261218-1352-blik-queen-rook-pawn-mate/">直前の第39局の分析</a></p>
+<p><a href="/chess/tactics/6/">作戦#6　過去４回の局面を数えて、５回目の評価を０にする</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

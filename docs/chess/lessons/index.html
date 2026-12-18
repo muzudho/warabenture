@@ -7,30 +7,40 @@
   <link rel="canonical" href="https://warabenture.com/chess/lessons/">
   <link rel="stylesheet" href="/assets/portal.css">
   <link rel="stylesheet" href="/assets/chess.css">
-<link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap research-page-frame">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
 </header>
-<main data-research-page="articles" id="main" class="wrap chess-page">
+
+<main id="main" class="wrap chess-page">
   <h1>チェスの気づきメモ一覧</h1>
   <p class="intro">対局で気づいたことを紹介します。</p>
-  <p>まだ記事はありません。</p>
+  <ol class="card-list takeaway-list" role="list">
+<li><a href="3/">気づき#3：b8へ逃げると、ビショップが退路を閉じる</a><p>黒には王手をかわす手が４つありました。d7へ逃げれば二手以内の詰みを避けられます。</p></li>
+
+<li><a href="2/">気づき#2：自分のビショップで、キングの逃げ先をふさぐ</a><p>白14.Be2でe2が埋まると、黒Qxc1がチェックメイトになります。e2を空けておく手と比べます。</p></li>
+
+<li><a href="1/">気づき#1：守っていたマスへナイトを動かすと、守りが消える</a><p>黒7…Nd7はd7を強くしたように見えますが、クイーンでナイトを取られると黒の応手がなくなります。</p></li>
+</ol>
   <a class="text-link" href="/chess/">チェスへ戻る</a>
 </main>
-<footer class="site-footer wrap research-page-frame">
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="白G6で、斜めのJ9と横のH6が同時に五連の点になります。黒が先にH6を押さえても、今度は白J9で斜めの四連ができ、両端を一手で止められません。">
+  <title>白G6から二方向。黒が先にH6を受けても白J9が残る | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/renju/self-play/20261216-1330-silicone-g6-j9/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/renju.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+  <h1>白G6から二方向。黒が先にH6を受けても白J9が残る</h1>
+  <p class="intro">白G6で、斜めのJ9と横のH6が同時に五連の点になります。黒が先にH6を押さえても、今度は白J9で斜めの四連ができ、両端を一手で止められません。</p>
+  <section class="article-data" aria-label="対局データ">
+    <p><strong>執筆日</strong>　2026-12-16</p>
+    <p><strong>執筆</strong>　Codex</p>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-16T13:30:06.5741999+09:00">2026年12月16日 13:30</time></p>
+    <p><strong>対局者</strong>　黒・白ともにシリコン＃１４。実行本体のSHA-256は一致。</p>
+    <p><strong>対局条件</strong>　15路のローカルリーグ、中央初手。黒は「合法手のみ」、白は「全機能」。</p>
+    <p><strong>結果</strong>　白20手目J9で五連</p>
+    <p><strong>棋譜</strong>　<a href="game.sgf" download>自己対局SGF</a> ／ <a href="variation.sgf" download>検討SGF</a></p>
+  </section>
+  <div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md">
+    <figure id="game-board"><figcaption>実際の自己対局</figcaption><a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261216-1330-silicone-g6-j9%2Fgame.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261216-1330-silicone-g6-j9%2Fgame.md">棋譜と解説を開く</a></figure>
+  </div>
+  <h2>勝ち点のH6より先に、白の起点G6を止める</h2>
+  <p>黒17手をH6に替えても、白18手J9でH7・I8・J9・K10が斜めに並びます。この四連はG6とL11のどちらでも五連になります。黒が先にG6を押さえれば、白J9に対して残る勝ち点はL11の一つ。黒はそこを止められます。</p>
+  <div data-article-replay="renju" data-kifu="variation.sgf" data-commentary="variation.md">
+    <figure id="variation-board"><figcaption>黒G6からの検討</figcaption><a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261216-1330-silicone-g6-j9%2Fvariation.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261216-1330-silicone-g6-j9%2Fvariation.md">棋譜と解説を開く</a></figure>
+  </div>
+  <details><summary>検証範囲</summary><p>実戦20手と黒G6からの検討19手を中央初手ルールで合法再生。実戦の白18手G6後と、黒17手H6・白18手J9の後は黒の合法手とパス各208通りを調べ、すべてに白の五連が残った。黒17手G6・J9の後は、白がすぐ五連を作る手も、次の一手で黒の全応手に五連が残る手も見つからなかった。それより長い勝ち筋や全盤の優劣は未判定。</p></details>
+  <p><a class="text-link" href="../">連珠の自己対局分析へ戻る</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+
+</body>
+</html>

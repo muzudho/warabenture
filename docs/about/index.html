@@ -9,14 +9,18 @@
   <link rel="stylesheet" href="/assets/portal.css">
   <link rel="stylesheet" href="/assets/news.css">
 <link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap research-page-frame">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
 </nav>
 </header>
+
 <main data-research-page="articles" class="news-page wrap" id="main">
   <h1>このサイトについて</h1>
   <p class="intro">コンピューター囲碁・将棋・連珠に取り組む「きふわらべ」の研究記録です。ワラベンチャー（Warabenture）という名前は「きふわらべの冒険（Kifuwarabe's Adventure）」から来ています。</p>
@@ -51,11 +55,13 @@
     </ul>
   </section>
 </main>
-<footer class="site-footer wrap research-page-frame">
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body>
 </html>

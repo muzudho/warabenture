@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角を一升移すと、守りの金が王手駒を取れなくなる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261218-2307-pinned-defender/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>角を一升移すと、守りの金が王手駒を取れなくなる</h1>
+<p class="lead">玉の隣に金を打って王手をかけると、相手の駒で取られることがあります。守りの駒と玉を角の斜めの利きで結んだとき、受けはどう変わるのでしょうか。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>初期配置</strong>　先手番。後手５一玉・４二金、先手５三銀・９九玉、先手持ち駒は金１枚。角の位置と銀の有無を変えた作成局面。</p><p><a href="unpin.csa" download>角４三</a> ／ <a href="pin.csa" download>角３三</a> ／ <a href="pin-no-support.csa" download>５三銀なし</a>（CSA）</p></section>
+<h2>角が４三にいると、４二の金で取れる</h2>
+<p>▲５二金打は５一玉に王手。金は４一・６一・４二・６二を押さえ、５三銀が５二金を守っています。玉に逃げ道はありませんが、４二の後手金は横に動けるので、△同金が唯一の受けです。</p>
+<div data-article-replay="shogi" data-kifu="unpin.csa" data-commentary="unpin.md"><figure><figcaption>角が４三にいると、後手金が王手駒を取れる。</figcaption></figure></div>
+<p>この例では続いて▲５二銀成、または▲５二角成で詰みます。最初の金打ちでは１手詰みになりません。</p>
+<h2>角を３三へ移すと守りの金が動けない</h2>
+<p>角を４三から３三へ移します。３三角・４二金・５一玉が同じ斜めの線に並びます。この配置で▲５二金打と打つと、後手金を５二へ動かした瞬間に３三角の利きが玉へ届きます。後手金で取る手は合法ではありません。後手の合法応手は０手で、１手詰みが成立します。</p>
+<div data-article-replay="shogi" data-kifu="pin.csa" data-commentary="pin.md"><figure><figcaption>角３三。４二金が玉への斜めの利きを遮っている。</figcaption></figure></div>
+<h2>５三銀を外すと、玉で金を取れる</h2>
+<p>今度は３三角を残し、５三銀を取り除きます。４二金は依然として動けませんが、５二金を支える駒がないので△同玉が合法となります。後手の応手はこの１手です。守りの金をピンすることと、王手駒を味方の駒で支えることの両方が、先ほどの詰みに役立っていました。</p>
+<div data-article-replay="shogi" data-kifu="pin-no-support.csa" data-commentary="pin-no-support.md"><figure><figcaption>５三銀なし。５一玉が５二の金を取れる。</figcaption></figure></div>
+<details><summary>検証方法</summary><p>３種類の作成局面で先手・後手の初期王手有無を検査し、▲５二金打後の後手全合法応手をメープルの合法手生成器で列挙しました。後手の応手は順に１手、０手、１手です。応手がある場合、その後の先手の一手詰みも全合法手から調べました。公開用CSA３本を共通ビューアーのパーサーで再生できることを確認しました。これらは必要な駒だけを置いた比較局面です。</p></details>
+<p><a href="../20261218-0722-shogi-gold-pinned-by-rook/">関連記事　飛車の利きで金の移動先が制限される例</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

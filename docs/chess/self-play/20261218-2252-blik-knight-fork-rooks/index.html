@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ナイトの両取りから、王手でもう一つのルークを取る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-2252-blik-knight-fork-rooks/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>ナイトの両取りから、王手でもう一つのルークを取る</h1>
+<p class="intro">白はナイトで黒の二つのルークを狙いました。黒が一方を移動すると、白は王手を使い、続けてもう一つのルークを取れました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 22:52 JST<br><strong>対局者</strong>　白ブリキ試験07（1系・深さ6）<br><strong>対局相手</strong>　黒ブリキ試験04（1系・深さ3）<br><strong>条件</strong>　ローカルリーグ第48局、1着手1000ms<br><strong>結果</strong>　75着手で白チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="retreat.pgn" download>先にナイトで取る検討</a> ／ <a href="king.pgn" download>黒Kd7の検討</a>（PGN）</p></section>
+<h2>ナイトは二つの黒ルークを狙う</h2>
+<p>白27.Ne7はc8とg8の黒ルークを同時に狙います。黒キングはe8にいますが、白ルークf7がナイトe7を守っています。黒は27...Rf8とg8のルークを動かしました。</p>
+<h2>先に王手をかけて、ルークをもう一つ取る</h2>
+<p>白28.Rxf8+では白ルークが黒ルークを取り、同時に黒キングへ王手をかけます。黒の合法応手はKxe7とKd7だけです。実戦では黒Kxe7に白29.Rxc8と進みました。検討の黒Kd7にも白29.Rxc8が合法で、ナイトe7がc8を守っています。どちらの応手でも黒の二つのルークがなくなります。その後、実戦は白の二つのルークで詰みました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。両取り、王手、もう一つのルーク取り。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="king.pgn" data-commentary="king.md"><figure><figcaption>検討。黒Kd7の場合もナイトがc8を守る。</figcaption></figure></div>
+<h2>取る順番を逆にすると、黒はルークを逃がせる</h2>
+<p>白28.Nxc8も合法です。この場合、黒は28...Rg8で残りのルークを逃がせます。両取りの駒をすぐ使う手と、王手を伴う別の取り方を比べると、取れる駒の数が変わります。</p>
+<div data-article-replay="chess" data-kifu="retreat.pgn" data-commentary="retreat.md"><figure><figcaption>検討。c8のルークを先に取れば、黒はg8へ退避できる。</figcaption></figure></div>
+<details><summary>検証記録</summary><p>PGNとJSONの全75着手が一致し合法。両エンジンの本体DLL SHA-256 F84D979C…6370を現行1系DLLで照合。28.Rxf8+後の全合法応手を検査し、次手に双方の黒ルークが消えることを確認。28.Nxc8後のRg8も合法。局所の比較であり、最善手や一般的な棋力向上は未確定。試験02は出場していません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>助からない連に一石足すと、取られる石が増える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/self-play/20261217-0707-polypropylene-fill-last-liberty/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/self-play.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main class="self-play-page">
+<nav class="self-play-nav" aria-label="記事の場所"><a href="/go/self-play/">自己対局分析</a></nav>
+<h1>助からない連に一石足すと、取られる石が増える</h1><p class="lead">右辺の黒21石にはH7とG1が残っていました。黒G1で自分の呼吸点を埋めると、白H7で22石を取られます。パスした場合も白は取れますが、取られる石は21石です。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局</strong>　ゲームオアシスのローカルリーグ第９局。９路、中国ルール、コミ７。黒は試験01のランダムムーブ、白は試験06のPolypropylene 5。</p>
+<p><strong>棋譜保存時刻</strong>　<time datetime="2026-12-17T07:07:53.0467521+09:00">2026年12月17日 07:07</time> ／ <strong>結果</strong>　122手、白88点勝ち</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="pass-before-capture.sgf" download>黒89手目パスの検討</a> ／ <a href="take-large-first.sgf" download>先に22石を取る検討</a>（SGF）</p>
+</section>
+<h2>黒G1は石を増やし、呼吸点を減らした</h2>
+<p>白88手目F6の直後、右辺から下辺へ続く黒21石には、H7とG1の二つの呼吸点がありました。黒89手目G1は、この連を22石に増やしますが、呼吸点はH7だけになります。白は別の場所で一石を取ったあと、白92手目H7で右辺の22石を取りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒がG1を埋め、白H7で22石が取られます。</figcaption></figure></div>
+<h2>黒がパスしても、白に二手で取る順がある</h2>
+<p>黒89手目にパスした場合、白H7で黒21石はG1のアタリになります。黒はG1に打っても新しい呼吸点がなく、自殺手になるため打てません。黒はE6・E5・パスのどれを選んでも、白G1で21石を取られます。</p>
+<p>黒89手目の合法手は、G1・H7・E6・E5とパスの五つです。黒H7にも白G1の一手で22石が取れます。黒E6またはE5には、白H7からG1の順で21石を取れます。</p>
+<div data-article-replay="go" data-kifu="pass-before-capture.sgf" data-commentary="pass-before-capture.md"><figure><figcaption>検討。黒が自分の呼吸点へ石を足さず、白がH7とG1を順に詰めます。</figcaption></figure></div>
+<h2>白が一石を先に取ると、黒の応手はパスだけ</h2>
+<p>黒G1の直後は、右辺の黒22石に加えて、中央の黒F5にもアタリがかかっています。実戦の白90手目E5は中央の一石を先に取る手です。黒の応手はパスしかなく、白は次にH7で22石を取りました。</p>
+<p>白が先にH7で22石を取ると、その取り跡にも黒が打てるようになり、パスを含めて黒の合法応手が25通りに増えます。それでも中央の黒F5を救える手はありません。黒がE5へつないだら、白はE6で二石を取れます。どちらの順でも両方を取れますが、小さい方を先に取った実戦では、黒に取り跡へ打つ手番を与えずに済みました。</p>
+<div data-article-replay="go" data-kifu="take-large-first.sgf" data-commentary="take-large-first.md"><figure><figcaption>検討。白が先にH7から取ると、黒は中央のE5へつなぐこともできます。</figcaption></figure></div>
+<details><summary>エンジンが一石を先に取った理由</summary><p>２系・３系の隔離ビルドは、同じ局面でともに白E5を返しました。３系の通常評価では、E5は打ち込まれた一石を取る候補として優先されます。H7の22石の捕獲も認識していましたが、この局面では打ち込みへの応手が捕獲数より先に評価されました。</p></details>
+<details><summary>検証範囲</summary><p>実戦122手を合法再生し、終局の面積は白81・黒０。コミ７を足すと棋譜の白88点勝ちと一致します。黒89手目からの捕獲を読み、もっと前の局面の生死は判定していません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

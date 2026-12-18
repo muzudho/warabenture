@@ -1,13 +1,13 @@
 import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
-import {connectReplayReader} from "./replay-reader.js";
+import {connectReplayReader} from "./replay-reader.js?v=20261219-toolbar";
 import {replayBoardHelp} from "./replay-board-tools.js";
 import {useSharedGoBoards} from "./article-board-adapter.js";
 
 (async () => {
+  const shared = document.querySelector('[data-article-replay], figure[data-studio-kifu]') ? await import('./article-commentary.js?v=0.4.0') : null;
   if (document.querySelector('[data-article-replay]')) {
-    const {mountArticleCommentaries} = await import('./article-commentary.js');
-    await mountArticleCommentaries(document);
+    await shared.mountArticleCommentaries(document);
   }
   const sharedLegend = document.querySelector(".go-legend");
   const direct = (container, selector) => container.querySelector(`:scope > ${selector}`);
@@ -154,4 +154,16 @@ import {useSharedGoBoards} from "./article-board-adapter.js";
     placeControls();
   }
   useSharedGoBoards(article);
+  for (const figure of article.querySelectorAll('figure[data-studio-kifu][data-studio-commentary]')) {
+    const controls = direct(figure, '.go-replay');
+    const url = shared.articleStudioUrl('go', new URL(location.href), figure.dataset.studioKifu, figure.dataset.studioCommentary);
+    const edit = shared.articleEditorLink('go', url);
+    function update() {
+      url.searchParams.set('teme', controls?.dataset.ply ?? figure.dataset.studioStep ?? '0');
+      edit.update();
+    }
+    figure.append(edit.element);
+    if (controls) new MutationObserver(update).observe(controls, {attributeFilter:['data-ply']});
+    update();
+  }
 })();

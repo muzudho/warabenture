@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一列だけでも四々。黒石を一つずらすと？ | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261218-0007-same-line-double-four/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>一列だけでも四々。黒石を一つずらすと？</h1>
+<p class="intro">黒のJ8は、隣の黒石がN8にあると四々の禁手です。その石を右へ一つずらしてO8にすると、同じJ8が打てます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>条件</strong>　15路・中央初手。黒白が6手ずつ打った局面で、黒13手目J8を比較しました。</p>
+<p><strong>棋譜</strong>　<a href="n8.sgf" download>N8の配置</a> ／ <a href="o8.sgf" download>O8の配置と検討手順</a>（SGF）</p>
+</section>
+<h2>N8では、I8とK8で五連にできる石の組が違う</h2>
+<p>黒のF8・G8・H8とL8・M8・N8の間に、I8・J8・K8の三つが空いています。仮に黒がJ8へ置くと、左のF8・G8・H8・J8はI8で五連、右のJ8・L8・M8・N8はK8で五連になります。J8を共有していますが、四を作る石の組が二つあるので、ルール実装はJ8を四々と判定しました。</p>
+<div data-article-replay="renju" data-kifu="n8.sgf" data-commentary="n8.md"><figure><figcaption>N8の配置。棋譜はJ8を検討する直前までです。</figcaption></figure></div>
+<h2>O8では、K8を埋めても黒石は四つ</h2>
+<p>黒のN8だけをO8に替えます。黒J8のあとにK8を埋めても、J8からM8までの四つで止まります。N8が空いているためです。左のI8には五連の狙いが残るので、白がパスする検討手順では黒I8で五連を確認できます。</p>
+<div data-article-replay="renju" data-kifu="o8.sgf" data-commentary="o8.md"><figure><figcaption>O8の配置。黒J8、白パス、黒I8の順に再生できます。</figcaption></figure></div>
+<details><summary>検証手順</summary><p>両方の初期12手を OasisRenju のルール実装で再生し、J8の合法性を照合しました。別に、J8を含む横一列の五交点を調べ、空点を一つ埋めるとちょうど五連になる黒石四つの組を、それぞれ数えました。この比較で調べたのはJ8の合法性と、白がパスした場合の即勝ちです。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,19 @@
+[Event "Local league 43"]
+[Site "Local"]
+[Date "2026.12.18"]
+[Round "1"]
+[White "Blik trial 04"]
+[Black "Blik trial 05"]
+[Result "0-1"]
+[Termination "チェックメイト"]
+
+1. Nc3 c6 2. Ne4 e6 3. Nf3 Nf6 4. Neg5 h6 5. Nh3 Bd6 6. Nd4 Bc5 7. c3 O-O
+8. Nf4 g5 9. b4 Bxd4 10. Nh3 Bb6 11. f3 g4 12. Nf4 e5 13. Nd3 e4 14. Ne5 gxf3
+15. gxf3 Nd5 16. h4 exf3 17. exf3 f6 18. Bc4 fxe5 19. a4 Na6 20. d4 exd4
+21. Rg1+ Kh8 22. Kf1 Qxh4 23. Bxd5 cxd5 24. cxd4 Bxd4 25. Qe1 Qxe1+ 26. Kxe1 Bxa1
+27. Bxh6 Rf5 28. Kf2 Bd4+ 29. Be3 Bxe3+ 30. Kxe3 Nxb4 31. Kf2 Nd3+ 32. Kg2 Nf4+
+33. Kh2 a5 34. Rd1 Kg8 35. Rd4 Ra6 36. Kh1 Rg6 37. Rd2 b6 38. Rc2 Rh5+
+39. Rh2 Rxh2+ 40. Kxh2 d4 41. Kh1 Rg3 42. Kh2 Rxf3 43. Kh1 Ra3 44. Kh2 Bb7
+45. Kg1 Rxa4 46. Kh2 Be4 47. Kg3 Nd5 48. Kh2 d6 49. Kg1 b5 50. Kh2 b4
+51. Kg1 Ra1+ 52. Kh2 a4 53. Kh3 Rd1 54. Kg3 a3 55. Kh3 a2 56. Kg3 a1=Q
+57. Kh2 Rh1+ 58. Kg3 Qg1# 0-1

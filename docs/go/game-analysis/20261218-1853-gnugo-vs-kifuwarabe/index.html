@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白B5で黒B4をアタリにし、逃げ道を作る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261218-1853-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>白B5で黒B4をアタリにし、逃げ道を作る</h1><p class="lead">自分の連に呼吸点が二つしかなくても、近くにいる相手の石をアタリにすれば、その取りを利用して逃げ道を開けることがあります。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 18:53 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1717683局，9路，コミ7<br><strong>結果</strong>　125手、黒74点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="countercapture.sgf" download>黒B4の取り返し</a> ／ <a href="b5.sgf" download>白B5の継続</a> ／ <a href="b9.sgf" download>白B9の継続</a>（SGF）</p></section>
+<h2>左下の白9石には、一つの眼と一つの逃げ道</h2><p>黒49手目D1のあと、白9石の呼吸点はA2とA4です。A2は白の眼、A4はその外側への逃げ道です。白50手目は右下のH1でした。その後、白54A4、黒55B5、白64A5、黒65A6と進み、白11石にはA2一つしか残りません。黒75A2で取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。左下11石と上辺16石が取られた。</figcaption></figure></div>
+<h2>黒B4にはA4とB5しか呼吸点がない</h2><p>白50手目にB5を打つと、黒B4はアタリです。ここで黒が白を取ろうとA4を打つと、黒A4・B4の連にもA5一つしか残りません。白A5でその2石を取って、左下の逃げ道を増やせます。</p>
+<div data-article-replay="go" data-kifu="countercapture.sgf" data-commentary="countercapture.md"><figure><figcaption>白B5、黒A4、白A5。黒2石を取る検討。</figcaption></figure></div>
+<p>黒49手目後の全31合法手を列挙し、黒は対象連の呼吸点から、白は全合法手とパスで応じる限定読みを行うと、実戦H1では黒が2着手以内で白9石を取れます。A4・A5・B5・F1では5着手以内の捕獲が確認できませんでした。A2の眼を埋める手は直後に取られます。</p>
+<h2>白B5から続きを打ってみた</h2><p>保存した最新候補の同一エンジン同士で、実戦H1、A4、A5、B5を白50手目へ指定し、色交換とコミ反転を含め各2局を進めました。全局二パスで終了しました。</p>
+<table><thead><tr><th>白50手目</th><th>対象側の面積点差</th><th>色反転</th><th>継続手数</th></tr></thead><tbody><tr><td>H1</td><td>−12</td><td>−12</td><td>50</td></tr><tr><td>A4</td><td>−12</td><td>−12</td><td>50</td></tr><tr><td>A5</td><td>−74</td><td>−74</td><td>58</td></tr><tr><td>B5</td><td>+4</td><td>+4</td><td>40</td></tr></tbody></table>
+<div data-article-replay="go" data-kifu="b5.sgf" data-commentary="b5.md"><figure><figcaption>白B5の検討では、89手で終了し元の白連が33石の連へ成長した。</figcaption></figure></div>
+<p>白B5の検討では、実際に黒B4を取り、さらに上辺の黒6石を取りました。白33石は死活判定でも二眼を確認できました。比較相手はGNU Goではないため、B5で実戦の相手にも勝てるという証明はまだありません。</p>
+<h2>上辺では、呼吸点を埋めるとむしろ取りが早くなる</h2><p>黒73J7のあと、上辺の白14石の呼吸点はF8・C6・G9です。白74C6では新しい呼吸点が増えず二つになります。全10合法手を調べると、黒の4着手以内の限定捕獲が全候補に残りました。C6は3着手、F8・G9はいずれも2着手で取られます。パスと6つの外部着手では4着手でした。実戦では黒99G9で白16石が取られました。</p>
+<p>白74手目にC6・パス・B9を指定した同一エンジン同士の検討では、C6とパスは面積差−42、B9は−5。色反転も同じでした。ただしB9検討終局には上辺の白14石が残り、CLIは生死を確定していません。この点差は暫定の面積集計です。</p>
+<div data-article-replay="go" data-kifu="b9.sgf" data-commentary="b9.md"><figure><figcaption>白B9の検討。終局図に残る上辺の白14石は判定保留。</figcaption></figure></div>
+<details><summary>検証条件</summary><p>実戦はCGOSの着手・結果ログから125手を復元し、独立合法再生。終局は黒58石と黒地23、白0石とコミ7。実戦の切替ラッパー記録は2系、当時の実子SHAは未確認。比較は別保存候補DLL（0AA85173…）の同一本体で14局。死活CLI中国式を実戦9局面・検討3局面で各3秒指定、時間切れなし、一部が節点上限または探索範囲で保留。限定捕獲は単純コウ、対象連の呼吸点を攻め手とし、守りはパスを含め全合法手。日本式の死石認定や最善応手での生存は別の検証が必要です。</p></details>
+<p><a href="/go/tactics/50/">隣の相手石を先にアタリにする作戦</a> ／ <a href="/go/tactics/54/">閉じた連の呼吸点を埋めない作戦</a></p></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

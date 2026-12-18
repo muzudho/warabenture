@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白Rg2でg筋をふさぐと、黒ルークはf筋へ回る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-0252-blik-g-file-or-f-file/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>白Rg2でg筋をふさぐと、黒ルークはf筋へ回る</h1><p class="intro">白30.Rf4には黒Rg1で一手詰み。白がRg2でg筋をふさぐと、黒はルークをf8へ回して二手で詰ませます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-18T02:52:28+09:00">2026年12月18日 02:52</time>（日本時間）<br>
+<strong>対局条件</strong>　ゲームオアシスのローカルリーグ第28局。白はブリキ試験02で探索深さ１、黒は試験08で最大深さ７。１手1000ミリ秒。<br>
+<strong>結果</strong>　黒30…Rg1#でチェックメイト。</p>
+<p><a href="game.pgn" download>対局棋譜</a> ／ <a href="rook-defense.pgn" download>白Rg2からの比較</a>（PGN）</p>
+</section>
+<h2>実戦のRf4は、黒ルークの通り道を空ける</h2>
+<p>黒29…Bxe7のあと、白キングf1には王手がかかっていません。白がf2のルークをf4へ移すと、黒はg8からg1へ下がって王手をかけます。黒クイーンe3がf2を経由してg1を支えているので、白キングはルークを取れません。白の合法手13通りのうち12通りには、黒の次の一手で詰みがあります。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。白Rf4のあと、黒Rg1で詰む。</figcaption></figure></div>
+<h2>Rg2なら黒は、g筋からf筋へ切り替えられる</h2>
+<p>白30.Rg2だけはg筋をふさぎ、直後の詰みを防ぎます。そこで黒がa8のルークをf8へ回して王手をかけると、白の応手は31.Rf2だけです。黒はそのルークをRxf2#で取って詰ませられます。g8のルークをf8へ回す順もあり、同じRf2に対してQxf2#なら詰みます。</p>
+<div data-article-replay="chess" data-kifu="rook-defense.pgn" data-commentary="rook-defense.md"><figure><figcaption>検討。白Rg2に黒Raf8+。白Rf2に黒Rxf2#。</figcaption></figure></div>
+<details><summary>検証範囲</summary><p>chess.js 1.4.0で全60着手を再生し、白30手目の13合法手すべてについて、黒の次の一手の詰みを調べました。白Rg2のあとも黒の全候補と白の全応手を調べ、黒二着以内の詰みを確認できた初手はRaf8+とRgf8+でした。この比較は白30手目以降を対象とします。</p></details>
+<details><summary>浅い探索での設定比較</summary><p>現行のブリキを分離してビルドし、棋譜の白30手目と白黒反転局面を比較しました。深さ１では既存の一手詰み回避設定をオフにするとRf4、オンにするとRg2を選び、白黒反転でも対応する手を選びました。深さ２ではオフでもRg2を選びました。各条件は１回、上限１秒です。比較に使った実行版は対局棋譜が記録した版と異なります。</p></details>
+<p><a href="/chess/tactics/1/">作戦ノート 一手詰みを確認する</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アンパッサンが唯一の手。ルークをずらすと引き分けが消える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261218-0122-en-passant-stalemate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>アンパッサンが唯一の手。ルークをずらすと引き分けが消える</h1>
+<p class="intro">黒がf7からf5へ進み、白キングに王手はかかっていません。黒ルークがa5にいると白の合法手はゼロ。ルークをa3に置き替えると、アンパッサンで一手だけ指せます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>初期配置</strong>　白キングh5、白ポーンg5。黒キングh7、黒ナイトg6、黒ポーンf7、黒ルークa4と比較するa5またはa3。黒番。</p>
+<p><strong>棋譜</strong>　<a href="rook-a5.pgn" download>a5のルークとステイルメイト</a> ／ <a href="rook-a3.pgn" download>a3のルークとアンパッサン</a> ／ <a href="one-square.pgn" download>黒が一マス進んだ対照</a>（PGN）</p>
+</section>
+<h2>a5のルークがいると、ポーンを取った跡に王手が通る</h2>
+<p>黒がf5にポーンを進めても、白キングh5までの道にはポーンが二つあるので王手ではありません。ところが、白がg5からf6へアンパッサンすると、白ポーンのいたg5と、取られる黒ポーンのf5が同時に空きます。黒ルークa5からh5へ横の利きが通るので、白はこの手を指せません。</p>
+<div data-article-replay="chess" data-kifu="rook-a5.pgn" data-commentary="rook-a5.md"><figure><figcaption>黒のf5で、白はステイルメイト。</figcaption></figure></div>
+<p>白キングの隣では、g4とh4をルークa4、h6とg6を黒キングh7が押さえます。g5には白ポーンがいて、その先のg6には黒ナイトがいるため、白ポーンはまっすぐ進めません。他に合法手がないので引き分けです。</p>
+<h2>ルークがa3なら、アンパッサンだけが指せる</h2>
+<p>a5のルークだけをa3へ移すと、白キングの逃げ道は依然ふさがれています。今度はg5とf5が空いても、h5へ横の利きが通りません。白に残る唯一の合法手はgxf6です。取った黒ポーンは、白ポーンが着地したf6ではなく、f5から消えます。</p>
+<div data-article-replay="chess" data-kifu="rook-a3.pgn" data-commentary="rook-a3.md"><figure><figcaption>黒f5の直後に、白がgxf6とアンパッサンする。</figcaption></figure></div>
+<h2>同じ駒の配置でも、直前に一マス進んだ場合は引き分け</h2>
+<p>ルークをa3に置いたまま、黒ポーンの出発点だけをf7からf6に替えます。黒がf6から一マス進むと、白番になったときの駒の配置は二マス進んだ例と同じです。アンパッサンが可能なのは直前に二マス進んだ場合だけなので、この対照ではgxf6を指せず、白はステイルメイトです。</p>
+<div data-article-replay="chess" data-kifu="one-square.pgn" data-commentary="one-square.md"><figure><figcaption>黒がf6からf5へ一マス進むと、同じ見た目でも白に合法手がありません。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>３局面を黒ポーンが動く前から再生し、白の全合法手をブリキの合法手生成とchess.js 1.4.0で照合しました。アンパッサンは相手のポーンが二マス進んだ直後だけ可能で、自分のキングを王手にさらす手は指せません。手番側が王手を受けずに合法手がない場合はステイルメイトです。<a href="https://handbook.fide.com/chapter/e012023">FIDEチェス規則 3.7.3・3.9.2・5.2.1</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

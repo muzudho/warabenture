@@ -1,5 +1,6 @@
 import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './commentary-board.js';
 import { shogiBoardRecord } from './commentary-records.js';
+import { createPassNotice } from './vendor/kifuwarabe-studio-0.4.0/shared/pass-notice.js';
 
 function mountBoard(source, record, observe, update) {
   ensureCommentaryBoardStyles();
@@ -50,12 +51,15 @@ export function useSharedGoBoards(article) {
     mountBoard(rootSource, record, source, (view, state) => {
       if (!state.ready) {
         view.grid.append(...[...source.querySelectorAll(':scope > .go-crop-edge')].map(mark => mark.cloneNode(true)));
+        state.passNotice = createPassNotice(view.grid);
         state.ready = true;
       }
       const stones = points.map(point => point.querySelector('.go-stone'));
       const board = stones.map(stone => stone?.classList.contains('go-black') ? 'B' : stone ? 'W' : '');
       record.frames[0] = { board };
       view.show(0, currentGuide(points, columns));
+      const passed = source.getAttribute('aria-label')?.match(/^\d+手目[：:]\s*([黒白])\s*(?:パス|pass)(?=\s|[（。]|$)/i);
+      state.passNotice(passed?.[1] === '黒' ? 'B' : passed?.[1] === '白' ? 'W' : null);
       for (const [index, point] of points.entries()) {
         const cell = view.cells[index];
         const token = cell.querySelector('.commentary-stone');

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーンが昇格して取られても、後ろのルークが駒得できる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-2052-blik-rook-backed-promotion/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>ポーンが昇格して取られても、後ろのルークが駒得できる</h1>
+<p class="intro">進んだポーンがクイーンになると、取られてしまいました。しかし昇格先を守っていた黒ルークが白ルークを取り返し、黒の駒点が増えました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 20:52 JST<br><strong>対局者</strong>　白ブリキ試験04（1系・深さ3）<br><strong>対局相手</strong>　黒ブリキ試験06（1系・深さ5）<br><strong>条件</strong>　ローカルリーグ第46局、1着手1000ms<br><strong>結果</strong>　104着手、黒チェックメイト勝ち</p><p><a href="game.pgn" download>実戦棋譜（PGN）</a> ／ <a href="variation.pgn" download>昇格を一手遅らせた検討（PGN）</a></p></section>
+<h2>白のどの一手でも、黒は次にd1へ昇格できる</h2>
+<p>黒40...d2の直後、白には15通りの合法手がありました。その全てに黒のd1=Qまたはd1=Q+が合法でした。実戦の白41.Rd3はポーンを取りに寄った手です。黒は直ちに41...d1=Q+。白の応手は42.Rxd1・Kc3・Kb2の三つだけです。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。昇格したクイーンを白が取ると、g1ルークで取り返された。</figcaption></figure></div>
+<h2>昇格した駒が取られても、黒は駒点4点を得た</h2>
+<p>実戦は42.Rxd1 Rxd1と進み、黒はd2ポーンを失う代わりに白のルークを取りました。ポーン1点、ルーク5点とすると黒の駒点差は+12から+16へ変わります。昇格できる四つの駒（ナイト・ビショップ・ルーク・クイーン）を全て比較し、白がRxd1と取れば黒のRxd1がいずれも合法であることを確認しました。クイーンとビショップへの昇格は王手にもなります。</p>
+<h2>昇格を一手遅らせると、そのポーンを取る手ができる</h2>
+<p>比較として白41.Rd3に対し、黒が41...Rh1と昇格を遅らせてみました。白42.Rxd2は合法で、黒にはこのルークを直後に取り返す手がありません。黒の駒点差は+11です。この具体例では、g1ルークが昇格先を守っているうちにポーンを進める手が役立ちます。</p>
+<div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md"><figure><figcaption>検討。黒41...Rh1に白42.Rxd2と進む例。</figcaption></figure></div>
+<p><a href="/chess/self-play/20261218-1552-blik-connected-pawns-promote/">第41局</a>ではポーン同士が支え合って昇格しました。第46局では一つのポーンをルークが遠くから支え、昇格先で取り返す働きがありました。</p>
+<details><summary>検証記録</summary><p>実戦両者の本体SHA-256 F84D979C…6370を棋譜で確認。PGNとJSONの104着手が一致し、全手合法、黒詰み。初手15候補、昇格4種とその全合法応手、検討2着手を再生しました。駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9の単純な集計です。検討手順は最善対局での勝敗を証明していません。作戦8を搭載した試験02はこの対局には出場していません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

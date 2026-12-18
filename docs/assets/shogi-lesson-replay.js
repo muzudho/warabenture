@@ -1,6 +1,6 @@
 import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
-import {connectReplayReader} from "./replay-reader.js";
+import {connectReplayReader} from "./replay-reader.js?v=20261219-toolbar";
 import {replayBoardCopy, replayBoardHelp, shogiBoardDiagram} from "./replay-board-tools.js";
 import {createShogiReplayGuide} from "./shogi-board-crop.js?v=20261205-notation";
 

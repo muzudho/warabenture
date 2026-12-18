@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七空点でも、増やす場所によって二眼と共通呼吸点に分かれる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1352-seven-point-seki-candidate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>七空点でも、増やす場所によって二眼と共通呼吸点に分かれる</h1>
+<p class="lead">前回、六空点で白C7に先着されると黒の囲いが取られる形を調べました。空点を一つ増やすと、黒が二眼を作れる形と、双方が呼吸点を詰められない局面に進む形が見つかりました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>初期配置</strong>　９路盤、六空点のB8・C8・B7・C7・D7・C6に隣接する交点を一つ空ける。外部74黒石の一連。</p>
+<p><a href="d8-lives.sgf" download>D8追加・二眼</a> ／ <a href="d6-passes.sgf" download>D6追加・双方パス</a> ／ <a href="d6-black-fills.sgf" download>黒が先に詰める</a> ／ <a href="d6-white-fills-lives.sgf" download>白が先に詰める</a>（SGF）</p></section>
+<h2>D8を空けると、白C7を打たれても二眼ができる</h2>
+<p>白C7から黒C8と打ちます。白がパスする分岐では黒B7で続け、白D7に黒D8と応じ、最後に黒C7でB8とD7を独立した眼にできます。すべての白初手に黒が二眼を保証できることも確認しました。</p>
+<div data-article-replay="go" data-kifu="d8-lives.sgf" data-commentary="d8-lives.md"><figure><figcaption>D8を空けた形では、黒に二眼ができる。</figcaption></figure></div>
+<h2>D6を空けると、共通呼吸点が二つ残る</h2>
+<p>白C7、黒C8、白B7、黒D7、白C6と進む分岐では、残る空点はB8・D6だけです。これらは黒76石の連と白３石の連が共有する呼吸点です。黒がどちらかに打つと、白が残りの点に打って黒連を取れます。白が先にどちらかへ打てば黒に取り返されます。双方がパスすると盤面が残ります。</p>
+<div data-article-replay="go" data-kifu="d6-passes.sgf" data-commentary="d6-passes.md"><figure><figcaption>黒も白も二点を詰めず、双方がパスする。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="d6-black-fills.sgf" data-commentary="d6-black-fills.md"><figure><figcaption>黒がB8を埋めると白D6で黒連が消える。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="d6-white-fills-lives.sgf" data-commentary="d6-white-fills-lives.md"><figure><figcaption>白がB8を埋めると黒D6で白連を取り、二眼を作る分岐。</figcaption></figure></div>
+<h2>六空点から一つ増やした全候補</h2>
+<p>六空点の隣を一つ空ける候補は９点あり、回転・反転・平行移動で同じものを整理すると５形になります。全10初期状態、126,022到達状態を調べました。黒先は全５形で二眼保証手あり。白先では４形が黒二眼を保証し、D6を増やした１形は白C7の後が未確定でした。掲載の双方パスの分岐は、その未確定の一例です。</p>
+<details><summary>検証方法と範囲</summary><p>単純コウ、自殺手禁止、パスを含め、同じ黒連が独立一目二眼を持つか白が外の黒連を取るまでの合法状態を検査しました。二パスと循環は保留としています。日本式・中国式の死活判定CLIを各６局面、３秒上限で実行し全12回時間切れなし。D8の二眼端と白が先に呼吸点を埋めた後の黒二眼は生き石。共有呼吸点二つで双方パスした局面は両連とも判定保留でした。ここで確認した相互の着手制約はセキの候補ですが、CLIによる正式なセキ判定や勝敗計算は未確定です。</p></details>
+<p><a href="../20261218-1322-six-point-capture-shape/">前回の六空点35形の比較</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

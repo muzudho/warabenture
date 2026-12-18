@@ -1,5 +1,5 @@
-import { mountStudio } from './vendor/kifuwarabe-studio-0.2.1/shared/studio.js';
-import { studioGameOptions } from './studio-game-options.js';
+import { mountStudio } from './vendor/kifuwarabe-studio-0.4.0/shared/studio.js';
+import { studioGameOptions } from './studio-game-options.js?v=0.4.0';
 import { samples } from './commentary-samples.js';
 
 const game = document.querySelector('[data-commentary-app]').dataset.commentaryApp;

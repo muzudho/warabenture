@@ -1,0 +1,127 @@
+.site-navigation-frame {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  border: 0;
+  color: #172c39;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.4;
+}
+
+.site-navigation-frame.site-header {
+  min-height: 110px;
+  padding-block: 16px;
+}
+
+.site-navigation-frame.site-footer {
+  padding-block: 25px;
+  color: #52666d;
+  font-size: 13px;
+}
+
+.site-navigation-frame.site-header:has(> .game-index-trail)::after,
+.site-navigation-frame.site-footer:has(> .game-index-trail)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  width: min(calc(100% - 64px), var(--site-navigation-paper-width, 896px));
+  margin-inline: auto;
+  border-block-start: 2px solid #246256;
+  pointer-events: none;
+}
+
+.site-navigation-frame.site-header::after { inset-block-end: 0; }
+.site-navigation-frame.site-footer::after { inset-block-start: 0; }
+
+.site-navigation-frame > .game-index-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.site-navigation-frame > .game-index-trail a {
+  text-decoration: none;
+  color: #172c39;
+}
+
+.site-navigation-frame .game-index-trail .brand {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 12px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.site-navigation-frame .brand small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: .24em;
+}
+
+.site-navigation-frame .game-index-trail .brand > span,
+.site-navigation-frame .game-index-trail > .game-index-trail__separator { width: auto; order: initial; }
+.site-navigation-frame .game-index-trail .article-category-mark { width: 36px; order: initial; }
+.site-navigation-frame .game-index-trail .article-category-mark > span { order: initial; }
+
+.site-navigation-frame .game-index-trail .brand .brand-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px 15px 15px 4px;
+  background: #19634e;
+  color: white;
+  font-size: 26px;
+}
+
+.site-navigation-frame .game-index-trail__separator { color: #52666d; font-size: 1.5rem; }
+.site-navigation-frame .game-index-trail .game-index-trail__game {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  border-radius: 8px;
+}
+.site-navigation-frame .game-index-trail__game img { display: block; width: 40px; height: 40px; object-fit: contain; }
+.site-navigation-frame .game-index-trail__game:hover { background: #fff1db; }
+.site-navigation-frame .game-index-trail a:focus-visible { outline: 3px solid #ce661f; outline-offset: 3px; }
+.site-navigation-frame .site-navigation-note { flex: 1 1 auto; }
+.site-navigation-frame p { margin: 0; }
+.site-navigation-frame .commentary-disclaimer { flex: 1 1 24rem; margin: 0; padding: 0; border: 0; }
+body:has(> main[data-research-page="studio"]) > .site-navigation-frame { max-width: 108rem; padding-inline: 1rem; }
+
+@media (max-width: 760px) {
+  .site-navigation-frame { padding-inline: 22px; }
+  .site-navigation-frame.site-header { min-height: 95px; }
+  .site-navigation-frame.site-header:has(> .game-index-trail)::after,
+  .site-navigation-frame.site-footer:has(> .game-index-trail)::after { width: min(calc(100% - 44px), var(--site-navigation-paper-width, 896px)); }
+  .site-navigation-frame .game-index-trail .brand { font-size: 17px; }
+}
+
+@media (max-width: 480px) {
+  .site-navigation-frame { padding-inline: 12px; }
+  .site-navigation-frame > .game-index-trail, .site-navigation-frame .game-index-trail .brand { gap: 6px; }
+  .site-navigation-frame .game-index-trail .brand { font-size: 15px; }
+  .site-navigation-frame .brand small { font-size: 9px; }
+  .site-navigation-frame .game-index-trail .game-index-trail__game { width: 40px; }
+  .site-navigation-frame .game-index-trail__game img { width: 36px; height: 36px; }
+}
+
+@media print { .site-navigation-frame { display: none !important; } }

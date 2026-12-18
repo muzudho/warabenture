@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="g7のポーンが昇格して王手。黒キングがc7に逃げると、昇格駒が８段目を押さえ、ナイトが詰ませます。">
+  <title>昇格したルークが逃げ道を押さえ、ナイトが詰ます | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/chess/self-play/20261217-0052-blik-promotion-guards-escape/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/chess.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="/chess/self-play/">自己対局分析</a></nav>
+  <h1>昇格したルークが逃げ道を押さえ、ナイトが詰ます</h1>
+  <p class="intro">g7のポーンが昇格して王手。黒キングがc7に逃げると、昇格駒が８段目を押さえ、ナイトが詰ませます。</p>
+  <section class="article-data" aria-label="対局データ">
+    <p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-17T00:52:29.3788376+09:00">2026年12月17日 00:52</time></p>
+    <p><strong>対局条件</strong>　ローカルリーグ第２局。白はブリキ試験02のBlik 1、黒はブリキ試験01のランダムムーブ。</p>
+    <p><strong>結果</strong>　1–0。37.Ne6#で白勝ち。</p>
+    <p><strong>棋譜</strong>　<a href="game.pgn" download>実戦</a> ／ <a href="rook.pgn" download>ルークに昇格する検討</a>（PGN）</p>
+  </section>
+  <h2>c7へ逃げると、ナイトが王手を担当する</h2>
+  <p>白36.g8=Q+で、b8の黒キングに横から王手です。実戦では黒がc7へ逃げ、白はf4のナイトをe6に跳ねて詰ませました。g8のクイーンは黒キングのいるc7に利いていませんが、逃げ先のb8とc8を押さえています。検証用の盤からg8のクイーンを外すと、黒はこの２か所に逃げられます。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦ではクイーンが８段目を押さえ、37.Ne6#で詰みました。</figcaption></figure></div>
+  <h2>a7へ逃げると、昇格した駒が詰ます</h2>
+  <p>ルークの昇格でも横から王手になり、黒の応手はc7とa7の二つです。c7には実戦と同じNe6#。黒がa7なら、昇格したルークが８段目を横に動き、Ra8#で詰みます。クイーンへの昇格から黒Ka7なら、同じa8へのQa8#です。</p>
+<div data-article-replay="chess" data-kifu="rook.pgn" data-commentary="rook.md"><figure><figcaption>白36.g8=R+に黒Ka7。白37.Ra8#です。</figcaption></figure></div>
+  <details><summary>検証条件</summary><p>73着手を合法再生して実戦の詰みを確認。黒35...Kb8後の白の全合法手を調べ、白二着以内の詰みを保証する初手はg8でのクイーンとルークへの昇格でした。ビショップとナイトに昇格すると王手がかからず、黒Kc8も合法です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

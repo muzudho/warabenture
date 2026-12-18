@@ -7,9 +7,10 @@ import { expandBoardDetails } from './shogi-board-visibility.mjs';
 import { articleNames } from './article-names.mjs';
 import { addLessonReferences } from './lesson-references.mjs';
 import { addArticleData } from './article-data.mjs';
-import { addSelfPlayLink, articleCategoryLinks } from './article-category-links.mjs';
+import { addExperimentLink, addSelfPlayLink, articleCategoryLinks } from './article-category-links.mjs';
 import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
+import { addResearchCover } from './research-cover.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
 import { normalizeShogiReplayRecords } from './shogi-replay-records.mjs';
 import { addSharedArticleReplay, normalizeReplayCommentary } from './replay-commentary.mjs';
@@ -44,7 +45,7 @@ async function walk(dir) {
     if(e.isDirectory()) { await walk(file); continue; }
     const rel = path.relative(source,file);
     const key = rel.split(path.sep).join('/');
-    const replayAsset = /^self-play\/\d{8}-[a-z0-9-]+\/(?:game\.csa|commentary\.md)$/.test(key);
+    const replayAsset = /^(?:self-play|game-analysis)\/\d{8}-[a-z0-9-]+\/(?:game\.csa|commentary\.md|variation\.csa|variation\.md)$/.test(key);
     if (!replayAsset && !/\.(html|css|js|json|svg)$/i.test(rel)) throw new Error(`Unsupported public asset: ${rel}`);
     const raw = await readFile(file);
     let html = /\.html$/i.test(rel) ? engineBuildLabels(articleNames(expandBoardDetails(raw.toString('utf8'))), 'shogi', key) : null;
@@ -55,7 +56,10 @@ async function walk(dir) {
       html = html.replace(/\/assets\/shogi-boards\.(css|js)(?:\?v=[^"]+)?"/g,
         (_, extension) => `/assets/shogi-boards.${extension}?v=20261205-side-colors"`);
     }
-    if (html && key === 'index.html') html = addSelfPlayLink(addOfficialGamesLink(articleCategoryLinks(html)), { card: true });
+    if (html && key === 'index.html') {
+      const links = addSelfPlayLink(addOfficialGamesLink(articleCategoryLinks(html)), { card: true });
+      html = addResearchCover(addExperimentLink(links, { card: true }), 'shogi');
+    }
     if (html && key === 'game-analysis/index.html') {
       html = await addGameIndexDetails(formatGameIndex(html), href =>
         readFile(path.join(source, 'game-analysis', href, 'index.html'), 'utf8').catch(error => {

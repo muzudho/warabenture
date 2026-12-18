@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーンを一つだけ進めると、開き王手が詰みになる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261217-0452-blik-discovered-bishop-mate/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js';
+  void mountArticleCommentaries(document);
+</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+<nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="/chess/self-play/">自己対局分析</a></nav>
+<h1>ポーンを一つだけ進めると、開き王手が詰みになる</h1><p class="intro">白17.d3#は、ビショップの斜線を開きながらe4も押さえる一手です。ポーンを二つ進めると、黒キングにe4への逃げ道が残ります。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T04:52:29.3485847+09:00">2026年12月17日 04:52</time></p>
+<p><strong>対局条件</strong>　ローカルリーグ第６局。白はブリキ試験04のBlik 3、黒はブリキ試験01のランダムムーブ。</p>
+<p><strong>結果</strong>　1–0。17.d3#で白勝ち。</p>
+<p><strong>棋譜</strong>　<a href="game.pgn" download>実戦</a> ／ <a href="pawn-d4.pgn" download>17.d4+の検討</a>（PGN）</p>
+</section>
+<h2>d3へ進めると、斜線が開いて逃げ道もふさがる</h2>
+<p>黒16...Kf4の時点では、白のc1のビショップの斜線に自分のd2のポーンがいます。白17.d3#でポーンがどくと、c1・d2・e3・f4に斜線が通って王手になります。さらにd3のポーンが斜め前のe4を押さえ、黒キングは逃げられません。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。ビショップが王手をかけ、ポーンがe4を押さえます。</figcaption></figure></div>
+<h2>d4まで進めると、e4に逃げられる</h2>
+<p>白17.d4+でも同じビショップで開き王手をかけられます。ただしd4のポーンが押さえるのはc5とe5です。黒キングには17...Ke4が残り、この王手での詰みは逃れます。黒16...Kf4の直後には白の合法手が41手あり、その一手で詰むのはd3#・Qf3#・Qg4#の３手でした。</p>
+<div data-article-replay="chess" data-kifu="pawn-d4.pgn" data-commentary="pawn-d4.md"><figure><figcaption>検討。ポーンをd4まで進めると黒キングはe4へ逃げます。</figcaption></figure></div>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

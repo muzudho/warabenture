@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王手を続ける間に、ナイトとビショップを失った | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-1652-blik-recapture-before-checks/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>王手を続ける間に、ナイトとビショップを失った</h1><p class="intro">黒にクイーンを取られた白は、王手を三回続けてから取り返しました。すぐ取り返した場合と比べると、白の駒の損失が変わりました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 16:52 JST<br><strong>対局者</strong>　白・ブリキ試験03（５系）<br><strong>対局相手</strong>　黒・ブリキ試験09（１系）<br><strong>結果</strong>　76着手、0-1（チェックメイト）<br><strong>条件</strong>　1着手1000ミリ秒、白MaxDepth=2・作戦#5/#6オン、黒MaxDepth=8</p><p><a href="game.pgn" download>実戦</a> ／ <a href="recapture.pgn" download>19.Rxe1の継続</a> ／ <a href="checks.pgn" download>19.Bxg4+の継続</a>（PGN）</p></section>
+<h2>黒クイーンは取れるが、白は先に王手をかける</h2>
+<p>18.Nd5で白のナイトがc3を空けたため、黒Qb4と白Qe1を結ぶ斜めが通ります。黒18...Qxe1で白クイーンを取りました。白には19.Rxe1がありますが、実戦は19.Bxg4+ f5 20.Nb6+ Kc7 21.Na8+ Rxa8と続きました。</p>
+<p>白22.Rxe1で黒クイーンは取れました。その直後、黒22...fxg4で白ビショップも取られ、クイーン同士の交換に加えてナイトとビショップを失いました。三回の王手は強制詰みではありません。各王手に対する黒の合法応手は8、3、6通りです。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure id="game"><figcaption>実戦。白が連続王手をかけてから黒クイーンを取る間に駒を失う。</figcaption></figure></div>
+<h2>19.Rxe1とすぐに取り返す場合</h2>
+<p>同じエンジンと設定で白19.Rxe1を試しました。黒19...Bxd5でナイトを取られても白20.exd5とビショップを取り返せます。白19.Bxg4+からの継続も実施し、双方の色と盤の上下を入れ替えて、各30着手まで比較しました。</p>
+<div data-article-replay="chess" data-kifu="recapture.pgn" data-commentary="recapture.md"><figure id="recapture"><figcaption>検討。19.Rxe1 Bxd5 20.exd5と進み、白の駒を交換する。</figcaption></figure></div>
+<table><thead><tr><th>初手</th><th>30着手後の駒の点数差（守る側）</th><th>色反転</th></tr></thead><tbody><tr><td>19.Bxg4+</td><td>-14</td><td>-14</td></tr><tr><td>19.Rxe1</td><td>-3</td><td>-3</td></tr></tbody></table>
+<p>ポーン1・ナイトとビショップ3・ルーク5・クイーン9で数えました。すべて手数上限で打ち切ったため、どちらが勝つかは未確定です。王手で相手の応手が減ることと、駒の得をすることは別です。すぐに取り返す候補も比較する価値があります。</p>
+<div data-article-replay="chess" data-kifu="checks.pgn" data-commentary="checks.md"><figure id="checks"><figcaption>19.Bxg4+からの比較。30着手までで白はポーン三つとキングになった。</figcaption></figure></div>
+<details><summary>エンジンの比較と検証範囲</summary><p>第42局の76着手を独立合法手生成器で再生。白38手番で作戦#6だけオン／オフ、全76応答が実戦と一致、最大69ミリ秒。作戦#5だけのオン／オフでは22手番が変わり、オンが実戦と一致、最大92ミリ秒。今回の防御候補はまだ一般的なエンジンオプションとして採用していません。</p></details>
+<p><a href="/chess/tactics/5/">作戦#5　駒の取り合いが続く局面を、もう少し読む</a> ／ <a href="/chess/self-play/20261218-1552-blik-connected-pawns-promote/">前局の分析</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

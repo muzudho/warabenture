@@ -1,0 +1,6 @@
+[Event "FIDE move-count draw and checkmate"]
+[SetUp "1"]
+[FEN "7k/8/5KQ1/8/8/8/8/8 w - - 149 80"]
+[Result "1/2-1/2"]
+
+80. Qg5 1/2-1/2

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相手が手抜きしても得のない再侵入を見送る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/tactics/56/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">作戦ノート</a></nav><h1>作戦ノート #56　相手が手抜きしても得のない再侵入を見送る</h1>
+<p class="lead">生きた壁の内側へ打ち直した石が取られるとしても、相手に応手を要求できることがあります。相手が一手省略しても局所で石を取れないことまで読んでから、再侵入を見送る方針です。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　9路CGOS実戦5局面<br><strong>エンジンオプション</strong>　AvoidProvenQuietReentry（既定オフ、試験用）</p>
+<p><a href="tenuki-95.sgf" download>黒H2の反例</a> ／ <a href="tenuki-116.sgf" download>白H2の反例</a>（SGF）</p></section>
+<h2>取られる手でも、相手の応手を要求できることがある</h2>
+<p><a href="/go/lessons/13/">気づきメモ13</a>では守備側が一石も失わずに侵入石を捕獲できる実戦5例を調べました。その守備側が局所で一手パスした場合を追加で検証します。</p>
+<p>03:17のGNU Go戦、黒95手目H2の直後に白が手抜きすると、黒G1があります。白J1に対して黒J2で白二石を取れます。黒H2が最終的に死ぬとしても、白に応手を迫る価値が残ります。</p>
+<div data-article-replay="go" data-kifu="tenuki-95.sgf" data-commentary="tenuki-95.md"><figure><figcaption>直前まで実戦。白が手を抜いた検討では黒が白二石を取れる。</figcaption></figure></div>
+<p>18:53のGNU Go戦、白116手目H2でも黒が手抜きすると、白H1から黒J2、白J3で黒二石を取れます。この二例では打ち込みを見送る条件が成立しませんでした。</p>
+<div data-article-replay="go" data-kifu="tenuki-116.sgf" data-commentary="tenuki-116.md"><figure><figcaption>黒が手を抜いた検討。白J3で黒二石を取る。</figcaption></figure></div>
+<h2>どう変えるか</h2>
+<p>9路で60手以降、直前に四石以上取られた場所へ打ち直す候補を調べます。20石以上の同じ敵連が外に独立二眼を持ち、11点以下の閉じた領域に敵の孤立一石が残っていて、味方の石がないことを確認します。着手が合法で、取り・アタリや緊急の救出、眼完成に当たらず、同じ一連に二つの眼領域を作る形も存在しない場合に限定します。</p>
+<p>局所の全応手を逆向きに読み、壁側が一石も失わずに侵入石を取れることを確認します。壁側の一手省略後も、侵入側の局所内の全非パス手で同じ捕獲保証が成立する場合だけ候補から外します。局所の二パスや循環、時間不足は保留し、通常の着手選択を続けます。</p>
+<h2>オンとオフを比較する</h2>
+<table><thead><tr><th scope="col">対局と手数</th><th scope="col">オフ</th><th scope="col">オン</th></tr></thead><tbody>
+<tr><th scope="row">00:40 GNU Go・黒91</th><td>A1</td><td>パス</td></tr><tr><th scope="row">03:17 GNU Go・黒95</th><td>H2</td><td>H2</td></tr><tr><th scope="row">08:30 plum・白94</th><td>B3</td><td>パス</td></tr><tr><th scope="row">08:30 plum・白112</th><td>B2</td><td>パス</td></tr><tr><th scope="row">18:53 GNU Go・白116</th><td>H2</td><td>H2</td></tr></tbody></table>
+<p>5局面を色交換して計20応答を確認し、全て合法でした。通常選択と研究継続の間で証明済み候補と追加読みの時間を共有し、時間切れで除外済みの候補が復活しないようにしました。専用回帰を追加し、全86,367チェックが成功しました。</p>
+<p>3局面からのパスと再侵入を色交換して続けると、終局までの手数はA1で22→24、B3で20→20、B2で8→4でした。全て同じ面積差で負けています。死石処理前の暫定的な日本式の点差はそれぞれ−78→−75、−62→−62、−60→−61でした。練習時間と暫定点の効果は局面によって異なるため、既定はオフとし、比較を続けます。</p>
+<h2>別の実戦51局を照合する</h2>
+<p>12月18日分以外の公開9路実戦51局、5,355手を合法再生し、直前に取られた場所への再侵入で同じ条件を満たす6局面を抽出しました。色を入れ替えたオン・オフ計24応答はすべて合法で、オフは全て実戦と一致しました。オンは4局面で再侵入をパスへ変更し、手抜き後に捕獲の利益が残る2局面のH2は保持しました。既に調べた局面との盤面重複を除くと、新しい形は3つでした。</p>
+<ul><li><a href="/go/game-analysis/20261217-0423-kifuwarabe-vs-gnugo/">12月17日04:23局</a>の黒85手目J3（11点の領域）と、<a href="/go/game-analysis/20261215-1521-kifuwarabe-vs-cgos/">12月15日第1715968局</a>の黒89手目A3（10点の領域）は、オンでパスに変わりました。</li><li><a href="/go/game-analysis/20261216-0904-gnugo-vs-kifuwarabe/">12月16日第1716225局</a>の白92手目H2は、守備側が手抜きするとJ2またはH1から相手の石を取れるため、オンでも着手を維持しました。</li></ul>
+<p>今回の応答時間は最大510ms。追加の局面でも、全応手探索と手抜き条件を区別して判定しています。</p>
+<h2>ローカルリーグで比較を始める</h2>
+<p>2026年12月18日22時27分に、試験用5系をオン、6系をオフに設定しました。両系に同じ実行ファイルを配備し、他の作戦と日本式ルール、1着手7.5秒の条件を揃えています。実行ファイルのSHA-256はB0851D7F66E5764BE773DB62E87A04F47B8AE3D42C3D1242A1BA3EA9A2D3D31Fで、正規名のビルドでも86,367チェックに合格し、双方の実行ファイルで設定と合法着手を確認済みです。第53局以降の実際の使用と比較結果を確認してから評価します。</p>
+<details><summary>検証範囲</summary><p>局所外の二眼を維持する固定壁、単純コウ、自殺禁止、局所パスの条件です。全盤のコウ材、捨て石の戦略的価値、終了時の正式な死に石や地・セキの判定は別の研究課題です。通常の着手時間の期限を守る範囲で追加読みを行います。</p></details>
+<p><a href="/go/experiments/20261218-2122-invasion-eye-capacity/">関連する自由研究：独立した眼領域数の上限</a> ／ <a href="/go/lessons/13/">気づきメモ13</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

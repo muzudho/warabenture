@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d7を守るナイトを動かすと、クイーンで詰む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261217-0852-blik-knight-guards-d7/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page" data-research-page="articles"><nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+<h1>d7を守るナイトを動かすと、クイーンで詰む</h1><p class="intro">黒7…Nd7で白のクイーンにナイトを取られ、8.Qxd7#で詰みました。黒が7…e5と指してナイトをb8に残せば、白8.Qd7+には8…Nxd7が間に合います。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T08:52:27.4319971+09:00">2026年12月17日 08:52</time></p>
+<p><strong>対局条件</strong>　ローカルリーグ第10局。白はブリキ試験04のBlik 3、黒はブリキ試験01のランダムムーブ。</p>
+<p><strong>結果</strong>　1–0。白8.Qxd7#でチェックメイト。</p>
+<p><strong>棋譜</strong>　<a href="game.pgn" download>実戦</a> ／ <a href="keep-knight.pgn" download>黒7…e5の検討</a>（PGN）</p></section>
+<h2>ナイトが守っていたマスへ移動した</h2>
+<p>白7.Nxb6の直後、黒のb8のナイトはd7を守っています。黒7…Nd7で守っていたマスへ移動すると、白8.Qxd7#がそのナイトを取ります。黒キングはd7へ出られません。白のb6のナイトがd7を押さえているためです。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure id="replay-board"><figcaption>実戦。黒7…Nd7のあと、白8.Qxd7#が決まりました。</figcaption></figure></div>
+<h2>ナイトをb8に残せば、d7のクイーンを取れる</h2>
+<p>黒が7…e5と指した場合も、白クイーンはd7に出て王手をかけられます。そこで黒8…Nxd7と取れるため、即詰みを回避できます。黒７手目の合法17手のうち、相手に一手詰みを許さなかったのはe6・e5・f6・f5の四つです。</p>
+<div data-article-replay="chess" data-kifu="keep-knight.pgn" data-commentary="keep-knight.md"><figure id="replay-board"><figcaption>検討。白8.Qd7+に、黒8…Nxd7と応じられます。</figcaption></figure></div>
+<p><a href="/chess/lessons/1/">気づきメモ#1</a> ／ <a href="/chess/tactics/1/">作戦ノート#1</a></p>
+<details><summary>検証範囲</summary><p>対局記録を二重読みし、棋譜の全手と検討を合法再生しました。黒7…e5が避けるのは、その直後の一手詰みです。その先の勝敗までは調べていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

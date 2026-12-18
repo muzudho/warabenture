@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上辺９点への打ち込みを、９通りすべて読む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/development/20261217-nine-point-pocket-g9/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/self-play.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main class="self-play-page">
+<nav class="self-play-nav" aria-label="記事の場所"><a href="/go/development/">開発の読み物</a></nav>
+<h1>上辺９点への打ち込みを、９通りすべて読む</h1><p class="lead">白F9には二つの呼吸点があります。黒がどちらから詰めると早いか、上辺９点の全着手とあわせて調べました。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局</strong>　ゲームオアシスのローカルリーグ第18局。９路、中国ルール、コミ７。黒はポリプロピレン試験03、白は試験02。</p>
+<p><strong>棋譜保存時刻</strong>　<time datetime="2026-12-17T16:07:21+09:00">2026年12月17日 16:07</time> ／ <strong>結果</strong>　70手、白２点勝ち</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="f9.sgf" download>白F9、黒G9の検討</a>（SGF）</p></section>
+<h2>黒の壁は、囲いの外に二眼を持つ</h2>
+<p>黒65手目B9の直後、上辺の空点９点を黒だけが囲っています。境界は同じ黒の連につながり、その連は囲いの外にD4とJ7の二眼を持っています。<a href="/go/self-play/20261217-1507-polypropylene-b9-territory-and-invasion/">第17局の記事</a>でも同じ局面を扱いました。第18局は試験版の黒白を入れ替えても、70手すべての着手が一致しました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒65手目B9で上辺を閉じます。</figcaption></figure></div>
+<h2>白F9には、黒G9から詰める</h2>
+<p>白F9の呼吸点はE9とG9です。黒がG9を詰め、白がE9に伸びると、白２石の残りの呼吸点はD9だけになります。そこで黒D9が白２石を取ります。白がE9以外の囲いの中に打つかパスする場合は、黒E9で最初の白F9を取れます。</p>
+<div data-article-replay="go" data-kifu="f9.sgf" data-commentary="f9.md"><figure><figcaption>検討。黒G9から詰めると、白がE9に伸びても黒D9で取れます。</figcaption></figure></div>
+<h2>最初の白石は、どこに打っても黒の３着以内</h2>
+<p>９点のどこも白の初手として合法です。黒白とも囲いの中への着手とパスを候補にし、合法な応手をたどると、黒はどの初手に対しても、下表の手数までに最初の白石を取れます。</p>
+<table><thead><tr><th scope="col">白の打ち込み</th><th scope="col">黒の最初の応手の例</th><th scope="col">捕獲までの黒の着手数</th></tr></thead><tbody>
+<tr><td>C8</td><td>C9</td><td>1</td></tr>
+<tr><td>C9</td><td>C8</td><td>2</td></tr>
+<tr><td>D9</td><td>C9</td><td>2</td></tr>
+<tr><td>E9</td><td>D9</td><td>2</td></tr>
+<tr><td>F9</td><td>G9</td><td>2</td></tr>
+<tr><td>G9</td><td>F9</td><td>3</td></tr>
+<tr><td>H9</td><td>G9</td><td>2</td></tr>
+<tr><td>G8</td><td>G9</td><td>1</td></tr>
+<tr><td>J9</td><td>H9</td><td>1</td></tr>
+</tbody></table>
+<p>同じ局面を現行の思考エンジンにも入力しました。餡子詰めの判定は９点をすべて対象とし、打ち込みを見送る根拠があると判定しました。今回は既存の判定を確認できたため、エンジンの変更はありません。</p>
+<details><summary>検証の条件</summary><p>黒B9直後の盤面から、自殺手と直前の盤面に戻るコウの取り返しを除き、２パスで打ち切りました。最初の白石を取る条件と、囲いから白石をすべて取り除く条件は別に調べました。後者も９通りすべてで黒の５着以内でした。探索中は囲いの外に石を置いていません。全盤での打ち込みの価値や、日本式の終局時の死石判定は、この比較の範囲外です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

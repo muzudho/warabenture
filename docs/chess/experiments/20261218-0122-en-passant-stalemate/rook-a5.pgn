@@ -1,0 +1,6 @@
+[Event "Rook on a5"]
+[SetUp "1"]
+[FEN "8/5p1k/6n1/r5PK/r7/8/8/8 b - - 0 1"]
+[Result "1/2-1/2"]
+
+1... f5 1/2-1/2

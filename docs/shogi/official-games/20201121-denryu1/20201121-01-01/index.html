@@ -19,17 +19,20 @@
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/game-index-trail.css">
 <link rel="stylesheet" href="/assets/official-game-index.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body data-research-world="shogi">
-<header class="site-header wrap">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail game-index-trail--tournament" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/official-games/" aria-label="将棋の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
+  <a class="game-index-trail__game" href="/shogi/official-games/" aria-label="将棋の公式戦全局集" title="将棋の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
 </nav>
 </header>
+
 <main data-official-game-article class="wrap news-page" data-shogi-article data-shogi-sente="どうたぬき" data-shogi-gote="きふわらけい">
 <nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
   
@@ -63,14 +66,16 @@
   <a class="article-pager__next" href="/shogi/official-games/20201121-denryu1/20201121-01-02/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
 </nav>
 </main>
-<footer class="site-footer wrap official-game-footer">
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail game-index-trail--tournament" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/official-games/" aria-label="将棋の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
+  <a class="game-index-trail__game" href="/shogi/official-games/" aria-label="将棋の公式戦全局集" title="将棋の公式戦全局集"><span class="article-category-mark article-category-mark--trophy" aria-hidden="true"><span></span></span></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十九路でも、手抜きして取れる囲いへの打ち込みを見送る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/tactics/57/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">作戦ノート</a></nav><h1>作戦ノート #57　十九路でも、手抜きして取れる囲いへの打ち込みを見送る</h1>
+<p class="lead">大会では、白の生きた囲いに何度も打ち足した黒石が取られました。局所で二眼を作れず、一手の手抜き後も守備側が損をせずに取れると確認できる場面で、打つ場所を変えます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　UEC杯2日目第6局、黒465～471手目<br><strong>エンジンオプション</strong>　AvoidProvenClosedInvasion19（既定オフ、試験用）</p><p><a href="actual.sgf" download>実戦</a> ／ <a href="off.sgf" download>オフの継続（14手）</a> ／ <a href="on.sgf" download>オンの継続（14手）</a>（SGF）</p></section>
+<h2>下辺に4回打ち足した黒石</h2>
+<div data-article-replay="go" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦、464手目の直後から474手目まで。</figcaption></figure></div>
+<p>黒E1、F1、G1、H1を連続して打ちますが、白D1の後はJ1だけが呼吸点になります。白474手目J1で4石が取られました。この囲いは13点あり、外側の白壁には独立した一目眼が二つ以上残っています。内側では黒の一連が二眼を囲える配置がありません。</p>
+<h2>相手が一手省略しても取れるか</h2>
+<p>白の壁を固定して、黒の局所内の全合法手と局所外への手抜きを調べました。白の石を一つでも失う枝やコウの発生は捕獲成功に含めず、後から加えられた黒石も含めて局所内の黒石を全て取れることを要求しました。4局面のいずれも、白の即応と一手省略後の両方でこの条件を満たす手順がありました。</p>
+<table><thead><tr><th scope="col">実戦手</th><th scope="col">局所読みの上限</th><th scope="col">オフ</th><th scope="col">オン</th></tr></thead><tbody><tr><th scope="row">465 E1</th><td>10手</td><td>E1</td><td>F12</td></tr><tr><th scope="row">467 F1</th><td>8手</td><td>F1</td><td>F12</td></tr><tr><th scope="row">469 G1</th><td>6手</td><td>G1</td><td>F12</td></tr><tr><th scope="row">471 H1</th><td>6手</td><td>H1</td><td>F12</td></tr></tbody></table>
+<p>読みの上限は一手省略そのものを除いた局所探索の手数です。実装は19路の180手以降、12～14点、少なくとも20石の同一外壁、外側の二眼がある囲いに限定します。取り・アタリ、救出や眼完成を伴う場合、直前にコウがある場合、残り手数や時間が不足する場合は通常の候補を維持します。</p>
+<h2>別の場所へ打った場合を比べる</h2>
+<div data-article-replay="go" data-kifu="off.sgf" data-commentary="off.md"><figure><figcaption>オフ同士で白464手目から継続した最初の14手。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="on.sgf" data-commentary="on.md"><figure><figcaption>黒だけオンにした比較。白は同じオフのエンジンで応じる。</figcaption></figure></div>
+<p>両者オフでは黒が下辺に4手を費やしました。黒だけオンの比較では黒F12から開始し、下辺への4手を回避しました。二パスまでの手数は64手から60手に、死石除去前の暫定日本式の点差は黒356.5目負けから355.5目負けに変わりました。色とコミを反転した比較でも同じ結果でした。</p>
+<p>大会14局の途中局面79箇所で旧版・試験オフ・試験オンの237着手を照合して全て合法でした。旧版とオフは全79局面で一致し、オンとの差は表の4局面だけです。起動と棋譜再生を含む応答の平均は旧版213.3ms、オフ213.6ms、オン218.6msでした。専用の反例検査を含む86,665件の自作テストに合格しています。</p>
+<h2>さらに早い局面から続ける比較</h2><p>大会4局面（180手目または300手目）を起点に、色交換とオンオフの16継続を行いました。3局面では着手・結果がすべて一致しました。残る1局面では黒475手目がH17からG18へ変わりましたが、どちらも同じ12点の囲いで黒石が取られ、暫定点差は同じ、二パスまで2手増えました。新しい永久壁拡張法で局所の読み漏れを調べています。<a href="/go/experiments/20261218-2337-wall-expansion/">詳しい比較と反例</a>。</p>
+<h2>12月19日 0時　外壁に直接触れない候補も調べる</h2><p>G18に隣接する白は孤立したG17一石だけで、232石の二眼外壁を調べる候補から外れていました。外壁を根ごとに調べ、同じ閉領域内なら外壁に直接接していない候補も読むよう改めました。永久壁を伸ばす読みを先に使い、独立した局所探索の結果を確認します。300手目からの再比較では黒473手目J14がパスに変わり、二パスまで184→182手、暫定298.5→297.5目負けでした。色交換でも同じです。大会79根の237着手は全合法で、旧版とオフは全一致、オンの4局面の変更も維持しました。86,690件の自作テストに合格し、既定オフの通常ソースへ反映しました。実対局用の19路の枠はまだ確認できていません。</p>
+<h2>12月19日　2～11点の小さな領域にも適用</h2><p>大会の161局面で旧版・拡張オフ・オンを比較しました。483着手はすべて合法で、オフは旧版と全一致。新たな変更48件はパス9件、別の閉領域20件、その他19件でした。別の閉領域20件は二眼の幾何学的可能性または石数の条件で捕獲証明の適用外でした。2局面の8継続では暫定点差が4～8目改善した一方、二パスまで2手増えました。応答平均は旧版185.49ms、拡張オフ184.98ms、オン191.39ms。全90,414件の自作テストで確認し、2～14点への拡張を既定オフで通常ソースに反映しました。実対局用の配備はまだです。</p>
+<h2>19日1時　15～20点への拡張を試す</h2><p>大会14局で、15～20点の閉領域かつ内部の各色4石以下・二眼配置不可という条件に当たる実着手は2件でした。第2日第6局391手目R3、393手目Q3はともに16点の閉領域で、両手番の捕獲証明に成功。設定の範囲を20点へ広げると、色交換を含む16応答全合法、オフ一致でオンだけQ5・D8へ変更されました。新オンの起動・再生を含む応答は280～301ms、旧オン227～243msでした。</p><p>8継続すべて二パスで終了し、色交換した結果も同じでした。390手根の暫定点差は侵入側負け349.5→348.5目、残り86手は同じ。392手根は負け349.5→350.5目、76→78手と逆方向に変わりました。全90,433件の回帰にも合格しましたが、全盤の効果が混在するため20点への拡張は採用保留です。</p>
+<details><summary>検証範囲</summary><p>固定壁・単純コウ・局所外の着手をパスとして扱う検証です。白の石を取れる9路の既知の手抜き反例では回避証明が不成立になることを確認しました。正式な死石除去や盤全体の得点改善を確定するものではありません。既定はオフの試験オプションとして通常ソースに反映し、対局用の実行ファイルの更新はまだ行っていません。</p></details>
+<p><a href="/go/official-games/20261128-uec18/day2-6/">原棋譜</a> ／ <a href="/go/experiments/20261218-2252-uec19-closed-spaces/">元の自由研究</a> ／ <a href="/go/tactics/56/">関連する9路の作戦ノート56</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>０点同士でも、角と飛車の往復を続けるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261218-1822-maple-equal-repetition/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>０点同士でも、角と飛車の往復を続けるか</h1><p class="lead">先手の角と後手の飛車が往復し、駒の取り合いがないまま千日手となりました。千日手を０点で評価する作戦をオンにしても、通常の手も０点なら選択が変わらない場合があります。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 18:22 JST<br><strong>対局者</strong>　先手メープル試験05（4系設定）<br><strong>対局相手</strong>　後手メープル試験04（3系設定）<br><strong>条件</strong>　ローカルリーグ第44局、持ち時間10分・秒読み10秒<br><strong>結果</strong>　80手で千日手</p><p><a href="game.csa" download>実戦</a> ／ <a href="bishop.csa" download>先手の検討</a> ／ <a href="rook.csa" download>後手の検討</a>（CSA）</p></section>
+<h2>角と飛車が12手で同じ位置に戻る</h2><p>先手の角は８六と９七の間、後手の飛車は７一・６一・５一の間を移動します。44・56・68・80手目直後に同じ盤面・持ち駒・手番となり、千日手が成立しました。44手目から80手目まで王手はありません。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>第44局。千日手の直前を再生できます。</figcaption></figure></div>
+<h2>駒得が同じなら、千日手の評価も同じ</h2><p>保存した新しい試験版で55～80手目の26局面を作戦9のオン・オフで比較すると、52応答すべて合法で、オン・オフの着手は全て同じでした。どちらも実戦22手を再現しました。実戦の先手側は作戦オフの設定、後手は3系設定です。実際のバイナリーSHAは棋譜で特定できず、比較は保存した別の検証版です。</p>
+<p>78手直後には先手の合法46手があり、駒の得失を中心にした二手読みで［０点、直後と相手の次の応手で千日手が成立しない］という候補は36手でした。たとえば▲７七角です。実戦▲９七角も０点ですが、相手は△７一飛や△６一飛で千日手を選べます。</p>
+<div data-article-replay="shogi" data-kifu="bishop.csa" data-commentary="bishop.md"><figure><figcaption>79手目を▲７七角に替えた場合。</figcaption></figure></div>
+<p>79手直後には後手の合法21手があり、同じ条件の候補は10手でした。△４一飛もその一つです。実戦の△７一飛は４度目の局面です。</p>
+<div data-article-replay="shogi" data-kifu="rook.csa" data-commentary="rook.md"><figure><figcaption>80手目を△４一飛へ変更した場合。</figcaption></figure></div>
+<p>作戦9は有利なら千日手を避け、劣勢なら引き分けを選ぶために０点を使います。今回のような同点の場合にも勝負を続けるか、引き分けを受け入れるかは今後の研究題材です。別の手を選ぶだけで勝ちやすくなることはまだ確かめていません。</p>
+<details><summary>検証方法</summary><p>実戦80手をメープルの合法手生成器で再生し、各局面の駒配置・持ち駒・手番を比較。公開用CSA3本を共通パーサーで再生確認。二手の駒得比較では全合法応手を調べ、千日手が成立する応手を０点として集計しました。検討版の52着手は最大29msで生成。</p></details>
+<p><a href="/shogi/tactics/9/">作戦ノート #9 相手が選べる千日手も０点で評価する</a></p></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

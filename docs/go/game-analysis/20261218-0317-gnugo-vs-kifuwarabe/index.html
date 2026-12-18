@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒J7で伸びると、白H9が二つの連を取る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261218-0317-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>黒J7で伸びると、白H9が二つの連を取る</h1><p class="lead">右上で黒がJ7へ伸びると、白J6からH9で九石が取られます。黒がパスする検討では、白は二か所の取り返しを経て元の黒六石を取ります。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-18T03:17:17+09:00">2026年12月18日 03:17</time>（日本時間）<br>
+<strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白 GNU Go 3.7.10-a1<br>
+<strong>対局条件</strong>　CGOS第1717215局、９路、コミ７<br><strong>結果</strong>　106手、白52点勝ち（CGOS記録）。きふわらべは負け。</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="pass-first.sgf" download>黒がJ7を打たずパスする検討</a>（SGF）</p>
+</section>
+<h2>白J6を打つと、H9が二つの連の最後の呼吸点になる</h2>
+<p>白78手目A8のあと、右上の黒六石にはJ7とH9が残ります。黒79手目J7で七石につながりますが、白80手目J6を打つとH9しか残りません。上辺のF9とG9の黒二石も、最後の呼吸点がH9です。白86手目H9は、その二つの連を一度に取る手になりました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白J6で黒七石をアタリにし、白H9で別の黒二石も取る。</figcaption></figure></div>
+<h2>黒がパスすると、白はJ7とH9を打ち分ける</h2>
+<p>黒79手目にパスする検討では、白が先にJ7へ打ちます。黒J6で白J7を取られたら、白H9で上辺の黒二石を取ります。黒G9で白H9を取り返されたあとには、白J7で黒J6を取れます。黒がパスすると、白H9で右上に残る黒六石を取れます。</p>
+<div data-article-replay="go" data-kifu="pass-first.sgf" data-commentary="pass-first.md"><figure><figcaption>検討。片方の取り返しを待つ間に、もう片方の呼吸点を詰める。</figcaption></figure></div>
+<details><summary>読みの範囲と死活判定</summary><p>黒79手目の合法手とパスを合わせた10候補について、黒は盤全体の合法手、白は対象の黒連の呼吸点への着手を調べました。白の四着手以内に、すべての候補で元の黒六石のうちG6を含む連が取れました。実戦の黒J7なら白は二着手以内で取れます。死活判定CLIは中国式、3秒上限で78・80・85手目直後を調べました。78手目直後はコウまたは反復のため保留、80・85手目直後は単純コウ下で有限捕獲の根拠が出ました。時間切れはありません。短い読みで扱う捕獲と、公式の死石認定は別の判断です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

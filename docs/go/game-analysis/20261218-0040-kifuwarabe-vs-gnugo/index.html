@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>左辺のアタリに、下辺の七石を取って応じる | きふわらべの囲碁研究</title>
+<link rel="canonical" href="https://warabenture.com/go/game-analysis/20261218-0040-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>左辺のアタリに、下辺の七石を取って応じる</h1><p class="lead">左辺の黒六石に迫った白A7。黒が先にC2かD1へ打っておくと、A7に対して下辺の白七石を取れ、左辺の呼吸点が四つに増えます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-18T00:40:26+09:00">2026年12月18日 00:40</time>（日本時間）</p>
+<p><strong>対局者</strong>　黒きふわらべ</p><p><strong>対局相手</strong>　白 GNU Go 3.7.10-a1</p>
+<p><strong>対局条件</strong>　CGOS第1717128局、９路、コミ７</p>
+<p><strong>結果</strong>　114手、白88点勝ち（CGOS記録）</p>
+<p><strong>棋譜</strong>　<a href="game.sgf" download>実戦</a> ／ <a href="counter.sgf" download>黒C2からの検討</a> ／ <a href="refutation.sgf" download>白C1の応手</a>（SGF）</p>
+</section>
+<h2>白A7で、左辺にA4しか残らない</h2>
+<p>黒47手目A2の時点で、C6を含む黒六石の呼吸点はA7とA4です。白A7のあと、実戦の黒C2はB2の白一石を取りますが、左辺の呼吸点はA4のままです。白50手目A4で六石が取られました。黒49手目でA4につないでも、呼吸点がA3に移るだけで、白A3には十石が取られます。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒47手目A2から、白50手目A4の六石取りまで。</figcaption></figure></div>
+<h2>47手目なら、下辺の白七石をアタリにできる</h2>
+<p>47手目に黒C2と打つと、下辺から左辺に伸びる白七石の呼吸点がD1だけになります。そこで白が実戦と同じA7に回れば、黒D1で白七石を取れます。左辺の黒六石はそのままですが、取った石の跡のB5・C5・D5が空き、A4と合わせて呼吸点は四つです。黒D1を先に打ち、白A7に黒C2と応じても同じ七石を取れます。</p>
+<div data-article-replay="go" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>検討。黒47手目C2から、黒49手目D1の七石取りまで。</figcaption></figure></div>
+<h2>白C1なら、七石取りを防げる</h2>
+<p>黒C2の一石も、その時点ではC1に一つしか呼吸点がありません。白がA7より先にC1へ打って黒C2を取ると、白七石の呼吸点はC2とD1に戻ります。黒D1で続けても七石は取れず、左辺の黒六石も二呼吸点のままです。黒がD1に先着した場合も、白C1でその一石を取れます。</p>
+<div data-article-replay="go" data-kifu="refutation.sgf" data-commentary="refutation.md"><figure><figcaption>別の応手。白C1で捨て石を取ると、下辺で黒がすぐ取れる白石はありません。</figcaption></figure></div>
+<details><summary>検証範囲</summary>
+<p>同じ盤面を再現する着手を禁じ、パスを含めて独立に再生しました。黒47手目の36合法手のうち、白の二着手以内の強制捕獲を外せたのはC2とD1だけです。この読みで黒の生きや対局の勝敗までが決まるわけではありません。</p>
+<p>ポリプロピレンv0.4.1の中国式死活判定で、実戦48・49手後と検討49手後を各最大３秒調べました。C6の連は実戦48手後に単純コウの有限捕獲を確認し、ほかの２局面は判定保留でした。公式の死石認定は行っていません。</p>
+<p>捨て石の候補を優先する隔離版も試しました。実戦の43・45・47手目から、優先あり／なしで初手を選ばせ、その後は同じ現行設定で30着手ずつ比較しました。優先ありでは白が３回ともC1で捨て石を取り、その後にC6の黒連を取りました。優先なしでは、同じ着手数までC6の黒石が残りました。検討手順は相手がA7に打ったときに効くため、捨て石を自動で優先する変更は見送りました。</p>
+</details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

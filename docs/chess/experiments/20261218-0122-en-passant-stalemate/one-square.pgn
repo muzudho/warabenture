@@ -1,0 +1,6 @@
+[Event "Single-square advance"]
+[SetUp "1"]
+[FEN "8/7k/5pn1/6PK/r7/r7/8/8 b - - 0 1"]
+[Result "1/2-1/2"]
+
+1... f5 1/2-1/2

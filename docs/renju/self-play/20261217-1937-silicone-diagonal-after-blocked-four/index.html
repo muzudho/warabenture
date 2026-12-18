@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>縦の四連を止めたあと、斜めの四連ができる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261217-1937-silicone-diagonal-after-blocked-four/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+<h1>縦の四連を止めたあと、斜めの四連ができる</h1><p class="intro">H列の白四連は両端を黒にふさがれました。白がK10へ打つと、別の斜めの四連にG6とL11の二つの勝ち点ができます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T19:37:31.2403365+09:00">2026年12月17日 19:37</time></p>
+<p><strong>対局条件</strong>　15路ローカルリーグ第21局、中央初手。双方シリコン＃１４。黒は試験02、白は試験05。即勝ちは双方オン、両狙いは白だけオン。</p>
+<p><strong>結果</strong>　白28手目L11で五連。</p>
+<p><strong>棋譜</strong>　<a href="game.sgf" download>実戦</a> ／ <a href="black-g6.sgf" download>黒G6の検討</a>（SGF）</p></section>
+<h2>同じH7が、縦と斜めの二つの列に入っていた</h2>
+<p>白18手目H4で、白のH4からH7までが縦に四つ並びました。端のH3とH8には黒石があり、H列では五連に延ばせません。白は24手目J9で、H7・I8・J9の斜めを作ります。黒25手目A5のあと、白26手目K10で斜めにも四連ができ、G6とL11が勝ち点になりました。</p>
+<p>白K10の直後に黒がG6をふさいだため、白はL11で五連にしました。黒が先にL11をふさぐと、白はG6で五連です。黒にはすぐに勝つ手がなく、パスを含む200の合法応手すべてに白の勝ち点が残りました。</p>
+<div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白K10で斜めの四連ができ、黒G6に白L11で勝ちます。</figcaption></figure></div>
+<h2>黒25手目にG6なら、端を二つふさげる</h2>
+<p>白J9の直後に黒G6と受けると、白がK10に打っても、残る端はL11だけです。次に黒L11でふさげます。黒が25手目にK10へ打つ案も確認しました。G6とK10はどちらも、白がそのまま勝つ手と、白が次に二つの勝ち点を作る手を止めます。</p>
+<div data-article-replay="renju" data-kifu="black-g6.sgf" data-commentary="black-g6.md"><figure><figcaption>検討。黒が一手早くG6へ打ち、白の斜めを両側で止めます。</figcaption></figure></div>
+<h2>白の両狙いと、黒の先回りを個別に比べる</h2>
+<p>同じシリコン＃１４で、黒25手目は先回りの受け（<code>PreemptiveDefense</code>）をオンにすると24回すべてK10を選びました。オフの24回にG6・K10はありませんでした。白26手目の両狙い（<code>DoubleThreat</code>）は、オンの24回すべてがK10。オフでは24回のうち１回だけ、もう一つの両狙いであるG6を選びました。</p>
+<details><summary>検証範囲</summary><p>実戦28手、検討27手、オプション比較の96着手を合法性検査に通しました。黒G6・K10以降の対局全体の勝敗は未検証です。</p></details>
+<p><a href="/renju/tactics/1/">両狙いの作戦ノート</a> ／ <a href="/renju/tactics/2/">先回りの受けの作戦ノート</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

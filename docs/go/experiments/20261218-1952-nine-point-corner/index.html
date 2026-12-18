@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>九空点の正方形でも、隅では二眼を保証できない場合がある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1952-nine-point-corner/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>九空点の正方形でも、隅では二眼を保証できない場合がある</h1>
+<p class="lead">3×3の空点をすべて黒石で囲ったとき、盤内では白が先に中央へ打っても黒は二眼を作れます。同じ形を隅に移すと、白に中央へ打ち込まれた場合に二眼の保証が得られませんでした。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　11路盤、九つの連結した空点。他の交点は黒石。単純コウ、自殺手禁止、パス可。外側の黒連が二眼を作れば黒の成功、白が外連を捕獲すれば白の成功。</p><p><a href="interior.sgf" download>盤内の検討</a> ／ <a href="corner-life.sgf" download>隅の二眼</a> ／ <a href="corner-shared.sgf" download>隅の共通呼吸点</a>（SGF）</p></section>
+<h2>盤内の正方形では、白が中央に打っても生きる</h2>
+<p>空点をB10・C10・D10からB8・C8・D8に並べます。黒先では九つの着手すべてから独立した一目二眼を保証でき、白先でもすべての応手に対して黒の二眼が成立します。中央の白C9から進んだ検討の14手目でD10・C9が眼になりました。</p>
+<div data-article-replay="go" data-kifu="interior.sgf" data-commentary="interior.md"><figure><figcaption>盤内の3×3。白C9からの検討。</figcaption></figure></div>
+<h2>隅では、黒の初手に選択が必要になる</h2>
+<p>隅の空点A11〜C9では黒B11・A10・B10・C10・B9の五手で二眼を保証できます。黒が四隅に当たるA11・C11・A9・C9へ打った場合は保留です。図では黒B11から13手目にA10・C9の二眼ができます。</p>
+<div data-article-replay="go" data-kifu="corner-life.sgf" data-commentary="corner-life.md"><figure><figcaption>隅でも黒B11なら二眼を作れる。</figcaption></figure></div>
+<h2>白B10から、二つの共通呼吸点が残る</h2>
+<p>白先ではB10だけが二眼保証を妨げる初手でした。一例は白B10、黒B11、白A10、黒C11、白A11、黒A9、白C10。7手目の後には黒115石と白4石がB9・C9の二つの呼吸点を共有します。黒が片方に打てば白が残りを打って黒116石を取れます。白が先に詰めれば黒が白5石を取れます。双方がパスする進行も合法です。</p>
+<div data-article-replay="go" data-kifu="corner-shared.sgf" data-commentary="corner-shared.md"><figure><figcaption>二つの共通呼吸点を残して双方パスする検討。</figcaption></figure></div>
+<p>日本式・中国式の死活判定CLIをそれぞれ3秒指定で試すと、盤内と隅の二眼は生き石、共通呼吸点の両連はどちらでもない石と判定。いずれも時間切れはありませんでした。共通呼吸点の局面が残る具体例は確認できていますが、初期の白B10からの最善手順でセキにできるかは保留です。</p>
+<h2>九空点で縦3・横4以内の43形</h2>
+<p>連結する九空点を回転・反転で整理すると1,285形あり、そのうち3×4または4×3以内の43形を選びました。盤内の全43形を計15,608,342状態で調べ、黒先・白先とも全形で黒の二眼保証を確認。隅に移す比較では42形（25,038,634状態）が完了し、黒先は42形すべてで二眼保証、白先は40形で二眼保証、2形で保留になりました。空点の内側に黒の孤立石が二つある一形は時間上限のため未確認です。</p>
+<p><strong>20:22の追加検証</strong>　残った一形も従来計算と新しい逆向き伝播で照合し、黒先・白先とも外連の二眼保証を確認しました。隅43形では黒先43、白先41が二眼保証、白先2形は保留となりました。<a href="../20261218-2022-retrograde-eye-search/">追加検証と計算方法</a>に手順を掲載します。</p>
+<details><summary>検証範囲</summary><p>外連を一頂点にし、切り離された黒石を別の頂点として扱う縮約盤で、前の盤面・手番・パス数を含む到達状態を列挙。別の11路全盤計算でも正方形の盤内・隅の四初期条件を合計602,072状態で照合し、各合法初手の結果と状態数が一致しました。二パス・循環は保留です。外に別の呼吸点やコウ材がある実戦の生死は別途検討が必要です。</p></details>
+<p><a href="../20261218-1652-isolated-stone-graph/">八空点と孤立石の研究</a> ／ <a href="../20261218-1222-five-point-corner-shift/">五空点を隅に移した比較</a></p></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
+

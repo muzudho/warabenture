@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相手が選べる千日手も０点で評価する | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/tactics/9/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">作戦ノート</a></nav>
+<h1>相手が選べる千日手も０点で評価する</h1>
+<p class="lead">駒得していても、次に相手が千日手を選べれば勝てません。劣勢なら同じ局面の四回目を選ぶことで負けを避けられます。評価を０点にすることで、どちらの立場にも対応します。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p><p><strong>USIオプション</strong>　<code>ScoreQuietFourfoldRepetition</code>（既定オフ）</p><p><strong>検証棋譜</strong>　ローカルリーグ第23・33・35局（第35局は12月18日09:22開始。先手２系・後手５系、92手千日手）</p></section>
+<h2>先手の手では終わらなくても、後手の手で千日手になる</h2>
+<p>第35局の先手91手目は▲２三竜でした。後手が△６一玉と戻ると、56・68・80・92手目の直後が同一局面になり、千日手です。この繰り返しに王手はありません。先手の駒得があっても、後手は次の手で千日手を選べます。</p>
+<div data-article-replay="shogi" data-kifu="/shogi/self-play/20261216-2115-maple-dragon-king-repetition/game.csa" data-commentary="game.md"><figure><figcaption>以前の第15局の公開棋譜と全92着手が一致した第35局。先手の竜と後手玉が同じ局面へ戻る。</figcaption></figure></div>
+<h2>▲３五竜に変えると、少なくとも次の一手で千日手にならない</h2>
+<p>90手目の直後から思考エンジンに選ばせると、旧方針は▲２三竜、新方針は▲３五竜でした。ともに深さ２で＋200点です。新方針は、▲２六竜で自分の手による千日手、▲２三竜で相手の応手による千日手が起こり得ることを考慮しました。</p>
+<div data-article-replay="shogi" data-kifu="variation.csa" data-commentary="variation.md"><figure><figcaption>検討。91手目を▲３五竜に変更。</figcaption></figure></div>
+<h2>対局の結果を評価に入れる</h2>
+<p>USIで渡された履歴から、王手のない区間に三度登場した局面を集めます。自分の合法手の直後に四回目が現れれば０点を返し、相手の応手の直後に四回目が現れる場合もその応手を０点とします。相手は自分にとって最も不利な応手を選ぶという、既存の二手読みの考え方を使います。</p>
+<p>自分が有利なら０点の手より評価の良い手が選ばれやすくなります。自分が不利なら０点の引き分け候補が有利になります。王手を含む反復はこの処理の対象から外します。</p>
+<h2>オンとオフで比較した結果</h2>
+<table><thead><tr><th scope="col">根局面</th><th scope="col">オフ</th><th scope="col">オン</th></tr></thead><tbody>
+<tr><td>第35局90手後・先手</td><td>▲２三竜、＋200</td><td>▲３五竜、＋200</td></tr>
+<tr><td>第35局91手後・後手</td><td>△６一玉、−1800</td><td>△６一玉、0</td></tr>
+<tr><td>第35局91手後を先後反転</td><td>▲９六歩、−1800</td><td>▲４九玉、0</td></tr>
+<tr><td>第23局48手後・先手</td><td>▲２三竜、＋200</td><td>▲２五竜、＋200</td></tr>
+<tr><td>第33局78・79手後・互角</td><td>0</td><td>同じ着手、0</td></tr>
+</tbody></table>
+<p>第35局90手後からの継続では、先手のみオフの場合は２着手で千日手。先手のみオンの場合は24着手の検証上限に達し、暫定の駒得評価は先手側＋600でした。第23局と第35局を色反転した比較も含め16通りの短い継続を行い、期限超過はありませんでした。反転した第35局90手後では元の方針も反復から外れる手を選び、両設定に差がありませんでした。</p>
+<h2>別の実戦でも、劣勢側は千日手を選べた</h2>
+<p>12月18日10:22開始の第36局では、48・60・72・84手目の局面が一致して千日手になりました。現ソースで81手目直後を200ミリ秒で比較すると、従来の着手は△２四歩で評価−200、オプションをオンにすると△７一飛を選んで０点になりました。これは54・66・78手目に現れた局面の四回目であり、その場で千日手になります。</p>
+<div data-article-replay="shogi" data-kifu="game36.csa" data-commentary="game36.md"><figure><figcaption>第36局の実戦。84手目で千日手。<a href="game36.csa" download>実戦棋譜（CSA）</a></figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="draw-early.csa" data-commentary="draw-early.md"><figure><figcaption>検討。82手目の△７一飛で千日手。<a href="draw-early.csa" download>検討棋譜（CSA）</a></figcaption></figure></div>
+<p>83手目の直後でもオフの△１四歩・−200点から、オンの△７一飛・０点に変わりました。82手目の直後の先手は両設定とも▲１五飛で評価０点。相手には千日手に戻る応手が二つありました。追加の６応答すべてが合法で、全応答が深さ２を完了しました。</p>
+<h2>実際のローカルリーグで試験開始（12月18日11時22分）</h2>
+<p>試験03は２系・オプションオン、試験05は同じ本体の４系・オプションオフとして配備しました。第37局は先手６系の試験07、後手２系の試験03です。記録されたオプションと起動した系統、本体のハッシュを照合しました。121手で千日手になりました。</p>
+<div data-article-replay="shogi" data-kifu="game37.csa" data-commentary="game37.md"><figure><figcaption>第37局。先手の馬が同じ局面に戻った。<a href="game37.csa" download>実戦棋譜（CSA）</a></figcaption></figure></div>
+<p>85・97・109・121手直後が同一局面です。最後の12局面を試験版でオン・オフ比較すると、後手６局面は同じ手、先手２局面は異なる手でした。120手後は先手の実戦手▲３二馬で千日手ですが、試験版のオンでは▲４三馬を選び、四回目の局面を避けました。オフの試験版にも▲４一馬という別の手がありました。実戦の先手は別の実行版なので、今回の引き分けを設定の効果とは断定できません。</p>
+<h2>オフの実対局を照合（12月18日17時22分）</h2>
+<p>第43局では先手が試験04の３系、後手が試験05の４系・ScoreQuietFourfoldRepetition=falseでした。実際のラッパーの終了記録と配備済み本体のハッシュも一致しました。57手で先手の６三金打が詰み、既刊の<a href="/shogi/self-play/20261216-2015-maple-lance-distance/">香の遠打ちの棋譜</a>と全く同じ着手列です。同じ本体で後手の全28手番を実戦と同じ時間指定でオン／オフ比較したところ、全56応答が合法かつ実着手と一致（最大33ミリ秒）しました。同一局面の反復がない一局で、作戦の有無による着手の違いは観測されませんでした。</p>
+<details><summary>検証範囲と反映状況</summary><p>３棋譜の注目局面、色反転と通常局面を合わせて204の合法な生成着手を検証しました。通常局面の54組では完了した探索に着手と評価の差がなく、注目局面の最大実測時間は21ミリ秒でした。０・１ミリ秒の短い予算では探索を完了しない場合があります。既定オフでソースに反映済みです。継続比較は途中で打ち切ったので、対局勝率はまだ分かりません。ローカルリーグで固定２系オン・固定４系オフの試験を開始しました。リモート対局への配布は保留しています。</p></details>
+<p>関連記事は <a href="/shogi/self-play/20261216-2115-maple-dragon-king-repetition/">竜と玉の12手周期</a>、<a href="/shogi/self-play/20261217-2122-maple-dragon-fourfold/">先手自身が四回目に戻る例</a>、<a href="../8/">連続王手の千日手を回避する作戦</a> です。</p>
+<h2>初めて現れる局面からも、相手は千日手にできる</h2><p>12月18日21:22開始のローカルリーグ第47局（先手試験04・3系、後手試験07・6系）では、53・59・65・71手目の直後が同じ局面となり、王手のない千日手で終わりました。全71手を合法再生しました。実際の棋譜とUSIログの系統指定は一致しましたが、実対局のDLLのSHAは記録されていません。</p>
+<p>保存した比較版（SHA-256 90466227…59404）で52～71手目の20局面をオン・オフで比較したところ、40応答が全て合法で、二つの着手が変わりました。69手目のオフ▲９二竜は直後が初登場の局面でも、△５一金で54・60・66手後と同じ局面になります。オン▲８二竜では次の相手の全合法手に千日手がなく、駒得評価は＋800でした。71手目のオフ▲９一竜も直後は初登場ですが、△７一金なら56・62・68手後と同一になり千日手です。オン▲８四竜では相手の全合法応手に千日手がなく、評価＋800を保ちました。直前と同じ局面を避けるだけでなく、相手が選べる応手も調べることに意味があります。勝敗の改善量は未確定です。</p>
+
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

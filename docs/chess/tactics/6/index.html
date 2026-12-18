@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過去４回の局面を数えて、５回目の評価を０にする | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/6/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦#6　過去４回の局面を数えて、５回目の評価を０にする</h1>
+<p class="intro">駒得していても、５回目の同一局面で引き分けが確定する手は、点差を残しておけません。対局の着手履歴を探索にも渡します。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>UCIオプション</strong>　<code>ScoreFivefoldRepetition</code>（既定オフ）</p></section>
+<h2>駒得と引き分けの評価を分ける</h2>
+<p>第40局の48...Kc8は、同じ盤面・手番が５回目になる着手でした。従来の探索はその手を黒側＋366セントポーンと評価しました。対局履歴を渡して再評価すると０になります。他にプラスの評価を得た48...Bd5を優先するようになりました。</p>
+<div data-article-replay="chess" data-kifu="/chess/self-play/20261218-1452-blik-fivefold-score/game.pgn" data-commentary="/chess/self-play/20261218-1452-blik-fivefold-score/game.md"><figure><figcaption>第40局。40...g6から同じ局面が５回現れるまで。</figcaption></figure></div>
+<h2>いつ引き分けと数えるか</h2>
+<p>UCIで初期配置と着手列を受け取った時点で、すべての合法局面を数えます。同じ駒の位置、手番、キャスリング権、合法なアンパッサンの可否を照合します。探索中に過去の対局で４回現れた局面を再現した場合、評価を０にします。詰みやステイルメイトなども従来の探索で調べます。</p>
+<p>FENだけを受け取った場合は、そのFENを起点とする履歴だけが対象です。対局途中からのFENで、以前に何回同じ局面が現れたかは分かりません。</p>
+<h2>不利な側も引き分けを選べる</h2>
+<p>白キングと黒キング・ルークだけの検討局面で、白Kh1→Kg1が４回目になる場合と５回目になる場合を比較しました。作戦オンでも４回目は従来と同じ−483セントポーン。５回目だけ０になりました。この作戦は、駒得している側にも駒損している側にも共通の評価を使います。</p>
+<table><thead><tr><th>検討条件</th><th>作戦オフ</th><th>作戦オン</th></tr></thead><tbody>
+<tr><td>12月12日 第50着手 ...Nc3（５回目）</td><td>＋303</td><td>0</td></tr>
+<tr><td>12月18日 第96着手 ...Kc8（５回目）</td><td>＋366</td><td>0</td></tr>
+<tr><td>白がルーク１個分不利・４回目</td><td>−483</td><td>−483</td></tr>
+<tr><td>白がルーク１個分不利・５回目</td><td>−483</td><td>0</td></tr>
+</tbody></table>
+<p>探索の評価値はセントポーン単位です。公開棋譜90ファイルを独立して合法再生し、５回目で終了した２つの対局を再評価しました。第40局の黒48手番をオン／オフで比較すると、変わったのは最後の一手だけでした。既存と新規のルール検査14件、UCIの履歴初期化・不正入力・探索手制限の検査８件に成功し、ソースへ反映し、試験03の比較用５系にオン設定で配備しました。旧６系は保持しました。15:52 JSTの第41局では試験03の５系DLLとオン設定が一致しました。145着手で白勝ちでしたが、同一局面の反復はなく、黒72手番をオン・オフで再比較して全手実戦一致でした。<a href="/chess/self-play/20261218-1552-blik-connected-pawns-promote/">第41局の分析</a>。</p>
+<details><summary>適用範囲</summary><p>今回追加した評価は、受信した対局履歴に基づく５回目の評価です。３回反復の申告方法と、探索内で同じ局面が繰り返されるすべての枝の厳密な計数は別の課題です。第40局から色を交換した継続比較では、オフの２本は直ちに引き分け、オンの２本は32着手まで続き、勝敗は未確定でした。</p></details>
+<p><a href="/chess/self-play/20261218-1452-blik-fivefold-score/">第40局の実戦と検討</a> ／ <a href="/chess/self-play/20261212-1816-blik-fivefold-repetition/">12月12日の反復による引き分け</a> ／ <a href="../5/">作戦#5 駒の取り合いが続く局面を、もう少し読む</a></p>
+<h2>第45局の追加検証：優勢の白が詰みに到達</h2><p>2026年12月18日19:52の第45局では、白は駒点15点優勢ながら82着手で5回同一局面の引き分けとなりました。実戦80着手直後、同じ隔離DLL・白深さ5・1着手1000msで作戦#6だけを切り替えると、オフは41.Rd8（+1913cp）、オンは41.Rf8（+1856cp）でした。白だけオン、黒はオフ（深さ3、1000ms）で続けた検討の全9着手は合法で、45.Qc5#に至りました。黒の最終手は深さ3のオン・オフともKc7を選び、オンでは-1423cpから0cpへの評価変化を確認しました。この局面で勝勢側には反復を避ける効果を、劣勢側には引き分けの価値を評価する効果を確認できました。<a href="/chess/self-play/20261218-1952-blik-break-loop/">第45局の実戦と検討棋譜</a>。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

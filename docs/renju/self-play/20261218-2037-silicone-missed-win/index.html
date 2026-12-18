@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒K13の勝ち筋を3回見送ると、白が先に両狙いを作った | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261218-2037-silicone-missed-win/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+<h1>黒K13の勝ち筋を3回見送ると、白が先に両狙いを作った</h1><p class="intro">黒は斜めの四連を作れば次の手で勝てましたが、三度機会を見送りました。その間に白の横の四連ができ、実戦では白が勝ちました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p><p><strong>対局日時</strong>　<time datetime="2026-12-18T20:37:35+09:00">2026年12月18日 20:37</time></p><p><strong>対局者</strong>　黒 シリコン＃１４（試験04）</p><p><strong>対局相手</strong>　白 シリコン＃１４（試験06）</p><p><strong>対局条件</strong>　15路ローカルリーグ第46局、中央初手。即勝ち・受けは双方オン、先回り防御は双方オフ、両狙いは黒オフ・白オン。</p><p><strong>結果</strong>　白34手目B12で五連。</p><p><strong>棋譜</strong>　<a href="game.sgf" download>実戦</a> ／ <a href="on.sgf" download>黒の両狙いオンの検討</a>（SGF）</p></section>
+<h2>黒K13なら双方の端が空いた四になる</h2>
+<p>黒25手目M11でL12・M11・N10の斜めの三ができました。白26手目D12の後、黒K13に打つと斜めの四連の端、J14・O9が勝ち点になります。黒の27・29・31手目の直前にK13へ打った場合、白の合法応手はそれぞれ199・197・195手。全591応手を調べ、いずれも黒の次の合法な五連が残りました。</p>
+<div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure id="game"><figcaption>実戦。黒が三度K13を見送り、白32手目E12で四連を作った。</figcaption></figure></div>
+<h2>白E12の後では黒の両狙いも遅い</h2>
+<p>黒は27手目M7、29手目H2、31手目D3を選びました。白32手目E12でC12・D12・E12・F12がつながり、白のB12とG12が即勝ち点になります。この時点で黒に一手勝ちはなく、黒の全193合法手の後には白の即勝ちが残ります。黒K13で斜めの四を作っても、白が先に五連を完成させます。</p>
+<h2>両狙いをオンにすると3手で勝てた</h2>
+<p>実戦と同じDLLの黒側で <code>DoubleThreat</code> だけを切り替え、26・28・30手目直後×8対称×2回を比較しました。オンは48回すべてK13相当、オフは48回すべて別の点でした。さらに26手目直後から8方向で各1回、両設定の対局を続けました。</p>
+<table><thead><tr><th>黒の両狙い</th><th>黒勝ち</th><th>白勝ち</th><th>残り手数</th></tr></thead><tbody><tr><td>オン</td><td>8</td><td>0</td><td>すべて3手</td></tr><tr><td>オフ</td><td>1</td><td>7</td><td>8〜46手</td></tr></tbody></table>
+<div data-article-replay="renju" data-kifu="on.sgf" data-commentary="on.md"><figure id="on"><figcaption>検討。黒27手目K13から29手目で五連。</figcaption></figure></div>
+<p><a href="/renju/self-play/20261218-1737-silicone-delayed-double-threat/">第43局</a>では黒が見送りを重ねても実戦では勝ちましたが、今回の第46局では勝ち筋を見送って実際に白に先勝ちされました。局面を変える相手の攻めを考慮して、勝ち筋があるうちに打つことが重要です。</p>
+<details><summary>検証範囲</summary><p>共通ルール実装で実戦34手、オン・オフの96応答、継続16局の223着手を全て合法と照合。応答時間の最大はオン4ms・オフ28ms。シリコン＃１４、既存機能の比較であり一般棋力の向上量は未確定です。対局中の設定・実行版は変更していません。</p></details>
+<p><a href="/renju/tactics/2/">先回りで両狙いを防ぐ作戦ノート</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

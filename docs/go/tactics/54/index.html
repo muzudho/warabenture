@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生きた壁の中で、自分の呼吸点を埋めない | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/tactics/54/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><link rel="stylesheet" href="/assets/research-world.css">
+<script type="module" src="/assets/go-board-controls.js?v=position-notes"></script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦ノート #54　生きた壁の中で、自分の呼吸点を埋めない</h1><p class="lead">囲いから出られず、二眼を作る余地もない連では、石を足すと相手が取る手間を減らしてしまいます。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p><p><strong>検討元</strong>　CGOS第1716577局、９路・コミ７。黒きふわらべ、白GNU Go。</p>
+<p><a href="off.sgf" download>作戦オフの検討棋譜</a> ／ <a href="on.sgf" download>作戦オンの検討棋譜</a>（SGF）</p></section>
+<h2>白74手目の直後、黒に残る六つの呼吸点</h2>
+<p>黒の二つの連は、D7・B6・D6とF6・H5・F4を呼吸点にしています。どちらの連も白の生きた壁で囲まれています。黒がこの六点を使っても新しい空点への出口を作れず、自分の石が増える分、白が取る石も増えていきます。</p>
+<div data-article-replay="go" data-kifu="off.sgf" data-commentary="off.md"><figure><figcaption>作戦オフの継続。黒75F6から52手で双方がパスするまで。</figcaption></figure></div>
+<h2>囲いの外へ出る方法があるかを調べる</h2>
+<p>９路の終盤で、相手の全石が一つにつながり、独立した一目眼を二つ持つ場合に限って検査します。自分の連に二つ以上の呼吸点があり、その呼吸点の隣が自分の同じ連・その呼吸点・相手の生きた壁だけで構成されているかを調べます。さらに相手の石に直接接しない呼吸点が一つ以下であれば、二つの独立した眼を確保する余地がありません。該当する呼吸点への着手を候補から外します。</p>
+<p>相手の壁の生きが確認できない場合、ほかの自分の連への連絡や外への脱出が見込める場合、二眼を作る余地がある場合は候補を残します。中手や捨て石の一般的な評価には、別の読みを使います。</p>
+<div data-article-replay="go" data-kifu="on.sgf" data-commentary="on.md"><figure><figcaption>作戦オンの継続。黒75はパスし、41手で双方がパス。</figcaption></figure></div>
+<h2>三つの実戦局面を使った継続比較</h2>
+<p>相手側は従来の設定にそろえ、対象側の作戦だけ切り替えました。各手1.5秒の上限を設け、黒白を交換してコミも反転した比較で同じ結果を得ました。</p>
+<table><thead><tr><th>対局と開始局面</th><th>残り手数<br>オフ→オン</th><th>対象側の取られた石<br>オフ→オン</th><th>暫定日本式点差<br>オフ→オン</th></tr></thead><tbody>
+<tr><td>1716577・74手直後</td><td>52→41</td><td>50→41</td><td>−76→−62</td></tr>
+<tr><td>1712912・81手直後</td><td>26→14</td><td>40→34</td><td>−61→−61</td></tr>
+<tr><td>1712628・78手直後</td><td>24→22</td><td>42→41</td><td>−80→−80</td></tr>
+</tbody></table>
+<p>いずれも双方の連続パスまで進み、対象側の取られた石数は減りました。最初の例は30手で集計すると作戦オン側の点差が悪化して見えましたが、終局まで進めると14目改善しました。点差は地とアゲハマから求めた暫定集計で、この三局面のいずれも勝ちに変わったわけではありません。</p>
+<h2>思考エンジンへの反映</h2>
+<p>エンジンオプション <code>AvoidSealedLibertyFills</code> を追加しました。既定値はオフです。９路の実戦棋譜30ファイルから採った対象局面で計60応答を比較し、七つの応答が対象着手からパスへ変わりました。派生棋譜も含む比較です。対象外の24局面では通常の候補選択を比較し、オン・オフで一致しました。実戦局面の黒白交換と八対称、反例を含む85,337件の回帰テストを通過し、ソースへ反映しました。ローカルリーグの比較用7系・8系へ同一版を配備し、オンとオフだけを切り替えました。次局で実際の使用版を照合し、成績を検証します。</p>
+<p><a href="/go/game-analysis/20261217-0201-kifuwarabe-vs-gnugo/">元の実戦棋譜分析</a> ／ <a href="../51/">作戦ノート #51　餡子詰めするよりパスをしよう</a></p>
+<p>12月18日16:07の第42局で、リーグ予約の固定系統指定が適用されていなかったことを確認し、予約の表記を訂正しました。作戦#54のオン・オフで比較した上記の検証は隔離したエンジンを使った結果です。リーグでの効果は次局以降に照合します。<a href="/go/development/20261218-1607-league-slot-check/">系統指定の調査記録</a>。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

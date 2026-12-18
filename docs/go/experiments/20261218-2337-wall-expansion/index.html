@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>生きた外壁を伸ばす手だけで、侵入石を取れるか読む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-2337-wall-expansion/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>生きた外壁を伸ばす手だけで、侵入石を取れるか読む</h1>
+<p class="lead">大きな囲いの中で、外壁につながる白石だけを増やして黒を取れるなら、白を取られる心配がありません。局所の手順をその条件で調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　19路、外部二眼を持つ固定白壁、局所内は自殺禁止・単純コウ、黒は局所外へ打つこともできる。</p></section>
+<h2>白の壁を少しずつ内側に伸ばす</h2>
+<div data-article-replay="go" data-kifu="kojigo-412-488.sgf" data-commentary="kojigo-412-488.md"><figure><figcaption>大会KojiGo戦。17点の囲いに黒11石があり、後で全て取られました。</figcaption></figure></div>
+<p>囲いの外に二眼がある白の連を固定します。守備側の白はこの連に直接つながる空点だけに打ち、黒は局所内の全合法手と手抜きを選べるようにします。白の一手ごとに、取られない白連の石が一つ以上増えます。</p>
+<p>局所にいる白石すべてが外壁へつながり、局所の全交点が外壁に属するか接する段階まで到達すると、あとは白が空点を埋めて黒を取れます。守備手の数は初期の局所の交点数以下です。黒が白を取れる枝、コウが発生する枝、時間や節点の上限を使い切る枝は捕獲証明から除外します。</p>
+<h2>15～17点の実戦8局面</h2>
+<table><thead><tr><th scope="col">大会棋譜</th><th scope="col">手数</th><th scope="col">囲い</th><th scope="col">両手番の捕獲証明</th></tr></thead><tbody>
+<tr><th scope="row">1日目第6局</th><td>372、389</td><td>16点</td><td>成立</td></tr><tr><th scope="row">1日目第6局</th><td>390、398</td><td>15点</td><td>成立</td></tr><tr><th scope="row">2日目第4局</th><td>412、445</td><td>17点</td><td>成立</td></tr><tr><th scope="row">2日目第6局</th><td>386、437</td><td>16点</td><td>成立</td></tr></tbody></table>
+<p>これらの囲いには外壁へ直接接していない交点があり、以前の全点接による死石判定では判断できませんでした。局所探索を独立実装し、8局面で両手番とも捕獲を証明できました。C#の隔離CLIでも日本式・各3秒の診断で8局面に同じ上限を記録し、該当連の公式分類は従来の保留を維持しています。</p>
+<div data-article-replay="go" data-kifu="kojigo-398.sgf" data-commentary="kojigo-398.md"><figure><figcaption>KojiGo戦の終局。15点の領域に黒14石が盤上に残っています。</figcaption></figure></div>
+<p>この終局例でも新しい局所証明は成立しました。棋譜ではその後の捕獲が記録されていないため、実際に取られた石としての集計はできません。</p>
+<h2>同じ囲いの別の点へ逃げてしまった試験版</h2>
+<p>作戦57を大会300手目から続ける試験対局で、475手目の黒H17がG18に変わりました。ところがどちらも同じ12点の囲いの中です。オフでは黒5石、オンでは黒6石が取られ、暫定点差は同じで終局までの手数が2手増えました。</p>
+<div data-article-replay="go" data-kifu="off-divergence.sgf" data-commentary="off-divergence.md"><figure><figcaption>オフの試験対局、475手目黒H17から。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="on-divergence.sgf" data-commentary="on-divergence.md"><figure><figcaption>オンの試験対局。G18も同じ囲いにあり取られました。</figcaption></figure></div>
+<p>独立して全着手を調べると、H17は10手、G18は14手の範囲で、守備側の即応と一度手抜き後の両方の捕獲証明が成立しました。従来の12手の上限ではG18の手抜き後を証明できませんでした。永久壁を伸ばす方式では両方とも1～2ms程度で確認できました。</p>
+<p>新方式を作戦57へ先に適用する隔離試作では、同じ300手目から黒473手目J14がG18に変わりました。暫定点差は黒298.5目負けから296.5目負けへ改善しましたが、二パスまで184手から188手に増えました。色とコミを反転しても同じ結果です。閉領域から完全に離れる着手選択には、追加の検証が必要です。</p>
+<h2>死活診断CLIへ追加</h2><p>専用回帰と反例を含む86,686件の自作テストに合格したため、永久壁拡張の証拠を死活診断CLIの通常ソースに採用しました。大会8局面を旧版と新版で各3秒の日本式診断にかけ、全局面で従来の石の分類は一致しました。15～17点の領域には新しく WallExpansionClearanceBound が記録されます。正式結果は保留のままです。</p>
+<details><summary>反例と検証範囲</summary><p>15点の長方形でも、黒がC3・E3の二眼を持つ形では証明不成立でした。また、黒がE3で内側の白D3を取れる形も守備損があるため不成立です。局所の捕獲証明から全局の勝敗や日本式の正式死活を確定しません。新しい着手評価の試作は隔離検証中です。</p></details>
+<p><a href="/go/official-games/20261128-uec18/day1-6/">原棋譜1日目第6局</a> ／ <a href="/go/official-games/20261128-uec18/day2-4/">2日目第4局</a> ／ <a href="/go/official-games/20261128-uec18/day2-6/">2日目第6局</a></p>
+<p><a href="/go/experiments/20261218-2252-uec19-closed-spaces/">関連する自由研究</a> ／ <a href="/go/tactics/57/">作戦ノート57</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最後の一つのダメを詰めると、地の条件はどう変わるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0137-fill-dame/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>最後の一つのダメを詰めると、地の条件はどう変わるか</h1>
+<p class="lead">前回は二眼の生きた黒白の壁の間にダメが残る局面を調べました。今度はそのダメを交互に詰め、最後のダメがなくなる前後で、地の条件と仮得点の診断がどう変わるかを確かめます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　13路の合成局面、コミ0、H1～H13のダメ。白先・黒先の比較。</p><p><a href="white-first.sgf" download>白先の棋譜</a> ／ <a href="black-first.sgf" download>黒先の棋譜</a>（SGF）</p></section>
+<h2>白黒で交互にダメを詰める</h2>
+<p>白壁と黒壁はどちらも二眼を持ち、間のH列13点はダメです。白壁の中に黒三石が残っています。この三石には着手せず、ダメだけを交互に詰めます。</p>
+<div data-article-replay="go" data-kifu="white-first.sgf" data-commentary="white-first.md"><figure><figcaption>白先でH1からH13へダメを詰める検討。最後は白H13です。</figcaption></figure></div>
+<p>12手目にはH13だけが残ります。13手目でそのダメを詰めると、白壁の外部にダメが残らず、白壁内の空点も同色の生き石だけで囲まれた目となる条件がそろいました。黒三石は盤上に残したままで、生死の診断は開始時と同じ死に石でした。</p>
+<h2>黒が先に詰める場合も調べる</h2>
+<div data-article-replay="go" data-kifu="black-first.sgf" data-commentary="black-first.md"><figure><figcaption>黒先で同じ順にダメを詰める検討。最後は黒H13です。</figcaption></figure></div>
+<p>黒が最初と最後のダメを取る場合でも、白壁内の目の条件は13手目でそろいました。どちらの棋譜もダメ詰め13手と両者パスの15手を合法再生し、ダメ詰めで取られた石はありません。</p>
+<h2>日本式の仮得点と中国式の面積集計</h2>
+<p>現在の思考エンジンの仮除去集計で、黒三石を除いた場合の白の有利を比較しました。地の条件欄は白壁に接する空点に関する参考診断です。</p>
+<table><thead><tr><th scope="col">手数</th><th scope="col">残るダメ</th><th scope="col">白壁の地の条件</th><th scope="col">日本式（両方の棋譜）</th><th scope="col">中国式・白先</th><th scope="col">中国式・黒先</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>13</td><td>未成立</td><td>白18目有利</td><td>白26点有利</td><td>白26点有利</td></tr>
+<tr><th scope="row">12</th><td>1</td><td>未成立</td><td>白18目有利</td><td>白26点有利</td><td>白26点有利</td></tr>
+<tr><th scope="row">13</th><td>0</td><td>条件そろう</td><td>白18目有利</td><td>白27点有利</td><td>白25点有利</td></tr>
+<tr><th scope="row">15</th><td>0</td><td>条件そろう</td><td>白18目有利</td><td>白27点有利</td><td>白25点有利</td></tr>
+</tbody></table>
+<p>最後のダメを詰めると地の条件が変化しましたが、日本式の仮除去集計の点差は変化しませんでした。仮除去後の中国式面積集計では、白先なら白が7点、黒先なら黒が7点のダメを占めるため、白の有利がそれぞれ1点増減しました。</p>
+<p>独立合法再生に加え、現在の死活診断CLIで白先・黒先の各0、12、13、15手目を日本式・中国式の両設定で計16回調べました。黒三石の死に石分類と、実捕獲後53配置・合法再侵入306件の証明はすべて変わりませんでした。時間切れはありませんでした。</p>
+<h2>正式な地とは何を確認するのか</h2>
+<p>日本囲碁規約第8条ではダメと目を分け、第9条では双方が死活と地を確認して合意するまでを終局としています。第10条は終局後の地にある相手の死に石の処理を定めています。この検討で使った地の条件診断は、対象の白壁とその囲いに関する根拠です。盤全体の手入れや死活、対局者の合意は別に必要です。</p>
+<details><summary>検証範囲</summary><p>合成棋譜の4時点で、現在の暫定集計と仮除去診断を照合しました。地の条件欄は全空点の確認、同色生き石と対象白壁の確認、外側にダメがないことを含みます。いずれの棋譜・検討時点も公式結果は未確定です。現在の思考エンジンの正式採点も変更していません。</p></details>
+<p><a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.html">日本棋院・日本囲碁規約第8条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku09.html">第9条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku10.htm">第10条の解説</a> ／ <a href="/go/experiments/20261219-0107-dame-and-wall/">関連研究：死に石を取れることと、地になること</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

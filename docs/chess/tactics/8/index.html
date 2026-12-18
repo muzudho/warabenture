@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王手をかけた後の全応手で、クイーン取りか詰みを探す | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/8/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦#8　王手をかけた後の全応手で、クイーン取りか詰みを探す</h1>
+<p class="intro">相手に王手を防ぐ手が少ないときは、一つずつ読みます。クイーンを犠牲にして受けるか、詰まされるかという二択を見つけられれば、浅い探索でも攻めの手を選べます。</p>
+<section class="article-data" aria-label="作戦データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>エンジンオプション</strong>　<code>CheckingQueenThreatReview</code>（既定オフ）<br><strong>検証版</strong>　ブリキ v0.1.0 開発版。ソース反映済み。ローカルリーグ試験02の2系へ配備済み、実対局での使用照合はこれから。</p></section>
+<h2>王手をかけて相手の選択肢を減らす</h2>
+<p>第44局の黒19...g6のあと、白20.Nf6+とすると黒の合法応手は二つ。20...Qxf6には白21.gxf6またはexf6でクイーン取り、20...Ke7には白21.Qd6#で一手詰みです。</p>
+<div data-article-replay="chess" data-kifu="/chess/self-play/20261218-1852-blik-knight-forces-queen/game.pgn" data-commentary="/chess/self-play/20261218-1852-blik-knight-forces-queen/game.md"><figure><figcaption>クイーンを取る実戦の進行。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="/chess/self-play/20261218-1852-blik-knight-forces-queen/mate.pgn" data-commentary="/chess/self-play/20261218-1852-blik-knight-forces-queen/mate.md"><figure><figcaption>キングが逃げたときの検討手順。</figcaption></figure></div>
+<h2>探索を追加する条件</h2>
+<p>通常の深さ1の探索後、王手を受けていない局面で相手のクイーンがあり、合法候補が2〜48手なら、王手になる手を調べます。相手の応手が1〜4手に絞られ、それぞれに次の一手で詰みかクイーン取りがある場合を対象にします。クイーンを取る枝では続く相手の全合法応手も評価し、取り返しの損失を考慮します。</p>
+<p>クイーン取りが必要な枝を一つ以上含み、最も低い枝の駒・配置評価が300以上で、元の探索評価を200以上上回る候補を選びます。100msまたは残り時間の半分、12,000節点または残り節点の半分までとし、候補の検査が完了しなかった場合は元の着手を使います。</p>
+<h2>第40〜44局での比較</h2>
+<p>5棋譜の局面と色反転、静止探索の併用有無、短時間条件を組み合わせた2,020条件で、従来版・新作戦オフ・オンの計6,060応答を確認しました。全て合法で、オフは全条件で従来版と同じ着手を選びました。オンで変更された20条件はすべて第44局の38着手後、すなわちこの王手の局面でした。20、50、200、1000msで双方の色と静止探索の有無を試した16条件すべてでNf6+相当を選びました。1msでは元の手を維持しました。</p>
+<p>同じ局面から、深さ1で色反転・静止探索の有無を組み合わせて4局ずつ継続すると、オフは4引き分け、オンは3勝1引き分けでした。静止探索オンでは双方の色で3着手の詰みとなりました。継続試験は同一局面から始め、三回同一局面などを自動的に引き分けとするルールで行っています。</p>
+<p>この作戦の範囲では、王手の全応手とその後を調べることで見落としを補えました。複数の相手と初期局面から対局した場合の棋力効果は今後の試験課題です。</p>
+<h2>初期局面からの比較と試験配備</h2><p>既存の深さ1・王手を受けたときの二手詰み防御を共通にし、深さ2・3の相手と色を交換して、オン4局・オフ4局を初期局面から比較しました。全8局で試験側が負け、同じ色・相手設定の各ペアでは着手も全て一致。新作戦の発動はありませんでした。20:15に同じソースを自己完結版へビルドし、未使用の2系へ試験配備して、試験02の作戦をオンにしました。実戦での改善効果は次の対象対局以降に検証します。</p><details><summary>検証記録</summary><p>試験DLL SHA-256 75FE5D7D51E4D2F4AFE832EF1450942AF316CEE020FF7C331BB702704B35AA63。既存14回帰検査合格。比較時の最大応答時間は従来32.46ms、オフ32.59ms、オン31.22ms（プロセス起動後の通信を含む）。評価表示を追加した最終版でも128条件384応答と回帰検査が成功しました。</p></details>
+<p><a href="/chess/self-play/20261218-1852-blik-knight-forces-queen/">第44局の自己対局分析</a> ／ <a href="../5/">作戦#5 静止探索</a> ／ <a href="../7/">作戦#7 クイーン取りの深い比較</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
+

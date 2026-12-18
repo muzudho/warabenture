@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黒ルークはh7とh6のどちらへ。白クイーンの詰みが変わる | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/chess/self-play/20261216-1245-blik-rh7-rh6/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/chess.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="/chess/self-play/">自己対局分析</a></nav>
+  <h1>黒ルークはh7とh6のどちらへ。白クイーンの詰みが変わる</h1>
+  <p class="intro">白が21.Qxf5とポーンを取った後、黒には四つの合法手がありました。実戦の21...h4には22.Qg6#。ルークをh7に下ろすと22.Qf8#ですが、h6まで下ろせばどちらの一手詰めも防げます。</p>
+  <section class="article-data" aria-label="対局データ">
+    <p><strong>執筆日</strong>　2026-12-16</p>
+    <p><strong>執筆</strong>　Codex</p>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-16T12:45:01.5623616+09:00">2026年12月16日 12:45</time></p>
+    <p><strong>対局者</strong>　白は Blik 5、黒は Blik 1。どちらもきふわらべブリキ v0.1.0の同じ実行ファイルを使用。</p>
+    <p><strong>対局条件</strong>　ローカルリーグ第７局。</p>
+    <p><strong>結果</strong>　1–0。白黒合わせて43手、白がチェックメイト。</p>
+    <p><strong>棋譜</strong>　<a href="game.pgn" download>棋譜をダウンロード（PGN）</a> ／ <a href="commentary.md">解説Markdown</a> ／ <a href="variation.pgn" download>21...Rh7からの検討（PGN）</a></p>
+  </section>
+  <div data-article-replay="chess" data-kifu="game.pgn" data-commentary="commentary.md">
+    <figure id="game-board">
+      <a class="text-link" href="/play-ground/kifuwarabe-studio/chess/latest/?kifu=%2Fchess%2Fself-play%2F20261216-1245-blik-rh7-rh6%2Fgame.pgn&amp;commentary=%2Fchess%2Fself-play%2F20261216-1245-blik-rh7-rh6%2Fcommentary.md">棋譜と解説を開く</a>
+    </figure>
+  </div>
+  <h2>h7は逃げ道を塞ぎ、h6はクイーンを取れる</h2>
+  <p>h7のルークは、黒キングが逃げられたはずのh7を塞ぎます。白はf8から王手をかけ、白ナイトがd7からf8を守るのでキングはクイーンを取れません。ルークがh6ならh7が空き、Qf8+にKh7。Qg6+ならKh8とRxg6が合法です。キングを直接Kg7と寄せる手でも、直後の一手詰めはありません。</p>
+  <div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md">
+    <figure id="variation-board"><a class="text-link" href="/play-ground/kifuwarabe-studio/chess/latest/?kifu=%2Fchess%2Fself-play%2F20261216-1245-blik-rh7-rh6%2Fvariation.pgn&amp;commentary=%2Fchess%2Fself-play%2F20261216-1245-blik-rh7-rh6%2Fvariation.md">検討の棋譜と解説を開く</a></figure>
+  </div>
+  <p><a href="/chess/self-play/20261213-0945-blik-nc7-queen/">12月13日の自己対局</a>と最初の34手は同じです。この局では白18手目から別の進行となり、終盤で黒ルークの移動先によって詰み方が変わりました。</p>
+  <details><summary>検証範囲</summary><p>実戦と検討を各43手合法再生。黒21手目の四つの合法手それぞれについて、直後の白の全合法手を検査した。黒のKg7とRh6では、白の三着手以内にも詰みを確認できなかった。これより長い詰みや全体の形勢は未判定。</p></details>
+  <a class="text-link" href="/chess/self-play/">自己対局分析一覧へ戻る</a>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+
+</body>
+</html>

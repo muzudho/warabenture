@@ -1,0 +1,7 @@
+[Event "Queen and king spacing"]
+[Date "2026.12.17"]
+[SetUp "1"]
+[FEN "7k/4Q3/6K1/8/8/8/8/8 w - - 0 1"]
+[Result "1-0"]
+
+1. Qg7# 1-0

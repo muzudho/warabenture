@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盤端の横三連は、三々の「三」に数えない | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261218-0407-edge-changes-double-three/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav>
+<h1>盤端の横三連は、三々の「三」に数えない</h1><p class="intro">黒C8で縦横に黒石が三つずつ並びます。横は盤端に接しているためC8は合法。同じ形を一列内側に移すと、黒D8は三々になります。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　15路、中央H8を初手にした作成局面。盤端の黒はA8・B8・C7・C9、内側の黒はB8・C8・D7・D9。両方ともH8と白石の配置は共通。</p>
+<p><a href="edge.sgf" download>盤端のC8と横の延長</a> ／ <a href="inboard.sgf" download>内側のD8を指す前</a> ／ <a href="horizontal.sgf" download>内側の横だけを試す</a> ／ <a href="vertical.sgf" download>内側の縦だけを試す</a>（SGF）</p>
+</section>
+<h2>盤端の横は、四つに伸ばしても勝ち点が一つ</h2>
+<p>黒C8の横にはA8・B8・C8が並びます。左は盤の外です。D8へ伸ばしても、次に五連を作る点はE8だけです。縦のC7・C8・C9はC10へ伸ばすとC6とC11が勝ち点になります。両端から五連にできる四へ伸びるのは縦だけなので、黒C8は三々になりません。</p>
+<div data-article-replay="renju" data-kifu="edge.sgf" data-commentary="edge.md"><figure><figcaption>黒C8は合法。横の黒D8の先には、E8の勝ち点一つが残る。</figcaption></figure></div>
+<h2>一列内側のD8では、縦も横も両端が使える</h2>
+<p>黒D8を仮に置くと、横のB8・C8・D8はE8からA8とF8の両方を勝ち点にします。縦のD7・D8・D9はD10からD6とD11を勝ち点にします。共通ルールでD8を調べると、黒の三々として禁止されました。</p>
+<div data-article-replay="renju" data-kifu="inboard.sgf" data-commentary="inboard.md"><figure><figcaption>D8に打つ前の局面。禁手のD8を着手として記録していない。</figcaption></figure></div>
+<p>比較のため縦の一石を離れた所へ移すと、黒D8は合法になり、E8への延長を棋譜で再生できます。横の一石を離す対照でも、黒D8は合法で、縦にD10と伸ばせます。</p>
+<div data-article-replay="renju" data-kifu="horizontal.sgf" data-commentary="horizontal.md"><figure><figcaption>黒D9をJ3へ移した対照。黒E8で、横のA8とF8が勝ち点になる。</figcaption></figure></div>
+<details><summary>検証方法と参考</summary><p>ゲームオアシスの連珠共通ルールで中央初手から各局面を再生し、候補の合法性と、延長後に五連になる点を比較しました。延長を調べる図では白をパスさせています。三や三々の定義は国際連珠連盟の規則を参照しました。<a href="https://www.renju.net/rifrules/">国際連珠連盟の規則 第3条・9.3</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

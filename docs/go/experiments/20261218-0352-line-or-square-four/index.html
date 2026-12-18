@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空点四つを直線と四角に。二眼とセキに分かれる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-0352-line-or-square-four/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>空点四つを直線と四角に。二眼とセキに分かれる</h1>
+<p class="lead">６路盤のほとんどを黒石で埋め、空点を四つだけ残しました。直線の４点なら黒先で二眼ができます。２×２の四角では、黒が一隅に打つと白は対角に入り、両者が空点を共有できます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　６路盤、黒先。直線はB4・C4・D4・E4、四角はB4・C4・B3・C3を空け、それ以外はすべて黒石。</p>
+<p><a href="straight.sgf" download>直線で黒が二眼を作る</a> ／ <a href="square-black.sgf" download>四角で黒が先に共有点を詰める</a> ／ <a href="square-white.sgf" download>四角で白が先に共有点を詰める</a>（SGF）</p>
+</section>
+<h2>直線では、C4で空きを分ける</h2>
+<p>黒C4で、B4とD4・E4に空きが分かれます。白D4なら黒E4で取り、B4とD4が黒の二眼です。白E4なら黒D4で取り、B4とE4が眼になります。白がパスしても黒D4で二眼。B4は黒に他の呼吸点が残っているので、白には打てません。</p>
+<div data-article-replay="go" data-kifu="straight.sgf" data-commentary="straight.md"><figure><figcaption>直線の４点。黒C4、白D4、黒E4で二眼になる。</figcaption></figure></div>
+<h2>四角では、対角の白C3が共有点を残す</h2>
+<p>黒B4に白C3と打つと、黒も白も呼吸点はB3とC4だけです。黒C4なら白B3で黒34石、白C4なら黒B3で白２石が取れます。B3を先に埋めた場合も同様です。双方とも手を入れずに残せば、セキの形になります。</p>
+<div data-article-replay="go" data-kifu="square-black.sgf" data-commentary="square-black.md"><figure><figcaption>黒が共有点を先に埋めると、白が黒連を取る。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="square-white.sgf" data-commentary="square-white.md"><figure><figcaption>黒パスのあと、白が先に共有点を埋めると黒が白連を取る。</figcaption></figure></div>
+<details><summary>検証方法と参考</summary><p>単純コウ・自殺手禁止で合法手を調べました。直線の黒C4への白の全合法応手と、四角で黒が一隅に打った場合の対角からの応手を確認しました。日本式・中国式のCLIを各３秒上限で実行すると、直線の３手目直後には黒の二眼、四角の２手目直後には共有点を先に埋めた側が取られる四つの応手が出ました。四角の両連の死活はCLIでは保留です。<a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.htm">日本棋院の規約解説 第八条</a></p></details>
+<p><a href="../20261218-0152-one-eye-and-shared-liberty/">各一眼と共有点一つの形との比較</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

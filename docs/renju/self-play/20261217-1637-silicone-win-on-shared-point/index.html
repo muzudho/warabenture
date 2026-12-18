@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白の勝ち点を、黒が打って先に五連 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261217-1637-silicone-win-on-shared-point/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+<h1>白の勝ち点を、黒が打って先に五連</h1><p class="intro">白E13で勝ち点が三つできました。その一つのH10は黒にも五連を作る点で、黒が先に打てます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T16:37:36.3426483+09:00">2026年12月17日 16:37</time></p>
+<p><strong>対局条件</strong>　15路ローカルリーグ第18局、中央初手。双方ともシリコン＃１４。黒は試験03（即勝ちオフ、受けオン）、白は試験02（即勝ちオン、受けオフ）。</p>
+<p><strong>結果</strong>　白72手目F14で五連。</p>
+<p><strong>棋譜</strong>　<a href="game.sgf" download>実戦</a> ／ <a href="black-h10.sgf" download>黒H10の検討</a>（SGF）</p></section>
+<h2>白E13で、二方向に勝ち点ができた</h2>
+<p>白70手目E13は、B10・C11・D12とつながって斜めに四連を作ります。その両端のA9とF14が白の勝ち点です。もう一方向にもF12・G11・I9へ並ぶ線があり、間のH10を埋めると五連になります。実戦の黒71手目F5では三つとも残り、白F14で終局しました。</p>
+<div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白E13で三つの勝ち点ができ、白F14で五連になります。</figcaption></figure></div>
+<h2>H10に黒が打つと、別の斜めに五連</h2>
+<p>黒には、H10からI11・J12・K13・L14へ伸びる斜めの筋があります。黒H10で白の勝ち点の一つを埋めると同時に、黒の五連が完成し、その場で終局します。黒71手目の合法手154通りには、H10を含めて即勝ちが６通りありました。ほかの148通りは、白に勝ち点を二つ以上残します。</p>
+<div data-article-replay="renju" data-kifu="black-h10.sgf" data-commentary="black-h10.md"><figure><figcaption>検討。H10に先に黒が打つと、黒の斜めの五連が完成します。</figcaption></figure></div>
+<h2>即勝ちを探す設定を、同じエンジンで比較する</h2>
+<p>黒が使ったものと同じシリコン＃１４で、ほかの設定を固定して即勝ち（<code>ImmediateWin</code>）だけを切り替えました。黒69手目と71手目を各設定12回ずつ再現すると、オンでは両局面とも毎回M15を選んで勝ちました。オフで即勝ちを選んだのは、69手目が12回中２回、71手目が12回中１回でした。</p>
+<details><summary>検証範囲</summary><p>実戦72手を連珠のルール処理で合法再生し、白E13の直後に黒の合法手とパスをすべて検査しました。実戦の黒は、即勝ちを探すオプションをオフにした試験設定です。双方が同じ条件で指した場合の勝率は、この一局からは分かりません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

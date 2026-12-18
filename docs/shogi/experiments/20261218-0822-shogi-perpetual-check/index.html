@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ千日手でも、歩一枚で先手反則負けから指し直しへ | きふわらべの将棋研究</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261218-0822-shogi-perpetual-check/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>同じ千日手でも、歩一枚で先手反則負けから指し直しへ</h1>
+<p class="lead">先手の飛車と後手の玉を往復させると、同じ局面が４回現れます。後手の５二に歩を１枚置くだけで、裁定は先手の反則負けから千日手の指し直しに変わります。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　先手９九玉・４三飛、後手５一玉。持ち駒なし、先手番。比較図だけ後手５二歩を加え、３番目の図は王手をかけた直後の局面から始めています。</p>
+<p><a href="continuous.csa" download>連続王手の手順</a> ／ <a href="interrupted.csa" download>歩を加えた手順</a> ／ <a href="checking-end.csa" download>王手をかけて終わる手順</a>（CSA）</p>
+</section>
+<h2>飛車を往復すると、すべて王手になる</h2>
+<p>▲５三飛、△４一玉、▲４三飛、△５一玉の４着手を３回繰り返します。開始時と４・８・12手目直後は盤上の駒・持ち駒・手番が一致します。この間の先手の６着手すべてが王手で、連続王手の千日手が成立します。12手目を指したのは後手ですが、反則負けになるのは先手です。</p>
+<div data-article-replay="shogi" data-kifu="continuous.csa" data-commentary="continuous.md"><figure><figcaption>飛車が後手玉を追い、12手で４回目の同一局面に戻る。</figcaption></figure></div>
+<h2>５二歩があれば、同じ着手でも王手が途切れる</h2>
+<p>後手５二に歩を置くと、▲５三飛の利きはその歩で止まります。▲４三飛は４一玉に王手をかけるので、先手は６着手のうち３着手で王手をかけました。12手目で同じ局面が４回目に現れますが、王手が途中で途切れているため、通常の千日手となります。</p>
+<div data-article-replay="shogi" data-kifu="interrupted.csa" data-commentary="interrupted.md"><figure><figcaption>歩を１枚加え、飛車の王手が一度おきになる。</figcaption></figure></div>
+<h2>最後の着手が王手でも、王手を解除する手でも成立する</h2>
+<p>先手５三飛で王手をかけている局面を開始図にして、後手から同じ往復を３回行います。今度は12手目▲５三飛で４回目の同一局面になります。先手の６着手がすべて王手なので、こちらも先手の反則負けです。</p>
+<div data-article-replay="shogi" data-kifu="checking-end.csa" data-commentary="checking-end.md"><figure><figcaption>王手をかけた状態から開始し、王手をかけた状態で４回目になる。</figcaption></figure></div>
+<h2>思考エンジンが反則負けの手を選ぶ局面もあった</h2>
+<p>８三竜と８一玉から同じ反復を作り、11手目直後をメープルの思考エンジンに渡しました。従来方式では▲８三竜が選ばれて４回目の同一局面となります。試作したUSIオプション <code>AvoidPerpetualCheckLoss</code> を有効にすると、▲７三竜を選び、反復を回避できました。試作は既存の時間上限と合法手を確認済みで、まだ本番の対局用エンジンに配布していません。</p>
+<div data-article-replay="shogi" data-kifu="dragon-loss.csa" data-commentary="dragon.md"><figure><figcaption>従来の▲８三竜は反則負け。<a href="dragon-loss.csa" download>従来の棋譜</a> ／ <a href="dragon-avoid.csa" download>▲７三竜に変えた棋譜</a></figcaption></figure></div>
+<details><summary>検証と参考規則</summary><p>メープルの合法手生成を使い、３本の手順を全着手再生しました。盤面・持ち駒・手番を含むキーの出現位置はいずれも０・４・８・12手目で、先手の王手を数えました。裁定は日本将棋連盟対局規則第８条と第10条に基づきます。ここでは作成局面からの手順を比較し、相手がほかの応手を選ぶ可能性や最善手は調べていません。<a href="https://www.shogi.or.jp/match/taikyoku_rules/">日本将棋連盟「対局規則」</a></p></details>
+<p>この研究から作成した作戦ノートは <a href="/shogi/tactics/8/">連続王手で四回目になる直前に手を変える</a> です。持ち時間を使い切らない実装と通常の棋譜での比較結果も掲載しています。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

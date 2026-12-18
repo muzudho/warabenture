@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盤端の三連は、先回りの受けが一つ増える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261219-0137-silicone-edge-three-defense/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+<h1>盤端の三連は、先回りの受けが一つ増える</h1><p class="intro">白の斜め三連が盤端に近づくと、四連を伸ばす方向が変わります。第51局では、三連の片端に先着する受けだけでなく、その先の一手も防御に使えました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19</p><p><strong>執筆</strong>　Codex</p><p><strong>対局日時</strong>　<time datetime="2026-12-19T01:37:37+09:00">2026年12月19日 01:37</time></p><p><strong>対局者</strong>　黒 シリコン＃１４（試験04）</p><p><strong>対局相手</strong>　白 シリコン＃１４（試験09）</p><p><strong>対局条件</strong>　15路中央初手ローカルリーグ第51局。黒は即勝ち・受けオン、両狙い・先回り防御オフ。白は4機能オン。</p><p><strong>結果</strong>　36手、白F15で五連。全合法。</p><p><strong>棋譜</strong>　<a href="game.sgf" download>実戦</a> ／ <a href="defense.sgf" download>A10の検討</a> ／ <a href="edge.sgf" download>盤端の作図</a> ／ <a href="inland.sgf" download>1段下の作図</a>（SGF）</p></section>
+<h2>盤端に向かって伸びる三連</h2><p>白32手目D13で、C12・D13・E14の三連ができます。黒33手目G15の後、白B11ならA10とF15の二つの勝ち点ができ、黒の全合法応手で白の勝ち点は消えませんでした。白F15に伸びる方向は盤端に届くので、同じ二つの勝ち点を作れません。</p>
+<div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒G15の直後に白B11。</figcaption></figure></div>
+<h2>三連の端のさらに先にも受けがある</h2><p>黒33手目B11、F15、A10の三候補を比較し、いずれも白の全合法応手で即勝ちまたは黒の即勝ちがない二つ以上の勝ち点を作る手がないことを確認しました。A10は三連に直接隣接していませんが、白がB11に伸びたときの五連完成点を先に塞げます。黒A10、白B11、黒F15と3手進めると狙いを防げます。</p>
+<div data-article-replay="renju" data-kifu="defense.sgf" data-commentary="defense.md"><figure><figcaption>黒A10から白B11、黒F15の検討。以後の勝敗は未確定です。</figcaption></figure></div>
+<h2>同じ形を一段下へ移すと</h2><p>独立した作図では同じ斜め3石をC11・D12・E13に移しました。黒が別所L4に着手すると、上側のF14にもG15という空点ができるため、白F14からB10とG15を狙えます。二方向の四連への伸びを防ぐ黒の全合法手を調べた結果は、盤端の作図ではF15・B11・A10の3手、一段下の作図ではF14・B10の2手でした。この比較は白の二方向の伸びについての検査です。</p>
+<div data-article-replay="renju" data-kifu="edge.sgf" data-commentary="edge.md"><figure><figcaption>盤端の作図。白F15からの勝ち点はB11のみ。</figcaption></figure></div>
+<div data-article-replay="renju" data-kifu="inland.sgf" data-commentary="inland.md"><figure><figcaption>一段下の作図。白F14からB10・G15を狙える。</figcaption></figure></div>
+<p>同一DLLで黒の<code>PreemptiveDefense</code>のみをオン・オフ比較しました。実戦、盤端、一段下の各8方向でオンは24/24、オフは1/24で上記の受けを選びました。全48応答合法、最大応答53ms。<a href="/renju/tactics/2/">作戦ノート2</a>の先回りが盤端でも機能することを確認しました。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

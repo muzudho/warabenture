@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>２八に何を合駒しても、詰みは四通り | きふわらべの将棋研究</title>
+<link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261216-233007-kifuwarabe-vs-kerokero-human/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js';
+  void mountArticleCommentaries(document);
+</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+<h1>２八に何を合駒しても、詰みは四通り</h1>
+<p class="lead">３八竜に対して２八へ香・銀・金を打てます。どの合駒にも、後手には同じ四つの一手詰みがあります。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-16</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-16T23:29:56.3978093+09:00">2026年12月16日 23:29</time></p>
+<p><strong>先手</strong>　きふわらべ（将棋メープル） ／ <strong>後手</strong>　kerokero_human</p>
+<p><strong>対局サーバー</strong>　Floodgate ／ <strong>結果</strong>　98手、後手勝ち</p>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="silver.csa" download>銀の合駒</a> ／ <a href="gold.csa" download>金の合駒</a>（CSA）</p>
+</section>
+<h2>３九銀を残したまま、竜を３八へ</h2>
+<p>94手目△３九銀打に先手は▲１八玉。後手は４八の竜を３八へ寄せ、２八を通る横の王手をかけます。ここで先手の合法応手は▲２八香打、▲２八銀打、▲２八金打の三つです。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦は▲２八香打。３九に残った銀が２八へ成って詰みました。</figcaption></figure></div>
+<h2>２八で取る手と、２九から王手する手</h2>
+<p>２八の合駒を取る詰みは二つあります。△同銀成なら３八竜が２八の成銀を守り、△同竜なら３九銀が２八の竜を守ります。先手玉には同玉がありません。</p>
+<div data-article-replay="shogi" data-kifu="silver.csa" data-commentary="silver.md"><figure><figcaption>▲２八銀打の変化。３九銀に守られた竜で合駒を取る。</figcaption></figure></div>
+<p>合駒を盤上に残したままでも、△２九銀打と△２九角打で斜めから王手できます。３八竜は２九にも利くので、１八玉で王手の駒を取れません。１七は先手の歩、１九は先手の香で埋まっています。</p>
+<div data-article-replay="shogi" data-kifu="gold.csa" data-commentary="gold.md"><figure><figcaption>▲２八金打の変化。金の下の２九へ角を打つ。</figcaption></figure></div>
+<details><summary>検証条件</summary><p>実戦98手を平手初期図から再生しました。３種類の合駒後に、それぞれ後手の合法385着手を照合し、詰みは３局面で同じ４手でした。この結果は96手目の王手から先を対象にしています。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

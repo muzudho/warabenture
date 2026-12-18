@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼吸点が増えない連絡で、取られる石が増えた | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-0829-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="../../articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>呼吸点が増えない連絡で、取られる石が増えた</h1><p class="lead">右辺の黒6石と右端の黒3石をJ5でつなぐと10石になります。呼吸点は二つのまま。白J4からJ9へ詰めると、別々なら先に取られるのは6石だったところを、まとめて10石取れます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T08:29:16.380+09:00">2026-12-17 08:29（日本時間）</time><br>
+<strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go<br>
+<strong>対局条件</strong>　CGOS第1716706局、９路、コミ７<br><strong>結果</strong>　100手、白88点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="join-then-capture.sgf" download>白がすぐ取る検討</a> ／ <a href="pass-then-capture.sgf" download>黒がつながない検討</a>（SGF）</p>
+</section>
+<h2>二つの連をつないでも、呼吸点は二つだった</h2>
+<p>白64手目E8の直後、右辺の黒６石にはJ4とJ5、右端の黒３石にはJ5とJ9の呼吸点があります。黒65手目J5でつなぐと10石になり、呼吸点はJ4とJ9の二つです。白66手目J4でJ9だけのアタリになり、この時点で黒の合法18通りのどれにも白J9の捕獲が残ります。実戦の白は別の場所に先に打ち、黒がH9に一石足したあとで、白88手目J9で11石を取りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒J5の連絡後、白J4でアタリになります。黒H9も同じJ9を呼吸点にするため、最後は11石が取られます。</figcaption></figure></div>
+<h2>すぐ詰めると、連絡した場合は10石、見送った場合は6石</h2>
+<p>黒がJ5へつないだあと、白J4、黒パス、白J9とすぐ詰めれば10石が取れます。黒65手目をパスにした場合、白J4、黒パス、白J5の順で、最初に取られるのは右辺の６石です。右端の３石はこの捕獲の時点では盤上に残ります。</p>
+<div data-article-replay="go" data-kifu="join-then-capture.sgf" data-commentary="join-then-capture.md"><figure><figcaption>検討。黒J5で連絡した場合、J9で10石を取ります。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="pass-then-capture.sgf" data-commentary="pass-then-capture.md"><figure><figcaption>検討。黒が連絡を見送ると、白J5がまず６石を取ります。</figcaption></figure></div>
+<p>黒65手目の合法20通りを調べると、どの手でも、白が右辺の６石を二着手以内に取る手順がありました。つないで呼吸点が増えるかを先に確かめると、助からない連に隣の石まで巻き込む手を見分けられます。</p>
+<p><a href="/go/lessons/10/">気づきメモ#10</a> ／ <a href="/go/tactics/52/">作戦ノート#52</a></p>
+<details><summary>きふわらべの着手を再現する</summary><p>隔離した２系と３系は、この実戦の黒18局面すべてで実戦と同じ手を返しました。短い捕獲読みでこの連絡を後回しにした試作では、黒65手目がJ5からA9へ変わり、ほかの17局面の着手は同じでした。同じ２系同士の模擬対局では、自然に進めた場合の暫定点はどちらも白80点勝ちでした。白J4を先に指定した場合は、黒J5から白80点勝ち、黒A9から白82点勝ちでした。この比較ではA9に変えても得点は改善せず、試作の採用は見送りました。</p></details>
+<details><summary>検証範囲</summary><p>実戦100手と両方の検討を単純コウと自殺手禁止で合法再生しました。終局の盤上は白49石・黒０石で、面積の白81にコミ７を足すとCGOS記録の白88点勝ちと一致します。比較したのは右辺の最初の捕獲までです。残った右端の黒３石の生死や、対局全体の結果の改善は調べていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

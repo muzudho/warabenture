@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逃げる前に二石を取ると、シチョウが止まる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-0707-ladder-escape-by-capture/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>逃げる前に二石を取ると、シチョウが止まる</h1>
+<p class="lead">白H4で黒二石がアタリです。黒J4がなければ黒はG3に伸びて追われます。黒J4があると、黒はJ1で右辺の白二石を取り、空いた二つの交点を呼吸点にできます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　９路盤、黒番。黒H2、白G2・H1・J2・J3を置き、黒J4の有無を比較。</p>
+<p><a href="ladder.sgf" download>上辺まで追う棋譜</a> ／ <a href="capture.sgf" download>右辺の白二石を取る棋譜</a>（SGF）</p>
+</section>
+<h2>黒J4がないと、黒はG3に伸びて追われる</h2>
+<p>黒H3と伸び、白H4に押さえられると、黒H2・H3の呼吸点はG3だけです。黒J1は自殺手です。白J2・J3にはJ4の呼吸点が残るため、黒J1で取れません。棋譜では黒G3に白F3とアタリを続け、最後は白26手目E9で黒14石が取られます。</p>
+<div data-article-replay="go" data-kifu="ladder.sgf" data-commentary="ladder.md"><figure><figcaption>黒H2から上辺まで伸びた連を、白E9で取る。</figcaption></figure></div>
+<h2>黒J4があると、J1で白二石が取れる</h2>
+<p>同じ黒H3・白H4の直後、白J2・J3の呼吸点はJ1だけです。黒J1でその二石を取ると、黒H2・H3の呼吸点はG3・J2・J3の三つになります。白J2で黒J1を取り返しても、黒H2・H3にはG3とJ3が残ります。白の合法手をパスまで調べると、どれでも黒H2・H3に二つ以上の呼吸点が残りました。</p>
+<div data-article-replay="go" data-kifu="capture.sgf" data-commentary="capture.md"><figure><figcaption>黒J4は逃げる連から離れたまま、白二石の呼吸点を奪っている。</figcaption></figure></div>
+<p>シチョウを読むときは、逃げ先の援軍に加えて、追われている連の隣で取れる石も調べます。取った跡が呼吸点になるなら、逃げる手を変えられます。<a href="/go/tactics/33/">作戦#33　シチョウで援軍までの連絡を読む</a></p>
+<details><summary>検証条件と、分かった範囲</summary><p>自殺手禁止と単純コウで棋譜を再生し、各着手の取り石と呼吸点を確認しました。黒J1で二石を取った直後は、白の合法着手74手とパスを調べました。日本式の死活判定CLIは両図の白２手目H4直後と、比較図の黒３手目J1直後を各３秒上限で検査し、対象の黒連は２万節点上限でいずれも保留でした。比較図は白H4を選んだ場合に、その後すぐアタリが続かないことまでを示します。白２手目の最善手と黒連の最終的な生死は未検証です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

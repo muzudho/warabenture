@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先に黒C9で四を作れば、白I8の両狙いに先勝ちできる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261218-1237-silicone-counter-four-before-i8/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自己対局分析</a></nav>
+<h1>先に黒C9で四を作れば、白I8の両狙いに先勝ちできる</h1>
+<p class="intro">白がI8へ打つと斜めに二つの勝ち点ができます。黒はその一手前に自分の四を作り、白が両狙いを作る前に反撃を準備できます。ただし五連を完成させる機能も必要です。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-18T12:37:40.5359066+09:00">2026年12月18日 12:37</time>（日本時間）<br>
+<strong>対局条件</strong>　15路・中央初手、ローカルリーグ第38局。黒白ともシリコン＃１４。黒は即受けのみオン、白は即勝ち・即受け・先回りの受けオン。<br><strong>結果</strong>　白88手目E12で勝ち。</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="counter-c9.sgf" download>黒C9で反撃</a> ／ <a href="block-e12.sgf" download>黒E12で片端をふさぐ検討</a>（SGF）</p></section>
+<h2>白I8でE12とJ7の二つが勝ち点になる</h2>
+<p>黒85手目はI14でした。白86手目I8でF11・G10・H9・I8の斜め四連になります。黒の合法応手はパスを含め137手でしたが、そのすべてで白に即勝ち点が残りました。実戦は黒A5、白E12で五連です。</p>
+<div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白I8に黒は両方の勝ち点を止められない。</figcaption></figure></div>
+<h2>黒C9で先に自分の四を作る</h2>
+<p>黒が85手目にC9を選ぶと、C9・E9・F9・G9の間にD9が空いた四になります。白がI8で二つの勝ち点を作っても、黒はD9で五連を完成させて先に勝てます。白は黒の勝ち点にも対処する必要があります。</p>
+<div data-article-replay="renju" data-kifu="counter-c9.sgf" data-commentary="counter-c9.md"><figure><figcaption>検討。黒C9、白I8、黒D9で黒が先に勝つ。</figcaption></figure></div>
+<h2>白I8だけを防いでも、別の両狙いが残る</h2>
+<p>黒E12なら白I8からの勝ち点を一つにできます。しかし白K13でJ14・J13・O13の三つが勝ち点になります。黒の全136合法応手にも白の勝ち点が残りました。</p>
+<div data-article-replay="renju" data-kifu="block-e12.sgf" data-commentary="block-e12.md"><figure><figcaption>検討。黒E12の後に白K13で別の両狙いを作る。</figcaption></figure></div>
+<p>黒85手目の全139合法候補から白I8の強制勝ちを防ぐものを調べると18手でした。その18手に対して、白の他の二つ以上の勝ち点を作る候補も比較しました。E12とJ7では別の両狙いが残りました。C9・D9・L9・G8・I8・M8・I7・L7・H6・D5・L5・H4・M3・H2・N2・I1の16手は、白が二つ以上の勝ち点を作る手には黒の合法な即勝ちがあると確認できました。</p>
+<h2>先回りの受けと即勝ちを別々に切り替える</h2>
+<p>同じシリコン＃１４で、<code>PreemptiveDefense</code>と<code>ImmediateWin</code>をオン・オフして各設定10回ずつ調べました。黒85手目で先回りの受けをオンにすると、即勝ちオン・オフにかかわらず20回すべてC9を選びました。先回りの受けオフでは20回中３回が先ほどの16候補に入りました。</p>
+<p>黒C9、白I8の局面では即勝ちをオンにすると20回すべてD9で勝ちました。即勝ちオフでも偶然D9を選んだ１回は勝ちましたが、残り19回は別の手でした。</p>
+<details><summary>検証範囲</summary><p>実戦88手を対局と同じルールDLLで合法再生し、全手番の即勝ち点を検査しました。黒85手目の候補、白の複数勝ち点の候補、黒の即勝ち、実戦とE12変化に対する全合法応手を確認しました。設定比較80応答はすべて合法です。黒C9以降の白の他の守り方や長期の勝率は未検証です。新規オプション・対局設定の変更は行っていません。</p></details>
+<p><a href="/renju/self-play/20261218-1137-silicone-nine-wins-before-draw/">関連記事。即勝ちオフで九回の勝ち点を見送った対局</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

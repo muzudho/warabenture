@@ -1,0 +1,37 @@
+.go-research-point {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #d7aa6aad;
+  border: 1px solid #875b3b;
+  color: #59351d;
+  font-size: clamp(.58rem, 2vw, .95rem);
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.go-research-point[data-eye="W"] {
+  background: #ffffffad;
+  border: 1px solid #a39885;
+  color: #202d32;
+}
+.go-research-point[data-eye="B"] {
+  background: #21262cad;
+  border: 1px solid #3b3328;
+  color: #fff;
+}
+.go-research-point.go-research-candidate {
+  border: 2px dashed #684523;
+}
+.go-research-legend {
+  font-size: .9rem;
+  color: #4d595d;
+}
+.article-revision {
+  font-size: .9rem;
+  margin-block: .5rem 1rem;
+}

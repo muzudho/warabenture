@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相手をアタリにした一手で、自分の大きな連が早く取られる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/development/20261217-atari-that-shortens-capture/">
+<link rel="stylesheet" href="../../articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">開発の読み物</a></nav>
+<h1>相手をアタリにした一手で、自分の大きな連が早く取られる</h1><p class="lead">白H5は黒一石をアタリにします。同時に自分の大きな連の呼吸点も減るため、黒が取るのに必要な手数は四手から二手に縮まりました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex</p></section>
+<h2>黒一石へのアタリと、白16石の呼吸点</h2>
+<p>CGOS第1716656局の白74手目H5は黒J5をアタリにし、白15石を16石に増やします。ただし白の呼吸点は三つから二つに減ります。黒が直後にE6へ打つと、白のどの応手にも次の捕獲があります。白J6で黒一石を取った場合でも、黒J5で今度は白17石が取られます。実戦では黒が別の手を挟んでからE6に打ちました。<a href="/go/game-analysis/20261217-0602-gnugo-vs-kifuwarabe/">実戦棋譜の分析</a></p>
+<div data-article-replay="go" data-kifu="atari-h5.sgf" data-commentary="atari-h5.md"><figure><figcaption>検討。白H5の直後に黒E6と打つと、黒は二手で右辺を取れます。</figcaption></figure></div>
+<h2>白B3なら、黒が取るまでに四手かかる</h2>
+<p>右辺を触らず白B3へ打つと、この白連に三つの呼吸点が残ります。黒は三手以内には取れず、四手で取れます。ほかの着手も含め、白74手目の全12合法手を調べました。黒が強制捕獲するまでの最短は白H5・J6で二手、白E6で三手、残る９手で四手です。</p>
+<div data-article-replay="go" data-kifu="outside-b3.sgf" data-commentary="outside-b3.md"><figure><figcaption>検討。白B3のあと、右辺の捕獲まで黒が四手使う手順の一例です。</figcaption></figure></div>
+<h2>一石をアタリにする場合も、短い捕獲を読む</h2>
+<p>従来版では、隣の相手石をアタリにすれば呼吸点を詰める手を後回しにする検査を省いていました。試作では、大きな自分の連の呼吸点を減らし、相手の一石をアタリにする場合にも短い読みを行います。元局面ではH5からB3に変わり、盤の８方向と黒白交換を合わせた16条件では、従来版がH5相当を選んだ14条件すべてで別の手を選びました。実戦２局の全223局面では、変化は白74手目の１か所でした。さらにCGOSの別の１局とローカルリーグ３局から120局面を選んで比較し、着手の変化はありませんでした。実戦局面を再現するテストを加え、思考エンジンのソースに反映しました。</p>
+<p><a href="atari-h5.sgf" download>白H5の検討棋譜</a> ／ <a href="outside-b3.sgf" download>白B3の検討棋譜</a>（SGF）</p>
+<details><summary>検証範囲</summary><p>単純コウと自殺手禁止で、白のパスを含む合法手を調べました。黒が取るまでの手数は右辺の連を対象にした読みで、対局全体の勝敗や得点改善は確認していません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

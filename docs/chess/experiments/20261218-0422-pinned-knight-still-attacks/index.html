@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動けない黒ナイトにも利きがある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261218-0422-pinned-knight-still-attacks/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>動けない黒ナイトにも利きがある</h1>
+<p class="intro">白ルークにピンされた黒ナイトは、自分のキングを守るために動けません。それでも白キングが黒ナイトの利きに入る手は反則です。駒を４枚だけ置いて確かめました。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>初期配置</strong>　白キングf4、白ルークe1、黒キングe8、黒ナイトe7またはe5。</p>
+<p><strong>棋譜</strong>　<a href="knight-e7.pgn" download>ナイトe7・白番</a> ／ <a href="knight-e5.pgn" download>ナイトe5・白番</a> ／ <a href="black-to-move.pgn" download>ナイトe7・黒番</a>（PGN）</p>
+</section>
+<h2>白キングがf5に入れない</h2>
+<p>白ルークと黒キングの間に、e7の黒ナイトが立っています。このナイトの利きはf5に届くため、白はf4からKf5を指せません。隣のg5には黒の利きが届かず、Kg5を指せます。</p>
+<div data-article-replay="chess" data-kifu="knight-e7.pgn" data-commentary="knight-e7.md"><figure><figcaption>黒ナイトはe7。白キングの行き先はf5が反則、g5が合法です。</figcaption></figure></div>
+<h2>黒ナイトがe5なら、白キングはf5に入れる</h2>
+<p>黒ナイトをe5に置き直すと、白ルークと黒キングの間にいる点は同じです。e5からはf5に利きが届かず、今度は白のKf5が合法です。</p>
+<div data-article-replay="chess" data-kifu="knight-e5.pgn" data-commentary="knight-e5.md"><figure><figcaption>黒ナイトはe5。白キングがf5へ移れます。</figcaption></figure></div>
+<h2>黒番でも、e7のナイトは動けない</h2>
+<p>最初の駒配置で黒番にすると、黒の合法手はキングを動かす４手です。黒ナイトをe7からf5に動かすとe筋が開き、黒キングが白ルークの王手を受けます。白キングの行き先を調べるときは、黒の合法手の一覧に加えて、黒駒の利きも調べます。</p>
+<div data-article-replay="chess" data-kifu="black-to-move.pgn" data-commentary="black-to-move.md"><figure><figcaption>黒はナイトを動かせないため、キングをd7に移す手を再生します。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>chess.js 1.4.0の利き判定と合法手の一覧で３局面を照合し、添付のPGNを再生しました。ピンされた駒の利きと、キングが利きに入る手の扱いは、FIDEチェス規則の3.1.3と3.9.2に従います。<a href="https://handbook.fide.com/chapter/E012023">FIDEチェス規則</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

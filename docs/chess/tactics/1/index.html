@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一手読みの候補に、相手の一手詰みを確認する | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/1/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page" data-research-page="articles"><nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="../">作戦ノート</a></nav>
+<h1>一手読みの候補に、相手の一手詰みを確認する</h1><p class="intro">浅い探索で選んだ手の直後に、相手が詰ませられるかを調べます。別に詰まない合法手があれば、その中から選びます。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p></section>
+<div data-article-replay="chess" data-kifu="/chess/self-play/20261217-0852-blik-knight-guards-d7/keep-knight.pgn" data-commentary="commentary.md"><figure id="replay-board"><figcaption>黒7…e5なら、白8.Qd7+に黒8…Nxd7が間に合います。</figcaption></figure></div>
+<h2>チェックの使いどころ</h2><p>深さ１では、自分が一手指した直後の盤面を評価しても、相手の王手まで読まない場合があります。相手の合法な応手の中に一手詰みがあり、同じ候補範囲にそれを防げる合法手がある場合にだけ、選ぶ手を替えます。全候補で詰む場合や、時間・ノードの上限までに読み切れない場合には、先に得た着手を使います。</p>
+<h2>オプションと検証結果</h2>
+<p>隔離版のUCIオプションは <code>AvoidImmediateMateAtDepthOne</code> で、既定はオフです。深さ１では、第10局の黒がオフで7…dxe4、オンで7…e5を選び、第８局の白はオフで14.dxe5、オンで14.Ne4を選びました。前者のdxe4と後者のdxe5には、それぞれ相手の一手詰みがあります。通常の深さ２でも同じ回避手が選ばれ、第７・９局の合法手が一つしかない局面ではオン・オフで変化しませんでした。</p>
+<p>深さ１同士でオン・オフを交代させた短い模擬対局では、二つの局面とも守る側がオフだと次の手で詰み、オンだと８手分の比較区間を詰まずに進めました。通常の対局全体での効果は検証中です。</p>
+<p><a href="/chess/lessons/1/">気づきメモ#1</a> ／ <a href="/chess/self-play/20261217-0852-blik-knight-guards-d7/">実戦棋譜と検討</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

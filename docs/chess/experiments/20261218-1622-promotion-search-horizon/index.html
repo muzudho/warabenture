@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーンの昇格を許しても、直後に取れることがある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261218-1622-promotion-search-horizon/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>ポーンの昇格を許しても、直後に取れることがある</h1>
+<p class="intro">白の二つのポーンが昇格を狙います。黒のキングの避け方を変えてみると、昇格を防げなくても、引き分けに持ち込めた試行がありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　<a href="/chess/self-play/20261218-1552-blik-connected-pawns-promote/">第41局の自己対局</a>（黒ブリキ試験03、白試験09）<br><strong>棋譜</strong>　<a href="early.pgn" download>64...Kd7</a> ／ <a href="late.pgn" download>66...Kd8</a></p></section>
+<h2>昇格までの距離を、相手の応手も含めて数える</h2>
+<p>白のポーンが昇格できる条件を二つ調べました。一つは合法に昇格すること。もう一つは、昇格した駒を黒が直後の一手で取れないこと（または昇格によるチェックメイト）です。以下では後者を安全な昇格と呼びます。</p>
+<p>黒の合法手を一つずつ選び、その後、白は少なくとも一つ成功する手を選べ、黒のどの応手にも成功する手が続くかを、白の着手回数を区切って調べました。</p>
+<table><thead><tr><th>黒の手番</th><th>合法手数</th><th>4回以内の白の昇格を許す手</th><th>4回以内の安全な昇格を許す手</th></tr></thead><tbody><tr><td>63手目</td><td>20</td><td>2</td><td>0</td></tr><tr><td>64手目</td><td>18</td><td>2</td><td>0</td></tr><tr><td>65手目</td><td>15</td><td>13</td><td>5</td></tr><tr><td>66手目</td><td>18</td><td>18</td><td>15</td></tr><tr><td>67手目</td><td>14</td><td>14</td><td>14</td></tr></tbody></table>
+<p>66手目には、合法な昇格だけなら白が3回以内に強制できます。しかし安全な昇格は、黒Kd7・Kd6・Kd8の3候補で白の着手5回以内には強制できませんでした。</p>
+<h2>64...Kd7は実戦へ戻ってしまう</h2>
+<p>64...Kc8を64...Kd7に替え、白黒を反転した配置でも比較しました。どちらの色でも4着手余分にかかるだけで、同じ配置へ戻ってチェックメイトになりました。</p>
+<div data-article-replay="chess" data-kifu="early.pgn" data-commentary="early.md"><figure><figcaption>64...Kd7から、ルークの王手を経て実戦の配置へ戻る検討。</figcaption></figure></div>
+<h2>66...Kd8で、昇格したクイーンを取る</h2>
+<p>66...Kd7、Kd6、Kd8の3候補を同じエンジン・設定で継続しました。Kd7とKd6はともに16着手で詰み。Kd8では67.Rxa2 Bxa2と白のルークを取り、68.f7 Ke7 69.g7 Bxf7 70.g8=Q Bxg8と進みました。残る駒はキング二つと黒ビショップ一枚で引き分けです。</p>
+<div data-article-replay="chess" data-kifu="late.pgn" data-commentary="late.md"><figure><figcaption>66...Kd8を試すと、白の昇格後にビショップで取り、駒不足の引き分けになった。</figcaption></figure></div>
+<p>ただし色と盤の上下を反転して同候補を試すと14着手で守る側が詰まされました。安全な昇格の検査は防御候補を選ぶ手掛かりになりそうですが、この比較だけで新作戦を採用するには根拠が足りません。</p>
+<details><summary>検証方法と範囲</summary><p>ブリキの合法手生成を使うC#の限定探索。各手番・探索幅で25万節点または6秒を上限とした。白着手5回の安全な昇格探索は65手目で6候補が未判定。66手目の5回探索は216355節点で完了。安全な昇格は次の一手までの判定であり、昇格後の勝敗を証明するものではない。継続対局は守る側MaxDepth2・作戦5と6オン、攻める側MaxDepth8、各1着手1000ms、最大48着手。PGNを独立したchess.jsで合法再生し、終局を照合した。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

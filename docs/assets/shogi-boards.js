@@ -5,14 +5,14 @@
     import('./shogi-piece-switch.js'),
     import('./shogi-board-crop.js?v=20261205-notation'),
     import('./shogi-notation.js'),
-    import('./shogi-lesson-replay.js?v=replay-reader'),
+    import('./shogi-lesson-replay.js?v=20261219-toolbar'),
     import('./replay-navigation.js'),
     import('./number-glyphs.js'),
   ]);
   let mode = readShogiPieceMode();
   const article = document.querySelector('main[data-shogi-article]');
   if (article?.querySelector('[data-article-replay]')) {
-    const {mountArticleCommentaries} = await import('./article-commentary.js');
+    const {mountArticleCommentaries} = await import('./article-commentary.js?v=0.4.0');
     await mountArticleCommentaries(article);
     if (article.querySelector('[data-active-commentary]') && !article.querySelector('.shogi-static:not([data-active-commentary] *)')) return;
   }

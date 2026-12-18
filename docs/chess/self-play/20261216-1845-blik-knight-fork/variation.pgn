@@ -1,0 +1,10 @@
+[Event "Analysis after 13.Nd5"]
+[Site "Local"]
+[Date "2026.12.16"]
+[Round "1"]
+[White "Blik 4"]
+[Black "Blik 2"]
+[Result "*"]
+
+1. Nc3 Nc6 2. Nf3 Nf6 3. a4 a5 4. h4 h5 5. b3 b6 6. e3 d6 7. Bb5 e5 8. Bxc6+ Bd7 9. Bxa8 Qxa8
+10. d4 exd4 11. exd4 Qa6 12. Bg5 Ng4 13. Nd5 Qa7 14. Nxc7+ Qxc7 *

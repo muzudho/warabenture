@@ -14,15 +14,25 @@
   <link rel="stylesheet" href="/assets/replay-board-tools.css">
   <link rel="stylesheet" href="/assets/position-notes.css">
   <script type="module">
-    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0';
     void mountArticleCommentaries(document);
   </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
 </header>
+
 <main id="main" class="wrap renju-page">
   <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="/renju/self-play/">自己対局分析</a></nav>
   <h1>黒がE8をふさいでも、白F8で次の受けが消えた</h1>
@@ -48,5 +58,16 @@
   <details class="position-note"><summary>比較結果と検証範囲</summary><p>二つの序盤を各二局、黒白を入れ替えて試しました。計四局で＃１０が三勝、＃９が一勝。この記事は＃９が勝った一局です。候補の比較は次の即勝ちと、二つ以上の勝ち点を作る着手までを対象にしています。４局の結果から全体の棋力差は判断できません。</p></details>
   <a class="text-link" href="/renju/self-play/">自己対局分析一覧へ戻る</a>
 </main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+
 </body>
 </html>

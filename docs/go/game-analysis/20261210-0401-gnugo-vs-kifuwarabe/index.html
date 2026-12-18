@@ -1,8 +1,26 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同じ黒三子へのアタリでも、白D8とC9ではその後が変わる | きふわらべの囲碁研究</title>
 <link rel="stylesheet" href="../../articles.css"><script src="../../boards.js" defer></script><script src="../../article-links.js" defer></script><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261210-0401-gnugo-vs-kifuwarabe/"><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-pager.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
-<body data-research-world="go"><header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="../../">きふわらべの囲碁研究</a></header><main>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/game-analysis/20261210-0219-gnugo-vs-kifuwarabe/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/game-analysis/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/game-analysis/20261210-0602-gnugo-vs-kifuwarabe/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 <nav aria-label="パンくず"><a href="../">実戦棋譜分析</a> / <a href="../2026/12/">2026年12月</a></nav>
 <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-go-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
 <h1>同じ黒三子へのアタリでも、白D8とC9ではその後が変わる</h1>
@@ -61,5 +79,20 @@
 <p>黒がJ9に打つ枝では、白J3からは白24目劣勢、白G2からは白4目優勢、白D8からは白34目優勢でした。D8は元の白連が残る枝がG2より多い一方、黒C8・C9ではその白連が取られました。白G2も黒F5に対して大きく崩れます。</p>
 <details><summary>追検証の条件</summary><p>通常の色で33枝、黒J9とパスの2応手は黒白を交換しコミの符号も反転した6枝を加えました。全39枝を別実装で合法再生し、面積と死石除去前の暫定日本式得点を照合しました。色を交換した枝も、元の白側から見た得点は一致しました。</p></details>
 <details><summary>検証の範囲</summary><p>点差は死石を取り除く前の暫定日本式です。黒の初応手を全て試したあと、両者の継続は固定の思考エンジンに任せています。枝の件数は実戦での勝率を表しません。今回の先アタリ検出は隔離C#での試作段階です。</p></details>
-<p><a href="../2026/12/">2026年12月の実戦棋譜分析へ戻る</a></p>
-</main><footer>きふわらべの囲碁研究</footer></body></html>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/game-analysis/20261210-0219-gnugo-vs-kifuwarabe/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/game-analysis/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/game-analysis/20261210-0602-gnugo-vs-kifuwarabe/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべの囲碁研究</div>
+</footer>
+</body></html>

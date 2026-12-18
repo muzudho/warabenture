@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取られた場所へ打ち直す前に、外壁を確かめる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/lessons/13/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/lessons/" aria-label="囲碁の気づきメモ" title="囲碁の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">気づきメモ</a></nav><h1>取られた場所へ打ち直す前に、外壁を確かめる</h1>
+<p class="lead">相手の生きた壁に囲まれた空間に再び打ち込んだ五つの実戦例では、相手は一石も取られずに侵入石を取る方法を持っていました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p><p><strong>対象</strong>　同日の9路CGOS実戦7局、全815手を合法再生。局所を固定した囲いの読みと隔離エンジンによる比較。</p><p><a href="0830-112.sgf" download>白B2の検討</a> ／ <a href="0317-95.sgf" download>黒H2の検討</a>（SGF）</p></section>
+<h2>白B2は、黒が一石も失わずに取れる</h2>
+<p><a href="/go/game-analysis/20261218-0830-plum-vs-kifuwarabe/">08:30のplum戦</a>の白112手目B2は、直前の黒の捕獲後に六点の囲いへ打ち直した手です。黒A2が孤立して残っていても、外壁の生きは局所の外にある眼で確保されています。黒B3、白B1、黒A1と進むと白二石を取れます。黒の石は一つも取られません。実戦では黒115手目までに元のB2が取られました。</p>
+<div data-article-replay="go" data-kifu="0830-112.sgf" data-commentary="0830-112.md"><figure><figcaption>白112手目B2からの対抗読み。黒A1で白二石を取る。</figcaption></figure></div>
+<h2>黒H2も、壁を取れない</h2>
+<p><a href="/go/game-analysis/20261218-0317-gnugo-vs-kifuwarabe/">03:17のGNU Go戦</a>では黒95手目H2が十点の閉領域に打ち込みました。白H1はまだ外壁とつながっていません。白G1で応じると、黒がパスしても白G2から捕獲に進めます。図は元の黒H2を取るまでの全応手読みで得た一例です。</p>
+<div data-article-replay="go" data-kifu="0317-95.sgf" data-commentary="0317-95.md"><figure><figcaption>黒95手目H2からの検討。白J2で元の石を取る。</figcaption></figure></div>
+<h2>五例で、守備側は一石も失わずに取れる</h2>
+<table><thead><tr><th scope="col">対局</th><th scope="col">侵入</th><th scope="col">囲い</th><th scope="col">実戦の初回捕獲</th><th scope="col">探索状態数</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/go/game-analysis/20261218-0040-kifuwarabe-vs-gnugo/">00:40 GNU Go</a></th><td>黒91 A1</td><td>9点</td><td>94手目</td><td>7,176</td></tr>
+<tr><th scope="row">03:17 GNU Go</th><td>黒95 H2</td><td>10点</td><td>104手目</td><td>29,731</td></tr>
+<tr><th scope="row">08:30 plum</th><td>白94 B3</td><td>8点</td><td>111手目</td><td>3,416</td></tr>
+<tr><th scope="row">08:30 plum</th><td>白112 B2</td><td>6点</td><td>115手目</td><td>273</td></tr>
+<tr><th scope="row"><a href="/go/game-analysis/20261218-1853-gnugo-vs-kifuwarabe/">18:53 GNU Go</a></th><td>白116 H2</td><td>10点</td><td>123手目</td><td>32,511</td></tr>
+</tbody></table>
+<p>いずれも侵入の着手そのものでは相手を取らず、アタリにもしていません。局所の外に二眼以上を持つ同一外壁を固定し、内部の孤立した守備側の石も含めました。守備側の石が一つでも取られる枝は侵入側の成功として扱いました。単純コウ・合法手・パスを含む計73,107状態から、五例すべてで守備側が元の侵入石を取る戦略を確認し、その一例を全盤で再生できました。</p>
+<h2>パスも比較してみる</h2>
+<p>白112手目の実戦位置を隔離版同士で続けると、B2からは二パスまで8手、パスから4手、局所外J9から10手でした。色を入れ替えてコミも反転した計6局で同じ結果になりました。面積による侵入側の点差は全て−74。死石を除去する前の地・アゲハマの差はB2とJ9が−60、パスが−61です。パスなら練習を早く次局へ進められましたが、暫定の日本式点数まで改善したわけではありません。</p>
+<p>現行隔離版も五つの実戦根で同じ侵入を選びました。外壁の眼の数と内部で二眼を作れる上限を着手前に調べ、取られる石を置く価値があるか比較する課題が残っています。</p>
+<details><summary>検証の条件</summary><p>局所の外で外壁と眼を維持する条件に限定。今回の再侵入は捕獲なしで合法なので直後の取り返しで前の盤面に戻ることはありません。両局所パスや循環は保留し、外のコウ材、捨て石による別場所の利益、公式の日本式死活判定は未確定です。現行版の着手方針は今回変更していません。</p></details>
+<p><a href="/go/experiments/20261218-2122-invasion-eye-capacity/">関連研究：取られた後に打ち直しても、二つの眼領域を作れるとは限らない</a></p>
+<p><a href="/go/tactics/56/">作戦ノート56：相手が手抜きしても得のない再侵入を見送る</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/lessons/" aria-label="囲碁の気づきメモ" title="囲碁の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

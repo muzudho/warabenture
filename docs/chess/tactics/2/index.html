@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーンで逃げ道をふさいで、次の手で詰ます | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/2/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page" data-research-page="articles"><nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="../">作戦ノート</a></nav>
+<h1>ポーンで逃げ道をふさいで、次の手で詰ます</h1><p class="intro">王手をかけずに相手キングを動けなくするポーンの手を候補にし、相手の全応手に一手詰みがあるか確認します。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p></section>
+<div data-article-replay="chess" data-kifu="/chess/self-play/20261217-1252-blik-f4-boxes-in-king/game.pgn" data-commentary="/chess/self-play/20261217-1252-blik-f4-boxes-in-king/game.md"><figure id="replay-board"><figcaption>第14局。白20.f4でg5を押さえ、e5の白ナイトを守ってから、Rh6#で詰ませます。</figcaption></figure></div>
+<h2>使える局面</h2>
+<p>先に王手をかけるとキングが逃げるとき、ポーンを進めて逃げ先に利きを足します。実戦のf4のように、ポーンで味方の駒を守れば、キングがその駒を取って逃げる手も消せます。キングが動けなくなっても、ほかの駒で王手を防げる場合があるので、その返しも調べます。</p>
+<h2>オプションと比較</h2>
+<p>ブリキの試作では、<code>QuietPawnMateInTwo</code> を既定オフにしました。オンで深さ１または２を指定したとき、取らず昇格せず王手もかけないポーンの前進を調べます。相手にキングの合法手がなく、ほかの合法応手が１〜12手で、そのすべてにすぐ詰ませる手がある場合に採用します。時間やノードの上限に達したときは、通常探索で得た着手を使います。</p>
+<p>実戦と白黒を反転した局面を、深さ１・２、１手10・30・80ミリ秒で比較。オンは対象36回すべてで、f4または反転したf5からの二手詰みを確認しました。オフの36回は二手詰みを選びませんでした。初期局面、王手を受けている局面、一手詰みがある局面、詰まない候補だけに絞った局面の48応答では、オンとオフで着手が一致しました。</p>
+<p>深さ１、１手80ミリ秒で局面から対局させると、オンでは実戦局面と白黒を反転した局面の両方で、自分の次の手までに詰ませました。オフでは両方とも比較を打ち切った６着手目まで詰みませんでした。守る側の設定は４試行ともオフです。</p>
+<p>別の棋譜も含む22局から、すでに一手詰みがある局面を除いた880局面を追加で比較しました。深さ１・１手30ミリ秒では、着手が変わったのは第14局のf4だけでした。1,760応答は全て合法で、外部計測の95パーセンタイルはオフ1.00、オン1.08ミリ秒でした。この結果を受け、ブリキのソースへ既定オフで取り込みました。</p>
+<details><summary>検証範囲</summary><p>120応答を合法と確認し、試作が報告した二手詰みは別の合法手生成器で全応手を検査しました。初回のオフ応答の外部計測では、10ミリ秒指定に対して25.88ミリ秒を要しました。試作は一局面からの比較で、対局用の配布には進んでいません。</p></details>
+<p><a href="/chess/self-play/20261217-1252-blik-f4-boxes-in-king/">チェス第14局の棋譜と検討</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二眼のある壁で小さい侵入領域を閉じる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-2052-closed-eye-pocket/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>二眼のある壁で小さい侵入領域を閉じる</h1>
+<p class="lead">外に二つの独立した眼を持つ壁で囲った場所なら、石が逃げる可能性を局所の手順から調べられます。実戦から九点・八点の例を取り出して検証しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　9路盤。局所外に独立二眼のある同じ連を壁として固定し、元の侵入石H2を対象にした単純コウ・自殺禁止・パス可の対抗読み。局所二パスと循環は保留。</p><p><a href="case-0317.sgf" download>03:17局の検討</a> ／ <a href="case-1853.sgf" download>18:53局の検討</a>（SGF。実戦の途中配置から開始）</p></section>
+<h2>03:17の実戦、白の壁で九点を閉じる</h2>
+<p><a href="/go/game-analysis/20261218-0317-gnugo-vs-kifuwarabe/">03:17のGNU Go戦</a>の96手目直後、35石の白連が右下を囲っています。壁の外の独立した一目眼はH7・G6・A1。内部の九点はG4・H4・H3・G2・H2・J2・G1・H1・J1で、黒H2と孤立白H1、七空点があります。内部から外へ出るためには同じ白連を取る必要があります。</p>
+<div data-article-replay="go" data-kifu="case-0317.sgf" data-commentary="case-0317.md"><figure><figcaption>実戦96手目直後からの検討。黒先でも白H4で元のH2を取れる。</figcaption></figure></div>
+<p>白先でも黒先でも一時捕獲を保証できました。黒先の例では黒J1、白J2、黒G1、白G2、黒H3、白H4と進み、H2とH3が取られます。実戦では104手目の白J1でH2が初めて盤上から消えました。元記事で扱った右上の九石の取りとは別の局面です。</p>
+<h2>18:53の実戦、黒の壁で八点を閉じる</h2>
+<p><a href="/go/game-analysis/20261218-1853-gnugo-vs-kifuwarabe/">18:53のGNU Go戦</a>の117手目直後には55石の黒連があり、A9・C9・C3・E2・F1の独立した眼を局所外に持っています。内部はF4・G4・J4・G3・H3・J3・H2・J2の八点。白H2と七空点が残っています。</p>
+<div data-article-replay="go" data-kifu="case-1853.sgf" data-commentary="case-1853.md"><figure><figcaption>実戦117手目直後からの検討。白先でも黒J2で元のH2を取れる。</figcaption></figure></div>
+<p>白H3、黒J3、白G4、黒G3、白パス、黒J2は一つの検討手順です。元の白H2とH3を取ります。実戦でも123手目の黒J4でH2が取られました。元記事の49・73手目の逃げ方の分析とは別に、終盤に閉じられた領域を調べています。</p>
+<h2>壁を維持できる条件で全応手を読む</h2>
+<p>両例とも外部の二眼は局所の外にあり、壁を取らない限り侵入者は外へつながれません。守る側が局所外の眼を埋めない戦略を選ぶ条件で、局所外の着手が内部の石・壁・眼を変えないとき、その着手は局所ではパスと同様に扱います。実戦の直前手も局所外の着手です。局所で両者が二パスした場合は保留とします。</p>
+<p>C#の逆向き伝播は第一例で各手番14,529状態、第二例で各手番10,425状態、合計49,908状態を約0.16秒で計算しました。両例で壁側の局所内の全合法初手が捕獲を保証し、侵入側の局所内の全合法初手とパスに対しても捕獲を保証しました。壁側の初手パスは局所二パスのため保留です。独立したJS実装でも状態数・初手ごとの結果が一致しました。</p>
+<p>実戦の初期局面を既存死活判定CLIで日本式・中国式それぞれ3秒指定で調べました。03:17局は黒H2がコウ・反復で保留、18:53局は白H2が探索範囲で保留。両局とも外壁は独立した二眼によって生き石と判定されました。4試行に時間切れはなく、実測約0.12〜0.40秒です。</p>
+<p>試作した新しい死活CLI診断でも、日中両ルールの4試行すべてで侵入側・壁側のどちらが先でも同じ捕獲保証を出力しました。既存の死活分類は保留のままです。21:07の研究で、色交換、外眼を減らす場合、局所でコウになった場合、別の侵入連がある場合なども回帰検証しました。全86,238の自作テストが成功し、限定した観測をC#死活CLIのソースへ反映しました。対局の着手評価と公式の得点・死活分類は引き続き別の検証課題です。</p>
+<p>この試験は元のH2を一度取るまでの有限手順を保証します。取った後の取り返しや新しい連の生存、日本式の正式な死石・セキ・勝敗は保留です。</p>
+<p><a href="../20261218-2022-retrograde-eye-search/">前回：死活の逆向き伝播</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

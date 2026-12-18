@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黒K6にはH9とM4の二つの勝ち点があります。ただし白O12の五連が残っていると、黒が次に打つ番は来ません。">
+  <title>白の五連を止めてから、黒の両端が空いた四連へ | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/renju/self-play/20261217-0037-silicone-open-four/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/renju.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+  <h1>白の五連を止めてから、黒の両端が空いた四連へ</h1>
+  <p class="intro">黒K6にはH9とM4の二つの勝ち点があります。ただし白O12の五連が残っていると、黒が次に打つ番は来ません。</p>
+  <section class="article-data" aria-label="対局データ">
+    <p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-17T00:37:31.570376+09:00">2026年12月17日 00:37</time></p>
+    <p><strong>対局条件</strong>　15路ローカルリーグ、中央初手。黒はシリコン＃１４の即勝ち設定、白はシリコン＃１５のランダムムーブ。</p>
+    <p><strong>結果</strong>　黒73手目K6で五連</p>
+    <p><strong>棋譜</strong>　<a href="game.sgf" download>実戦</a> ／ <a href="white-first.sgf" download>先に黒K6へ打つ検討</a> ／ <a href="open-four.sgf" download>白の五連を止めてから黒K6へ打つ検討</a>（SGF）</p>
+  </section>
+  <h2>黒の四連より先に、白の五連ができる</h2>
+  <p>白60手目J8のあと、黒K6は斜めのI8・J7・K6・L5をつなぐ四連です。両端のH9とM4が空いています。ここでは白が次の一手でO12に打つとO15からO11までつながって勝つので、黒は四連の端に打つ手番を得られません。</p>
+<div data-article-replay="renju" data-kifu="white-first.sgf" data-commentary="white-first.md"><figure><figcaption>検討。黒が先にK6へ打つと、白O12の五連で終わります。</figcaption></figure></div>
+  <h2>白の五連を止めると、黒の両端が残る</h2>
+  <p>実戦の黒61手目はO12。白の勝ち点を先に埋めました。白62手目E3のあとなら、黒はK6の四連で次の勝ちを作れます。白H9には黒M4、白M4には黒H9。白がパスする場合を含め、白の全164合法応手に対して一方が残ります。</p>
+<div data-article-replay="renju" data-kifu="open-four.sgf" data-commentary="open-four.md"><figure><figcaption>検討。黒O12で白の勝ちを止めたあと、黒K6から両端を狙います。</figcaption></figure></div>
+  <p>実戦では、黒は71手目にM4を選びました。この手の直後は、斜めの四石の間に空いたK6の一か所が勝ち点です。白はK6で止められますが、実戦の白はA11へ打ったため、黒K6で五連になりました。</p>
+<div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の黒O12と、その後の黒M4・K6。</figcaption></figure></div>
+  <details><summary>四々との違いと検証範囲</summary><p>K6は一つの四連の両端が空いています。上辺のD15もB15とF15が勝ち点になるように見えますが、A15・C15・D15・E15と、C15・D15・E15・G15は別々の四です。黒D15は四々で打てません。実戦73手を合法再生し、黒K6の前後の検討を同じルールで照合しました。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>対局の名前と、実際に起動した系統を照合する | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/development/20261218-1607-league-slot-check/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">開発の読み物</a></nav>
+<h1>対局の名前と、実際に起動した系統を照合する</h1>
+<p class="lead">ローカルリーグで系統ごとの比較を行う途中で、予約に書かれた系統番号と実際のエンジン起動記録が異なることに気づきました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p><p><strong>調査対象</strong>　囲碁ローカルリーグ第42局、16:07 JST</p></section>
+<h2>「8」という値が選択肢に無かった</h2>
+<p>切替ラッパーは <code>EngineSlot</code> というオプションを持っています。予約では文字列 <code>8</code> を指定していましたが、実際にラッパーが公開している選択肢は <code>８系</code> でした。対局側は公開された選択肢に無い設定値を適用しない仕様です。</p>
+<p>第42局の棋譜には２系と８系を指すプレイヤー名が記録されていました。一方、同時刻のラッパー２個の起動記録はいずれも既定の７系でした。棋譜の名前だけから、予定した二つのエンジンが使われたと判断できない状態でした。</p>
+<h2>ラッパーの実行版で再現する</h2>
+<p>対局に使っていたラッパーの別コピーに、同じ設定値を送って再現しました。</p>
+<table><thead><tr><th>送った値</th><th>応答と確認結果</th></tr></thead><tbody>
+<tr><td><code>8</code></td><td>値が無効。要求ファイルに従う設定のまま。</td></tr>
+<tr><td><code>８系</code></td><td>受理。８系の実行子が起動。作戦#54の設定はオフ。</td></tr>
+</tbody></table>
+<p>有効なリーグ予約で、この表記の違いがあった８人分を1系から8系の正しい選択肢に合わせました。予約の元データは保管しました。隔離ラッパーで１系から８系まで、それぞれ指定した実行子が起動・終了することも確認しました。次局の実行時に系統を確認します。ラッパー本体とリモート対局の設定は変更していません。</p>
+<h2>棋譜の分析と棋力比較を見直す</h2>
+<p>これまでのローカルリーグ棋譜に記録された着手は、局面や合法手の分析に利用できます。ただし、対局者の表示名だけを根拠にした系統間の棋力比較には再確認が必要です。</p>
+<p>訂正後の条件を先に試すため、作戦#54のオン・オフと黒白を交換し、同じ２系を相手に９路の４対局を別の場所で実行しました。４対局は79手で連続パスし、盤上の面積計算ではコミ込みで同点。作戦#54の検出対象は一度も現れず、その効果を測るには別の局面が必要でした。</p>
+<p><a href="/go/tactics/54/">作戦ノート#54　生きた壁の中で、自分の呼吸点を埋めない</a></p>
+<h2>次の実対局で系統が切り替わった</h2>
+<p>17:07の第43局では、予約した黒3系・白4系と、同時刻に作成された二つの実子起動記録が一致しました。前回までのように両方７系になる現象は観測されませんでした。109手の棋譜は白50点勝ちで、過去のリーグの着手列とも異なりました。<a href="/go/self-play/20261218-1707-polypropylene-two-eye-race/">第43局の分析</a>に記録しました。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

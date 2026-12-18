@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C5の石を入れ替えると、ウッテガエシがコウになる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-0552-snapback-or-ko/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>C5の石を入れ替えると、ウッテガエシがコウになる</h1>
+<p class="lead">黒C4で白C3を取るところまでは同じです。C5が黒なら、白はすぐにC3へ打って黒二石を取れます。C5が白なら、白C3で直前の盤面に戻ってしまうため、コウになります。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　６路盤、黒先。黒B3・C2・D3、白B4・B5・C3・C6・D4・D5を固定し、C5の色だけを変えた作成局面。</p>
+<p><a href="snapback.sgf" download>黒二石をすぐ取る手順</a> ／ <a href="ko.sgf" download>別の場所に打ってコウを取る手順</a>（SGF）</p>
+</section>
+<h2>C5が黒なら、C4とC5が一つの連になる</h2>
+<p>黒C4で白C3を取ると、黒C4と黒C5がつながります。二石の呼吸点はC3だけです。白はC3に打ち、黒二石をまとめて取れます。取り返したあとのC5は空点になり、初期図には戻りません。この取り返しがウッテガエシです。</p>
+<div data-article-replay="go" data-kifu="snapback.sgf" data-commentary="snapback.md"><figure><figcaption>黒C4で白一石を取る。白C3はすぐに黒二石を取り返せる。</figcaption></figure></div>
+<h2>C5が白なら、すぐに取り返すと初期図に戻る</h2>
+<p>黒C4は味方の連とつながらず、呼吸点はC3一つです。仮にすぐ白C3で黒C4を取ると、白C3が戻ってC4が空き、初期図と石の配置が一致します。単純コウではこの白C3は打てません。比較棋譜では白A1、黒F6を挟み、白C3で黒一石を取り返します。</p>
+<div data-article-replay="go" data-kifu="ko.sgf" data-commentary="ko.md"><figure><figcaption>黒C4で白一石を取ったあと、盤の別の場所に打ってから白C3。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>単純コウと自殺手禁止で両棋譜を再生しました。白の直後の取り返しは、コウの枝だけが直前の黒の着手前と同じ盤面に戻ります。日本式の死活判定CLIを各３秒上限で黒C4の直後に走らせると、対象の黒連は両方とも保留でした。記事の結論は着手の合法性と直後の石の増減に基づきます。<a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku06.html">日本棋院の規約解説 第六条「劫」</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

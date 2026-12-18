@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金からでも飛車からでも詰む。後手玉の逃げ先が変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261217-0922-maple-gold-or-rook-first/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>金からでも飛車からでも詰む。後手玉の逃げ先が変わる</h1><p class="lead">先手59手目は、金を８三に打つと後手玉が９四へ、飛車を９一に打つと８二へ逃げます。どちらも、手に残した駒を次に打つと詰みます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T09:22:18.4633963+09:00">2026年12月17日 09:22</time></p>
+<p><strong>対局条件</strong>　ローカルリーグ第11局。先手はメープル試験07のMaple 6、後手はメープル試験01のランダムムーブ。</p>
+<p><strong>結果</strong>　61手目▲９一飛打で先手勝ち。</p>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="rook-first.csa" download>先に飛車を打つ検討</a>（CSA）</p></section>
+<h2>実戦は金が先。玉を９四へ送って飛車で詰ます</h2>
+<p>先手57手目▲９五桂打の王手に、後手は△９三玉と逃げました。先手が59手目に▲８三金打とすると、８三の金を９五の桂が守っています。後手は△９四玉の一手で、先手は９筋の９一・９二・９三のどこへ飛車を打っても詰みです。実戦では▲９一飛打を選びました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。金で玉を９四へ追い、９一の飛車で詰みます。</figcaption></figure></div>
+<h2>飛車が先なら、玉は８二へ逃げる</h2>
+<p>同じ局面で先に▲９一飛打とすると、飛車が９筋をふさぎ、後手は△８二玉の一手です。ここでは▲８一金打か▲９二金打が詰みます。検討図の８一へ打つ金には、９一の飛車が横から利いています。</p>
+<div data-article-replay="shogi" data-kifu="rook-first.csa" data-commentary="rook-first.md"><figure><figcaption>検討。飛車で玉を８二へ追い、８一の金で詰みます。</figcaption></figure></div>
+<p>59手目は合法249手で、王手は12手でした。王手から始めて先手の次の手で詰ませられるのは、この金と飛車の二つです。たとえば▲９二金打は、△同玉で直後の詰みを防がれます。</p>
+<details><summary>検証範囲</summary><p>実戦と飛車を先に打つ検討を合法再生しました。59手目の全王手について、後手の合法応手とその直後の先手の一手詰みを調べました。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

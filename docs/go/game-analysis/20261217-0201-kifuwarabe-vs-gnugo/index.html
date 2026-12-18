@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打てる４か所が、すべて黒自身の呼吸点だった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-0201-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="../../articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>打てる４か所が、すべて黒自身の呼吸点だった</h1><p class="lead">右の黒18石と左の黒14石に、二つずつ呼吸点が残りました。黒が打てる４か所のどれを使っても、その連は一呼吸になり、白がすぐに取れます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T02:01:51.382+09:00">2026-12-17 02:01（日本時間）</time><br>
+<strong>対局</strong>　黒きふわらべ、白GNU Go<br><strong>対局条件</strong>　CGOS第1716577局、９路、コミ７<br>
+<strong>結果</strong>　116手、白88点勝ち（CGOS記録）</p>
+<p><a href="../2026/12/20261217-gnugo-1716577/game.sgf" download>実戦棋譜</a> ／ <a href="../2026/12/20261217-gnugo-1716577/black-f6.sgf" download>黒77手F6の検討</a>（SGF）</p>
+</section>
+<h2>石を足すと、白の手間が一着減る</h2>
+<p>白76手目D7の直後、黒には４つの合法着点とパスがあります。４つとも黒自身の呼吸点です。例えば黒F6は右の黒18石につながりますが、新しい呼吸点を作れません。白が残りのH5に打つと、足した石も含めて19石を取られます。</p>
+<div data-article-replay="go" data-kifu="../2026/12/20261217-gnugo-1716577/black-f6.sgf" data-commentary="../2026/12/20261217-gnugo-1716577/black-f6.md"><figure><figcaption>黒77手をF6に替えた検討。白H5で19石が取られます。</figcaption></figure></div>
+<table><thead><tr><th scope="col">黒の着手</th><th scope="col">白の取り</th><th scope="col">取られる黒石</th></tr></thead><tbody>
+<tr><td>B6</td><td>D6</td><td>左の15石</td></tr><tr><td>D6</td><td>B6</td><td>左の15石</td></tr><tr><td>F6</td><td>H5</td><td>右の19石</td></tr><tr><td>H5</td><td>F6</td><td>右の19石</td></tr>
+</tbody></table>
+<h2>実戦のパス後は、白が左右を一つずつ詰めた</h2>
+<p>黒77手目はパス。白はF6を詰め、黒がもう一度パスしたあと、白はD6も詰めました。右はH5、左はB6だけのアタリです。この時点で黒の合法着点はゼロ。実戦で白は左下のB1で黒４石を取ってから、86手目B6で左の14石、104手目H5で右の18石を取りました。</p>
+<div data-article-replay="go" data-kifu="../2026/12/20261217-gnugo-1716577/game.sgf" data-commentary="../2026/12/20261217-gnugo-1716577/game.md"><figure><figcaption>実戦。白D7から黒パスと白の呼吸点詰めを再生できます。</figcaption></figure></div>
+<h2>12月18日の再戦も全116手が一致。パスの前の75手目を調べる</h2>
+<p>翌日のCGOS第1717550局（2026年12月18日14:17 JST、黒きふわらべ・白Gnugo-3.7.10-a1）も全116手が同じで、白88点勝ちでした。そこで、前回は確認できなかったパスの直前の着手を調べます。</p>
+<p>白74手目D9の後、右の黒17石にはF6・H5・F4、左の黒14石にはB6・D7・D6の三呼吸点ずつがあります。黒75手目F4は右の石を18石に増やし、右の呼吸点をF6・H5の二つに減らします。次に白F6と打てば、黒の全合法応手（パス、D7、B6、D6）の後で白H5による18石の捕獲が成立します。</p>
+<div data-article-replay="go" data-kifu="../2026/12/20261217-gnugo-1716577/f4-early.sgf" data-commentary="../2026/12/20261217-gnugo-1716577/f4-early.md"><figure><figcaption>黒75手目F4から、右の黒18石は白F6とH5で取られる。</figcaption></figure></div>
+<p>黒75手目にパスする分岐では、白がF6を打っても、右にはH5・F4の二呼吸点が残ります。白はF4にも打つ必要があり、掲載の検討では80手目H5で黒17石を取ります。F4を打った場合より白に一着多くかかり、取られる石も一つ少なくなります。</p>
+<div data-article-replay="go" data-kifu="../2026/12/20261217-gnugo-1716577/pass-early.sgf" data-commentary="../2026/12/20261217-gnugo-1716577/pass-early.md"><figure><figcaption>75手目をパスしても、右の黒石は最終的に取られる分岐。</figcaption></figure></div>
+<p>黒75手目の全合法候補７手を調べると、パスでも左右の各連は白の呼吸点を詰める読みでそれぞれ５着手以内に捕獲されました。従って75手目でパスすれば生きられるという証明はありません。さらに白72手目F5の直後、黒73手目A8は左の連を14石にまとめましたが、ここから白に５着手以内の捕獲を許します。黒73手目パスの左12石では同じ５着手の読みで捕獲を証明できませんでした。より早い局面で別の生き方があるか、今後の研究です。</p>
+<p>中国式死活CLIを実戦74・76・86・104手後と検討の３局面で各３秒実行しました。白74手直後の白35石には独立二眼、左右の黒14石・17石には有限捕獲の根拠があり、黒連の石の状態は判定保留でした。いずれも時間切れはありません。実戦終局は黒石０、白55石と白地26点、コミ７で白88点です。</p>
+<h2>呼吸点を詰める着手の回避を試作</h2><p>生きた相手の単一連に囲まれ、対象の連とその呼吸点に外への出口がなく、相手の壁に直接接しない呼吸点が一つ以下なら、二眼を確保できません。この条件で自分の呼吸点を埋める手を候補から外す試作を作りました。実戦の白74手目直後の六候補を検出し、試作オフの黒F6（約285ミリ秒）はオンでパス（約４ミリ秒）に変わりました。76・78手目直後も同じパスを選び、試作の検査で所要時間はそれぞれ約１ミリ秒、約２ミリ秒になりました。</p><p>黒白交換と盤面八対称の計48条件、二眼や外への連絡が残る対照局面、既存84,104チェックを通過しました。現段階は隔離試作です。パスによって勝てることを示す結果ではなく、他の棋譜や対局条件についての比較が必要です。</p>
+<details><summary>検証範囲</summary><p>実戦116手と捕獲変化23線を隔離したC#エンジンで合法再生。白76手目以降、２つの連はそれぞれ黒の全合法応手に対して白の二着以内で取れることを確認しました。二つの連を同時に白二着で取れるという意味ではありません。これより前の救出可能性と対局全体の最善手は未判定です。</p></details>
+<h2>12月18日追記　作戦ノート#54と三局面の比較</h2><p>同じ74手直後から双方がパスするまで比較すると、試作オフは52手、オンは41手。暫定日本式得点は黒−76から−62に改善し、取られた黒石も50から41に減りました。オプションをソースへ追加し、既定オフで採用しました。条件、他の二局面との比較、検討棋譜は<a href="/go/tactics/54/">作戦ノート#54</a>で確認できます。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

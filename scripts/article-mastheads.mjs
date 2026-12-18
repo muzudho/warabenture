@@ -1,4 +1,5 @@
 import { numberGlyph } from '../docs/assets/number-glyphs.js';
+import { newestTakeawaysFirst } from './takeaway-list.mjs';
 
 const assetDir = '/assets/article-mastheads';
 const series = {
@@ -36,14 +37,14 @@ export function selfPlayLogo() {
 
 export function articleListBadges(html, seriesName) {
   const logo = series[seriesName];
-  return html
+  return newestTakeawaysFirst(html
     .replace(/<a href="(\d+\/)">(気づき|作戦)\s*[#＃]\s*(\d+)(?:\s*[:：]\s*|\s+)([^<]+)<\/a>/g,
       (original, href, label, number, title) => {
         if (label !== logo.name) return original;
         const parity = Number(number) % 2 ? 'odd' : 'even';
         return `<a class="takeaway-title" href="${href}"><span class="takeaway-badge" data-series-parity="${parity}">${mastheadLogo(logo)} <span>#${number}</span></span><span class="takeaway-title-text">${title}</span></a>`;
       })
-    .replace(/\/assets\/takeaway-list\.css(?:\?v=[^"]+)?"/, '/assets/takeaway-list.css?v=mini-series"');
+    .replace(/\/assets\/takeaway-list\.css(?:\?v=[^"]+)?"/, '/assets/takeaway-list.css?v=mini-series"'));
 }
 
 export function articleMasthead(html, game, file) {

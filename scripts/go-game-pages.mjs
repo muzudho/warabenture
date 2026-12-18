@@ -7,15 +7,6 @@ const dateFormat = new Intl.DateTimeFormat('ja-JP', {
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
 
-export function addGoResearchArtwork(html) {
-  const artwork = `<figure class="chess-research-link">
-  <a class="chess-illustration chess-illustration--castle" href="/chess/"><img src="/assets/chess-illustrations.jpg" width="1774" height="887" decoding="async" alt="城とナイトを描いたチェスのイラスト。チェスのページへ"></a>
-  <figcaption><a href="/chess/">チェスのページへ</a></figcaption>
-</figure>`;
-  return html.replace('</head>', '<link rel="stylesheet" href="/assets/chess.css"></head>')
-    .replace('</h1>', `</h1>\n${artwork}\n`);
-}
-
 export function goGamePlayers(html, blackKifu, opponentSlug) {
   const opponent = html.match(/<strong>対局相手[：:]?\s*<\/strong>\s*([^<]+)/)?.[1];
   const pair = html.match(/<strong>対局[：:]\s*<\/strong>\s*黒\s*([^、<]+)、\s*白\s*([^。<]+)/);
@@ -94,6 +85,38 @@ function goGameRow(entry, game, summary) {
     note && note !== result && `<span class="go-game-summary">${note}</span>`,
   ].filter(Boolean).join(' ／ ');
   return `<li><p class="go-game-date"><time datetime="${entry.datetime}">${date}</time></p><p class="go-game-title"><a href="${entry.href}">${entry.title}</a></p><p class="go-game-result">${details}</p></li>`;
+}
+
+export function mergeGoGameIndex(current, generated, latest = false) {
+  const group = /(<h3 id="(games-\d{4}-\d{2})">[^<]+<\/h3>\s*<ul class="go-game-list" aria-labelledby="\2">)([\s\S]*?)(<\/ul>)/g;
+  const groups = new Map();
+  for (const [, opening, id, contents, closing] of [...current.matchAll(group), ...generated.matchAll(group)]) {
+    if (!groups.has(id)) groups.set(id, { opening, closing, rows: new Map() });
+    const rows = groups.get(id).rows;
+    const pattern = /<li><p class="go-game-date"><time datetime="([^"]+)">[^<]*<\/time><\/p><p class="go-game-title"><a href="([^"]+)">[\s\S]*?<\/li>/g;
+    if (contents.replace(pattern, '').trim()) throw Error(`囲碁の対局一覧に未対応の掲載形式があります: ${id}`);
+    for (const [row, datetime, href] of contents.matchAll(pattern)) {
+      if (!rows.has(href)) rows.set(href, { row, timestamp: Date.parse(datetime) });
+    }
+  }
+  if (!groups.size || !current.match(group)?.length || !generated.match(group)?.length) {
+    throw Error('囲碁の対局一覧を統合できません。');
+  }
+  let remaining = latest ? 30 : Infinity;
+  const combined = [...groups].sort(([a], [b]) => b.localeCompare(a)).flatMap(([, { opening, closing, rows }]) => {
+    const sorted = [...rows.values()].sort((a, b) => b.timestamp - a.timestamp).slice(0, remaining);
+    remaining -= sorted.length;
+    return sorted.length ? [opening + '\n' + sorted.map(({ row }) => row).join('\n') + '\n' + closing] : [];
+  }).join('\n');
+  const existing = [...current.matchAll(group)];
+  for (let index = 1; index < existing.length; index++) {
+    const prior = existing[index - 1];
+    if (current.slice(prior.index + prior[0].length, existing[index].index).trim()) {
+      throw Error('囲碁の対局一覧の月別グループ間に手動編集があります。');
+    }
+  }
+  return current.slice(0, existing[0].index) + combined +
+    current.slice(existing.at(-1).index + existing.at(-1)[0].length);
 }
 
 export function formatGoGameIndex(games, archives, summaries, month = '') {

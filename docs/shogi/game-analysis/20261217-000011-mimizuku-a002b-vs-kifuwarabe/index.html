@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>８三桂なら８二金で詰み。６三桂では玉が逃げる | きふわらべの将棋研究</title>
+<link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261217-000011-mimizuku-a002b-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js';
+  void mountArticleCommentaries(document);
+</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+<h1>８三桂なら８二金で詰み。６三桂では玉が逃げる</h1>
+<p class="lead">７五の桂を左右どちらに跳ねても王手。８三へ跳ねて６三の歩を残すと、８二金で逃げ道がなくなります。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-16T23:59:56.1565785+09:00">2026年12月16日 23:59（日本時間）</time></p>
+<p><strong>先手</strong>　Mimizuku_a002b ／ <strong>後手</strong>　きふわらべ（将棋メープル）</p>
+<p><strong>対局サーバー</strong>　Floodgate ／ <strong>結果</strong>　37手、先手勝ち</p>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="variation.csa" download>▲６三桂の検討</a>（CSA）</p>
+</section>
+<h2>桂はどちらに跳ねても７一玉を７二へ追う</h2>
+<p>後手34手目△５二飛の後、先手の桂は７五。▲８三桂と▲６三桂は、どちらも７一の後手玉に王手です。どちらの場合も後手の応手は△７二玉に限られます。</p>
+<p>実戦の▲８三桂からは、△７二玉に▲８二金打で詰み。９一の角が８二の金を守り、６三は後手自身の歩で埋まっています。８三へ跳ねた桂は、６三の歩を盤上に残しました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。桂が８三に跳ね、玉を７二へ追って８二金。</figcaption></figure></div>
+<h2>６三へ跳ねると、金を打ってもそこへ逃げられる</h2>
+<p>▲６三桂では後手の６三歩を取ります。△７二玉、▲８二金打と同じように進めると、後手玉は６三の桂を取れます。先手にはその桂を守る駒がありません。この違いは、桂がどこから７一を攻めるかに加えて、次に玉が入れる場所をどちらの跳躍が作るかで決まります。</p>
+<div data-article-replay="shogi" data-kifu="variation.csa" data-commentary="variation.md"><figure><figcaption>検討。６三桂に替えると、８二金に△６三同玉が残る。</figcaption></figure></div>
+<details><summary>検証条件</summary><p>平手初期図から37手を合法再生。35手目の合法193手のうち、王手14手の全応手を調べました。直後の一手で詰められる王手は▲８三桂と▲７二銀打・▲７二金打でした。▲６三桂からの長い詰みの有無は未判定です。対局記録は後手投了、37手目の盤面は詰みでした。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

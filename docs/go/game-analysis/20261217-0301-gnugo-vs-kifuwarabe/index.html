@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>端のA6に打っても、左の白15石は助からなかった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-0301-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="../../articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>端のA6に打っても、左の白15石は助からなかった</h1><p class="lead">白がパスすると、黒は左の白15石を二着で取れます。白がA6に打つと、黒は先に左辺の白３石を取り、左の白も三着で取れます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T03:01:47.386+09:00">2026-12-17 03:01（日本時間）</time><br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go<br>
+<strong>対局条件</strong>　CGOS第1716595局、９路、コミ７<br><strong>結果</strong>　101手、黒74点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="a6.sgf" download>白72手A6の検討</a>（SGF）</p>
+</section>
+<h2>左の白が打てる呼吸点は二つ</h2>
+<p>黒71手目E9の直後、左の白15石にはB4とA3の呼吸点があります。白自身がB4を埋めると黒A3で16石取られます。白A3なら黒B4です。白がパスした場合、黒B4から次の黒A3までの二着で取れます。実戦の黒は先にほかの連に手をつけ、85手目B4、87手目A3で左の白を取りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒71手目E9のあと、黒85手目B4と87手目A3で左の白の呼吸点がなくなります。</figcaption></figure></div>
+<h2>A6に打っても、左の白の呼吸点は増えない</h2>
+<p>白72手目をA6に替えると、黒の二着以内の捕獲は成立しません。A6の白石は左の15石とはつながらず、A7一つが呼吸点です。たとえば黒A7でA6・A8・A9の白３石を取り、続いて黒B4とA3で左の連を取れます。下の検討譜では、白もB4に打って左の連に一石を加えています。</p>
+<div data-article-replay="go" data-kifu="a6.sgf" data-commentary="a6.md"><figure><figcaption>検討。白A6のあと黒A7で３石、白B4を挟んで黒A3で16石を取ります。</figcaption></figure></div>
+<h2>右下にも、同じく二つの呼吸点が残った</h2>
+<p>実戦で左の白を取った時点では、右下の白11石の呼吸点はJ1とG2です。白は88手目に左の取り跡へC3と打ちましたが、黒にC4、B3、D3と詰められ、この一石も取られました。その間、右下の呼吸点は増えず、黒95手目J1、97手目G2で11石が取られました。</p>
+<details><summary>検証範囲</summary><p>黒71手目直後、白の合法な８着点とパスを比較しました。A6以外は黒二着以内、A6も含めると全応手に対して黒三着以内に左の連を取れます。黒87手目直後は、白の合法な25着点とパスのどれに対しても黒二着以内で右下の連を取れます。左と右下の捕獲は別々に読みました。これより早い段階での救出や、対局全体の最善手は未判定です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

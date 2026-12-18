@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>死に石を取れることと、地になること | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0107-dame-and-wall/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>死に石を取れることと、地になること</h1>
+<p class="lead">生きた石の囲いの中から相手の石を取れたとき、日本ルールでそこを地と認められるかは、囲いの外も確認して決める必要があります。大会棋譜の外壁に接する空点を調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　UEC杯19路8局面と、13路の合成局面。</p><p><a href="open-dame.sgf" download>13路の検討棋譜</a> ／ <a href="kojigo-412.sgf" download>KojiGo戦412手目</a> ／ <a href="daigo-437.sgf" download>DaIGo戦437手目</a>（SGF）</p></section>
+<h2>二眼の外壁にもダメが残る</h2>
+<p>日本囲碁規約第8条では、一色の生き石で囲まれた目と、地から除くセキの目を区別します。独立した二眼を持つ黒白であっても双方がダメを持ったまま対局を停止すると、その場では地を確定できません。第10条の解説には、死に石であってもセキの目にある場合は終局後にそのまま取り上げられない例があります。</p>
+<div data-article-replay="go" data-kifu="open-dame.sgf" data-commentary="open-dame.md"><figure><figcaption>白黒とも二眼を持つ13路の作図。H列は双方の生きた連に接するダメです。</figcaption></figure></div>
+<p>白74石の外壁の目はB10・D10、黒63石の外壁の目はK3・M3です。白の15点の囲いの黒B2・C2・D2は、新しい死活診断により死に石と判定されました。捕獲後の53配置からの合法再侵入306件もすべて捕獲できることを確認しています。盤図の白E2、黒パス、白B3は実際に黒三石を取る一例です。</p>
+<p>この作図ではH1～H13のダメが残ります。現在の仮除去集計では白が18目有利になりますが、この点差はまだ正式な地と勝敗を表していません。地を確定するにはダメ詰めや手入れ、死活と地に関する合意が必要です。</p>
+<h2>大会8局面の囲いの外を調べる</h2>
+<p>各局面で捕獲・再侵入の証拠がそろった対象黒石だけを取り除いた場合を仮定し、白外壁に接する空点のつながりを調べました。空点領域に接するすべての連が同じ色の生き石と判定されていれば、目となる根拠があります。反対色の生き石や、生死未確定などの石が境界にある場合は別に扱います。</p>
+<table><thead><tr><th scope="col">棋譜</th><th scope="col">手数</th><th scope="col">外壁の白石数</th><th scope="col">局所外の目候補（生き石のみ）</th><th scope="col">局所外の確認待ち空点</th></tr></thead><tbody>
+<tr><th scope="row">1日目第6局</th><td>372</td><td>132</td><td>17</td><td>20</td></tr>
+<tr><th scope="row">1日目第6局</th><td>389</td><td>145</td><td>9</td><td>25</td></tr>
+<tr><th scope="row">1日目第6局</th><td>390</td><td>146</td><td>9</td><td>25</td></tr>
+<tr><th scope="row">1日目第6局</th><td>398</td><td>148</td><td>9</td><td>23</td></tr>
+<tr><th scope="row">2日目第4局</th><td>412</td><td>191</td><td>15</td><td>26</td></tr>
+<tr><th scope="row">2日目第4局</th><td>445</td><td>207</td><td>28</td><td>14</td></tr>
+<tr><th scope="row">2日目第6局</th><td>386</td><td>64</td><td>12</td><td>25</td></tr>
+<tr><th scope="row">2日目第6局</th><td>437</td><td>170</td><td>60</td><td>37</td></tr></tbody></table>
+<p>白外壁の生き石判定は全8局面で成立しました。今回の仮盤では、外壁に接する空点領域に既知の反対色の生き石が接する例は見つかりませんでした。ただし、境界に生死未確定などの石がある空点が全8局面に残っています。今の証拠だけでは外壁にダメがないことを確定できません。表の目候補も地の確定とは区別しています。</p>
+<h2>囲いの中で離れている白石の生存</h2>
+<div data-article-replay="go" data-kifu="kojigo-412.sgf" data-commentary="kojigo-412.md"><figure><figcaption>KojiGo戦412手目ではP13の白石が外壁から離れています。</figcaption></figure></div>
+<p>412手目と445手目では、白の捕獲方策の各46終端配置のうち42配置でP13が外壁とまだ連結していませんでした。どの攻撃応手でも外壁とつながる証拠としては不足しています。</p>
+<div data-article-replay="go" data-kifu="daigo-437.sgf" data-commentary="daigo-437.md"><figure><figcaption>DaIGo戦437手目ではT3・T2・S1の三石が外壁から離れています。</figcaption></figure></div>
+<p>386手目と437手目でも同じ調べ方をしたところ、三石は白が黒を取る各3終端配置のすべてで外壁に連結していました。攻撃側の局所合法手と、守備側・攻撃側のどちらが先手の場合も考えた一つの守備方策の全応手で確認しています。固定の白外壁が生き続け、外からの着手が局所に影響しないという条件下で、離れた三石の生存を説明する追加証拠になります。</p>
+<h2>死活診断CLIにダメの参考診断を追加</h2><p>大会8局面と合成13路で、新しい診断を従来版と比較しました。3秒指定で全9局面の石分類・再侵入証明・仮除去得点は一致し、外側の空点数も前回の独立検証と一致しました。外壁に直接接していない局所空点も追加で数えた結果、DaIGo戦386・437手目では内側の確認待ち空点を12から13点に改めました。合成局面は外側のダメ13点、外側の目2点、内側の目15点。9局面とも地の参考条件は未成立と表示され、正式得点は従来通り保留です。全90,443件の自作テストに合格しました。中国式の面積集計にはダメ診断を適用しません。</p>
+<details><summary>研究の範囲</summary><p>対象黒石の仮除去、既存の石分類、実際の捕獲方策で得た白配置を照合した独立検証です。外壁のダメや外側の他の連が未確定な場合は地・セキ判定を保留します。公開棋譜の結果や思考エンジンの正式採点は変更していません。</p></details>
+<p><a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.html">日本棋院・日本囲碁規約第8条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku10.htm">第10条の解説</a> ／ <a href="/go/experiments/20261219-0037-actual-terminal-reentry/">関連研究：実際に取り切った盤面から、再侵入を調べる</a></p>
+<p><a href="/go/official-games/20261128-uec18/day1-6/">原棋譜：1日目第6局</a> ／ <a href="/go/official-games/20261128-uec18/day2-4/">2日目第4局</a> ／ <a href="/go/official-games/20261128-uec18/day2-6/">2日目第6局</a></p>
+<p><a href="/go/experiments/20261219-0137-fill-dame/">続きの研究：最後の一つのダメを詰めると、地の条件はどう変わるか</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

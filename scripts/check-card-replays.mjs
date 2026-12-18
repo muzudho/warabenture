@@ -2,6 +2,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { parseSgf } from '../docs/assets/commentary-records.js';
+import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.4.0/shared/commentary-markdown.js';
 const root = fileURLToPath(new URL('../docs/go/', import.meta.url));
 let cards = 0, timelines = 0, comparisons = 0, staticBoards = 0, moves = 0;
 for (const kind of ['lessons', 'tactics']) {
@@ -9,6 +11,31 @@ for (const kind of ['lessons', 'tactics']) {
     if (!entry.isDirectory()) continue;
     const html = await readFile(path.join(root, kind, entry.name, 'index.html'), 'utf8');
     cards++;
+    const linkedReplays = [...html.matchAll(/<div\b[^>]*\bdata-article-replay="go"[^>]*>/g)];
+    if (linkedReplays.length) {
+      const base = new URL(`https://card-replay.test/go/${kind}/${entry.name}/`);
+      const readReference = async (tag, name) => {
+        const href = tag.match(new RegExp(`\\b${name}="([^"]+)"`))?.[1];
+        assert(href, `Missing ${name} in ${base.pathname}`);
+        const target = new URL(href, base);
+        assert.equal(target.origin, base.origin, `External ${name} in ${base.pathname}`);
+        return readFile(path.join(root, '..', '.' + target.pathname), 'utf8');
+      };
+      for (const [tag] of linkedReplays) {
+        const record = parseSgf(await readReference(tag, 'data-kifu'));
+        assert(record.frames.length > 1, `Empty replay in ${base.pathname}`);
+        assert(record.frames.every(frame => frame.point === null || frame.board[frame.point]),
+          `Self-capture in ${base.pathname}`);
+        const text = await readReference(tag, 'data-commentary');
+        assert(readCommentary(text).pieces.length, `Empty commentary in ${base.pathname}`);
+        const plies = [...text.matchAll(/\bdata-replay-at="game:(\d+)"/g)];
+        assert(plies.length && plies.every(([, ply]) => Number(ply) < record.frames.length),
+          `Invalid commentary ply in ${base.pathname}`);
+        timelines++;
+        moves += record.frames.slice(1).filter(frame => frame.point !== null).length;
+      }
+      continue;
+    }
     assert(html.includes('盤図の使い方') && html.includes('マークダウン盤面図の凡例'));
     const payloads = [...html.matchAll(/<script type="application\/json" id="(card-replay-\d+)">(.*?)<\/script>/gs)];
     if (!payloads.length) {

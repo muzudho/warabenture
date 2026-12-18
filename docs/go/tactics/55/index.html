@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二呼吸点の大連を、切られる前につなぐ | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/tactics/55/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦ノート #55　二呼吸点の大連を、切られる前につなぐ</h1><p class="lead">大きな連がアタリになってから逃げても、もう間に合わないことがあります。連絡することで呼吸点を増やせるなら、相手がそこを切る前に比べます。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　9路ローカルリーグ第44局、白50手目D1直後</p><p><a href="off.sgf" download>作戦オフの継続</a> ／ <a href="on.sgf" download>作戦オンの継続</a>（SGF）</p></section>
+<h2>何が問題だったか</h2>
+<p>左下の黒10石にはC5とA4の二呼吸点しか残っていません。ところがC5の先には黒5石があります。最新候補の通常手F1に対して、白はC5から対象連を3着手以内に取る手順があります。黒の応手はパスを含む全合法手、白は対象連の呼吸点を詰める手です。</p>
+<div data-article-replay="go" data-kifu="off.sgf" data-commentary="off.md"><figure><figcaption>作戦オフ。黒F1のあとに白C5。白58手目A3で黒11石が取られた。</figcaption></figure></div>
+<h2>どう変えるか</h2>
+<p>9路盤の7～20石で二呼吸点の連について、通常ならその連の呼吸点以外へ打つ局面を調べます。その通常手のあとに相手が3着手以内で取れる読みがあり、呼吸点へ着手することで3石以上の別連と実際につながり、4呼吸点以上を確保できるときに連絡を候補にします。通常手が即取り、アタリ・眼完成など優先すべき手だった場合は従来の選択を維持します。</p>
+<p>候補が一つで、合法性・既存地・眼埋め・反復・取り返しの検査を通る場合のみ選びます。追加読みは35ms以内、候補の検査を含む追加処理は100ms以内とし、主思考時間も守ります。取りを読み切れないとき、候補が複数あるときは従来手を使います。今回の条件は生存証明を要求するものではありません。</p>
+<div data-article-replay="go" data-kifu="on.sgf" data-commentary="on.md"><figure><figcaption>作戦オン。黒51手目C5の連絡により16石、5呼吸点になる。</figcaption></figure></div>
+<h2>色を交換しても左下が残った</h2>
+<p>作戦オン・オフの候補を同じ従来版相手に打たせ、コミ7で中国式の面積を再集計しました。色を交換するときはコミも反転しています。全4局が二パスで終了しました。</p>
+<table><thead><tr><th>作戦</th><th>初手</th><th>面積点差</th><th>暫定日本式点差</th><th>継続手数</th></tr></thead><tbody><tr><td>オフ</td><td>F1</td><td>−20</td><td>−20</td><td>30</td></tr><tr><td>オン</td><td>C5</td><td>−4</td><td>−2</td><td>36</td></tr></tbody></table>
+<p>作戦オンでは左下の黒連が24石に広がり、終局図の死活判定では同じ連に独立した二眼が確認できました。中国式の面積点差も、暫定日本式の地とアゲハマによる点差も改善しました。いずれも負け局であり、棋力全体の向上は今後の対局比較で調べます。</p>
+<h2>思考エンジンへの反映</h2>
+<p>オプション <code>ReviewLargeConnectionRescue</code> をソースへ追加しました。既定はオフです。16棋譜から424局面を抽出し旧版・作戦オフ・オンでそれぞれ着手を生成。旧版とオフは全て同じで、オンは第44局のF1からC5への1件だけが変化しました。全1272応答が合法でした。対象局面の八対称・色交換の計16形では、オンが14形で連絡へ変更し、残る2形はもともと別の直接救出手を選んでいたため維持しました。</p>
+<details><summary>検証版と検査数</summary><p>隔離版DLL SHA-256 5565B5535C2D0B4E2C00D7B3923001A7C1C0EC62318BE602BB792BAA69526579。既存と追加回帰86,198件成功。424局面のオン最長約1.11秒、4継続の最長応答約1.49秒。中国式死活判定CLIは終局図2局面で各3秒指定、時間切れ・節点上限なし。日本式の比較は死石を除去していない暫定値です。正規名で再ビルドした版（DLL SHA-256先頭0AA85173）でも86,198検査に合格。ローカルリーグ５系をオン、６系をオフにして同一ビルドを試験配備し、両系の実行ファイルをGTPで確認しました。19:07開始予定の第45局以降で実際に使われる版と設定を照合します。</p></details>
+<h2>第45局の実使用を確認</h2><p>19:07開始のローカルリーグで黒５系オン・白３系の実子起動を確認しました。70手、黒2点負け。黒35局面を同じ候補でオン・オフ再現し、70応答すべて合法、両設定とも実戦35手と一致しました。この対局では作戦55による着手の変更がなく、棋力改善の新たな根拠にはまだできません。次の対戦と色交換を引き続き検証します。</p>
+<h2>第46局で色を交換</h2><p>20:07開始の第46局は黒３系・白５系オンで、70手で白2点勝ちでした。第45局と黒5・7手目の着手順だけが入れ替わり、7手目直後から終局まで同じ盤面となりました。白35局面を隔離した同じ版でオン・オフ再現すると、70応答すべて合法で両設定とも実戦35手と一致（最長0.845秒）。色交換の2局では各系統が1勝ずつで、作戦55による着手変更は確認されませんでした。６系オフの実対局も続けて比較します。</p>
+<h2>第47局で作戦オフを実際に対局させる</h2><p>21:07開始の第47局は黒３系・白６系オフで、70手で白2点勝ちでした。白５系オンの第46局と第1手から終局までの全着手が一致し、同一ビルドの白側でオプションをオフにしても同じ対局になりました。白35局面の着手順・盤面・コウ履歴まで同じなので、第46局で実施済みのオン・オフ計70応答（全合法・実戦全一致）に対応します。この2局ではオプションによる違いがありません。残る第48局で色交換したオフも確認します。</p>
+<h2>第48局でオン・オフの色交換を終える</h2><p>22:07の第48局は黒６系オフ・白３系で、70手で白2点勝ちでした。第46・47局と全着手が一致しました。黒35局面で同一版の作戦55オン・オフを調べると、70応答は全て合法で、両設定の選択手は全局面で一致しました（各34手が実戦一致。黒5手目のみ実戦D3に対し両設定D7）。ローカルリーグでは作戦オンを黒白で各1局、オフも黒白で各1局使い、どちらも1勝1敗。4局は近い同一着手順のため、棋力の比較としては十分ではありません。実戦で出現した局面の範囲では作戦55による選択の違いを確認できず、リモートへの採用判断は保留です。</p>
+
+<p>元の検討は <a href="/go/self-play/20261218-1807-polypropylene-connect-before-cut/">第44局の自己対局分析</a>。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

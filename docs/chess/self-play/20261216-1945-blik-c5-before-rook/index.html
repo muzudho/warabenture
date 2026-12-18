@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黒のルークはd4のナイトを取れます。先にcポーンを進めるかどうかで、白がクイーンで取り返した直後の盤面が変わりました。">
+  <title>c5を先に打つと、d4のクイーンを取り返せる | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/chess/self-play/20261216-1945-blik-c5-before-rook/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/chess.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+  <nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="/chess/self-play/">自己対局分析</a></nav>
+  <h1>c5を先に打つと、d4のクイーンを取り返せる</h1>
+  <p class="intro">黒のルークはd4のナイトを取れます。先にcポーンを進めるかどうかで、白がクイーンで取り返した直後の盤面が変わりました。</p>
+  <section class="article-data" aria-label="対局データ">
+    <p><strong>執筆日</strong>　2026-12-16</p>
+    <p><strong>執筆</strong>　Codex</p>
+    <p><strong>対局日時</strong>　<time datetime="2026-12-16T19:45:02.018016+09:00">2026年12月16日 19:45</time></p>
+    <p><strong>対局者</strong>　白はBlik 2、黒はBlik 4。ともにきふわらべブリキv0.1.0の同じ実行ファイルを使用。</p>
+    <p><strong>対局条件</strong>　ローカルリーグ第14局、１手1,000ミリ秒の設定。</p>
+    <p><strong>結果</strong>　0–1。黒45...Re2#でチェックメイト。</p>
+    <p><strong>棋譜</strong>　<a href="game.pgn" download>実戦棋譜（PGN）</a> ／ <a href="commentary.md">解説Markdown</a> ／ <a href="variation.pgn" download>先にルークで取る検討（PGN）</a></p>
+  </section>
+  <div data-article-replay="chess" data-kifu="game.pgn" data-commentary="commentary.md">
+    <figure id="game-board"><a href="/play-ground/kifuwarabe-studio/chess/latest/?kifu=%2Fchess%2Fself-play%2F20261216-1945-blik-c5-before-rook%2Fgame.pgn&amp;commentary=%2Fchess%2Fself-play%2F20261216-1945-blik-c5-before-rook%2Fcommentary.md">実戦棋譜と解説を開く</a></figure>
+  </div>
+  <h2>先にポーンでd4を狙う</h2>
+  <p>黒のd6ルークと白のd4ナイトが向かい合っています。黒は26...c5でポーンを進め、d4を狙います。白27.b4に黒27...Rxd4。白28.Qxd4でルークを取った直後、黒のc5ポーンが28...cxd4でクイーンを取ります。白は29.Rxd4でポーンを取り返しました。</p>
+  <h2>すぐルークで取ると、ポーンが一手遅い</h2>
+  <p>黒26手目をRxd4に変え、白が同じくQxd4と応じると、黒ポーンはまだc6です。黒はこの手番でd4のクイーンを取れません。実戦の順では、その取り返しに必要なポーンの一歩を済ませていました。</p>
+  <div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md">
+    <figure id="variation-board"><a href="/play-ground/kifuwarabe-studio/chess/latest/?kifu=%2Fchess%2Fself-play%2F20261216-1945-blik-c5-before-rook%2Fvariation.pgn&amp;commentary=%2Fchess%2Fself-play%2F20261216-1945-blik-c5-before-rook%2Fvariation.md">黒26...Rxd4を先にした検討を開く</a></figure>
+  </div>
+  <details><summary>検証範囲</summary><p>実戦90着手・検討53着手を合法再生しました。実戦の白28.Qxd4後にd4のクイーンを取れる黒手はcxd4だけで、検討の白27.Qxd4後にはその手番でクイーンを取る手はありません。白が実戦のルーク取りを断る手や、検討後の勝敗は調べていません。</p></details>
+  <p><a href="/chess/self-play/">自己対局分析一覧へ戻る</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+
+</body>
+</html>

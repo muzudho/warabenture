@@ -33,6 +33,30 @@
 .replay-board-help { margin-block: .45rem; font-size: .9rem; }
 .replay-board-help > summary { cursor: pointer; color: #164f46; }
 .replay-board-help > p { margin: .3rem 0 .3rem 1rem; }
+.article-commentary-open {
+  display: flex;
+  justify-content: center;
+  margin-block: .6rem 0;
+}
+.article-commentary-open > .article-commentary-editor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .35rem .7rem;
+  border: 1px solid #91b4a5;
+  border-radius: 6px;
+  background: #eef5ef;
+  color: #164f46;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.article-commentary-editor-link img { flex: none; object-fit: contain; }
+.article-commentary-open > .article-commentary-editor-link:hover { color: #164f46; background: #ddebe0; }
+.article-commentary-editor-link:focus-visible { outline: 3px solid #b87712; outline-offset: 3px; }
 
 .replay-board-toolbar {
   display: grid;
@@ -46,4 +70,4 @@
   .replay-board-toolbar > :is(.replay-seek, input[type="range"]) { grid-area: 2 / 1 / 3 / -1; }
   .replay-board-toolbar > .replay-board-copy { grid-area: 1 / 3; }
 }
-@media print { .replay-board-toolbar, .replay-board-help { display: none; } }
+@media print { .replay-board-toolbar, .replay-board-help, .article-commentary-open { display: none; } }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二つの候補点を空け、残りがつながるか調べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-2237-two-eye-pairs/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>二つの候補点を空け、残りがつながるか調べる</h1>
+<p class="lead">生きた外壁の内側で一つの連が二眼を囲えるか、石の全配置を並べて調べる必要がなくなりました。同じ18点の囲いでも答えは異なります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　19路盤、白の固定外壁が局所外に二つの独立した一目眼を持つ。囲いの空間を連結した交点の集合として扱う配置の研究。</p><p><a href="interior-2x9.sgf" download>盤内2×9</a> ／ <a href="interior-3x6.sgf" download>盤内3×6</a> ／ <a href="corner-2x9.sgf" download>隅2×9</a>（SGF）</p></section>
+<h2>18点あっても、盤内の幅が2なら眼を囲えない</h2>
+<div data-article-replay="go" data-kifu="interior-2x9.sgf" data-commentary="interior-2x9.md"><figure><figcaption>白の生きた壁が、縦9・横2の領域を囲っている。</figcaption></figure></div>
+<p>盤内の2×9は全点が白壁に接しています。黒一連だけで囲う眼の候補になる点が一つもありません。内部を何度置き直しても、二眼を囲う形は作れません。</p>
+<h2>同じ18点の3×6では二眼が入る</h2>
+<div data-article-replay="go" data-kifu="interior-3x6.sgf" data-commentary="interior-3x6.md"><figure><figcaption>F14とF12を空け、残り16点を一つの黒連にできる。</figcaption></figure></div>
+<p>黒F14とF12の位置を空けても他の交点が連結しています。残りを黒石で埋めると独立した二つの一目眼ができます。この配置の可能性は、交互に打って相手の妨害を退けられることまで保証しません。</p>
+<h2>隅なら同じ2×9でも変わる</h2>
+<div data-article-replay="go" data-kifu="corner-2x9.sgf" data-commentary="corner-2x9.md"><figure><figcaption>左上の隅では、A19とA17を眼にできる。</figcaption></figure></div>
+<p>隅では白壁の代わりに盤端を利用でき、A19とA17の全ての盤内隣接点が黒連でつながります。面積が同じであるだけでは二眼の配置を判断できません。</p>
+<h2>二点を選ぶ検査</h2>
+<ol><li>壁に接していない交点のうち、上下左右の盤内交点が全て領域にある点を集めます。</li><li>その中から互いに隣り合わない二点を選びます。</li><li>二点を取り除いた残りの領域が一つにつながっていれば、その残りを黒石にして二つの一目眼を囲えます。</li></ol>
+<p>複数目の眼領域が二つある場合も、それぞれで連に接する一点を根にして全域木を作り、根以外の葉を一つずつ残して他の点を黒石にすれば、元の黒連はつながったままです。残した二点は互いに隣り合わず、その周囲を同じ連で囲えます。元の領域は連結しているため、二点の周囲だけがつながれば、他に取り残された成分もありません。これにより二眼領域の幾何学的な可能性を、二点の組合せと連結検査で判定できます。</p>
+<table><thead><tr><th scope="col">囲い（すべて18点）</th><th scope="col">二眼の配置</th></tr></thead><tbody>
+<tr><th scope="row">盤内2×9</th><td>不可</td></tr><tr><th scope="row">盤内3×6</th><td>可</td></tr><tr><th scope="row">辺2×9</th><td>不可</td></tr><tr><th scope="row">隅2×9</th><td>可</td></tr><tr><th scope="row">細いL字</th><td>不可</td></tr><tr><th scope="row">盤内3×3＋細い尾</th><td>不可</td></tr></tbody></table>
+<h2>全配置と比較した結果</h2>
+<p>1～8点の連結形の盤内・辺・隅への配置と9～11点の乱数形状を含む13,176例を、連結石の全配置検査と照合しました。不一致は0例、二眼の配置が可能な例は43例でした。同じ比較で、全配置の検査関数の合計約68.8msに対し二点方式は約14.4msでした。これは検証環境での関数部分の計測です。別の独立検証でも2×2から4×4までの12,903の連結領域について、全配置、二点近傍、残り全体の連結の三方法が一致しました。</p>
+<p>C#の死活診断CLIには、外部二眼のある固定壁の中で二眼の配置が可能か、従来の11点までの捕獲探索とは別に確認する機能を追加しました。全86,618件の自作テストに合格しています。</p>
+<details><summary>判定の範囲</summary><p>相手の外壁が生きていて固定されている場合の幾何学的な判定です。初期配置の敵石、着手の順序、真眼かどうか、セキ、コウ、相手の応手、得点や死石の公式認定は別途検証が必要です。実稼働の着手評価は今回変更していません。</p></details>
+<p><a href="../20261218-2122-invasion-eye-capacity/">関連研究：独立眼領域数の全配置検査</a> ／ <a href="/go/tactics/56/">再侵入を見送る作戦ノート56</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

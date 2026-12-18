@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C5で連絡すれば、黒10石の呼吸点が二つから五つになる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/self-play/20261218-1807-polypropylene-connect-before-cut/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自己対局分析</a></nav>
+<h1>C5で連絡すれば、黒10石の呼吸点が二つから五つになる</h1><p class="lead">左下の黒10石は上辺の黒5石とつながる寸前でした。その一手を先に白に打たれたため、11石を取られました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>棋譜保存日時</strong>　2026-12-18 18:07 JST<br><strong>対局者</strong>　黒・Polypropylene 試験05（4系表記）<br><strong>対局相手</strong>　白・Polypropylene 試験04（3系表記）<br><strong>条件</strong>　ローカルリーグ第44局、9路、中国ルール、コミ7<br><strong>結果</strong>　96手、白46点勝ち</p><p><a href="game.sgf" download>実戦</a> ／ <a href="connect.sgf" download>黒C5の検討</a> ／ <a href="eye.sgf" download>黒G9の検討</a>（SGF）</p></section>
+<h2>切られる前に、C5で連絡する</h2>
+<p>白50手目D1の直後、左下の黒10石にはC5とA4の呼吸点しかありません。黒51手目J1は右下の着手。白52手目C5で、上辺の黒5石への連絡路を失います。黒53A4、白54A5、黒55H1、白56A3と進み、黒11石が取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure id="game"><figcaption>実戦。黒の左下と右上の連が別々に取られた局。</figcaption></figure></div>
+<p>黒51手目をC5に替えると、上下が16石の一連になり、A4・A8・B9・C9・D9の5呼吸点を確保します。白が対象連の呼吸点から攻め、黒がパスも含む全合法手で応じる限定読みでは、実戦J1は白の3着手以内に捕獲できます。C5ではその範囲の強制捕獲が見つかりませんでした。白52手目C5の後では黒の全28合法手に対し2着手以内の捕獲を確認できました。</p>
+<div data-article-replay="go" data-kifu="connect.sgf" data-commentary="connect.md"><figure id="connect"><figcaption>検討。黒51手目C5で連絡したあと、57手目には白4石を取った。</figcaption></figure></div>
+<h2>右上も、連絡する順番が重要</h2>
+<p>黒77手目J8は角の石とつながりますが、白78G9によりH9が眼になりにくくなりました。黒79J6でJ7に一目眼の形ができても、白H9→白J7の順で9石を取られます。77.G9なら白がそこに入る前に一手かけられます。検討は黒81J7を経て二パスまで進み、死活判定では右上の黒8石と角のJ9の黒石がH9・J8の二つの空点領域を共有して、生存十分条件を満たしました。</p>
+<div data-article-replay="go" data-kifu="eye.sgf" data-commentary="eye.md"><figure id="eye"><figcaption>検討。黒77手目G9を選んだ場合。</figcaption></figure></div>
+<h2>色を交換しても、先にC5で連絡した方が良かった</h2>
+<p>試験05側と試験04側の保存された検証用DLLを使い、50手目と76手目の直後から候補を1手指定してエンジン同士で続きを打ちました。色を交換するときはコミも反転しています。全12局が二パスで終了しました。</p>
+<table><thead><tr><th>根局面・候補</th><th>候補側の目差</th><th>色反転の同側</th><th>継続手数</th></tr></thead><tbody><tr><td>50手後 J1</td><td>-46</td><td>-46</td><td>46</td></tr><tr><td>50手後 C5</td><td>-2</td><td>-2</td><td>40</td></tr><tr><td>50手後 A4</td><td>-28</td><td>-28</td><td>56</td></tr><tr><td>76手後 J8</td><td>-46</td><td>-46</td><td>20</td></tr><tr><td>76手後 G9</td><td>-24</td><td>-24</td><td>10</td></tr><tr><td>76手後 H9</td><td>-46</td><td>-46</td><td>26</td></tr></tbody></table>
+<p>この比較ではC5で44点差が縮みました。まだ白の勝ちであり、相手の全応手で黒が生きると証明したわけでもありません。二呼吸点になった大きな連について、連絡先と増える呼吸点を調べ、連絡を切られる前に候補へ入れる研究につなげます。</p>
+<details><summary>実行版・検証条件</summary><p>実戦SGFの全96手を独立再生。黒17石＋地4、白47石＋地13、コミ7。比較には保存した4系DLL（SHA-256先頭5567FB6B）と3系DLL（879056B8）を使い、4系の根局面再現は調べた10局面すべて実着手と一致しました。実戦当時の実子ファイルのSHAは未照合。中国式死活判定CLIは別の保存候補DLL（E8883BCF）で各3秒指定、12局面すべて時間切れなし。一部は節点上限に達し判定保留。実戦52手後の黒10石と80手後の黒9石は単純コウ下の有限捕獲判定、検討の終局では黒25石と黒8石は静的生存十分条件を満たしました。最新候補の50手後のF1も3着手内の限定捕獲が成立しました。F1とC5の比較は8方向・黒白交換の計16形に変えても、限定捕獲の有無と連絡後の石・呼吸点数が同じでした。採点は盤面面積を使った検討値です。</p></details>
+<p><a href="/go/self-play/20261218-1707-polypropylene-two-eye-race/">第43局　下辺の二眼を争う例</a></p>
+<p><a href="/go/tactics/55/">作戦ノート #55　エンジンへの反映とオン・オフ比較</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

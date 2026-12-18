@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の呼吸点に打つ前に、次の取り方を読む | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/lessons/11/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/lessons/" aria-label="囲碁の気づきメモ" title="囲碁の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">気づきメモ</a></nav>
+<h1>自分の呼吸点に打つ前に、次の取り方を読む</h1><p class="lead">右下の白はJ3で一石増えましたが、連の呼吸点は三つから二つに減りました。黒F5のあと、黒G2からJ1で取る手順ができています。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T21:01:41+09:00">2026年12月17日 21:01（日本時間）</time><br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go<br>
+<strong>対局条件</strong>　CGOS第1717016局、９路、コミ７<br><strong>結果</strong>　103手、黒36点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="capture.sgf" download>黒G2から取る検討</a> ／ <a href="pass.sgf" download>白70手目をパスする検討</a>（SGF）</p>
+</section>
+<h2>白J3で、七石の呼吸点が一つ消える</h2>
+<p>白70手目の前、右下の白七石はJ3・G2・J1の三つが呼吸点でした。白J3は隣の白につながりますが、新しい呼吸点が増えません。白が八石になったあと、黒は71手目F5。実戦では先に上辺を取り、89手目G2と91手目J1で右下の八石を取りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。J3、G2、J1の順に右下の呼吸点が消えます。</figcaption></figure></div>
+<h2>黒F5のあと、上辺を待たずに取れる</h2>
+<p>黒71手目F5の直後には白の合法手がパスを含め13通りあります。白がG2かJ1に打つと、黒は残った呼吸点で九石を取れます。それ以外の白の手には、黒G2から黒J1で八石を取れます。検討図では、白がパスしたあと黒G2に対する白の全11応手で、黒J1の取りが残りました。</p>
+<div data-article-replay="go" data-kifu="capture.sgf" data-commentary="capture.md"><figure><figcaption>検討。黒は上辺で打ち合う前に、G2から右下を取り切れます。</figcaption></figure></div>
+<h2>J3を空けておくと、黒の同じ手に別の応じ方がある</h2>
+<p>白70手目をパスに替え、黒が同じF5を打った場合、J3は空いたままです。白H6の後は、そこから５着手以内に元の白連を取る手順を黒は強制できませんでした。白70手目の全14候補のうち、パスやH6を含む８手では、白の着手の後７着手以内に黒が右下の白を強制捕獲する筋は見つかりませんでした。</p>
+<div data-article-replay="go" data-kifu="pass.sgf" data-commentary="pass.md"><figure><figcaption>検討。白はJ3を空けておき、黒F5のあとH6へ打ちます。</figcaption></figure></div>
+<details><summary>検証範囲</summary><p>双方の全合法手とパスを単純コウ・自殺手禁止で検査しました。死活判定CLIの中国ルール・2.5秒上限では右下の連は69・70手目で保留、71手目では先手を入れ替えても有限捕獲を確認し、時間切れはありませんでした。白H6以降の生存や全盤の最善手は未確認です。12月16日の掲載局と実戦の103着手は一致します。先の記事では上辺の白七石を検討しています。</p></details>
+<p><a href="/go/game-analysis/20261216-0904-gnugo-vs-kifuwarabe/">先の記事で上辺の攻防を読む</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/lessons/" aria-label="囲碁の気づきメモ" title="囲碁の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

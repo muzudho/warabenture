@@ -64,7 +64,7 @@
 .replay-reader[data-layout="landscape"] :is(.commentary-hand-slot > i, .shogi-hand-piece) { max-height: 22px; }
 .replay-reader[data-layout="landscape"] .shogi-board-frame:has(.commentary-hand) {
   --reader-hand-width: clamp(1.4rem, 4cqi, 2rem);
-  --shogi-board-width: clamp(8rem, calc((var(--reader-viewport-height) - 9rem) * .96), 22rem);
+  --shogi-board-width: clamp(7rem, calc((var(--reader-viewport-height) - 12rem) * .96), 22rem);
   width: min(100%, calc(var(--shogi-board-width) + 2 * var(--reader-hand-width) + var(--shogi-axis-size)));
   grid-template-columns: var(--reader-hand-width) minmax(0, 1fr) var(--shogi-axis-size) var(--reader-hand-width);
 }
@@ -114,6 +114,8 @@
 .replay-reader[data-layout="landscape"] .replay-reader__commentary > :first-child { margin-top: 0; }
 .replay-reader[data-layout="landscape"] .replay-reader__commentary [data-reader-active] { background: #deebe0; }
 .replay-reader__toolbar { grid-column: 1 / -1; min-width: 0; }
+.replay-reader__toolbar:empty { display: none; }
+.replay-reader__toolbar > figcaption { margin-top: .35rem; line-height: 1.45; }
 .replay-reader__toolbar > :is(.replay-board-toolbar, .go-board-toolbar.go-replay) {
   grid-template-columns: max-content minmax(0, 1fr) 44px;
   align-items: start;

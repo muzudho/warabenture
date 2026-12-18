@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>５八の金は横へ逃げられないが、飛車には向かえる | きふわらべの将棋研究</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261218-0722-shogi-gold-pinned-by-rook/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>５八の金は横へ逃げられないが、飛車には向かえる</h1>
+<p class="lead">５九玉を飛車から守っている５八金が、横へ動くと玉に王手がかかります。５七へ動けば飛車の利きを遮り続けられます。同じ５七でも、そこに飛車がいれば金で取れます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　先手５九玉・５八金、後手１一玉。持ち駒なし、先手番。後手飛車だけを５一・５七・６七に変えて比較。</p>
+<p><a href="block.csa" download>飛車の利きを遮る図</a> ／ <a href="capture.csa" download>飛車を取る図</a> ／ <a href="side.csa" download>金が横に動ける図</a>（CSA）</p>
+</section>
+<h2>飛車が５一にいると、金は５筋から外れられない</h2>
+<p>５八金が５一飛の利きを遮っています。▲４八金と横へ動くと、５一飛の利きが５九玉に届きます。斜めへ動いても同じです。金を動かす合法手は▲５七金の一つで、金が引き続き飛車と玉の間に入っています。</p>
+<div data-article-replay="shogi" data-kifu="block.csa" data-commentary="block.md"><figure><figcaption>▲５七金で飛車の利きを遮り続ける。</figcaption></figure></div>
+<h2>飛車が５七にいると、同じ▲５七金で取れる</h2>
+<p>５一の飛車を５七へ移すと、やはり金の合法手は▲５七金の一つです。今度はその手で飛車を取り、先手の持ち駒にできます。</p>
+<div data-article-replay="shogi" data-kifu="capture.csa" data-commentary="capture.md"><figure><figcaption>飛車が隣に来ていれば、５筋に沿って金で取れる。</figcaption></figure></div>
+<h2>飛車を６七へずらすと、金の合法手は五つになる</h2>
+<p>後手飛車を５七から６七へずらすと、▲４七金・▲４八金・▲５七金・▲６七金・▲６八金を指せます。５八金が４八へ動いても、５九玉は飛車の利きに入りません。金を動かすときは、着地点に加えて、金がいた升目を通る飛車や角の利きも確認します。</p>
+<div data-article-replay="shogi" data-kifu="side.csa" data-commentary="side.md"><figure><figcaption>後手飛車が６筋なら▲４八金が指せる。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>構成した３局面をきふわらべ将棋メープルの合法手生成に渡し、５八金からの全着手と各棋譜の着手を照合しました。金の動きの比較で、玉の着手や局面全体の最善手は扱っていません。自玉を相手の駒の利きにさらす着手の扱いは対局規則第10条を参照しました。<a href="https://www.shogi.or.jp/match/taikyoku_rules/">日本将棋連盟「対局規則」</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

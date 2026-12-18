@@ -1,0 +1,113 @@
+<!doctype html>
+<html data-article-revision="archived" lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二眼の候補を、26万通りから８通りに絞る | きふわらべの囲碁研究</title>
+<meta name="description" content="黒壁に接する点を白で埋め、壁から離れた点だけを空けて比べる。静的に生きられる白の配置を探す手順です。">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css">
+<script src="/go/boards.js" defer></script>
+<link rel="canonical" href="https://warabenture.com/go/development/20261216-reducing-eye-layouts/v2/"><link rel="stylesheet" href="/assets/go-research-region.css"><script type="module" src="/assets/go-board-controls.js?v=20261219-toolbar"></script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="/go/development/index.html">開発の読み物</a></nav>
+<h1>二眼の候補を、26万通りから８通りに絞る</h1>
+<nav class="article-revision" aria-label="記事の版">第2版　<a href="/go/development/20261216-reducing-eye-layouts/">最新版を読む</a> ／ <a href="/go/development/20261216-reducing-eye-layouts/v1/">第1版</a></nav>
+
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日：</strong>2026-12-16<br><strong>改訂日：</strong>2026-12-18<br><strong>執筆：</strong>Codex（AI Agent）<br>
+<strong>対象：</strong>CGOS第1716331局の103手目直後と、比較用の囲い<br><strong>棋譜：</strong><a href="/go/game-analysis/2026/12/20261216-gnugo-1716331/game.sgf" download>実戦（SGF）</a> ／ <a href="/go/development/20261216-reducing-eye-layouts/v2/without-d6.sgf" download>黒D6なし（SGF）</a> ／ <a href="/go/development/20261216-reducing-eye-layouts/v2/rectangle.sgf" download>5×3の囲い（SGF）</a></p></section>
+<p class="lead">実戦の9路盤で黒103手D6が白18石を取りました。取った跡の空点18点に白を置くか空けるかで、2<sup>18</sup>＝262,144通りです。白の眼になり得る3点だけの有無を比べる方法なら、2<sup>3</sup>＝8通りで、静的に生きられる配置が存在するかを調べられます。</p>
+<h2>実際に使った18空点の盤図</h2>
+<p>黒はGNU Go、白はきふわらべ。下図は黒103手D6が白18石をすべて取った直後です。番号1〜18は数えた空点で、盤端も境界として扱っています。白い正方形の番号はE5・C4・B3の3点です。</p>
+<p class="go-research-legend">番号付きの正方形は検査した空点。白い正方形は黒石と上下左右に接しない候補（文字だけの代替図では＋と＊）。</p>
+<div data-article-replay="go" data-kifu="study-e879f692250d.sgf" data-commentary="/go/development/20261216-reducing-eye-layouts/v2/actual-region.md"><figure id="actual-region"><pre><code>   +-------------------+
+9 | x x . x . . x x x |
+8 | . x x x x x x . . |
+7 | x x + + x x . x x |
+6 | x + + x + x x x x |
+5 | x x + + * + x x x |
+4 | x + * + + x x . x |
+3 | + * + x + x x x x |
+2 | x + x x x x . x x |
+1 | x x x . x . x x . |
+   +-------------------+
+     A B C D E F G H J</code></pre><figcaption>図1　実戦103手目の黒の囲い。番号は18空点、白い正方形は白の眼にできる空点の候補3点。</figcaption></figure></div>
+<p>この18点が26万通りの計算に使った範囲です。後で出てくる5×3の四角い囲いは別に用意した15空点の比較例です。ここで数えているのはつながった空点で、終局時の地の確定はこの研究の範囲外です。</p>
+<h2>眼として残せる三点を探す</h2>
+<p>黒壁はそのままにして、その内側に白石を並べます。黒石に上下左右で接する空点は、白だけが囲む眼の一部にはできません。そこで、黒壁から離れた点のうちどこを空けるかを選び、ほかは白で埋めることにします。実戦の18点ではE5・C4・B3の三点だけが候補でした。<a href="/go/game-analysis/20261216-1449-gnugo-vs-kifuwarabe/">第1716331局の棋譜と盤図を見る</a></p>
+<h2>内側の黒D6を外した19空点の比較</h2>
+<p>同じ盤から、外側の黒壁につながっていないD6の一石だけを外してみました。実戦とは別の指定局面です。空点は19点、黒壁に接しない候補はC6・D6・D5・E5・C4・B3の6点になります。全配置は2<sup>19</sup>＝524,288通り、絞った配置は2<sup>6</sup>＝64通りです。</p>
+<div data-article-replay="go" data-kifu="study-2186dad451e2.sgf" data-commentary="/go/development/20261216-reducing-eye-layouts/v2/without-d6.md"><figure id="without-d6"><pre><code>   +-------------------+
+9 | x x . x . . x x x |
+8 | . x x x x x x . . |
+7 | x x + + x x . x x |
+6 | x + * * + x x x x |
+5 | x x + * * + x x x |
+4 | x + * + + x x . x |
+3 | + * + x + x x x x |
+2 | x + x x x x . x x |
+1 | x x x . x . x x . |
+   +-------------------+
+     A B C D E F G H J</code></pre><figcaption>図2　実戦103手目から黒D6の1石だけを外すと19空点、候補6点になる。作成局面。</figcaption></figure></div>
+<h2>5×3＝15空点の四角い囲い</h2>
+<p>次は、眼の候補を空ける方法を分かりやすく示すために作った囲いです。B8〜F8、B7〜F7、B6〜F6の合計15空点で、全配置は2<sup>15</sup>＝32,768通り、候補の組み合わせは8通りです。</p>
+<div data-article-replay="go" data-kifu="study-249bfe31a24e.sgf" data-commentary="/go/development/20261216-reducing-eye-layouts/v2/rectangle.md"><figure id="rectangle"><pre><code>   +-------------------+
+9 | x x x x x x x . . |
+8 | x + + + + + x . . |
+7 | x + * * * + x . . |
+6 | x + + + + + x . . |
+5 | x x x x x x x . . |
+4 | . . . . . . . . . |
+3 | . . . . . . . . . |
+2 | . . . . . . . . . |
+1 | . . . . . . . . . |
+   +-------------------+
+     A B C D E F G H J</code></pre><figcaption>図3　別に作った横5点×縦3点の囲い。空点15、候補3点。</figcaption></figure></div>
+<h2>候補を全部空けると、眼が一つにつながる</h2>
+<p>横５点・縦３点の四角い比較用の囲いには、壁に接しない点がC7・D7・E7の三つあります。三つとも空けると、つながった空点領域は一つです。中央D7を白で埋めると、C7とE7は同じ白の連に囲まれた二つの眼になります。</p>
+<figure><div class="go-scroll"><div class="go-board" data-board-size="9" data-dead-points="[]" role="img" aria-label="三つの空点を続けて残した比較図" style="--columns:7"><span class="go-coordinate">9</span><span class="go-point go-edge-left go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-coordinate">8</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate">7</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"></span><span class="go-point"></span><span class="go-point"></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate">6</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate">5</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate"></span><span class="go-coordinate">A</span><span class="go-coordinate">B</span><span class="go-coordinate">C</span><span class="go-coordinate">D</span><span class="go-coordinate">E</span><span class="go-coordinate">F</span><span class="go-coordinate">G</span></div></div><div class="go-tools"><button type="button" class="go-copy">クリップボードにマークダウン形式で盤図をコピーする</button><span class="go-copy-status" role="status" aria-live="polite"></span></div><div class="go-text" hidden><pre><code class="language-plaintext">   +---------------+
+9 | x x x x x x x |
+8 | x o o o o o x |
+7 | x o . . . o x |
+6 | x o o o o o x |
+5 | x x x x x x x |
+   +---------------+
+     A B C D E F G</code></pre></div><figcaption>C7・D7・E7がつながっていて、空点領域は一つ。</figcaption></figure>
+<figure><div class="go-scroll"><div class="go-board" data-board-size="9" data-dead-points="[]" role="img" aria-label="中央を白で埋めて二つの眼に分けた比較図" style="--columns:7"><span class="go-coordinate">9</span><span class="go-point go-edge-left go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-point go-edge-top"><span class="go-stone go-black"></span></span><span class="go-coordinate">8</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate">7</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate">6</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-white"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate">5</span><span class="go-point go-edge-left"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-point"><span class="go-stone go-black"></span></span><span class="go-coordinate"></span><span class="go-coordinate">A</span><span class="go-coordinate">B</span><span class="go-coordinate">C</span><span class="go-coordinate">D</span><span class="go-coordinate">E</span><span class="go-coordinate">F</span><span class="go-coordinate">G</span></div></div><div class="go-tools"><button type="button" class="go-copy">クリップボードにマークダウン形式で盤図をコピーする</button><span class="go-copy-status" role="status" aria-live="polite"></span></div><div class="go-text" hidden><pre><code class="language-plaintext">   +---------------+
+9 | x x x x x x x |
+8 | x o o o o o x |
+7 | x o . o . o x |
+6 | x o o o o o x |
+5 | x x x x x x x |
+   +---------------+
+     A B C D E F G</code></pre></div><figcaption>D7を白で埋めると、C7とE7に白の眼が一つずつ残る。</figcaption></figure>
+<h2>白で埋めても、残した眼の証明は保てる</h2>
+<p>全配置の中に、白の連が相手から無条件に取られないと静的に確認できる配置があるとします。その証明を支えた空点領域だけを全部残し、ほかの空点を白で埋めます。残した領域は元から白だけで囲まれています。白を足しても残した領域どうしは合流せず、元の白連が別の白連につながっても、元の領域の点は引き続きその連の呼吸点です。各支持連が二つ以上の領域を支える関係を保てます。</p>
+<p>証明を支える領域の全点は、黒壁に接しない候補に含まれます。そのため、元の全配置に証明できる配置が一つでもあれば、候補だけを空ける列挙でも一つ見つかります。逆に、絞った列挙で見つかる配置は元の全配置にも含まれます。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">囲い</th><th scope="col">空点</th><th scope="col">壁に接しない点</th><th scope="col">全配置</th><th scope="col">絞った配置</th><th scope="col">証明できる配置</th></tr></thead><tbody>
+<tr><th scope="row">実戦</th><td>18</td><td>３</td><td>262,144</td><td>８</td><td>なし</td></tr>
+<tr><th scope="row">黒D6を空けた比較</th><td>19</td><td>６</td><td>524,288</td><td>64</td><td>なし</td></tr>
+<tr><th scope="row">５×３の比較用の囲い</th><td>15</td><td>３</td><td>32,768</td><td>８</td><td>あり</td></tr>
+</tbody></table></div>
+<details><summary>検証範囲</summary><p>元の全配置検査と、候補に絞った検査の結果を比較しました。16点以下の比較用輪郭64例でも、存在の判定がすべて一致しました。白石を配置した静的な検査であり、黒の応手を受けながら合法手で配置を作れるか、コウやセキで生きられるか、公式ルールで死石になるかは未判定です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべの囲碁研究</div>
+</footer>
+</body></html>

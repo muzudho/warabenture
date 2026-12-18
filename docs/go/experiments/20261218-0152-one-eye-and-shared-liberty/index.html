@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先にC3を詰めると取られる。黒に二眼があれば？ | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/go/experiments/20261218-0152-one-eye-and-shared-liberty/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>先にC3を詰めると取られる。黒に二眼があれば？</h1>
+<p class="lead">黒白が一眼ずつ持ち、C3を共有している５路の局面です。どちらも先にC3へ打つと、直後に自分の連を取られます。A5の黒石を初期配置から外して黒を二眼にすると、黒C3で攻め合いに勝てます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>条件</strong>　５路の作成局面。黒の眼はA1、白の眼はE5。盤面の空点のうちC3だけが双方の呼吸点です。</p>
+<p><strong>棋譜</strong>　<a href="black-first.sgf" download>黒が先にC3</a> ／ <a href="white-first.sgf" download>白が先にC3</a> ／ <a href="extra-eye.sgf" download>黒に二眼がある形</a>（SGF）</p>
+</section>
+<h2>お互いが一眼なら、C3を詰めた側が取られる</h2>
+<p>黒C3で詰めると、黒も白も残りは自分の眼一つ。白A1は、黒の最後の呼吸点に打って黒12石を取ります。反対に白C3なら、黒E5で白12石を取れます。C3だけでなく、どちらも自分の眼を先に埋めれば、相手がC3で取れます。双方が手を入れずに残すセキの形です。</p>
+<div data-article-replay="go" data-kifu="black-first.sgf" data-commentary="black-first.md"><figure><figcaption>黒C3に白A1。黒の最後の呼吸点に打って全て取ります。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="white-first.sgf" data-commentary="white-first.md"><figure><figcaption>白C3に黒E5。白から打っても先着側が取られます。</figcaption></figure></div>
+<h2>A5にも黒の眼があれば、黒C3を打てる</h2>
+<p>A5の黒石だけを初期配置から外すと、A1とA5が同じ黒連の二眼になります。黒C3のあとも黒には呼吸点が二つあり、白にはE5しか残りません。白はA1・A5へ打っても黒を取れず、E5には自分の最後の呼吸点を埋めるため打てません。白パスのあと、黒E5で白11石を取れます。</p>
+<div data-article-replay="go" data-kifu="extra-eye.sgf" data-commentary="extra-eye.md"><figure><figcaption>A5を空けた形。黒C3のあと白にはパスしかありません。</figcaption></figure></div>
+<details><summary>検証方法と参考</summary>
+<p>空点ごとに合法性と石の取り上げを調べ、先後を入れ替えても、両者が一眼の形ではどの着手にも直後の取りがあることを確認しました。ポリプロピレンv0.4.1の死活判定CLIを日本式・中国式、各３秒上限で試すと、一眼ずつの形は双方保留。二眼を作った形では黒の二眼と白の有限捕獲を確認しました。どちらも時間切れはありません。この実験では得点の確定は行っていません。</p>
+<p>セキ石の眼と地の違いは <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.htm">日本棋院の規約解説 第八条</a> を参照しました。</p>
+</details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

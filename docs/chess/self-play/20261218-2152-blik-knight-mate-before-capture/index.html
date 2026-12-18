@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クイーンを取る前に、ナイトの王手で詰ませる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-2152-blik-knight-mate-before-capture/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>クイーンを取る前に、ナイトの王手で詰ませる</h1>
+<p class="intro">黒ルークは白クイーンを取れる位置にあります。しかしナイトで王手をかけると、白キングの逃げ道を一つずつ限定でき、黒の三着手で詰みました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 21:52 JST<br><strong>対局者</strong>　白ブリキ試験04（1系・深さ3）<br><strong>対局相手</strong>　黒ブリキ試験07（1系・深さ6）<br><strong>条件</strong>　ローカルリーグ第47局、1着手1000ms<br><strong>結果</strong>　62着手で黒チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="mate.pgn" download>白Kb1の検討</a> ／ <a href="capture.pgn" download>クイーン取りの検討</a>（PGN）</p></section>
+<h2>黒Qc3+からは、白のどちらの応手にも詰みがある</h2><p>白28.Bh6の直後、黒の合法35手のうち王手はQc3+とQb2+の二つです。黒Qc3+に白の合法応手はKd1とKb1だけでした。白Kd1には黒Nf2+、白Ke2、黒Qd3+、白Ke1、黒Qd1#と進みます。白の二度のキング移動はそれぞれ唯一の合法手です。白Kb1には黒Qb2#で詰みます。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。黒クイーンとナイトで白キングの逃げ道を狭める。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="mate.pgn" data-commentary="mate.md"><figure><figcaption>白29.Kb1なら次の黒の一手で詰む。</figcaption></figure></div>
+<h2>白クイーンを取る手も合法だった</h2><p>白29.Kd1の直後、黒はRxe8で白クイーンを取れます。別の隔離版を深さ上限3で検査したときはRxe8を選びました。深さ上限5・6ではNf2+を選び、どちらもmate 3と評価しました。</p><p>黒29...Rxe8と進める検討も行いました。白30.Bg7は合法で、その応手後の黒の残り2着手以内には、黒の全合法手と白の全合法応手を調べても強制詰みがありませんでした。この局面ではクイーン取りより、王手を続ける方が速く詰ませられます。</p>
+<div data-article-replay="chess" data-kifu="capture.pgn" data-commentary="capture.md"><figure><figcaption>検討。黒がクイーンを取ると、白Bg7でも短い詰みを避けられる。</figcaption></figure></div>
+<p><a href="/chess/self-play/20261218-2052-blik-rook-backed-promotion/">第46局</a>と47着手目までは同一で、黒24...Rf2+で今回の進行になりました。<a href="/chess/self-play/20261218-1652-blik-recapture-before-checks/">第42局</a>のクイーン取りと王手の比較に続く別の詰みの例です。</p>
+<details><summary>検証記録</summary><p>PGNとJSONの全62着手が一致し合法。黒白の記録DLL SHA-256 F84D979C…6370を現行1系DLLで照合。Qc3+の黒の王手だけを候補にした読みでは白の全合法応手を検査し、黒4着手以内の詰みを確認。もう一つの王手Qb2+にはKd1の分岐に対して黒4着手以内の王手限定詰みを証明できませんでした。クイーン取りの検討は全合法手を対象に残り黒二着手の詰みを検査。隔離版は試験用ビルドで深さ上限と1000msを比較し、実戦版と同じ本体ではありません。作戦8を搭載した試験02は不出場です。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

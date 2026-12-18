@@ -1,0 +1,6 @@
+[Event "The king cannot cross f1"]
+[SetUp "1"]
+[FEN "k4r2/8/8/8/8/8/8/4K2R w K - 0 1"]
+[Result "*"]
+
+1. Kd1 *

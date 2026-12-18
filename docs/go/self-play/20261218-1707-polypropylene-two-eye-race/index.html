@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒G1とE1で二眼を作る、相手にも急所がある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/self-play/20261218-1707-polypropylene-two-eye-race/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自己対局分析</a></nav>
+<h1>黒G1とE1で二眼を作る、相手にも急所がある</h1><p class="lead">中央の黒石が大きな連になっても、呼吸点が減るとまとめて取られます。この局面では、下辺に一つ眼を加える狙いがありました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 17:07 JST<br><strong>対局者</strong>　黒・Polypropylene 試験04（3系）<br><strong>対局相手</strong>　白・Polypropylene 試験05（4系）<br><strong>条件</strong>　ローカルリーグ第43局、9路、中国ルール、コミ7<br><strong>結果</strong>　109手、白50点勝ち</p><p><a href="game.sgf" download>実戦</a> ／ <a href="variation.sgf" download>黒G1の継続検討</a>（SGF）</p></section>
+<h2>中央の15石に四つの呼吸点</h2>
+<p>白48手目D8のあと、中央の黒15石の呼吸点はD5、E1、F1、G1です。黒49A1、51B1、53C1と左下へ進んだ間、白54D1で下辺の道をふさがれました。黒55E1には白G1、黒J4には白F1。残りの呼吸点D5に白60手目が打ち、黒16石が取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure id="game"><figcaption>実戦。白60手目D5で中央の黒16石を捕獲。</figcaption></figure></div>
+<p>白54手目の直後に黒の合法手28通りを列挙すると、いずれも白が対象連の呼吸点への攻めを4着手以内に続けて捕獲できる手順がありました。黒の応手はパスを含め全合法手です。この時点では救出が難しくなっていました。</p>
+<h2>下辺のG1とE1には、F1の眼を作る働きがある</h2>
+<p>53.C1の代わりに黒G1。白がJ8に打つと黒E1でD5とF1に独立した二つの眼ができ、中央17石が生きます。53.E1、54.J8、55.G1でも同じ二眼になります。</p>
+<p>黒G1後の白の全合法29手を調べると、28手には黒E1などの次の一手で二眼を完成させられました。白の唯一の例外はE1です。反対に黒E1なら、白G1が二眼を防ぎます。さらにそれぞれの例外の後、黒の全28合法手に対し、白は5着手以内の限定読みで中央連を捕獲できると確認しました。相手側にも急所がある段階です。</p>
+<div data-article-replay="go" data-kifu="variation.sgf" data-commentary="variation.md"><figure id="variation"><figcaption>黒G1、白J8、黒E1。55手目にD5とF1の独立二眼が完成。</figcaption></figure></div>
+<h2>エンジン同士で継続すると、黒G1で40点差が縮まった</h2>
+<p>白52手目直後から黒53手目をC1・D1・F1・G1の4候補に替え、隔離した最新候補と実戦の白エンジンで続けました。色を反転しコミも逆にした計8局は全局二パスで終了しました。</p>
+<table><thead><tr><th>初手</th><th>黒側の目差</th><th>色反転後の同側</th><th>継続着手数</th></tr></thead><tbody><tr><td>C1</td><td>-50</td><td>-50</td><td>57</td></tr><tr><td>D1</td><td>-50</td><td>-50</td><td>57</td></tr><tr><td>F1</td><td>-50</td><td>-50</td><td>57</td></tr><tr><td>G1</td><td>-10</td><td>-10</td><td>22</td></tr></tbody></table>
+<p>G1では中央の黒18石が終局まで残りました。ただし、白がE1に応じると捕獲を防げない証拠もあり、今回は早い段階での二眼を狙う研究課題として保留します。</p>
+<details><summary>実行版・死活検証</summary><p>第43局の実子起動履歴で黒3系、白4系を照合。独立再生で黒17石＋地2、白47石＋地15、コミ7で白50点勝ち。別の最新候補DLLでは実戦の黒41～59手目の10局面すべて実着手と一致。中国式死活判定CLIを実戦6局面・検討3局面で各3秒使用、時間切れなし。実戦52・54手後は中央連を判定保留、検討55手後の17石・74手後の18石は生き石判定。限定読みの攻め候補は対象連呼吸点とその隣接空点・アタリの捕獲点で、黒の全合法応手を確認。勝敗は全局の対局結果、局所捕獲は限定探索の結果です。</p></details>
+<p><a href="/go/development/20261218-1607-league-slot-check/">リーグの系統指定を確認した開発記録</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

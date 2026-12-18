@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>５六が空いていれば逃げられる。７五の飛車打ちを比べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261217-1122-maple-rook-drop-fills-escape/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>５六が空いていれば逃げられる。７五の飛車打ちを比べる</h1><p class="lead">６五の先手玉は、△７五飛打に５六へ逃げられる形でした。先手が５六へ銀を出すと、同じ飛車打ちで詰みます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T11:22:18.6213259+09:00">2026年12月17日 11:22</time></p>
+<p><strong>対局条件</strong>　ローカルリーグ第13局。先手はメープル試験01のランダムムーブ。後手は試験08「7系の現行ビルド」。将棋10分、秒読み10秒。</p>
+<p><strong>結果</strong>　92手目△７五飛打で後手勝ち。</p>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="silver-back.csa" download>▲５八銀の検討</a>（CSA）</p></section>
+<h2>持ち駒の飛車が、玉のすぐ横に打てる</h2>
+<p>後手は70手目の△４八成桂で先手の飛車を取り、持ち駒にしました。実戦の終盤では、盤上の後手飛車が９一にいて、もう一枚の飛車が手にあります。６五の先手玉に対する△７五飛打の飛車は、後手の７四の歩が守っているので、玉で取れません。</p>
+<p>先手は91手目に６七の銀を５六へ出しました。ここに味方の銀がいると、玉は５六へ逃げられません。後手92手目の△７五飛打で詰みです。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。５六に銀が入ったあと、７五へ飛車を打つと詰みます。</figcaption></figure></div>
+<h2>同じ銀を引けば、５六に逃げ道が残る</h2>
+<p>６七の銀を５八に引くと、同じ△７五飛打に▲５六玉と逃げられます。先手91手目の全30合法手を調べると、直後の一手詰みを許したのは▲５六銀と、４六の金を動かす▲５六金の二つでした。どちらも同じマスをふさぎ、同じ飛車打ちで詰みます。</p>
+<div data-article-replay="shogi" data-kifu="silver-back.csa" data-commentary="silver-back.md"><figure><figcaption>検討。銀を５八へ引くと、７五の飛車打ちに▲５六玉と逃げられます。</figcaption></figure></div>
+<p>玉の近くに駒を寄せる前に、そのマスが次の逃げ先になるかを確かめます。<a href="/shogi/lessons/6/">味方の金が逃げ先をふさいだ気づきメモ</a> ／ <a href="/shogi/tactics/6/">一手詰みを確認する試作</a></p>
+<details><summary>検証範囲</summary><p>実戦92手と検討を合法再生し、91手目の全合法手と次の一手詰みを確認しました。銀を引いたあとの局面は、同じ飛車打ちを受けたところまでを見ています。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

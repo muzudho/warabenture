@@ -36,11 +36,43 @@ function reveal(reader, link) {
 
 function restore(reader) {
   if (!reader.pane) return;
+  reader.toolbarObserver?.disconnect();
+  reader.toolbarObserver = null;
   for (const { node } of reader.active) node.removeAttribute('data-reader-active');
   reader.active = [];
   for (const [node, marker] of reader.moved) marker.replaceWith(node);
   reader.wrapper.remove();
   reader.pane = null;
+}
+
+function mountLandscapeToolbar(reader) {
+  const { figure, wrapper } = reader;
+  const footer = document.createElement('div');
+  footer.className = 'replay-reader__toolbar';
+  wrapper.append(footer);
+
+  function move(node) {
+    const marker = document.createComment('replay-reader toolbar');
+    node.before(marker);
+    footer.append(node);
+    reader.moved.push([node, marker]);
+  }
+
+  function collect() {
+    const toolbar = figure.querySelector(':scope > :is(.replay-board-toolbar, .go-replay)');
+    if (toolbar) {
+      move(toolbar);
+      footer.prepend(toolbar);
+    }
+    // A figure may receive its editor link or caption after the reader mounts.
+    // Keep the seek controls first and move supplementary elements as they arrive.
+    if (!footer.querySelector(':scope > :is(.replay-board-toolbar, .go-replay)')) return;
+    for (const node of figure.querySelectorAll(':scope > :is(figcaption, .replay-board-help, .article-commentary-move, .go-position-note, .article-commentary-open)')) move(node);
+  }
+
+  collect();
+  reader.toolbarObserver = new MutationObserver(collect);
+  reader.toolbarObserver.observe(figure, { childList: true });
 }
 
 function resizeReader(reader, width, height) {
@@ -135,20 +167,7 @@ function mount(reader, blocks, mode) {
   reader.pane = pane;
   reader.baseHeight = null;
   if (mode === 'desktop') addResizeHandle(reader);
-  else {
-    const toolbar = reader.figure.querySelector(':scope > :is(.replay-board-toolbar, .go-replay)');
-    if (toolbar) {
-      const footer = document.createElement('div');
-      footer.className = 'replay-reader__toolbar';
-      wrapper.append(footer);
-      for (const node of reader.figure.querySelectorAll(':scope > :is(.replay-board-toolbar, .go-replay, .replay-board-help, .article-commentary-move, .go-position-note)')) {
-        const marker = document.createComment('replay-reader toolbar');
-        node.before(marker);
-        footer.append(node);
-        reader.moved.push([node, marker]);
-      }
-    }
-  }
+  else mountLandscapeToolbar(reader);
   requestAnimationFrame(() => {
     if (reader.wrapper !== wrapper || !wrapper.isConnected) return;
     if (mode === 'desktop' && reader.size && !wrapper.hasAttribute('data-resized')) {
@@ -212,7 +231,7 @@ export function connectReplayReader(figure, notes) {
   if (readers.length === 1) {
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('replay-reader.css?v=landscape-hand-trays', import.meta.url).href;
+    stylesheet.href = new URL('replay-reader.css?v=20261219-toolbar', import.meta.url).href;
     document.head.append(stylesheet);
   }
   if (!queued) {

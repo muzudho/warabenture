@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>死活を確定した局面から逆向きに伝えると、読み直しが速くなる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-2022-retrograde-eye-search/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>死活を確定した局面から逆向きに伝えると、読み直しが速くなる</h1>
+<p class="lead">二眼ができた局面と石が取られた局面を起点に、一手前へ結果を伝える方法を試しました。前回の時間上限で残った九空点の一形を読み、全43形の隅との比較を終えました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　11路盤。九空点が3×4または4×3以内に収まる43形。空点以外は黒石。単純コウ、自殺手禁止、パス可。黒の外連が独立した一目二眼を作れば黒の成功、白が外連を取れば白の成功。二パスや循環は保留。</p><p><a href="black-first.sgf" download>黒先</a> ／ <a href="white-first.sgf" download>白先</a>（SGF）</p></section>
+<h2>読み直す局面を絞る</h2>
+<p>従来は合法手をすべて調べて局面の関係を保存し、勝敗が確定するまで全状態を繰り返し検査していました。今度は各局面について、その局面へ進む手を持つ一手前の局面も記録します。</p>
+<p>既知の結果を一覧に入れ、先頭から順に処理します。黒の手番なら、黒が二眼を作れると確定した子局面が一つでもあれば黒の成功です。反対に全合法手が白の捕獲となることが確定したら白の成功です。白の手番ではこの条件を色交換します。確定した局面を同じ一覧に加えてさらに一手前に伝えます。二パスや循環でどちらの成功も保証できない状態は保留のまま残ります。</p>
+<h2>前回残った一形でも黒が二眼を作れる</h2>
+<p>左上のB10・B9に、外側の黒連から離れた黒2石があります。空点はA11・B11・A10・C10・A9・C9・A8・B8・C8です。黒がC9に先着すると、中央二石が外連につながります。白B8、黒A10、白C8、黒A11の検討で、B11とC10が二眼になります。</p>
+<div data-article-replay="go" data-kifu="black-first.sgf" data-commentary="black-first.md"><figure><figcaption>黒が先着した検討。5手目に二眼を確保。</figcaption></figure></div>
+<p>白先でC9に打たれても、黒A10から進み、8手目の黒C10の取りで白3石を捕獲し、中央二石も外連に連絡します。B11・A9の眼が残ります。</p>
+<div data-article-replay="go" data-kifu="white-first.sgf" data-commentary="white-first.md"><figure><figcaption>白が先着した検討。8手目に二眼を確保。</figcaption></figure></div>
+<p>両棋譜を全盤上で合法再生しました。日本式・中国式の死活判定CLIは各終局図・各3秒指定で、黒の外連を生き石と判定しました。黒先の検討では内側に残った白連も死に石と確認されました。時間切れはありませんでした。</p>
+<p>同じ初期配置を現行の日本式死活CLI（3秒指定）で調べると、外連・中央二石の両方がコウまたは反復の関係で判定保留でした。約0.8秒で探索を終えており時間切れはありません。今回の限定モデルでは外連の二眼を保証する結果まで得たため、この差を今後の死活判定への応用課題とします。</p>
+<h2>処理時間と全初手の照合</h2>
+<p>この一形の黒先・白先は、それぞれ1,164,930状態、4,179,179の合法手による遷移を列挙しました。同じノートPCでの各1回の実測値です。局面の保存方法もオブジェクトから型付き配列へ変更しているため、全処理の短縮には両方の効果が含まれます。</p>
+<table><thead><tr><th>計算方法</th><th>状態列挙（両手番）</th><th>結果の確定（両手番）</th><th>合計</th></tr></thead><tbody><tr><td>全状態を繰り返し検査</td><td>4.214秒</td><td>9.306秒</td><td>13.519秒</td></tr><tr><td>確定局面から逆向きに伝播</td><td>2.550秒</td><td>0.356秒</td><td>2.906秒</td></tr></tbody></table>
+<p>従来方式も今回この一形を解き終えました。両方式で黒先・白先の結果、各合法初手の結果、到達状態数が一致しています。他の形も合わせた盤内43形・隅43形、それぞれ両手番の計172初期条件、42,976,836状態、142,735,904遷移の比較でもすべて一致しました。隅では黒先43形で二眼保証、白先41形で二眼保証、2形で保留という結果です。</p>
+<h2>C#での再検証と死活CLIへの反映</h2><p>20:37の研究では同じ逆向き伝播をC#へ移植し、172初期条件の結果・合法初手・状態数・遷移数・確定状態数がすべて一致しました。全条件の参考実測は約18.4秒でした。死活CLIにも、単色の初期盤で対象外の全交点が11点以下、現在のコウ履歴がない場合に限り、両手番の二眼到達の証拠を追加しました。九空点の未完だった形では日本式・中国式とも両手番で二眼保証（各1,164,930状態）を確認し、隅の正方形では白先を保留。正式な生死・勝敗への反映は今後の検討です。全86,206のエンジン回帰検査に合格しました。</p>
+<details><summary>検証方法と範囲</summary><p>試作では外連を一頂点に縮約し、切り離された石を元の交点として残します。前の盤面・手番・連続パス数をキーに合法な遷移を保存し、結果が確定した子局面の情報を親へ一度ずつ伝えます。局面数・遷移数には今回の研究用上限を設けました。外部に呼吸点やコウ材のある実戦局面では、境界条件を拡張する必要があります。限定した診断をソースへ反映し、対局中の着手評価への応用は別途検討します。</p></details>
+<p><a href="../20261218-1952-nine-point-corner/">前回の九空点の研究</a> ／ <a href="../20261218-1407-compact-eye-space-graph/">局所盤の縮約方法</a></p></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
+

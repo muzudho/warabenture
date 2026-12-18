@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ５空点でも、十字形とT字形で先手の効果が変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1207-five-point-cross-or-tee/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>同じ５空点でも、十字形とT字形で先手の効果が変わる</h1>
+<p class="lead">縦３・横３の範囲にある五つの空点を、十字形とT字形に変えてみました。白が先に中央へ打つと、十字では黒を取れます。T字では黒が二眼を確保できます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　７路盤。他の44交点を黒石で埋め、十字形はD5・C4・D4・E4・D3、T字形はC4・D4・E4・D3・D2を空ける。</p>
+<p><a href="cross-black.sgf" download>十字・黒先</a> ／ <a href="cross-white-pass.sgf" download>十字・白先の短い例</a> ／ <a href="cross-white.sgf" download>十字・黒が応戦する例</a> ／ <a href="tee-white.sgf" download>T字・白先</a>（SGF）</p></section>
+<h2>十字形は中央を誰が先に取るか</h2>
+<p>黒D4を打つと、白は残る４空点のどこに打っても、自分の石の呼吸点がなくなります。黒の中央の石も外の黒連もすぐには取れないので、白はパスします。次の黒D5で中央と外側がつながり、C4・E4・D3が独立した三つの眼になります。</p>
+<div data-article-replay="go" data-kifu="cross-black.sgf" data-commentary="cross-black.md"><figure><figcaption>黒先の十字形。D4に打ち、次に外側と連絡する。</figcaption></figure></div>
+<p>白が先にD4へ入ると、黒は空点を二つの独立した眼に分けることができません。黒がパスをする例では、白が４方向を順に埋めて黒44石を取ります。</p>
+<div data-article-replay="go" data-kifu="cross-white-pass.sgf" data-commentary="cross-white-pass.md"><figure><figcaption>白先の十字形。黒がパスした場合の捕獲。</figcaption></figure></div>
+<p>黒が応戦しても、調べた局面では白が外側の黒連を捕獲できました。黒が先に四つの腕のいずれかを取った場合も、白D4で捕獲を目指せます。</p>
+<div data-article-replay="go" data-kifu="cross-white.sgf" data-commentary="cross-white.md"><figure><figcaption>白先の十字形。黒の応戦を含めた捕獲手順の一例。</figcaption></figure></div>
+<h2>T字形にするとD2を眼にできる</h2>
+<p>十字のD5だけを黒石に戻して、D2を空けます。これで空点数も縦横の寸法も同じT字形になります。白D4に黒D3と応じると、D2は外側の黒連にある一つの眼になります。黒は残りの白の呼吸点を詰めることで、もう一つの眼を確保できます。白が先に別の四点やパスを選んだ場合も、黒の二眼を保証する応手がありました。</p>
+<div data-article-replay="go" data-kifu="tee-white.sgf" data-commentary="tee-white.md"><figure><figcaption>白先のT字形。黒D3からD2を守り、白を取ってD4の眼を得る。</figcaption></figure></div>
+<p>黒先のT字形ではD4・C4・E4・D3から黒の二眼を確保できました。一方、黒D2と打つと白D4で黒連を捕獲できることも分かりました。先に眼になり得る空点を埋めると、形が変わる例です。</p>
+<h2>５空点の全合法枝を調べる</h2>
+<table><thead><tr><th scope="col">形</th><th scope="col">黒先で二眼を保証する初手</th><th scope="col">白先で黒連の捕獲を保証する初手</th></tr></thead><tbody><tr><td>十字</td><td>D4</td><td>D4</td></tr><tr><td>T字</td><td>C4・D4・E4・D3</td><td>なし</td></tr></tbody></table>
+<p>盤配置、手番、直前のコウ判定用配置、連続パス数を状態として、黒先と白先それぞれの全合法手を列挙しました。十字は各1,100状態、T字は各1,006状態です。黒の同一連に独立した一目眼が二つできるか、外側の黒連が取られるかを調べました。各終点から、手番側が選べる応手に目的を達成できるものがあるか、相手の全応手でも達成できるかを繰り返し判定しました。二パスで終わる、または循環する場合は未確定としました。</p>
+<h2>つながった５空点の全12形を比較する</h2>
+<p>縦横に隣り合う空点を一つずつ増やし、平行移動・回転・反転で同じ形をまとめると、五つの空点の形は12種類になりました。７路盤の内側にそれぞれ配置し、黒先・白先を計24,634状態で調べました。</p>
+<p>黒先では12形すべてで二眼を保証できる着手がありました。白先で外側の黒連を取ることを保証できたのは、十字と、もう一つの２×３の一隅が埋まった形です。残る10形では白の全初手に対して黒に二眼を保証する応手がありました。</p>
+<div data-article-replay="go" data-kifu="bulky-white.sgf" data-commentary="bulky-white.md"><figure><figcaption>２×３の一隅が埋まった五空点。<a href="bulky-white.sgf" download>白B5からの捕獲例（SGF）</a></figcaption></figure></div>
+<p>二つの白先捕獲形は縦横の寸法が異なります。空点の数と寸法に加え、空点がどのようにつながっているかを確認すると、二眼を作る際の判断ができます。</p>
+<details><summary>検証方法と死活判定</summary><p>単純コウ・自殺手禁止の局所探索です。外側の黒連を取るまで、黒石のない場所は元の五つの空点の範囲に限られます。日本式・中国式の死活判定CLIを６局面ずつ、各３秒上限で実行しました。十字の黒３手目後とT字の黒６手目後は黒を生き石と判定しました。白の十字中央への侵入直後は双方保留でした。さらに２×３の形の侵入直後と捕獲後を両ルールで確認し、CLIの計16実行に時間切れはありません。局所の捕獲保証と公式の終局判定は区別しています。</p></details>
+<p><a href="../20261218-0352-line-or-square-four/">関連記事。空点四つを直線と四角に変える実験</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -7,35 +7,48 @@
 <link rel="canonical" href="https://warabenture.com/shogi/tactics/">
 <link rel="stylesheet" href="/go/articles.css">
 <link rel="stylesheet" href="/assets/takeaway-list.css?v=mini-series">
-<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body data-research-world="shogi">
-<header class="site-header wrap research-page-frame">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
 </header>
-<main data-research-page="articles">
+
+<main>
 <h1>作戦ノート一覧</h1>
 <p class="lead">狙いを言葉にし、条件と例外を検証していきます。</p>
 <ol class="card-list takeaway-list" role="list">
-  <li><a class="takeaway-title" href="1/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#1</span></span><span class="takeaway-title-text">王手の狙いと、安全性を分けて考える</span></a><p>王手の狙いと、相手の応手を受けたあとの安全性を分けて考える。</p></li>
-  <li><a class="takeaway-title" href="2/"><span class="takeaway-badge" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#2</span></span><span class="takeaway-title-text">王手の直後に取られる打ち駒を調べる</span></a><p>打ち駒で王手をかけるときは、相手玉がその駒を取れるかも調べる。</p></li>
-  <li><a class="takeaway-title" href="3/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#3</span></span><span class="takeaway-title-text">相手の取り返しまで、一手ずつ比較する</span></a><p>駒を取った直後と、相手に取り返されたあとの局面を同じ条件で比べる。</p></li>
-  <li><a class="takeaway-title" href="4/"><span class="takeaway-badge" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#4</span></span><span class="takeaway-title-text">王手が来る前に、竜の利きを遮る</span></a><p>６七に歩を先に置くと、５七に来る馬を玉で取れる。</p></li>
+<li><a class="takeaway-title" href="9/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#9</span></span><span class="takeaway-title-text">相手が選べる千日手も０点で評価する</span></a><p>自分の着手と相手の応手の四回目の同一局面を０点とし、優劣に合わせて反復を選択します。</p></li>
+
+<li><a class="takeaway-title" href="8/"><span class="takeaway-badge" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#8</span></span><span class="takeaway-title-text">連続王手で四回目になる直前に手を変える</span></a><p>連続王手の履歴を確認し、自分の着手または相手の応手で四回目の同一局面になる候補を外します。</p></li>
+
+<li><a class="takeaway-title" href="7/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#7</span></span><span class="takeaway-title-text">時間切れに、読み終えた詰み回避手を残す</span></a><p>浅い読みで選んだ手が一手詰みを許すと分かったら、相手の全応手を確認済みの手を時間切れ時に使います。</p></li>
+
+<li><a class="takeaway-title" href="6/"><span class="takeaway-badge" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#6</span></span><span class="takeaway-title-text">短い持時間でも、最初の読みで一手詰みを確かめる</span></a><p>王手をかける候補が見つかった時点で、相手に合法な応手があるかを調べます。応手がなければ、その場で詰みを確定できます。</p></li>
+
   <li><a class="takeaway-title" href="5/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#5</span></span><span class="takeaway-title-text">飛車で逃げ道をふさぎ、金で詰ます</span></a><p>６二に金を打つ前に、玉が逃げる４一を飛車の横利きで押さえる。</p></li>
+  <li><a class="takeaway-title" href="4/"><span class="takeaway-badge" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#4</span></span><span class="takeaway-title-text">王手が来る前に、竜の利きを遮る</span></a><p>６七に歩を先に置くと、５七に来る馬を玉で取れる。</p></li>
+  <li><a class="takeaway-title" href="3/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#3</span></span><span class="takeaway-title-text">相手の取り返しまで、一手ずつ比較する</span></a><p>駒を取った直後と、相手に取り返されたあとの局面を同じ条件で比べる。</p></li>
+  <li><a class="takeaway-title" href="2/"><span class="takeaway-badge" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#2</span></span><span class="takeaway-title-text">王手の直後に取られる打ち駒を調べる</span></a><p>打ち駒で王手をかけるときは、相手玉がその駒を取れるかも調べる。</p></li>
+  <li><a class="takeaway-title" href="1/"><span class="takeaway-badge" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg> <span>#1</span></span><span class="takeaway-title-text">王手の狙いと、安全性を分けて考える</span></a><p>王手の狙いと、相手の応手を受けたあとの安全性を分けて考える。</p></li>
 </ol>
 <p><a href="/shogi/">記事一覧へ戻る</a></p>
 </main>
-<footer class="site-footer wrap research-page-frame">
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
-<div class="research-footer-note">きふわらべ将棋メープルの研究記録</div>
+<div class="site-navigation-note">きふわらべ将棋メープルの研究記録</div>
 </footer>
+
 </body>
 </html>

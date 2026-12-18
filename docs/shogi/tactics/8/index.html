@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連続王手で四回目になる直前に手を変える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/tactics/8/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">作戦ノート</a></nav>
+<h1>連続王手で四回目になる直前に手を変える</h1>
+<p class="lead">王手を続けてきた側は、同じ局面の４回目を自分の手や相手の応手で生じさせないようにします。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p><p><strong>USIオプション</strong>　<code>AvoidPerpetualCheckLoss</code>（既定オフ）</p><p><strong>検証局面</strong>　作成した連続王手の局面とローカルリーグの棋譜８件</p></section>
+<h2>▲８三竜をもう一度指す前に確認する</h2>
+<p>８三と９三を往復する竜は、玉が８一と９一のどちらにいても王手をかけ続けます。11手目直後、▲８三竜と戻ると同じ局面の４回目を迎え、先手の反則負けになります。従来の探索ではこの手を選びました。新しいオプションを有効にすると、▲７三竜を選んでこの反復を回避しました。</p>
+<div data-article-replay="shogi" data-kifu="/shogi/experiments/20261218-0822-shogi-perpetual-check/dragon-loss.csa" data-commentary="/shogi/experiments/20261218-0822-shogi-perpetual-check/dragon.md"><figure><figcaption>作成例。竜の６回目の王手が反則負けを生じさせる。<a href="/shogi/experiments/20261218-0822-shogi-perpetual-check/dragon-avoid.csa" download>回避した検討棋譜</a></figcaption></figure></div>
+<h2>着手選択への組み込み</h2>
+<ol><li>USIで渡された着手履歴を再生し、盤面・持ち駒・手番を合わせた局面を記録する。</li><li>自分が最後に王手をかけなかった手の直後から、三度以上出現した局面を探す。</li><li>王手をかける候補について、着手直後または相手の合法な応手の直後にその局面が出現するかを調べる。</li><li>反則負けを招く候補を外し、残りの合法手をこれまでの方法で比較する。</li></ol>
+<p>候補がすべて該当した場合は合法な候補を残します。履歴が与えられていない局面では判定できません。検査には指示時間の４分の１、最大25ミリ秒を割り当て、４ミリ秒未満なら従来の探索に任せます。検査が途中で時間切れになった場合も従来の探索に戻ります。オフでは局面履歴の検査を行いません。</p>
+<h2>試作の比較結果</h2>
+<table><thead><tr><th scope="col">検証</th><th scope="col">結果</th></tr></thead><tbody>
+<tr><td>王手の四回目・相手応手の四回目・王手の中断・三回目（色を反転）</td><td>８局面の候補検査に合格</td></tr>
+<tr><td>８件のローカル棋譜から３着手ごとに抽出</td><td>188局面、候補除外０</td></tr>
+<tr><td>そのうち100ミリ秒で両設定の探索を完了</td><td>50局面、選択手の差０</td></tr>
+<tr><td>従来の合法性・時間制限</td><td>合法性10件、０・１・200ミリ秒の検査に合格</td></tr>
+</tbody></table>
+<p>USIの実際の応答でも、200ミリ秒の指示で▲８三竜が▲７三竜に変わりました。両方の探索評価は1200点で、反則負けの回避が着手変更の理由です。色反転では選択手は変わりませんでしたが、反則負けを招く候補は除外されました。</p>
+<details><summary>検証範囲と反映状況</summary><p>既定オフでソースに反映しました。実際のリーグ棋譜の抽出局面には対象の反則負け候補がなく、対局勝率や実戦での有効性はまだ比較できていません。対局用実行版の切替は保留しています。４回目より早く反復から逃れる作戦や、探索中の複数手先の千日手の評価は今後の課題です。</p></details>
+<p>関連する自由研究は <a href="/shogi/experiments/20261218-0822-shogi-perpetual-check/">同じ千日手でも、歩一枚で先手反則負けから指し直しへ</a> です。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

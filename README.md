@@ -24,10 +24,8 @@ npm run check
 元プロジェクトは変更せず、本文・盤面・関連ファイルを `docs/go/` にコピーし、内部リンクを書き換えます。
 取り込み済みの内容はコミット対象なので、このリポジトリーだけでも表示できます。
 
-公開対象は `docs/` のみ。`docs-internal/`、`content/`、秘密鍵などは公開しません。
-VPS 公開済み。通常更新は `npm run publish:due` で、前回の公開確認から1時間を目安に確認します。変更がある回はサイトを公開し、変更がない回は新規作成履歴の公開確認結果だけを更新します。
-`publish:check` は確認のみです。接続設定は `content/vps.example.json` を `.deploy/vps.json` にコピーし、実環境の値を設定します。
-利用者が個別に依頼したサイト修正をすぐ公開する場合だけ `npm run publish:now` を使います。定期の記事公開では使いません。
+定期公開は `npm run publish:due` で、前回の公開確認から1時間を目安に確認します。記事一覧に登録した新着記事と、記事本文から参照する棋譜・解説・盤図データを公開し、関連する一覧と新着欄を更新します。新着がない回は新規作成履歴の公開確認結果だけを更新します。
+`npm run publish:check` は送信予定のファイルを表示します。`npm run publish:now` は同じ対象をすぐに公開します。接続設定は `content/vps.example.json` を `.deploy/vps.json` にコピーし、実環境の値を設定します。
 `.deploy/` は Git の対象外です。SSH 鍵は OS の ssh-agent で管理し、鍵や認証情報をリポジトリーに置きません。
 
 ## 棋譜と解説の共通ビューアー
@@ -36,7 +34,7 @@ VPS 公開済み。通常更新は `npm run publish:due` で、前回の公開�
 
 チェスのPGNの主変化は chess.js 1.4.0 で再生します。ブラウザーで読み込む配布ファイルとBSD 2-Clauseライセンスは `docs/assets/vendor/` にあります。
 
-エディター、記事内の盤図、エディターの見出しイラストは、[Kifuwarabe Studio v0.2.0](https://github.com/muzudho/kifuwarabe-studio/releases/tag/v0.2.0) の Source code (zip) を `docs/assets/vendor/kifuwarabe-studio-0.2.0/` に展開して使います。配布ファイルはこのリポジトリーにも含めています。未展開の環境で公式ZIPを取り込むには、ルートで `node scripts/import-kifuwarabe-studio.mjs <配布版ZIP>` を実行します。取り込み時に SHA-256 を検証し、配布ディレクトリー内のファイルはそのまま使います。
+エディター、記事内の盤図、エディターの見出しイラストは、[Kifuwarabe Studio v0.4.0](https://github.com/muzudho/kifuwarabe-studio/releases/tag/v0.4.0) の Source code (zip) を `docs/assets/vendor/kifuwarabe-studio-0.4.0/` に展開して使います。配布ファイルはこのリポジトリーにも含めています。未展開の環境で公式ZIPを取り込むには、ルートで `node scripts/import-kifuwarabe-studio.mjs <配布版ZIP>` を実行します。取り込み時に SHA-256 を検証し、配布ディレクトリー内のファイルはそのまま使います。
 
 「だれでも棋譜わらべ」本体の [MIT ライセンス](docs/play-ground/commentary-license/LICENSE.txt) は、[対象のソースファイル一覧](docs/play-ground/commentary-license/index.html) に記載した HTML・CSS・JavaScript に適用します。同梱ライブラリーの条件は同じページから参照できます。
 
@@ -91,10 +89,11 @@ canonical は `https://warabenture.com/` を使用します。
 | シリコン＃１２ | 2026年12月10日の連四比較用ビルド（v0.2.0の作業ツリーから .NET 8 でビルド）。同じDLLを直接起動し、連四の有効・無効を先後交換で比較。DLL SHA-256 は `e6b30e94746b15985c89dff0803aed5e749a7664c4781edc35f9c6e5e3b035ee`。 |
 | シリコン＃１３ | 2026年12月10日の先回り防御の比較ビルド（v0.2.0の作業ツリーから .NET 8 でビルド）。直接起動したDLLの SHA-256 は `dd134715359b1810b8d6b233da120083780af28086c2cecf2b93f0ff29675c1c`。 |
 | シリコン＃１４ | 2026年12月13日05:30のローカルリーグで黒白が使った開発版。記録上の版は 0.2.0-dev.20261209093218。エンジン本体 SHA-256 は `6a0d6205524d1dfc68d57b5e4896ea809d6c17aab3a03b236287f1e1561718dc`。黒は即勝ち・受けを有効にし、白は両方を無効にした。 |
+| シリコン＃１５ | 2026年12月16日23:37のローカルリーグで黒が直接起動したランダムムーブ試験版。棋譜の表示名は Silicone 試験 01 / ランダムムーブ。実行DLLの SHA-256 は `655e027a271472a7f820e1e431ac4cce87210b065da8ac83c32af0a4ffd325bf`、棋譜の記録と一致。 |
 
 メープルの＃１〜＃７は過去の対応を確認するために確保し、新規の番号は＃１０からとします。過去記事でビルドの対応が未確認の場合は元の表記を保持します。
 
-シリコンの次の未使用番号は＃１３です。切替ラッパーを経由した棋譜では `players.*.engineSwitch.binarySha256`、直接起動した棋譜では `players.*.binarySha256` でエンジン本体を照合します。
+シリコンの次の未使用番号は＃１６です。切替ラッパーを経由した棋譜では `players.*.engineSwitch.binarySha256`、直接起動した棋譜では `players.*.binarySha256` でエンジン本体を照合します。
 
 ## 自己対局分析
 

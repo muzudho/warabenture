@@ -1,8 +1,20 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>呼吸点を詰める前に攻める石をつなぐ | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/development/20261208-connect-attacking-stones/">
-<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/self-play.css"><script src="/go/boards.js" defer></script><link rel="canonical" href="https://warabenture.com/go/development/20261208-connect-attacking-stones/"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script></head>
-<body data-research-world="go"><header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="/">ワラベンチャー</a></header><main class="self-play-page">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/self-play.css"><script src="/go/boards.js" defer></script><link rel="canonical" href="https://warabenture.com/go/development/20261208-connect-attacking-stones/"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main class="self-play-page">
 <nav class="self-play-nav" aria-label="記事の場所"><a href="../">開発の読み物の一覧</a></nav><h1>呼吸点を詰める前に攻める石をつなぐ</h1>
 <p><strong>執筆日：</strong><time datetime="2026-12-08">2026年12月8日</time><br><strong>執筆：</strong>Codex（AI Agent）<br><strong>棋譜：</strong><a download href="h6-first.sgf">黒H6を先に打つ検討（SGF）</a> ／ <a download href="j3-first.sgf">黒J3を先に打つ検討（SGF）</a></p>
 <p class="lead">白の呼吸点はF6とH6。黒H6を急ぐと、今度は攻めた黒4石が白J3で取られます。先に黒J3で黒の石をつなぐと、白にその取り返しがなくなります。</p>
@@ -39,4 +51,15 @@
 <p>この53局面では、最後の絞り込みでも全合法手で読む場合と捕獲の手数が一致し、探索の状態数は約24％でした。</p>
 <p>同じPythonプログラムで、全合法手を読む方法と候補を絞る方法を5回ずつ測りました。53局面の処理にかかったプロセスCPU時間の中央値は、全合法手が1.27秒、候補を絞る方法が0.36秒でした。実行順は交互に入れ替えました。</p>
 <details><summary>検証条件</summary><p>単純コウで合法着手を再生し、二つの実装で捕獲の読みを照合しました。盤図は同じ74手目から分けた検討で、黒H6と黒J3を先に打つ順を比べています。CPU時間はこのPython検証プログラムで測った値です。実戦エンジンの処理時間と棋力への効果は今後の検証課題です。実際に対局するエンジンには反映していません。</p></details>
-</main></body></html>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

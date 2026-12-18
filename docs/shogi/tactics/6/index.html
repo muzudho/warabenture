@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短い持時間でも、最初の読みで一手詰みを確かめる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/tactics/6/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">作戦ノート</a></nav>
+<h1>短い持時間でも、最初の読みで一手詰みを確かめる</h1><p class="lead">王手をかける候補が見つかった時点で、相手に合法な応手があるかを調べます。応手がなければ、その場で詰みを確定できます。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p></section>
+<p>ローカルリーグ第13局の後手92手目には、173の合法手がありました。一手で詰むのは△７五飛打だけです。隔離したメープルで探索予算を10ミリ秒に設定すると、従来の読み方では３回とも△２九成桂を返しました。</p>
+<div data-article-replay="shogi" data-kifu="/shogi/self-play/20261217-1122-maple-rook-drop-fills-escape/game.csa" data-commentary="commentary.md"><figure><figcaption>実戦。▲５六銀の直後、△７五飛打が唯一の一手詰みです。</figcaption></figure></div>
+<h2>王手をかけた直後に、合法な応手を探す</h2>
+<p>試作のUSIオプションは <code>ImmediateMateFirstPass</code> で、既定はオフです。オンでは最初に合法手を評価するとき、王手をかけた手だけ、相手に合法な応手が一つでもないかを確認します。相手が応じられる手や、予算内に詰みを確定できなかった手は、通常の探索で扱います。</p>
+<h2>10ミリ秒の比較</h2>
+<p>第13局はオンにすると３回とも△７五飛打を選びました。第11局の先手61手目でも３回とも▲９一飛打を選び、オフでは３回とも一手詰みを逃しました。第12局の後手94手目は両設定とも△９四金打を選びました。第11局の先手59手目のように、詰むまでに相手の応手が入る局面は、この判定だけでは読み切れません。</p>
+<h2>先後を入れ替えた短い対局</h2>
+<p>第13局の詰み直前と、その盤を180度回して先後を入れ替えた局面から、最大６着手まで対局を続けました。１手10ミリ秒では、攻める側をオンにすると両方とも一手で詰みました。オフでは元の向きで５着手後に詰み、反転した向きでは６着手で打ち切った時点で詰みませんでした。１手200ミリ秒では、両方の向きでオン・オフとも一手で詰みました。</p>
+<p>この比較は詰み直前からの対局です。通常の対局を初手から通したときの成績や時間は検証中で、試作は隔離環境にあります。<a href="/shogi/self-play/20261217-1122-maple-rook-drop-fills-escape/">第13局の棋譜と検討</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

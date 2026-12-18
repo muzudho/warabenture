@@ -1,0 +1,12 @@
+[Event "Analysis before 26...c5"]
+[Site "Local"]
+[Date "2026.12.16"]
+[Round "1"]
+[White "Blik 2"]
+[Black "Blik 4"]
+[Result "*"]
+
+1. Nc3 c6 2. Nf3 f6 3. a4 a5 4. d4 h5 5. e4 b6 6. h4 Ba6 7. Bxa6 Nxa6 8. O-O Qc7 9. Be3 O-O-O
+10. b3 e6 11. Rc1 Bb4 12. Ne2 Ba3 13. Rb1 Bd6 14. c4 Ne7 15. Qd3 Nb8 16. Rbd1 g6 17. Rd2 Rhe8
+18. Re1 g5 19. hxg5 Rf8 20. gxf6 Rxf6 21. Ng5 e5 22. dxe5 Bxe5 23. g3 Rd6 24. Bd4 Bxd4
+25. Nxd4 Re8 26. f4 Rxd4 27. Qxd4 *

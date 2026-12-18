@@ -2,154 +2,154 @@
   "version": 1,
   "entries": [
     {
-      "url": "/go/lessons/9/",
-      "title": "気づき#9：死活判定をすると、黒石はもう死んでいた？",
-      "recordedAt": "2026-12-13T16:37:43.420Z"
+      "url": "/chess/self-play/20261219-0052-blik-bishop-clears-rook-line/",
+      "title": "ビショップの王手でルークの道を空け、相手のルークを取る",
+      "recordedAt": "2026-12-18T16:56:00.482Z"
     },
     {
-      "url": "/go/tactics/51/",
-      "title": "作戦#51：餡子詰めするよりパスをしよう",
-      "recordedAt": "2026-12-13T16:37:43.420Z"
+      "url": "/chess/tactics/9/",
+      "title": "作戦#9　相手の次の一手で五回目の同一局面を作らせない",
+      "recordedAt": "2026-12-18T16:56:00.482Z"
     },
     {
-      "url": "/renju/self-play/20261213-0630-silicone-e6-open-four/",
-      "title": "白E6から両端を残せば、受けは間に合わない",
-      "recordedAt": "2026-12-12T23:20:45.950Z"
+      "url": "/go/experiments/20261219-0107-dame-and-wall/",
+      "title": "死に石を取れることと、地になること",
+      "recordedAt": "2026-12-18T16:56:00.482Z"
     },
     {
-      "url": "/shogi/self-play/20261213-0815-maple-fourfold-repetition/",
-      "title": "角と金が往復して、53手で千日手",
-      "recordedAt": "2026-12-12T23:20:45.950Z"
+      "url": "/go/experiments/20261219-0137-fill-dame/",
+      "title": "最後の一つのダメを詰めると、地の条件はどう変わるか",
+      "recordedAt": "2026-12-18T16:56:00.482Z"
     },
     {
-      "url": "/chess/self-play/20261213-0445-blik-rook-pin/",
-      "title": "ビショップをピンして、二つのルークで詰む",
-      "recordedAt": "2026-12-12T22:24:45.541Z"
+      "url": "/renju/self-play/20261219-0137-silicone-edge-three-defense/",
+      "title": "盤端の三連は、先回りの受けが一つ増える",
+      "recordedAt": "2026-12-18T16:56:00.482Z"
     },
     {
-      "url": "/chess/self-play/20261213-0545-blik-a4-diagonal/",
-      "title": "キングが戻った先に、対角線から一手詰め",
-      "recordedAt": "2026-12-12T22:24:45.541Z"
+      "url": "/chess/self-play/20261218-2352-blik-rook-shields-promotion/",
+      "title": "ルークを先に置いて、ポーンの昇格を守る",
+      "recordedAt": "2026-12-18T15:55:44.196Z"
     },
     {
-      "url": "/chess/self-play/20261213-0645-blik-f2-knight/",
-      "title": "f2の一手詰めを、g4のナイトが支える",
-      "recordedAt": "2026-12-12T22:24:45.541Z"
+      "url": "/go/experiments/20261219-0007-wall-reentry/",
+      "title": "死に石候補を除いた跡にも、打ち直せるか調べる",
+      "recordedAt": "2026-12-18T15:55:44.196Z"
     },
     {
-      "url": "/renju/self-play/20261213-0530-silicone-g6-l1/",
-      "title": "白の勝ち点が二つ残ったまま、黒I8で五連",
-      "recordedAt": "2026-12-12T22:24:45.541Z"
+      "url": "/go/experiments/20261219-0037-actual-terminal-reentry/",
+      "title": "実際に取り切った盤面から、再侵入を調べる",
+      "recordedAt": "2026-12-18T15:55:44.196Z"
     },
     {
-      "url": "/shogi/self-play/20261213-0515-maple-gold-escape/",
-      "title": "金を動かすと詰む、２つの行き先",
-      "recordedAt": "2026-12-12T22:24:45.541Z"
+      "url": "/renju/experiments/20261219-0007-renju-long-three-both-ends/",
+      "title": "遠くの二つの黒石が、横の三を偽の三に変える",
+      "recordedAt": "2026-12-18T15:55:44.196Z"
     },
     {
-      "url": "/chess/self-play/20261212-1816-blik-fivefold-repetition/",
-      "title": "クイーンが往復し、同じ局面が5回",
-      "recordedAt": "2026-12-12T18:52:56.402Z"
+      "url": "/renju/self-play/20261219-0037-silicone-two-ends-of-three/",
+      "title": "白の三連はどちらの端からも伸びる。黒は12手目の後に先回りできた",
+      "recordedAt": "2026-12-18T15:55:44.196Z"
     },
     {
-      "url": "/chess/self-play/20261212-2313-blik-promotion-mate/",
-      "title": "ポーンを成って詰み、ルークでもクイーンでも",
-      "recordedAt": "2026-12-12T18:52:56.402Z"
+      "url": "/chess/self-play/20261218-2252-blik-knight-fork-rooks/",
+      "title": "ナイトの両取りから、王手でもう一つのルークを取る",
+      "recordedAt": "2026-12-18T14:55:29.218Z"
     },
     {
-      "url": "/shogi/game-analysis/20261212-172951-zengoma-v2-vs-kifuwarabe/",
-      "title": "４九に飛車を打つと、桂・銀・金で詰ませられた",
-      "recordedAt": "2026-12-12T18:52:56.402Z"
+      "url": "/go/experiments/20261218-2252-uec19-closed-spaces/",
+      "title": "十九路の大会棋譜で、二眼を囲えない空間を調べる",
+      "recordedAt": "2026-12-18T14:55:29.218Z"
     },
     {
-      "url": "/shogi/self-play/20261213-0315-maple-five-mates/",
-      "title": "５八金打で詰み、飛車なら４か所から",
-      "recordedAt": "2026-12-12T18:52:56.402Z"
+      "url": "/go/experiments/20261218-2337-wall-expansion/",
+      "title": "生きた外壁を伸ばす手だけで、侵入石を取れるか読む",
+      "recordedAt": "2026-12-18T14:55:29.218Z"
     },
     {
-      "url": "/go/development/20261212-one-liberty-enclosures-19/",
-      "title": "空点が一つの囲いを、19路の終局で見つける",
-      "recordedAt": "2026-12-12T07:16:09.549Z"
+      "url": "/go/tactics/57/",
+      "title": "作戦ノート #57　十九路でも、手抜きして取れる囲いへの打ち込みを見送る",
+      "recordedAt": "2026-12-18T14:55:29.218Z"
     },
     {
-      "url": "/go/game-analysis/20261212-1518-gnugo-vs-kifuwarabe/",
-      "title": "白21石は、最初のパスの前に追い込まれていた",
-      "recordedAt": "2026-12-12T06:46:35.971Z"
+      "url": "/renju/self-play/20261218-2337-silicone-overline-lost-win/",
+      "title": "黒M15が、自分の五連完成点L14を長連に変えた",
+      "recordedAt": "2026-12-18T14:55:29.218Z"
     },
     {
-      "url": "/chess/lessons/",
-      "title": "チェスの気づきメモ一覧",
-      "recordedAt": "2026-12-12T06:40:37.896Z"
+      "url": "/shogi/experiments/20261218-2307-pinned-defender/",
+      "title": "角を一升移すと、守りの金が王手駒を取れなくなる",
+      "recordedAt": "2026-12-18T14:55:29.218Z"
     },
     {
-      "url": "/chess/self-play/",
-      "title": "チェスの自己対局分析",
-      "recordedAt": "2026-12-12T06:40:37.896Z"
+      "url": "/chess/self-play/20261218-2152-blik-knight-mate-before-capture/",
+      "title": "クイーンを取る前に、ナイトの王手で詰ませる",
+      "recordedAt": "2026-12-18T13:55:12.577Z"
     },
     {
-      "url": "/chess/tactics/",
-      "title": "チェスの作戦ノート一覧",
-      "recordedAt": "2026-12-12T06:40:37.896Z"
+      "url": "/go/experiments/20261218-2237-two-eye-pairs/",
+      "title": "二つの候補点を空け、残りがつながるか調べる",
+      "recordedAt": "2026-12-18T13:55:12.577Z"
     },
     {
-      "url": "/play-ground/kifuwarabe-studio/chess/latest/",
-      "title": "チェス　だれでも棋譜わらべ",
-      "recordedAt": "2026-12-12T05:42:27.513Z"
+      "url": "/go/tactics/56/",
+      "title": "作戦ノート #56　相手が手抜きしても得のない再侵入を見送る",
+      "recordedAt": "2026-12-18T13:55:12.577Z"
     },
     {
-      "url": "/play-ground/kifuwarabe-studio/go/latest/",
-      "title": "囲碁　だれでも棋譜わらべ",
-      "recordedAt": "2026-12-12T05:42:27.513Z"
+      "url": "/renju/self-play/20261218-2237-silicone-j11-five-priority/",
+      "title": "黒は先回りを重ねても四々で負けた。J11が先なら？",
+      "recordedAt": "2026-12-18T13:55:12.577Z"
     },
     {
-      "url": "/play-ground/kifuwarabe-studio/renju/latest/",
-      "title": "連珠　だれでも棋譜わらべ",
-      "recordedAt": "2026-12-12T05:42:27.513Z"
+      "url": "/chess/self-play/20261218-2052-blik-rook-backed-promotion/",
+      "title": "ポーンが昇格して取られても、後ろのルークが駒得できる",
+      "recordedAt": "2026-12-18T12:54:29.497Z"
     },
     {
-      "url": "/play-ground/kifuwarabe-studio/shogi/latest/",
-      "title": "将棋　だれでも棋譜わらべ",
-      "recordedAt": "2026-12-12T05:42:27.513Z"
+      "url": "/go/experiments/20261218-2052-closed-eye-pocket/",
+      "title": "二眼のある壁で小さい侵入領域を閉じる",
+      "recordedAt": "2026-12-18T12:54:29.497Z"
     },
     {
-      "url": "/go/game-analysis/20261212-1408-gnugo-vs-kifuwarabe/",
-      "title": "22石を取る四手で、黒地も四目減った",
-      "recordedAt": "2026-12-12T05:19:29.326Z"
+      "url": "/go/experiments/20261218-2122-invasion-eye-capacity/",
+      "title": "取られた後に打ち直しても、二つの眼領域を作れるとは限らない",
+      "recordedAt": "2026-12-18T12:54:29.497Z"
     },
     {
-      "url": "/chess/",
-      "title": "チェス",
-      "recordedAt": "2026-12-12T04:30:41.193Z"
+      "url": "/go/lessons/13/",
+      "title": "取られた場所へ打ち直す前に、外壁を確かめる",
+      "recordedAt": "2026-12-18T12:54:29.497Z"
     },
     {
-      "url": "/go/development/20261212-joint-enclosure-review/",
-      "title": "二つの囲いに白三石。両方を取れるか、白先でも読む",
-      "recordedAt": "2026-12-12T04:30:41.193Z"
+      "url": "/renju/self-play/20261218-2137-silicone-five-preemptions/",
+      "title": "白は先回りを5回続け、最後は黒の四々で勝った",
+      "recordedAt": "2026-12-18T12:54:29.497Z"
     },
     {
-      "url": "/play-ground/commentary-license/",
-      "title": "だれでも棋譜わらべのライセンス",
-      "recordedAt": "2026-12-12T04:30:41.193Z"
+      "url": "/chess/self-play/20261218-1952-blik-break-loop/",
+      "title": "15点優勢の白が、最後の往復をやめたら詰みに届いた",
+      "recordedAt": "2026-12-18T11:53:59.764Z"
     },
     {
-      "url": "/shogi/game-analysis/20261212-111010-kifuwarabe-vs-owlet-v2/",
-      "title": "同じ６六への王手でも、飛車を残すと早く詰む",
-      "recordedAt": "2026-12-12T02:46:23.490Z"
+      "url": "/go/experiments/20261218-1952-nine-point-corner/",
+      "title": "九空点の正方形でも、隅では二眼を保証できない場合がある",
+      "recordedAt": "2026-12-18T11:53:59.764Z"
     },
     {
-      "url": "/shogi/game-analysis/20261212-103028-gikou2-1c-vs-kifuwarabe/",
-      "title": "１三に逃げられるなら、先に３一へ角を打つ",
-      "recordedAt": "2026-12-12T02:17:17.852Z"
+      "url": "/go/experiments/20261218-2022-retrograde-eye-search/",
+      "title": "死活を確定した局面から逆向きに伝えると、読み直しが速くなる",
+      "recordedAt": "2026-12-18T11:53:59.764Z"
     },
     {
-      "url": "/shogi/game-analysis/20261212-100024-zengoma-v2-vs-kifuwarabe/",
-      "title": "４九の飛車が、最後は４七の金を守る",
-      "recordedAt": "2026-12-12T01:34:53.387Z"
+      "url": "/renju/self-play/20261218-2037-silicone-missed-win/",
+      "title": "黒K13の勝ち筋を3回見送ると、白が先に両狙いを作った",
+      "recordedAt": "2026-12-18T11:53:59.764Z"
     },
     {
-      "url": "/go/development/20261212-three-liberties-short-capture/",
-      "title": "同じ三呼吸点でも、取るまでの手数は違う",
-      "recordedAt": "2026-12-12T01:31:51.108Z"
+      "url": "/chess/self-play/20261218-1852-blik-knight-forces-queen/",
+      "title": "ナイトの王手にクイーンを渡すか、詰まされるか",
+      "recordedAt": "2026-12-18T10:53:22.467Z"
     }
   ]
 }

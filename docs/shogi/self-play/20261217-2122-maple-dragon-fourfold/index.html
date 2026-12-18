@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>２三竜で千日手、２五竜なら続けられる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261217-2122-maple-dragon-fourfold/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>２三竜で千日手、２五竜なら続けられる</h1><p class="lead">先手の竜と後手の金が４手で元の位置に戻りました。４回目を迎える一手で、同じ評価の別の進み方を比べます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T21:22:19.2366815+09:00">2026年12月17日 21:22</time></p>
+<p><strong>対局者</strong>　ローカルリーグ第23局。先手メープル試験06、後手メープル試験02。持ち時間10分、秒読み10秒。</p>
+<p><strong>結果</strong>　49手で千日手。</p>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="variation.csa" download>▲２五竜の検討</a>（CSA）</p>
+</section>
+<h2>竜と金が往復し、同じ局面が４回現れた</h2>
+<p>37手目▲２三飛成で、先手の飛車が竜になりました。その後、先手が竜を２三と２四、後手が金を６一と７一の間で動かします。37・41・45・49手目の直後は、盤上の駒、持ち駒、次の手番がすべて同じでした。この間に王手はなく、49手目▲２三竜で対局は千日手になりました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。４回目の同一局面で終わります。</figcaption></figure></div>
+<h2>▲２五竜に引くと、駒得の評価を保って続けられる</h2>
+<p>実戦の先手エンジンは最後の▲２三竜を深さ２でプラス200と評価していました。駒の得失を中心にした短い読みで54の合法手を比べると、▲２五竜も同じプラス200。▲２五竜の直後の局面は、それまでに一度も現れていません。この一手では千日手になりません。</p>
+<div data-article-replay="shogi" data-kifu="variation.csa" data-commentary="variation.md"><figure><figcaption>検討。49手目だけを▲２五竜に替え、そこで止めています。</figcaption></figure></div>
+<h2>王手を含まない４回目の反復を０点で評価する</h2>
+<p>試作では <code>ScoreQuietFourfoldRepetition</code> を既定オフのUSIオプションとして追加しました。王手を挟まずに同じ局面へ４回目に戻る着手は０点と評価します。この局面で35ミリ秒と200ミリ秒を各４回試すと、オフは全８回▲２三竜、オンは全８回▲２五竜でした。３回目の局面ではオンにしても着手は変わりませんでした。試作の効果は着手までの比較で、▲２五竜以降の勝敗は未検証です。</p>
+<p><a href="/shogi/self-play/20261213-0815-maple-fourfold-repetition/">角と金が往復した別の千日手</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

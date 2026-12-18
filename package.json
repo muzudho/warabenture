@@ -13,9 +13,9 @@
     "check:news": "node scripts/check-creation-history.mjs",
     "check": "node scripts/check-links.mjs",
     "check:cards": "node scripts/check-card-replays.mjs",
-    "publish:due": "node scripts/publish.mjs",
-    "publish:now": "node scripts/publish.mjs --now",
-    "publish:check": "node scripts/publish.mjs --check",
+    "publish:due": "node --use-system-ca scripts/publish.mjs",
+    "publish:now": "node --use-system-ca scripts/publish.mjs --now",
+    "publish:check": "node --use-system-ca scripts/publish.mjs --check",
     "import:shogi": "node scripts/import-shogi.mjs"
   },
   "dependencies": {

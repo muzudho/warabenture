@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>死に石候補を除いた跡にも、打ち直せるか調べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0007-wall-reentry/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>死に石候補を除いた跡にも、打ち直せるか調べる</h1>
+<p class="lead">生きた外壁の中で取れる石を確認できても、その石を取り除いた空間に新しく打ち込んで生きる可能性があります。取り跡への再侵入を一手ずつ調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　UEC杯19路、15～17点の閉領域8局面、局所単純コウ・自殺禁止・外部二眼の固定壁。</p><p><a href="kojigo-398.sgf" download>実戦398手目</a> ／ <a href="removed.sgf" download>黒14石の仮除去</a> ／ <a href="reentry-g17.sgf" download>打ち直す検討</a>（SGF）</p></section>
+<h2>終局図に残った黒14石を仮に取り除く</h2>
+<div data-article-replay="go" data-kifu="kojigo-398.sgf" data-commentary="kojigo-398.md"><figure><figcaption>KojiGo戦398手目。黒14石が15点の囲いに残っています。</figcaption></figure></div>
+<p>前回は、白の生きた外壁を少しずつ伸ばして黒14石を取れることを確認しました。そこで、白石をそのまま残し、この囲いの黒14石だけを仮に取り除きます。</p>
+<div data-article-replay="go" data-kifu="removed.sgf" data-commentary="removed.md"><figure><figcaption>仮に黒14石を除いた局面。黒白の他の石は実戦と同じです。</figcaption></figure></div>
+<h2>一手ずつ打ち直してみる</h2>
+<p>仮除去後の15点はすべて黒の合法着手でした。各着手から、白の即応と、白が一手を省略して黒がさらに打つ場合の両方を調べました。黒の全合法な局所応手に対して、生きた白壁を伸ばすだけで全ての黒石を取れることを確認しました。白石を取られる枝やコウ形を作る枝は不成立として扱います。</p>
+<div data-article-replay="go" data-kifu="reentry-g17.sgf" data-commentary="reentry-g17.md"><figure><figcaption>黒G17から打ち直す一つの合法な検討。白は壁を伸ばして黒を取ります。</figcaption></figure></div>
+<p>この図は全応手のうち一つを再生した例です。14手の間に白石は一つも取られず、最後の白H16で局所の黒石がなくなります。</p>
+<h2>大会8局面で116候補を検査した</h2>
+<table><thead><tr><th scope="col">大会棋譜</th><th scope="col">手数</th><th scope="col">領域</th><th scope="col">合法再侵入（各局面）</th><th scope="col">即応・手抜き後とも捕獲</th></tr></thead><tbody>
+<tr><th scope="row">1日目第6局</th><td>372、389</td><td>16</td><td>16</td><td>16</td></tr><tr><th scope="row">1日目第6局</th><td>390、398</td><td>15</td><td>15</td><td>15</td></tr><tr><th scope="row">2日目第4局</th><td>412、445</td><td>17</td><td>15</td><td>15</td></tr><tr><th scope="row">2日目第6局</th><td>386、437</td><td>16</td><td>12</td><td>12</td></tr></tbody></table>
+<p>8局面の合法再侵入は合計116候補でした。すべて即応・手抜き後の捕獲証明に成功し、時間や節点上限による打ち切りはありませんでした。独立JavaScriptとC#の診断で同じ結果になりました。新しいCLIの各3秒の日本式診断でも8局面の従来の石分類は変化していません。</p>
+<h2>仮の得点計算ではどう変わるか</h2>
+<p>398手目の例で黒14石だけを仮に除くと、白の地は15目増え、黒の地は変わりません。さらに黒14石をアゲハマとして黒に14目の減点を加える場合、従来の暫定日本式の点差から白の有利が29目増えます。他の連の生死、セキや正式な最終得点はこの計算では確定しません。</p>
+<p>追加検証では、死活診断CLIに仮除去した場合の日本式・中国式の得点を併記する機能を実装しました。8局面で従来の石分類は変わらず、仮除去による白の相対的な有利は8～30目でした。398手目は日本式では黒14石の減点と白地15目、中国式では黒の盤上石14個の減少と白の地15目で、どちらも相対差29目です。コミを含まない比較値で、正式な得点や死活判定とは区別しています。全90,414件の自作テストに合格しました。</p>
+<details><summary>検証範囲</summary><p>固定壁と局所の全合法応手・手抜きを仮定した捕獲証明です。白を取れる初手、コウ、予算不足は全成功と数えません。正式な死活判定に必要な条件の研究として、今回の証拠を通常の死活診断CLIへ追加しました。全86,718件の自作テストに合格しています。正式な石分類・得点の計算は従来のままです。</p></details>
+<p><a href="/go/official-games/20261128-uec18/day1-6/">原棋譜</a> ／ <a href="/go/experiments/20261218-2337-wall-expansion/">関連研究：生きた外壁を伸ばす手だけで読む</a></p>
+<p><a href="/go/experiments/20261219-0037-actual-terminal-reentry/">続きの研究：実際に取り切った盤面から、再侵入を調べる</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

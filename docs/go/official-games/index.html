@@ -12,15 +12,19 @@
   <link rel="stylesheet" href="/assets/research-world.css">
   <link rel="stylesheet" href="/assets/analysis-intro.css">
   <link rel="stylesheet" href="/assets/official-game-index.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body data-research-world="go">
-<header class="site-header wrap">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
 </header>
+
 <main class="news-page wrap official-game-index">
   <h1>囲碁の公式戦全局集</h1>
   <ol class="analysis-dialogue" role="list" aria-label="きふわらべと黒吉の対話">
@@ -83,13 +87,15 @@
   <!-- tournaments:end -->
   <p><a href="../game-analysis/">囲碁の実戦棋譜分析一覧へ</a></p>
 </main>
-<footer class="site-footer wrap official-game-footer">
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body>
 </html>

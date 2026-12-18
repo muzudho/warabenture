@@ -15,9 +15,11 @@ export function formatOfficialGamePage(html, game, { article = false } = {}) {
       html = html.replace('</head>', `<link rel="stylesheet" href="/assets/${name}.css">\n</head>`);
     }
   }
-  html = html
-    .replace(/<header\b[^>]*>[\s\S]*?<\/header>/, () => header)
-    .replace(/<\/main>(?:\s*<footer\b[^>]*>[\s\S]*?<\/footer>)?/, () => `</main>\n${footer}`);
+  if (!html.includes('data-site-navigation')) {
+    html = html
+      .replace(/<header\b[^>]*>[\s\S]*?<\/header>/, () => header)
+      .replace(/<\/main>(?:\s*<footer\b[^>]*>[\s\S]*?<\/footer>)?/, () => `</main>\n${footer}`);
+  }
   if (article) {
     return html
       .replace(/<main\b(?![^>]*\bdata-official-game-article\b)/, '<main data-official-game-article')

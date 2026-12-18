@@ -1,0 +1,9 @@
+[Event "検討 白がg3のポーンを取る"]
+[Site "Local"]
+[Date "2026.12.17"]
+[Round "1"]
+[White "Blik 試験 01 の局面"]
+[Black "Blik 試験 08 の局面"]
+[Result "0-1"]
+
+1. f4 Nc6 2. Na3 e5 3. c3 exf4 4. c4 Qh4+ 5. g3 fxg3 6. hxg3 Qxg3# 0-1

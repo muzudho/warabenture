@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>左上のA8とA9、どちらから打ってもC5が残る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261218-0459-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>左上のA8とA9、どちらから打ってもC5が残る</h1><p class="lead">白がA8に伸びれば黒A9、白がA9を先に打てば黒A8。白の打つ順を変えても、左側の白連には最後にC5しか残りません。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-18T04:59:29+09:00">2026年12月18日 04:59</time>（日本時間）<br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br>
+<strong>対局条件</strong>　CGOS第1717266局、９路、コミ７<br><strong>結果</strong>　125手、黒74点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="a9-first.sgf" download>白A9を先に打つ検討</a>（SGF）</p>
+</section>
+<h2>白A8は石を増やすが、呼吸点の数は増えない</h2>
+<p>黒75手目J7の直後、C4を含む左の白十四石にはA8とC5が残ります。白76手目A8で十五石になり、残る点はA9とC5です。黒A9で角をふさがれると、白の呼吸点はC5一つになりました。実戦は右上のやり取りを挟み、黒81手目C5で十五石が取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白A8に黒A9で、白の最後の呼吸点はC5。</figcaption></figure></div>
+<h2>白A9を急ぐと、黒A8が一石を取って外もふさぐ</h2>
+<p>白76手目をA9に変えると、A9の白石はA8一つしか呼吸点がなく、左の白連にはつながりません。黒A8はA9の一石を取りながら、左の白十四石をアタリにします。黒A9または黒A8で角を止めた直後の白の全合法手をそれぞれ調べると、パスを含め９通りあり、どれにも黒C5の取りが残りました。</p>
+<div data-article-replay="go" data-kifu="a9-first.sgf" data-commentary="a9-first.md"><figure><figcaption>検討。白A9、黒A8、白パス、黒C5。</figcaption></figure></div>
+<details><summary>検証範囲と死活判定</summary><p>単純コウ・自殺手禁止で実戦125手と検討手順を再生しました。隔離した死活判定CLIは中国ルール・各３秒上限で３局面を確認。実戦77手直後の白連は有限捕獲、75手直後と検討77手直後は保留で、時間切れはありません。検討77手の全応手を直後の捕獲まで調べた結果は、公式の死活判定とは別です。76手目の全候補について、この後の勝敗までは求めていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

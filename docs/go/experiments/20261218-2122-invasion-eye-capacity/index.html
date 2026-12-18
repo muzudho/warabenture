@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>取られた後に打ち直しても、二つの眼領域を作れるとは限らない | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-2122-invasion-eye-capacity/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>取られた後に打ち直しても、二つの眼領域を作れるとは限らない</h1>
+<p class="lead">生きた外壁に囲われた同じ九点・八点を何度打ち直しても、侵入する一連が作れる眼領域の数には上限があります。打つ順番を問わず、すべての連の形を数えました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　9路盤、独立二眼の外壁を固定。領域内部の連の全配置を列挙する幾何学的検査。実戦二例と隅・盤内の比較図。</p><p><a href="one-eye.sgf" download>九点の検討図</a> ／ <a href="zero-eye.sgf" download>八点の実戦図</a> ／ <a href="two-eyes.sgf" download>隅2×4の比較図</a></p></section>
+<h2>九点の囲いには一つまで</h2>
+<p><a href="../20261218-2052-closed-eye-pocket/">前回</a>は03:17局の黒H2を一度取れることを、白の外壁を固定して読みました。今回は囲い内部を空にして、どの交点に侵入色の石があると一連になるかを調べます。</p>
+<div data-article-replay="go" data-kifu="one-eye.sgf" data-commentary="one-eye.md"><figure><figcaption>実戦96手目の白外壁を維持し、内部だけを置き直した検討図。</figcaption></figure></div>
+<p>G4・H4・H3・G2・H2・J2・G1・H1・J1の九点に置ける黒石のうち、つながった形は121通り。そのうち97通りは完全に黒の一連で囲った空き領域を持たず、残り24通りは一つだけでした。図はH2・J2・H1の三石でJ1を囲う例です。</p>
+<h2>八点の囲いには一つも作れない</h2>
+<div data-article-replay="go" data-kifu="zero-eye.sgf" data-commentary="zero-eye.md"><figure><figcaption>18:53局117手目直後。黒の壁の中に白H2が残る。</figcaption></figure></div>
+<p>F4・G4・J4・G3・H3・J3・H2・J2の八点では、白の一連60通りすべてで囲える眼領域はゼロでした。例えばJ3を眼にしようとするとH3・J2・J4を囲う必要がありますが、J3を空けておくとそれらを同じ連につなぐ方法がありません。</p>
+<h2>同じ八点でも、隅の2×4には二眼が入る</h2>
+<div data-article-replay="go" data-kifu="two-eyes.sgf" data-commentary="two-eyes.md"><figure><figcaption>上辺と左辺を利用すると、六石の黒連に二つの目がある。</figcaption></figure></div>
+<p>比較図ではA9とC9が二つの独立した一目眼です。八点のうちつながった108通りの黒連で、二つの眼領域を囲える配置が1通り見つかりました。外壁を全て保ったままこの形が置けても、交互の着手で相手の妨害を退けてこの形に到達できるかは別途調べる必要があります。</p>
+<h2>眼になりうる領域の数を調べる</h2>
+<table><thead><tr><th scope="col">囲い</th><th scope="col">一連の形</th><th scope="col">0領域</th><th scope="col">1領域</th><th scope="col">2領域</th></tr></thead><tbody>
+<tr><th scope="row">03:17局・九点</th><td>121</td><td>97</td><td>24</td><td>0</td></tr><tr><th scope="row">18:53局・八点</th><td>60</td><td>60</td><td>0</td><td>0</td></tr><tr><th scope="row">隅2×4</th><td>108</td><td>84</td><td>23</td><td>1</td></tr><tr><th scope="row">盤内3×3</th><td>218</td><td>213</td><td>5</td><td>0</td></tr>
+</tbody></table>
+<p>全ての連結した石の集合を作り、残った交点を上下左右でつながる領域に分けます。外壁にも接する領域は、その一連だけで囲った眼にはなりません。複数目になる空間も数えます。九点・八点の実戦例は独立した二領域を囲めないため、壁が維持される限り、再侵入によって独立二眼を持つ一連を作ることもできません。</p>
+<p>JavaScriptによる列挙とC#の死活CLIを照合し、実戦二例と色を替えた回帰、隅2×4の反例で確認しました。新しいC#ビルドの全86,243自作テストが成功しました。</p>
+<details><summary>検証範囲と限界</summary><p>独立二眼の外壁で閉じられた領域だけを調べています。外壁が生きていること、局所から外へつながれないことが前提です。一つの眼空間を分ける途中の形は、石の全配置に含まれます。セキやコウ、侵入石を捨てて別の場所で得をする着手は未評価です。既存の正式な死活分類や着手評価は変更していません。</p></details>
+<p><a href="../20261218-2052-closed-eye-pocket/">関連研究：二眼のある壁で小さい侵入領域を閉じる</a></p>
+<p><a href="/go/lessons/13/">関連記事：取られた場所へ打ち直す前に、外壁を確かめる</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
+

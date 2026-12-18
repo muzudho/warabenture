@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ五空点を隅に移すと、二眼を作れる初手が減る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1222-five-point-corner-shift/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>同じ五空点を隅に移すと、二眼を作れる初手が減る</h1>
+<p class="lead">前回は五つの空点の形を調べました。その形を盤の隅へ動かしてみると、盤内では黒が二眼を作れる手のうち、隅では白に取られる手がありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　７路盤、他の44交点は同じ黒連。五空点の連結した形12種類を、辺または隅に接する位置へ移す。</p>
+<p><a href="u-interior.sgf" download>コの字・盤内</a> ／ <a href="u-corner-bad.sgf" download>コの字・隅で捕獲</a> ／ <a href="u-corner-good.sgf" download>コの字・隅で二眼</a> ／ <a href="p-interior.sgf" download>一隅欠け・盤内</a> ／ <a href="p-corner-bad.sgf" download>一隅欠け・隅で捕獲</a> ／ <a href="p-corner-good.sgf" download>一隅欠け・隅で二眼</a>（SGF）</p></section>
+<h2>盤内のコの字は五点とも二眼を作れる初手</h2>
+<p>盤内のB6・C6・B5・B4・C4を空けました。黒C4に打つと、どの白応手にも二眼を作る続きがありました。白がパスする場合は、黒B6、黒B5でC6とB4の二眼ができます。</p>
+<div data-article-replay="go" data-kifu="u-interior.sgf" data-commentary="u-interior.md"><figure><figcaption>盤内では黒C4から二眼を確保できる。</figcaption></figure></div>
+<h2>隅のB5に打つと、白A6に入られる</h2>
+<p>同じコの字を一列左、一段上に移すと、空点はA7・B7・A6・A5・B5になります。盤内の黒C4に相当する黒B5では、白A6から黒連が取られることが分かりました。隅のA7は周囲の交点がA6とB7だけです。盤内のB6に比べ、外側の黒石と直接つながる方向が減っています。</p>
+<div data-article-replay="go" data-kifu="u-corner-bad.sgf" data-commentary="u-corner-bad.md"><figure><figcaption>隅で黒B5を打つと、白A6から捕獲できる。</figcaption></figure></div>
+<p>黒A6に先に打つ方法もあります。白のパスの例では黒A7と黒A5で外側へ連絡して、B7とB5が二眼になります。黒A7・B7・A5からも二眼を保証できました。</p>
+<div data-article-replay="go" data-kifu="u-corner-good.sgf" data-commentary="u-corner-good.md"><figure><figcaption>隅でも黒A6に先に打てば二眼を作れる。</figcaption></figure></div>
+<h2>２×３の一隅欠けでは、隅の急所は一つ</h2>
+<p>盤内の空点B6・B5・C5・B4・C4では、黒B5・C5・B4から二眼を保証できます。</p>
+<div data-article-replay="go" data-kifu="p-interior.sgf" data-commentary="p-interior.md"><figure><figcaption>盤内の一隅欠けで黒C5を選ぶ。</figcaption></figure></div>
+<p>同じ形を左下隅のA3・A2・B2・A1・B1に移すと、二眼を保証できる初手はA2だけです。盤内で生きられた黒C5に相当する黒B2は、白A2に入られると捕獲されます。</p>
+<div data-article-replay="go" data-kifu="p-corner-bad.sgf" data-commentary="p-corner-bad.md"><figure><figcaption>隅で黒B2を選ぶと白A2から取られる。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="p-corner-good.sgf" data-commentary="p-corner-good.md"><figure><figcaption>隅の急所A2から二眼を確保する。</figcaption></figure></div>
+<h2>117の辺・隅の位置で四つの初手の違いを確認</h2>
+<p>前回列挙した五空点の全12形を、辺や隅に接する位置へ移しました。盤面全体の回転・反転で同じ配置を除き、外側の黒石が一連につながらない18配置も除外しました。残る117配置の黒先・白先を合計241,936状態で調べました。</p>
+<p>黒か白のどちらが目的を保証できるかは盤内の形と同じでした。しかし、次の四つの隅の配置では盤内で二眼を作れる初手が、隅では白の捕獲につながりました。</p>
+<table><thead><tr><th scope="col">隅の空点</th><th scope="col">盤内では二眼を保証するが隅で捕獲される初手</th><th scope="col">隅で二眼を保証する初手</th></tr></thead><tbody>
+<tr><td>A3・A2・B2・A1・B1</td><td>B2・A1</td><td>A2</td></tr>
+<tr><td>A7・B7・A6・A5・B5</td><td>B5</td><td>A7・B7・A6・A5</td></tr>
+<tr><td>A4・A3・A2・A1・B1</td><td>A4</td><td>A3・A2・A1・B1</td></tr>
+<tr><td>A3・A2・A1・B1・C1</td><td>A3・C1</td><td>A2・A1・B1</td></tr>
+</tbody></table>
+<h2>実戦では外側の連の呼吸点も必要</h2>
+<p>最近の公開実戦17局・1,830局面を調べると、つながった五空点の領域は189例ありました。周囲が一つの連なのは５局面で、すべて <a href="/go/game-analysis/20261217-0757-gnugo-vs-kifuwarabe/">12月17日07:57のGNU Go戦</a> の同じ領域でした。どれも囲いの黒連に領域外の呼吸点が残っていました。</p>
+<p>109手目の直後ではG5・G6・G7・H7・H8を黒連が囲み、外にさらに23の呼吸点があります。死活判定CLIでは黒連に独立した二眼を確認しました。今回の自由研究のように、黒連の呼吸点が五空点だけに限られる局面は調べた17局にはありませんでした。実戦では空点の形に加えて、囲いの連の呼吸点や眼も確認する必要があります。</p>
+<details><summary>検証方法と範囲</summary><p>単純コウと自殺手禁止を適用し、パスを含めて合法状態を列挙しました。同じ黒連の独立した二つの一目眼ができる、または外側の黒連を捕獲することを終点として、すべての合法応手を固定点計算で検査しました。二パス・循環の状態は未確定です。日本式と中国式の死活判定CLIを各７局面、３秒上限で実行し、二眼完成の四局面では黒が生き石、侵入途中では保留、捕獲後では黒石が消えたことを確認しました。14実行に時間切れはありません。実戦の外側の他の連やコウ材が関わる局面では追加の確認が必要です。</p></details>
+<p><a href="../20261218-1207-five-point-cross-or-tee/">関連記事。盤内の全12形と十字・T字の比較</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

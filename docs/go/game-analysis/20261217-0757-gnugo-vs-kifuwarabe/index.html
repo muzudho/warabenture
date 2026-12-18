@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コウを取って増えた呼吸点が、右辺14石の取り口になる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-0757-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="../../articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>コウを取って増えた呼吸点が、右辺14石の取り口になる</h1><p class="lead">白が右下のコウを取ると、右辺13石の呼吸点が一つ増えました。ところが最後に残ったその交点へ黒が打つと、コウの白一石も右辺の白13石も、同時に取れました。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T07:57:20.485+09:00">2026-12-17 07:57（日本時間）</time><br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go<br>
+<strong>対局条件</strong>　CGOS第1716694局、９路、コミ７<br><strong>結果</strong>　113手、黒74点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="h6-extension.sgf" download>白H6の検討</a> ／ <a href="g9-counter-atari.sgf" download>白G9の検討</a>（SGF）</p>
+</section>
+<h2>コウの取り返しで、右辺の呼吸点が増えた</h2>
+<p>黒75手目B4の直後、右辺の白13石にはH4とH6の二つの呼吸点があります。白76手目J1で右下の黒一石を取り返すと、J2が空いて三つに増えます。このとき、コウを取った白J1の呼吸点もJ2だけです。二つの白の連が同じ交点を呼吸点にしていることが、あとで効いてきます。</p>
+<p>黒77手目H4と黒99手目H6で、右辺の呼吸点はJ2だけになります。白は100手目と102手目でパスし、黒103手目J2で右辺の13石とJ1の一石が同時に取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白J1の取り返しで空いたJ2が、右辺と右下の二つの白の連に共通する最後の呼吸点になります。</figcaption></figure></div>
+<h2>一手早く呼吸点を埋めると、取られる白石が一つ増える</h2>
+<p>黒97手目D8の直後、右辺にはH6とJ2の二つの呼吸点があります。白98手目にH6へ伸びても、新しい呼吸点はできません。続く黒J2で、実戦で取られた14石にH6の一石を加えた15石が取られます。白が先にJ2へつないでも、黒H6が15石を取ります。</p>
+<div data-article-replay="go" data-kifu="h6-extension.sgf" data-commentary="h6-extension.md"><figure><figcaption>検討。白が先にH6へ打っても、右辺の呼吸点はJ2だけです。</figcaption></figure></div>
+<p>白98手目のパスを含む16通りを調べると、黒にはどの場合も二着手以内に右辺を取る手順があります。連の大きさに加えて、伸びた先に新しい呼吸点ができるか、残る呼吸点を別の連と共有しているかを見ると、どこまで抵抗できるかが分かります。</p>
+<h2>20手前なら、外から黒をアタリにできた</h2>
+<p>白78手目にはG9がありました。右辺の白13石に呼吸点は増えませんが、右上の黒９石がH6だけのアタリになります。黒はH6に打っても新しい呼吸点ができず、自殺手です。黒がJ2で白J1を取れば、白H6で黒９石を取れます。</p>
+<p>白78手目の合法手13通りを調べたところ、黒の二着手以内の捕獲を防げたのはG9だけでした。実戦の白はA4へ進み、黒87手目G9のあとはこの抵抗ができなくなりました。白G9から右辺が最終的に生きるかは、ここでは調べていません。</p>
+<div data-article-replay="go" data-kifu="g9-counter-atari.sgf" data-commentary="g9-counter-atari.md"><figure><figcaption>検討。白G9で右上をアタリにすると、黒がJ2を詰めても白H6で黒９石を取れます。</figcaption></figure></div>
+<details><summary>検証範囲</summary><p>サーバーとの着手記録から実戦の113手を復元し、単純コウと自殺手禁止で合法再生しました。二パス後の盤上には黒53石、白０石があり、面積は黒81・白０です。コミ７を引くとCGOS記録の黒74点勝ちと一致します。白78手目と98手目の探索は右辺を対象にしています。白G9のあと、対局全体の結果や右辺の生死がどう変わるかは調べていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

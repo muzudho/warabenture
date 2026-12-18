@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>５三では桂を成らずに詰み。５二では成って詰み | きふわらべの将棋研究</title>
+<link rel="canonical" href="https://warabenture.com/shogi/experiments/20261218-0337-knight-promote-or-jump/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>５三では桂を成らずに詰み。５二では成って詰み</h1><p class="lead">後手玉の位置は４一のまま、先手の桂を６五から６四に置き替えます。５三へ跳ぶと不成で詰み、５二へ跳ぶと成って詰みます。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>初期配置</strong>　先手は９九玉・１二飛と、６五または６四の桂。後手は４一玉・３一桂・５一桂。先手番、持ち駒なしの作成局面。</p>
+<p><a href="keep-knight.csa" download>５三桂不成</a> ／ <a href="promote-early.csa" download>５三桂成の比較</a> ／ <a href="promote-closer.csa" download>５二桂成</a>（CSA）</p>
+</section>
+<h2>５三から４一へ王手をかけるには、桂の跳び方を残す</h2>
+<p>６五の桂を５三へ跳ねると、成らない桂の利きが４一玉に届きます。飛車が３二・４二・５二を押さえ、一段目の左右は後手自身の桂がふさいでいます。後手は王手を防げません。</p>
+<div data-article-replay="shogi" data-kifu="keep-knight.csa" data-commentary="keep-knight.md"><figure><figcaption>▲５三桂不成で、４一玉が詰む。</figcaption></figure></div>
+<p>同じ５三で桂が成ると、金の動きに変わります。４一へは届かないため王手にならず、後手には桂を動かす合法手が四つあります。</p>
+<div data-article-replay="shogi" data-kifu="promote-early.csa" data-commentary="promote-early.md"><figure><figcaption>▲５三桂成には、後手が△６三桂と指せる。</figcaption></figure></div>
+<h2>５二へ跳ぶなら、成桂の斜め前が４一に届く</h2>
+<p>桂の出発点を６四にすると、今度は５二へ跳べます。５二に桂のまま置くと次の行き先が盤の外になるため、成ることが必要です。５二の成桂は４一へ王手をかけ、１二飛が成桂を支えるので、後手玉は５二で取れません。</p>
+<div data-article-replay="shogi" data-kifu="promote-closer.csa" data-commentary="promote-closer.md"><figure><figcaption>▲５二桂成で詰み。５二への桂不成は反則。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>二つの作成局面をきふわらべ将棋メープルの合法手生成に入力し、成・不成の合法性、王手、後手の全応手を照合しました。桂と成桂の動きは日本将棋連盟の駒の説明に、行き所のない駒については対局規則第10条に従いました。<a href="https://www.shogi.or.jp/knowledge/shogi/03.php">駒の動きと特徴</a> ／ <a href="https://www.shogi.or.jp/match/taikyoku_rules/">日本将棋連盟 対局規則</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

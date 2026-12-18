@@ -6,28 +6,49 @@ import { updateCreationHistory } from './creation-history.mjs';
 import { articleNames } from './article-names.mjs';
 import { addLessonReferences } from './lesson-references.mjs';
 import { addArticleData, collectArticleBacklinks, setArticleBacklinks } from './article-data.mjs';
-import { addSelfPlayLink, articleCategoryLinks } from './article-category-links.mjs';
+import { addExperimentLink, addSelfPlayLink, articleCategoryLinks } from './article-category-links.mjs';
 import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { researchWorld } from './research-world.mjs';
 import { engineBuildLabels } from './engine-build-labels.mjs';
-import { addGoArchiveEntries, addGoResearchArtwork, formatGoGameIndex, goGameDetails, goGameIndexEntries, goGamePlayers } from './go-game-pages.mjs';
+import { addGoArchiveEntries, formatGoGameIndex, goGameDetails, goGameIndexEntries, goGamePlayers, mergeGoGameIndex } from './go-game-pages.mjs';
+import { addResearchCover } from './research-cover.mjs';
 import { addSharedArticleReplay, normalizeReplayCommentary } from './replay-commentary.mjs';
+import { formatGameArticleNavigation } from './research-page-navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const source = path.resolve(process.argv[2] || path.join(root, '../KifuwarabeGoPolypropylene/docs/ref'));
+const flags = new Set(process.argv.slice(2).filter(arg => arg.startsWith('--')));
+const articlesOnly = flags.has('--articles-only');
+const dryRun = flags.has('--dry-run');
+const source = path.resolve(process.argv.slice(2).find(arg => !arg.startsWith('--')) || path.join(root, '../KifuwarabeGoPolypropylene/docs/ref'));
 const dest = path.join(root, 'docs/go');
 const registryFile = path.join(root, 'content/go-permalinks.json');
 const registry = JSON.parse(await readFile(registryFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
 const trackingFile = path.join(root, 'content/go-import-hashes.json');
 const tracking = JSON.parse(await readFile(trackingFile, 'utf8').catch(e => { if (e.code === 'ENOENT') return '{}'; throw e; }));
+const retained = JSON.parse(await readFile(path.join(root, 'content/go-retained-imports.json'), 'utf8'));
 const rawHash = value => createHash('sha256').update(value).digest('hex');
 const hash = (value, file) => rawHash(/\.(html|css|js|json|txt|svg)$/i.test(file) ? value.toString().replace(/\r\n/g, '\n') : value);
 const backlinks = await collectArticleBacklinks();
+const planned = new Map();
+const readExisting = file => readFile(file).catch(error => {
+  if (error.code === 'ENOENT') return null;
+  throw error;
+});
 
-async function managedWrite(file, value, links) {
-  const key = path.relative(root, file).split(path.sep).join('/');
-  const previous = await readFile(file).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+async function planWrite(file, value, links) {
+  const previous = await readExisting(file);
   const rendered = links?.length ? setArticleBacklinks(value, links) : value;
+  planned.set(file, { file, value, previous, rendered, links });
+}
+
+function resolveWrite({ file, value, previous, rendered, links }) {
+  const key = path.relative(root, file).split(path.sep).join('/');
+  const gameIndex = /^docs\/go\/game-analysis\/(?:\d{4}\/\d{2}\/)?index\.html$/.test(key);
+  if (previous && gameIndex) {
+    rendered = mergeGoGameIndex(previous.toString(), rendered, key === 'docs/go/game-analysis/index.html');
+    value = rendered;
+    return { file, previous, rendered, key, value };
+  }
   let previousBase = previous;
   if (previous && links?.length) {
     const withoutLinks = setArticleBacklinks(previous.toString());
@@ -36,12 +57,13 @@ async function managedWrite(file, value, links) {
     }
   }
   const known = tracking[key];
+  // The recorded source rendering was reviewed against the site copy. New source changes still require reconciliation.
+  if (previous && retained[key] && retained[key] === hash(setArticleBacklinks(rendered.toString()), file)) return null;
   if (previous && hash(previous, file) !== hash(rendered, file) &&
       (!known || ![hash(previous, file), rawHash(previous), hash(previousBase, file)].includes(known))) {
     throw new Error(`Local edit protected: ${key}. Reconcile the source / site edit before importing.`);
   }
-  await writeFile(file, rendered);
-  tracking[key] = hash(value, file);
+  return { file, previous, rendered, key, value };
 }
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -107,7 +129,6 @@ for (const file of files) {
   const rel = path.relative(source, file).split(path.sep).join('/');
   const target = mapping.get(rel);
   const output = path.join(dest, target);
-  await mkdir(path.dirname(output), { recursive: true });
   // 応援欄はワラベンチャー側の１か所で管理。取り込み元の設定で上書きしない。
   if (rel === 'article-links.js') {
     const local = await readFile(output).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
@@ -115,6 +136,9 @@ for (const file of files) {
   }
   if (!rel.endsWith('.html')) {
     let value = await readFile(file);
+    if (rel.endsWith('.md')) {
+      value = value.toString('utf8').replace(/(<a href="#replay-board)-[\w-]+(" data-replay-ply="\d+">)/g, '$1$2');
+    }
     if (rel === 'cards.json') value = articleNames(value.toString());
     if (rel === 'articles.css') {
       // サイトでは碁と将棋の盤図ツールを共通のスタイルで表示する。
@@ -125,7 +149,7 @@ for (const file of files) {
         + '@import url("../assets/commentary-board.css");\n'
         + standalone.replace(copyStyles, '');
     }
-    await managedWrite(output, value);
+    await planWrite(output, value);
     continue;
   }
   let html = engineBuildLabels(articleNames(await readFile(file, 'utf8')), 'go', target);
@@ -135,7 +159,7 @@ for (const file of files) {
     html = html.replace('<ol class="card-list">', '<ol class="card-list takeaway-list" role="list">');
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/takeaway-list.css">\n</head>');
   }
-  html = html.replace(/\b(href|src)="([^"<>]+)"/g, (all, attr, value) => {
+  html = html.replace(/\b(href|src|data-kifu|data-commentary)="([^"<>]+)"/g, (all, attr, value) => {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) return all;
     const original = new URL(value, `https://source.invalid/${rel}`);
     const old = decodeURIComponent(original.pathname.slice(1));
@@ -152,7 +176,7 @@ for (const file of files) {
   html = html.replace('</head>', `<link rel="canonical" href="${canonical}"></head>`);
   html = html.replace(/<header>/, '<header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a>');
   if (rel === 'index.html') {
-    html = addGoResearchArtwork(addSelfPlayLink(articleCategoryLinks(html)))
+    html = addResearchCover(addExperimentLink(addSelfPlayLink(articleCategoryLinks(html))), 'go')
       .replace(/<h2>図の読み方<\/h2>\s*<ul>[\s\S]*?<\/ul>/, '')
       .replace(/<h2>記事の読み方<\/h2>(?:\s*<p>[\s\S]*?<\/p>)+/, '');
   }
@@ -164,19 +188,73 @@ for (const file of files) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script></head>');
   }
   const page = normalizeReplayCommentary(addArticleData(addLessonReferences(researchWorld(html, 'go'), 'go', target), target));
-  await managedWrite(output, addSharedArticleReplay(page, 'go', target), backlinks.get('/go/' + target.slice(0, -'index.html'.length)));
+  await planWrite(output, addSharedArticleReplay(page, 'go', target), backlinks.get('/go/' + target.slice(0, -'index.html'.length)));
   if (target !== rel) {
     const alias = path.join(dest, rel);
-    await mkdir(path.dirname(alias), { recursive: true });
     const localUrl = '/go/' + target.replace(/index\.html$/, '');
-    await managedWrite(alias, `<!doctype html><html lang="ja"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${escape(localUrl)}"><link rel="canonical" href="${canonical}"><title>記事を移動しました</title><p><a href="${escape(localUrl)}">記事を読む</a></p><script>location.replace(${JSON.stringify(localUrl)}+location.search+location.hash)</script></html>`);
+    await planWrite(alias, `<!doctype html><html lang="ja"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${escape(localUrl)}"><link rel="canonical" href="${canonical}"><title>記事を移動しました</title><p><a href="${escape(localUrl)}">記事を読む</a></p><script>location.replace(${JSON.stringify(localUrl)}+location.search+location.hash)</script></html>`);
   }
 }
-await mkdir(path.dirname(registryFile), { recursive: true });
-await writeFile(registryFile, JSON.stringify(registry, null, 2) + '\n');
 articles.sort((a, b) => b.date.localeCompare(a.date));
-await managedWrite(path.join(root, 'docs/articles.json'), JSON.stringify(articles, null, 2) + '\n');
+const articleFile = path.join(root, 'docs/articles.json');
+await planWrite(articleFile, JSON.stringify(articles, null, 2) + '\n');
+
+let inputs = [...planned.values()];
+let newPages;
+if (articlesOnly) {
+  const options = new Set();
+  const docs = path.join(root, 'docs');
+  const toFile = url => path.join(docs, ...url.slice(1).split('/'));
+  const fresh = articles.filter(({ url }) => planned.get(toFile(url + 'index.html'))?.previous === null);
+  for (const { url, date } of fresh) {
+    const file = toFile(url + 'index.html');
+    const page = planned.get(file);
+    page.value = page.rendered = formatGameArticleNavigation(page.rendered, 'go');
+    options.add(file);
+    options.add(path.join(dest, 'game-analysis/index.html'));
+    options.add(path.join(dest, 'game-analysis', date.slice(0, 7).replace('-', '/'), 'index.html'));
+    for (const [, href] of page.rendered.matchAll(/\b(?:href|data-kifu|data-commentary)="([^"<>]+)"/g)) {
+      const target = new URL(href, 'https://warabenture.com' + url);
+      if (target.origin !== 'https://warabenture.com' || !/\.(?:sgf|md)$/i.test(target.pathname)) continue;
+      const attachment = toFile(target.pathname);
+      if (planned.has(attachment)) options.add(attachment);
+    }
+  }
+  if (fresh.length) {
+    const output = planned.get(articleFile);
+    const previous = output.previous ? JSON.parse(output.previous) : [];
+    const freshUrls = new Set(fresh.map(({ url }) => url));
+    newPages = freshUrls;
+    const next = [...fresh, ...previous.filter(({ url }) => !freshUrls.has(url))]
+      .sort((a, b) => b.date.localeCompare(a.date));
+    output.value = output.rendered = JSON.stringify(next, null, 2) + '\n';
+  }
+  inputs = inputs.filter(({ file }) => options.has(file) || fresh.length && file === articleFile);
+}
+const writes = inputs.map(resolveWrite).filter(Boolean);
+if (dryRun) {
+  for (const { key, previous, rendered } of writes) {
+    if (!previous?.equals(Buffer.from(rendered))) console.log(`${previous ? 'Update' : 'Add'} ${key}`);
+  }
+  process.exit(0);
+}
+for (const { file, previous } of writes) {
+  const current = await readExisting(file);
+  if (!(current === null ? previous === null : previous?.equals(current))) throw Error(`Changed during import: ${file}`);
+}
+for (const { file, previous, rendered, key, value } of writes) {
+  if (!previous?.equals(Buffer.from(rendered))) {
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, rendered);
+  }
+  tracking[key] = hash(value, file);
+}
+if (!writes.length) {
+  console.log('No new articles to import.');
+  process.exit(0);
+}
+await writeFile(registryFile, JSON.stringify(registry, null, 2) + '\n');
 await writeFile(trackingFile, JSON.stringify(tracking, null, 2) + '\n');
-console.log(`Imported ${files.length} files, ${articles.length} game analyses into docs/go. Permalinks saved.`);
-const history = await updateCreationHistory();
+console.log(`Processed ${writes.length} import files for ${articles.length} source game analyses. Permalinks saved.`);
+const history = await updateCreationHistory({ newPages });
 console.log(`Creation history: ${history.added} new pages, ${history.recent} recent headlines.`);

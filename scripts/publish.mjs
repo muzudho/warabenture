@@ -1,170 +1,337 @@
 import { spawnSync } from 'node:child_process';
-import { readFile, readdir, mkdir, writeFile, rm } from 'node:fs/promises';
+import { readFile, readdir, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { updateCreationHistory } from './creation-history.mjs';
-import { updateArticlePagers } from './article-pagers.mjs';
-import { updateCommentaryArchives } from './commentary-archives.mjs';
-import { updateSelfPlayIndexes } from './self-play-indexes.mjs';
-import { updateTournamentIndexes } from './tournament-indexes.mjs';
-import { updateResearchPageNavigation } from './research-page-navigation.mjs';
-import { updateArticleBacklinks } from './article-data.mjs';
+import { renderCreationHistoryPage } from './creation-history.mjs';
+import { mergeTakeawayList } from './takeaway-list.mjs';
+import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.4.0/shared/commentary-markdown.js';
+import { formatSiteNavigation } from './site-navigation.mjs';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
-const config = JSON.parse(await readFile(path.join(root, '.deploy/vps.json'), 'utf8'));
-const { host, livePath, deployPath } = config;
-if (!/^[a-zA-Z0-9_.@-]+$/.test(host) || ![livePath, deployPath].every(p => /^\/[a-zA-Z0-9_./-]+$/.test(p) && !p.split('/').includes('..'))) throw new Error('Invalid deployment configuration');
-const options = ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=15'];
-const immediate = process.argv.includes('--now'); // Explicit user-requested site fixes only; scheduled batches omit this.
-const intervalSeconds = 3600;
-const privateIntake = 'owner-muzudho/きふわらべ公式戦全局集';
-function run(bin, args, input) {
-  const r = spawnSync(bin, args, { cwd: root, input, encoding: 'utf8', timeout: 180000, windowsHide: true });
-  if (r.error || r.status !== 0) throw new Error(`${bin}: ${r.error?.message || r.stderr || r.stdout}`);
-  return r.stdout.trim();
-}
-async function digest(dir) {
-  const h = createHash('sha256');
-  async function walk(current) {
-    const entries = (await readdir(current, { withFileTypes: true })).sort((a,b) => a.name.localeCompare(b.name, 'en'));
-    for (const e of entries) {
-      const file = path.join(current, e.name);
-      const relative = path.relative(dir, file).split(path.sep).join('/');
-      if (relative === privateIntake) continue;
-      if (e.isSymbolicLink()) throw new Error('Public tree must not contain symlinks');
-      if (e.isDirectory()) await walk(file);
-      else { h.update(relative); h.update('\0'); h.update(await readFile(file)); h.update('\0'); }
-    }
+const docs = await realpath(path.join(root, 'docs'));
+const origin = 'https://warabenture.com';
+const statusPath = 'news/publication-status.json';
+const interval = 3600;
+const check = process.argv.includes('--check');
+const immediate = process.argv.includes('--now');
+const games = ['go', 'shogi', 'renju', 'chess'];
+const categories = ['game-analysis', 'self-play', 'development', 'lessons', 'tactics', 'official-games', 'experiments'];
+const articlePattern = /^(?:\/(?:go|shogi|renju|chess))\/(?:(?:game-analysis|self-play|development|experiments)\/\d{8}-[\w-]+|(?:lessons|tactics)\/\d+|official-games\/[\w-]+\/[\w-]+)\/$/;
+const attachmentPattern = /\.(?:sgf|pgn|csa|kif|ki2|kifu|md)$|\/moves\.json$/i;
+const hrefPattern = /\b(href|src|data-kifu|data-commentary)="([^"<>]+)"/g;
+const cardPattern = /<article\s+class="self-play-entry"[^>]*>[^]*?<\/article>|<li(?:\s[^>]*)?>[^]*?<\/li>/g;
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const safePath = file => /^[\w./-]+$/.test(file) && !file.split('/').some(part => !part || part === '.' || part === '..');
+const htmlPath = url => url.slice(1).replace(/\/$/, '/index.html');
+
+async function local(file, optional = false) {
+  if (!safePath(file)) throw Error(`Invalid public path: ${file}`);
+  const name = path.join(docs, file);
+  try {
+    if (await realpath(name) !== name) throw Error(`Redirected local file: ${file}`);
+    const bytes = await readFile(name);
+    return file.endsWith('.html') ? Buffer.from(formatSiteNavigation(bytes.toString('utf8'), file)) : bytes;
+  } catch (error) {
+    if (optional && error.code === 'ENOENT') return null;
+    throw error;
   }
-  await walk(dir); return h.digest('hex');
 }
-await updateCommentaryArchives();
-await updateSelfPlayIndexes({ root });
-await updateCreationHistory();
-await updateArticlePagers({ root });
-await updateTournamentIndexes({ root });
-await updateResearchPageNavigation({ root });
-await updateArticleBacklinks({ docs: path.join(root, 'docs') });
-run(process.execPath, ['scripts/check-links.mjs']);
-const contentHash = await digest(path.join(root, 'docs'));
-const remoteState = `${deployPath}/publication.json`;
-const state = JSON.parse(run('ssh', [...options, host, `if test -f ${remoteState}; then cat ${remoteState}; else echo '{}'; fi`]));
-const changed = state.digest !== contentHash;
-const lastCheck = state.lastCheckedAt ?? state.lastPublishedAt;
-const bypassInterval = immediate && changed;
-if (!bypassInterval && lastCheck && Date.now() - Date.parse(lastCheck) < intervalSeconds * 1000) {
+
+function reference(value, from) {
+  const url = URL.parse(value.replaceAll('&amp;', '&'), origin + from);
+  return url?.origin === origin ? url.pathname.replace(/\/index\.html$/, '/') : null;
+}
+
+const remoteReads = new Map();
+function publicFile(file, method = 'GET') {
+  const key = method + ' ' + file;
+  if (!remoteReads.has(key)) {
+    remoteReads.set(key, (async () => {
+      const url = new URL('/' + file, origin);
+      url.searchParams.set('publication-check', String(Date.now()));
+      const response = await fetch(url, { method, cache: 'no-store', signal: AbortSignal.timeout(15000) });
+      if (response.status === 404) return null;
+      if (!response.ok || response.redirected) throw Error(`Public response ${response.status}: ${file}`);
+      return method === 'HEAD' ? true : Buffer.from(await response.arrayBuffer());
+    })());
+  }
+  return remoteReads.get(key);
+}
+
+async function concurrent(items, visit) {
+  const iterator = items.entries();
+  const results = [];
+  await Promise.all(Array.from({ length: 10 }, async () => {
+    for (const [index, item] of iterator) results[index] = await visit(item);
+  }));
+  return results;
+}
+
+const previousStatus = await publicFile(statusPath);
+const lastCheck = Date.parse(previousStatus ? JSON.parse(previousStatus).checkedAt : '');
+if (!check && !immediate && Date.now() < lastCheck + interval * 1000) {
   console.log('Queued until one hour after the previous publication check.');
   process.exit(0);
 }
-if (process.argv.includes('--check')) {
-  console.log(changed ? 'Changes are ready; hourly publication is due.' : 'No public changes; hourly status refresh is due.');
-  process.exit(0);
+
+function articleCards(html, directory) {
+  const cards = new Map();
+  for (const [row] of html.matchAll(cardPattern)) {
+    const links = [...row.matchAll(hrefPattern)].map(([, , href]) => reference(href, directory));
+    const article = links.find(url => url && articlePattern.test(url) && url.startsWith(directory.replace(/\d{4}\/\d{2}\/$/, '')));
+    if (article) cards.set(article, row);
+  }
+  return cards;
 }
-const id = Date.now().toString();
-const uploaded = `${deployPath}/upload-${id}.tar.gz`;
-let archiveHash;
-if (changed) {
-  await mkdir(path.join(root, '.deploy'), { recursive: true });
-  const archive = path.join(root, `.deploy/publication-${id}.tar.gz`);
-  try {
-    run('tar', ['-czf', archive, `--exclude=./${privateIntake}`, '-C', 'docs', '.']);
-    if (await digest(path.join(root, 'docs')) !== contentHash) throw new Error('Site changed during packaging; retry next cycle.');
-    archiveHash = createHash('sha256').update(await readFile(archive)).digest('hex');
-    run('scp', [...options, archive, `${host}:${uploaded}`]);
-  } finally {
-    await rm(archive, { force: true });
+
+const indexes = new Map();
+const candidates = new Set();
+for (const game of games) {
+  for (const category of categories) {
+    const directory = `${game}/${category}`;
+    const main = await local(directory + '/index.html', true);
+    if (!main) continue;
+    const names = await readdir(path.join(docs, directory), { recursive: true });
+    const indexPaths = ['index.html', ...names.map(name => name.replaceAll('\\', '/'))
+      .filter(name => /^(?:\d{4}\/\d{2}|[\w-]+)\/index\.html$/.test(name) &&
+        (category === 'official-games' || /^\d{4}\/\d{2}\//.test(name)))];
+    for (const name of indexPaths) {
+      const file = directory + '/' + name;
+      const html = (name === 'index.html' ? main : await local(file)).toString('utf8');
+      const url = '/' + file.replace(/index\.html$/, '');
+      const cards = articleCards(html, url);
+      if (!cards.size) continue;
+      indexes.set(file, { html, url, cards, category });
+      for (const article of cards.keys()) candidates.add(article);
+    }
   }
 }
-const code = `import os, json, tarfile, hashlib, pathlib, ctypes, fcntl, urllib.request, datetime
-live = pathlib.Path('${livePath}')
-base = live.parent
-stage = base / 'batch-${id}'
-archive = pathlib.Path('${uploaded}')
-statefile = pathlib.Path('${remoteState}')
-lock = open('${deployPath}/publication.lock', 'a')
-fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-state = json.loads(statefile.read_text()) if statefile.exists() else {}
-now = datetime.datetime.now(datetime.timezone.utc)
-interval = datetime.timedelta(seconds=${intervalSeconds})
-last_check = state.get('lastCheckedAt') or state.get('lastPublishedAt')
-if ${bypassInterval ? 'False' : 'True'} and last_check and now - datetime.datetime.fromisoformat(last_check) < interval:
-    archive.unlink(missing_ok=True)
-    print('Publication deferred by hourly lock')
-    raise SystemExit(0)
-assert live.is_dir() and not live.is_symlink(), 'Unexpected live directory'
-status_path = 'news/publication-status.json'
 
-def atomic_write(file, data):
-    temporary = file.with_name(file.name + '.tmp')
-    try:
-        temporary.write_bytes(data)
-        os.replace(temporary, file)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-def verify(directory, relative):
-    request = urllib.request.Request('http://127.0.0.1/' + relative, headers={'Host': 'warabenture.com', 'Cache-Control': 'no-cache'})
-    with urllib.request.urlopen(request, timeout=15) as response:
-        assert response.read() == (directory / relative).read_bytes(), 'HTTP verification mismatch: ' + relative
-
-def status_bytes(result):
-    return json.dumps({'checkedAt': now.isoformat(), 'nextCheckAt': (now + interval).isoformat(), 'result': result}).encode()
-
-if ${changed ? 'False' : 'True'}:
-    assert state.get('digest') == '${contentHash}', 'Publication changed during the check; retry next cycle'
-    status_file = live / status_path
-    previous = status_file.read_bytes() if status_file.exists() else None
-    atomic_write(status_file, status_bytes('unchanged'))
-    try:
-        verify(live, status_path)
-        state['lastCheckedAt'] = now.isoformat()
-        atomic_write(statefile, json.dumps(state).encode())
-    except BaseException:
-        if previous is None:
-            status_file.unlink()
-        else:
-            atomic_write(status_file, previous)
-        raise
-    print(json.dumps({'result': 'unchanged'}))
-    raise SystemExit(0)
-
-assert hashlib.sha256(archive.read_bytes()).hexdigest() == '${archiveHash}', 'Archive hash mismatch'
-stage.mkdir()
-with tarfile.open(archive) as bundle:
-    for member in bundle.getmembers():
-        target = (stage / member.name).resolve()
-        assert target.is_relative_to(stage.resolve()), 'Archive path outside stage'
-        assert member.isfile() or member.isdir(), 'Archive links / special files prohibited'
-    bundle.extractall(stage, filter='data')
-(stage / status_path).write_bytes(status_bytes('published'))
-for file in stage.rglob('*'):
-    file.chmod(0o755 if file.is_dir() else 0o644)
-stage.chmod(0o755)
-assert (stage / 'index.html').is_file() and (stage / 'go/index.html').is_file()
-libc = ctypes.CDLL(None, use_errno=True)
-def exchange():
-    if libc.renameat2(-100, os.fsencode(live), -100, os.fsencode(stage), 2):
-        raise OSError(ctypes.get_errno(), 'Atomic directory exchange failed')
-exchange()
-try:
-    for relative in ('index.html', 'go/index.html', status_path):
-        verify(live, relative)
-    state = {'lastPublishedAt': now.isoformat(), 'lastCheckedAt': now.isoformat(), 'digest': '${contentHash}', 'previousDirectory': str(stage)}
-    atomic_write(statefile, json.dumps(state).encode())
-except BaseException:
-    exchange()
-    raise
-archive.unlink()
-print(json.dumps({'result': 'published'}))
-`;
-const result = run('ssh', [...options, host, 'python3 -'], code);
-if (result === 'Publication deferred by hourly lock') {
-  console.log(result);
-  process.exit(0);
+const correctionPrefix = '--correct-article=';
+const corrections = new Set(process.argv.filter(arg => arg.startsWith(correctionPrefix)).map(arg => arg.slice(correctionPrefix.length)));
+for (const url of corrections) {
+  if (!articlePattern.test(url) || !candidates.has(url)) throw Error(`Correction is not a listed article: ${url}`);
 }
-if (JSON.parse(result).result === 'unchanged') {
-  console.log('No public changes; only the publication status was refreshed.');
-  process.exit(0);
+
+const planned = new Map();
+const articles = new Map();
+const recorded = JSON.parse((await readFile(path.join(root, 'content/creation-history.json'), 'utf8'))).entries;
+const knownDates = new Map(recorded.map(entry => [entry.url, entry.recordedAt]));
+const missing = await concurrent([...candidates], async url => await publicFile(htmlPath(url), 'HEAD') ? null : url);
+const protectedText = /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_-]{20,}|file:\/\/\/|[a-z]:[\\/](?:Users|Projects)[\\/]/i;
+function addContent(file, bytes, old = null) {
+  if (protectedText.test(bytes.toString('utf8'))) throw Error(`Review local or private data: ${file}`);
+  if (!old?.equals(bytes)) planned.set(file, { old, next: bytes });
 }
-await writeFile(path.join(root, '.deploy/last-publication.json'), JSON.stringify({ digest: contentHash, verifiedAt: new Date().toISOString() }, null, 2));
-console.log('Published and verified. The previous site is retained on the VPS.');
+
+const goRedirects = JSON.parse(await readFile(path.join(root, 'content/go-permalinks.json'), 'utf8'));
+for (const url of missing.filter(Boolean)) {
+  const file = htmlPath(url);
+  const bytes = await local(file);
+  const html = bytes.toString('utf8');
+  if (/<meta[^>]+http-equiv=["']refresh/i.test(html) || !/<main\b/i.test(html)) continue;
+  const title = html.match(/<h1\b[^>]*>([^<]+)<\/h1>/i)?.[1];
+  if (!title) throw Error(`Article title absent: ${file}`);
+  addContent(file, bytes);
+  articles.set(url, { title, html, recordedAt: knownDates.get(url) });
+}
+
+const correctedArticles = new Map();
+for (const url of corrections) {
+  const file = htmlPath(url);
+  const old = await publicFile(file);
+  if (!old) throw Error(`Correction is not published yet: ${file}`);
+  const bytes = await local(file);
+  const html = bytes.toString('utf8');
+  if (!/<main\b/i.test(html) || /<meta[^>]+http-equiv=["']refresh/i.test(html)) throw Error(`Correction is not an article: ${file}`);
+  addContent(file, bytes, old);
+  correctedArticles.set(url, { html });
+}
+
+const dependencies = new Set();
+for (const [url, { html }] of [...articles, ...correctedArticles]) {
+  const original = url.startsWith('/go/') && Object.entries(goRedirects).find(([, target]) => '/go/' + target === url + 'index.html')?.[0];
+  const folders = [url, ...(original ? ['/go/' + original.replace(/index\.html$/, '')] : [])];
+  for (const [, , href] of html.matchAll(hrefPattern)) {
+    const target = reference(href, url);
+    if (!target || target === url) continue;
+    const file = target === '/' ? 'index.html' : htmlPath(target);
+    if (!safePath(file)) throw Error(`Unsupported article reference: ${target}`);
+    if (attachmentPattern.test(target) && folders.some(folder => target.startsWith(folder)) && !planned.has(file)) {
+      const old = corrections.has(url) ? await publicFile(file) : null;
+      if (corrections.has(url) || !await publicFile(file, 'HEAD')) {
+        const bytes = await local(file);
+        if (file.endsWith('.md')) {
+          try { readCommentary(bytes.toString('utf8')); }
+          catch (error) { throw Error(`Invalid commentary: ${file}: ${error.message}`); }
+        }
+        addContent(file, bytes, old);
+      }
+    }
+    dependencies.add(file);
+  }
+}
+
+function mergeIndex(before, index, additions) {
+  // Preserve the live index markup and take only the cards approved for this publication.
+  if (index.category === 'lessons' || index.category === 'tactics') {
+    const merged = mergeTakeawayList(before, index.html, additions.map(([, card]) => card));
+    if (!merged) throw Error(`Article list missing: ${index.url}`);
+    return merged;
+  }
+  if (index.category === 'experiments') {
+    const list = /(<ol class="news-headlines"[^>]*>)([\s\S]*?)(<\/ol>)/;
+    if (!list.test(before)) throw Error(`Experiment list missing: ${index.url}`);
+    return before.replace(list, (_, opening, contents, closing) => {
+      const rows = [...contents.matchAll(cardPattern)].map(([row]) => row).concat(additions.map(([, row]) => row));
+      const entries = rows.map(row => {
+        const time = Date.parse(row.match(/<time\b[^>]*\bdatetime="([^"]+)"/)?.[1]);
+        if (!Number.isFinite(time)) throw Error(`Experiment article date missing: ${index.url}`);
+        return { time, row };
+      });
+      entries.sort((a, b) => b.time - a.time);
+      return opening + '\n' + entries.map(({ row }) => row).join('\n') + '\n' + closing;
+    }).replace(/\s*<p class="experiment-empty">[^<]*<\/p>/, '');
+  }
+  const legacyShogi = /<ul class="shogi-game-list" aria-labelledby="practice-games">/;
+  if (index.url === '/shogi/game-analysis/' && legacyShogi.test(before)) {
+    const archiveLinks = new Set();
+    for (const [, card] of additions) {
+      const date = card.match(/<time\b[^>]*datetime="(\d{4})-(\d{2})/)?.slice(1).join('/');
+      if (!date) throw Error('Missing Shogi archive month');
+      const archive = index.url + date + '/';
+      if (!before.includes(`href="${archive}"`)) archiveLinks.add(archive);
+    }
+    const links = [...archiveLinks].map(url => `<p><a href="${url}">${url.slice(-8, -4)}年${Number(url.slice(-3, -1))}月の一覧</a></p>`).join('\n');
+    return before.replace(legacyShogi, match => links + (links ? '\n' : '') + match + '\n' +
+      additions.toReversed().map(([, card]) => card).join('\n'));
+  }
+  if (index.category === 'game-analysis' || index.category === 'self-play') {
+    let html = before;
+    for (const [url, card] of additions) {
+      const date = card.match(/<time\b[^>]*datetime="(\d{4})-(\d{2})/)?.slice(1).join('-');
+      if (!date) throw Error(`Missing archive month: ${url}`);
+      const id = index.category === 'self-play' ? `self-play-${date}` : `games-${date}`;
+      const opening = new RegExp(`<h3[^>]* id="${id}"[^>]*>[^<]+</h3>` +
+        (index.category === 'game-analysis' ? `\\s*<ul class="[^"]+" aria-labelledby="${id}">` : ''));
+      if (!opening.test(html)) {
+        const template = index.html.match(opening)?.[0];
+        const firstGroup = /(?:<section aria-labelledby="self-play-\d{4}-\d{2}">\s*)?<h3[^>]* id="(?:games|self-play)-\d{4}-\d{2}"[^>]*>/;
+        if (!template || !firstGroup.test(html)) throw Error(`Archive section missing: ${index.url}`);
+        const group = index.category === 'self-play' ? `<section aria-labelledby="${id}">\n${template}\n</section>` : `${template}\n</ul>`;
+        html = html.replace(firstGroup, match => group + '\n' + match);
+        const monthUrl = index.url + date.replace('-', '/') + '/';
+        const monthLink = [...index.html.matchAll(/<li><a href="([^"]+)"[^>]*>[^<]+<\/a><\/li>/g)]
+          .find(([, href]) => href === monthUrl);
+        const latestLink = /(<li><a href="[^"]+"[^>]*>最新記事<\/a><\/li>)/;
+        if (!monthLink || !latestLink.test(html)) throw Error(`Month archive link missing: ${monthUrl}`);
+        html = html.replace(latestLink, match => match + monthLink[0]);
+      }
+      html = html.replace(opening, match => match + '\n  ' + card);
+    }
+    return html;
+  }
+  const list = /<(?:ul|ol) class="(?:card-list(?: takeaway-list)?|news-headlines|[\w-]*official[\w-]*)"[^>]*>/;
+  if (!list.test(before)) throw Error(`Article list missing: ${index.url}`);
+  return before.replace(list, match => match + '\n' + additions.map(([, card]) => card).join('\n'));
+}
+
+const publicationStamp = new Date().toISOString();
+
+function experimentPublicationRow(row, recordedAt) {
+  const pattern = /(<time\b[^>]*datetime=")[^"]+(">)[^<]+(<\/time>)/;
+  if (!pattern.test(row)) throw Error('Experiment row date missing');
+  const jst = new Date(Date.parse(recordedAt) + 9 * 60 * 60 * 1000).toISOString().slice(0, 16);
+  const [date, clock] = jst.split('T');
+  const [year, month, day] = date.split('-');
+  const label = `${year}年${month}月${day}日 ${clock}`;
+  return row.replace(pattern, (_, first, second, last) => first + jst + ':00+09:00' + second + label + last);
+}
+
+for (const [file, index] of indexes) {
+  const selected = [...index.cards].filter(([url]) => articles.has(url)).map(([url, row]) => [
+    url, index.category === 'experiments' ? experimentPublicationRow(row, articles.get(url).recordedAt ?? publicationStamp) : row,
+  ]);
+  const corrected = [...index.cards].filter(([url]) => corrections.has(url));
+  if (!selected.length && !corrected.length) continue;
+  const old = await publicFile(file);
+  if (!old) {
+    // A new monthly page may be created once all of its article cards are public or in this batch.
+    if (!/\/\d{4}\/\d{2}\/index\.html$/.test(file)) throw Error(`Existing list unavailable: ${file}`);
+    for (const url of index.cards.keys()) dependencies.add(htmlPath(url));
+    addContent(file, Buffer.from(index.html));
+    continue;
+  }
+  const before = old.toString('utf8');
+  const liveCards = articleCards(before, index.url);
+  const additions = selected.filter(([url]) => !liveCards.has(url));
+  let after = before;
+  for (const [url, card] of corrected) {
+    const liveCard = liveCards.get(url);
+    if (!liveCard) throw Error(`Correction is missing from the public list: ${url} in ${file}`);
+    if (liveCard !== card) after = after.replace(liveCard, () => card);
+  }
+  if (additions.length) after = mergeIndex(after, index, additions.reverse());
+  if (after !== before) planned.set(file, { old, next: Buffer.from(after) });
+}
+await concurrent([...dependencies].filter(file => !planned.has(file)), async file => {
+  if (!await publicFile(file, 'HEAD')) throw Error(`Article references a file that is not published: ${file}`);
+});
+
+if (articles.size) {
+  const previous = await publicFile('news/recent.json');
+  const data = JSON.parse(previous);
+  const recent = [...data.entries];
+  for (const [url, article] of articles) {
+    if (!recent.some(entry => entry.url === url)) {
+      recent.push({ url, title: article.title, recordedAt: article.recordedAt ?? publicationStamp });
+    }
+  }
+  recent.sort((a, b) => b.recordedAt.localeCompare(a.recordedAt) || a.url.localeCompare(b.url));
+  const entries = recent.slice(0, 30);
+  planned.set('news/recent.json', { old: previous, next: Buffer.from(JSON.stringify({ ...data, entries }, null, 2) + '\n') });
+  const list = /<ol class="news-headlines">[^]*?<\/ol>/;
+  for (const file of ['news/index.html', 'index.html']) {
+    const old = await publicFile(file);
+    const html = old.toString('utf8');
+    const pattern = file === 'index.html' ? new RegExp(`(<!-- creation-history:start -->[^]*?)${list.source}`) : list;
+    if (!pattern.test(html)) throw Error(`News list missing: ${file}`);
+    const replacement = renderCreationHistoryPage(file === 'index.html' ? entries.slice(0, 3) : entries).match(list)[0];
+    const next = html.replace(pattern, (matched, prefix) => (typeof prefix === 'string' ? prefix : '') + replacement);
+    planned.set(file, { old, next: Buffer.from(next) });
+  }
+}
+
+console.log(`Pending articles: ${articles.size}`);
+if (corrections.size) console.log(`Articles checked for corrections: ${corrections.size}`);
+for (const file of planned.keys()) console.log(file);
+console.log(statusPath);
+if (check) process.exit(0);
+
+const { host, livePath, deployPath } = JSON.parse(await readFile(path.join(root, '.deploy/vps.json'), 'utf8'));
+if (!/^[a-zA-Z0-9_.@-]+$/.test(host) ||
+    ![livePath, deployPath].every(p => /^\/[a-zA-Z0-9_./-]+$/.test(p) && !p.split('/').includes('..'))) {
+  throw Error('Invalid deployment configuration');
+}
+const updates = [...planned].map(([file, { old, next }]) => [file, old ? sha(old) : null, next.toString('base64')]);
+const payload = Buffer.from(JSON.stringify({
+  livePath, deployPath, updates, statusPath, statusHash: previousStatus ? sha(previousStatus) : null,
+  immediate, interval,
+})).toString('base64');
+const transaction = await readFile(path.join(root, 'scripts/publish-article-batch.py'), 'utf8');
+const ssh = spawnSync('ssh', ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=15', host, 'python3 -'],
+  { cwd: root, input: `payload = '${payload}'\n` + transaction, encoding: 'utf8', timeout: 180000, windowsHide: true });
+if (ssh.error || ssh.status !== 0) throw Error(ssh.error?.message || ssh.stderr || ssh.stdout);
+const result = JSON.parse(ssh.stdout);
+if (result.result === 'deferred') {
+  console.log('Publication deferred by hourly lock.');
+} else {
+  remoteReads.clear();
+  await concurrent([...planned], async ([file, { next }]) => {
+    if (!(await publicFile(file))?.equals(next)) throw Error(`Public publication mismatch: ${file}`);
+  });
+  const status = JSON.parse(await publicFile(statusPath));
+  if (status.checkedAt !== result.checkedAt || status.result !== result.result) throw Error('Public publication status differs');
+  console.log(`Publication verified: ${result.result}, ${result.checkedAt}`);
+}

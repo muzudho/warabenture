@@ -2,6 +2,7 @@ import { readFile, writeFile, readdir, mkdir, rename, open, unlink } from 'node:
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gameIndexTrail } from './game-index-navigation.mjs';
+import { formatSiteNavigation } from './site-navigation.mjs';
 
 const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -26,7 +27,7 @@ function headlines(entries) {
 }
 
 export function renderCreationHistoryPage(entries) {
-  return `<!doctype html>
+  return formatSiteNavigation(`<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
@@ -69,10 +70,10 @@ ${gameIndexTrail(null, 'ページ下部のナビゲーション')}
 </footer>
 </body>
 </html>
-`;
+`, 'news/index.html');
 }
 
-export async function updateCreationHistory({ root = defaultRoot, now = new Date() } = {}) {
+export async function updateCreationHistory({ root = defaultRoot, now = new Date(), newPages } = {}) {
   const docs = path.join(root,'docs');
   await mkdir(path.join(root,'.deploy'), { recursive:true });
   const lockFile = path.join(root,'.deploy/creation-history.lock');
@@ -94,7 +95,7 @@ export async function updateCreationHistory({ root = defaultRoot, now = new Date
         }
         if (!entry.name.endsWith('.html')) continue;
         const html = await readFile(file,'utf8');
-        if (/<meta[^>]+http-equiv\s*=\s*["']?refresh|<html\b[^>]*\bdata-legacy-redirect\b/i.test(html)) continue;
+        if (/<meta[^>]+http-equiv\s*=\s*["']?refresh|<html\b[^>]*\b(?:data-legacy-redirect\b|data-article-revision="archived")/i.test(html)) continue;
         const relative = path.relative(docs,file).split(path.sep).join('/');
         if (relative === 'news/index.html') continue;
         const url = '/' + relative.replace(/index\.html$/,'').split('/').map(encodeURIComponent).join('/');
@@ -105,10 +106,11 @@ export async function updateCreationHistory({ root = defaultRoot, now = new Date
     await walk(docs);
     pages.set('/news/','最近の新規作成履歴');
     const known = new Set(state.knownPages);
-    const added = [...pages].filter(([url]) => !known.has(url)).map(([url,title]) => ({url,title,recordedAt:now.toISOString()}));
+    const added = [...pages].filter(([url]) => !known.has(url) && (!newPages || newPages.has(url)))
+      .map(([url,title]) => ({url,title,recordedAt:now.toISOString()}));
     const entries = [...added,...history.entries.filter(entry => pages.has(entry.url)).map(entry => ({...entry,title:pages.get(entry.url)}))]
       .sort((a,b) => b.recordedAt.localeCompare(a.recordedAt) || a.url.localeCompare(b.url,'en')).slice(0,30);
-    for (const url of pages.keys()) known.add(url);
+    for (const { url } of added) known.add(url);
     const portalEntries = entries.slice(0,3).map(entry => /^\/play-ground\/kifuwarabe-studio\/(?:go|shogi|renju|chess)\/latest\/$/.test(entry.url)
       ? {...entry, url: entry.url+'?mode=editor'} : entry);
     const preview = `<section class="latest-pages" aria-labelledby="latest-pages-title"><h2 id="latest-pages-title">最近できたページ</h2>${headlines(portalEntries)}<a class="text-link" href="news/" aria-label="最近できたページをもっと見る">もっと見る</a></section>`;

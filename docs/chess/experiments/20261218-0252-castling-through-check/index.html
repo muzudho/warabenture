@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ルークが狙われても、キングの通り道が安全ならキャスリングできる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261218-0252-castling-through-check/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>ルークが狙われても、キングの通り道が安全ならキャスリングできる</h1>
+<p class="intro">黒ルークをh8からf8に移すだけで、白のキャスリングが合法から反則に変わります。白ルークを一度動かして元へ戻すと、駒の配置が同じでもキャスリング権は消えています。</p>
+<section class="article-data" aria-label="研究データ">
+<p><strong>執筆日</strong>　2026-12-18</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>初期配置</strong>　白キングe1、白ルークh1、黒キングa8、黒ルークh8またはf8。白番で、白にキング側のキャスリング権がある局面を設定しました。</p>
+<p><strong>棋譜</strong>　<a href="rook-h8.pgn" download>h8のルークとキャスリング</a> ／ <a href="rook-f8.pgn" download>f8のルークとキングの別の手</a> ／ <a href="rook-return.pgn" download>ルークを元のマスに戻す対照</a>（PGN）</p>
+</section>
+<h2>h1のルークに利きが届いても、白キングは通れる</h2>
+<p>黒ルークがh8にいると、白ルークのh1が狙われています。白キングが出発するe1、通過するf1、到着するg1はすべて安全です。白はO-Oと指し、キングをg1、ルークをf1に置けます。</p>
+<div data-article-replay="chess" data-kifu="rook-h8.pgn" data-commentary="rook-h8.md"><figure><figcaption>h1を黒が攻撃していても、白のO-Oは合法。</figcaption></figure></div>
+<h2>黒ルークがf8にいると、白キングはf1を通れない</h2>
+<p>ここでも白キングのe1と行き先のg1に黒ルークの利きは届いていません。通り道のf1には利きが届くので、白はO-Oを指せません。盤では、合法な白Kd1を一例として再生できます。</p>
+<div data-article-replay="chess" data-kifu="rook-f8.pgn" data-commentary="rook-f8.md"><figure><figcaption>f1が攻撃されると、白のキャスリングはできない。</figcaption></figure></div>
+<h2>ルークを元に戻しても、キャスリング権は戻らない</h2>
+<p>最初の局面から白Rh2、黒Ka7、白Rh1、黒Ka8と進めると、駒の配置と手番は元どおりです。白キングの通り道も安全です。白ルークは一度動いているため、ここではO-Oを指せません。棋譜で局面を保存するときは、駒の位置に加えてキャスリング権も記録します。</p>
+<div data-article-replay="chess" data-kifu="rook-return.pgn" data-commentary="rook-return.md"><figure><figcaption>駒の配置は元どおりでも、白のキャスリング権が消えた局面。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>３局面の合法手とルークの利きをchess.js 1.4.0で調べ、棋譜を再生しました。白の合法手は黒ルークh8で15手、f8で12手、白ルークを戻した局面で14手です。キャスリングに使うキング・ルークの着手履歴と、キングの出発・通過・到着マスを参照しました。<a href="https://handbook.fide.com/chapter/e012023">FIDEチェス規則 3.8.2</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

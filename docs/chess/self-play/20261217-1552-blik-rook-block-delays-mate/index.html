@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rd1の合駒で一手延びる。取ったあとも詰み | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261217-1552-blik-rook-block-delays-mate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="chess"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main" class="wrap chess-page" data-research-page="articles">
+<nav aria-label="パンくず"><a class="text-link" href="/chess/">チェス</a> / <a class="text-link" href="../">自己対局分析</a></nav>
+<h1>Rd1の合駒で一手延びる。取ったあとも詰み</h1><p class="intro">a1のルークの王手に、白はRd1なら次の一手で詰みません。それでも黒が合駒を取ると、クイーンで詰む手順が残りました。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T15:52:27.7538739+09:00">2026年12月17日 15:52</time></p>
+<p><strong>対局条件</strong>　ローカルリーグ第17局。白はブリキ試験02、黒はブリキ試験03。</p>
+<p><strong>結果</strong>　0–1。黒23…Re1#でチェックメイト。</p>
+<p><strong>棋譜</strong>　<a href="game.pgn" download>実戦</a> ／ <a href="rook.pgn" download>ルークで合駒する検討</a> ／ <a href="bishop.pgn" download>ビショップで合駒する検討</a>（PGN）</p></section>
+<h2>キングを動かすと、ルークとクイーンの両方に詰みがある</h2>
+<p>黒22…Ra1+は、a1からf1にいる白キングへの横の王手です。白の合法な応手は23.Ke2、23.Bc1、23.Rd1の三つ。実戦で白がKe2を選ぶと、黒には23…Re1#と23…Qg4#がありました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。白23.Ke2には、黒ルークをe1へ移して詰ませられます。</figcaption></figure></div>
+<h2>ビショップで止めると、クイーンが別の方向から来る</h2>
+<p>23.Bc1ならルークの王手は止まります。黒はそのビショップを取らず、23…Qf2#でf1の白キングを詰ませられます。</p>
+<div data-article-replay="chess" data-kifu="bishop.pgn" data-commentary="bishop.md"><figure><figcaption>検討。23.Bc1のあと、黒クイーンはf2へ移って詰みます。</figcaption></figure></div>
+<h2>Rd1は一手詰みを消す。黒には続きの手がある</h2>
+<p>23.Rd1は、黒の一手詰みを避けられる唯一の応手でした。そこから黒23…Rxd1+と合駒のルークを取ると、白の合法な応手は24.Ke2だけ。黒24…Qg4#で詰み、実戦より黒の手が一回増えます。</p>
+<div data-article-replay="chess" data-kifu="rook.pgn" data-commentary="rook.md"><figure><figcaption>検討。白23.Rd1には、黒がルークを取ってからクイーンで詰ませます。</figcaption></figure></div>
+<h2>浅い探索では、設定で応手が変わる</h2><p>隔離したブリキにこの局面を与えると、深さ１では <code>AvoidImmediateMateAtDepthOne</code> をオフにした場合はKe2、オンではRd1を選びました。白黒反転でも同じ傾向で、深さ２・４・８の指定ではオン・オフともにルークで合駒しました。１手200msで各条件を３回比較した結果です。<a href="/chess/tactics/1/">一手詰みを確認する作戦ノート</a></p>
+<details><summary>検証範囲</summary><p>実戦46着手と検討２本を合法再生しました。黒22…Ra1+に対する３応手を調べると、Ke2とBc1は直後に詰み、Rd1のあとも黒がRxd1+から二手で詰ませられます。22…Ra1+より前の局面の最善手は調べていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

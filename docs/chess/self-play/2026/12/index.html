@@ -10,18 +10,26 @@
 <link rel="stylesheet" href="/assets/research-world.css">
 <link rel="stylesheet" href="/assets/self-play.css">
 <link rel="stylesheet" href="/assets/self-play-index.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body data-research-world="chess">
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
 </nav>
 </header>
+
 <main id="main" class="news-page wrap self-play-index">
 <h1>チェスの自己対局分析</h1>
+
+
 
 <div class="self-play-index-layout">
 <nav class="self-play-index-archive" aria-labelledby="self-play-months">
@@ -30,9 +38,59 @@
 </nav>
 <section class="self-play-index-recent" aria-labelledby="results-title">
 <h2 id="results-title"><img class="article-masthead-logo" src="/assets/article-mastheads/self-play.png" alt="自己対局" width="900" height="300"></h2>
-
 <section aria-labelledby="self-play-2026-12">
   <h3 id="self-play-2026-12">2026年12月（日本時間）</h3>
+  <article class="self-play-entry"><time datetime="2026-12-19T00:52:30+09:00">2026年12月19日 00:52</time><h4><a href="/chess/self-play/20261219-0052-blik-bishop-clears-rook-line/">ビショップの王手でルークの道を空け、相手のルークを取る</a></h4><p>王手で白の唯一の応手を強制し、ルークを取った手順と最後の二手詰めを比べました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T23:52:30+09:00">2026年12月18日 23:52</time><h4><a href="/chess/self-play/20261218-2352-blik-rook-shields-promotion/">ルークを先に置いて、ポーンの昇格を守る</a></h4><p>黒の全7合法応手に対し白の昇格先を守れる手を比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T22:52:29+09:00">2026年12月18日 22:52</time><h4><a href="/chess/self-play/20261218-2252-blik-knight-fork-rooks/">ナイトの両取りから、王手でもう一つのルークを取る</a></h4><p>王手によって次のルーク取りを残す手順を比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T21:52:30+09:00">2026年12月18日 21:52</time><h4><a href="/chess/self-play/20261218-2152-blik-knight-mate-before-capture/">クイーンを取る前に、ナイトの王手で詰ませる</a></h4><p>白の二つの応手への詰みと、クイーンを取る変化を比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T20:52:29+09:00">2026年12月18日 20:52</time><h4><a href="/chess/self-play/20261218-2052-blik-rook-backed-promotion/">ポーンが昇格して取られても、後ろのルークが駒得できる</a></h4><p>黒のd1昇格とルークの取り返しを、昇格を遅らせた場合と比較。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T19:52:29+09:00">2026年12月18日 19:52</time><h4><a href="/chess/self-play/20261218-1952-blik-break-loop/">15点優勢の白が、最後の往復をやめたら詰みに届いた</a></h4><p>終局直前の白ルークの手を履歴評価で変更し、詰みまで進む手順を検証。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T18:52:29+09:00">2026年12月18日 18:52</time><h4><a href="/chess/self-play/20261218-1852-blik-knight-forces-queen/">ナイトの王手にクイーンを渡すか、詰まされるか</a></h4><p>白Nf6+からの黒の応手2つを比較し、静止探索の深さによる選択も調べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T17:52:29+09:00">2026年12月18日 17:52</time><h4><a href="/chess/self-play/20261218-1752-blik-rook-guards-f2/">ルークを逃がすなら、f2の詰みも受けられる場所へ</a></h4><p>Ra2ならf2の詰みを防げる局面を比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T16:52:31+09:00">2026年12月18日 16:52</time><h4><a href="/chess/self-play/20261218-1652-blik-recapture-before-checks/">王手を続ける間に、ナイトとビショップを失った</a></h4><p>クイーンをすぐに取り返す変化を、連続王手と比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T15:52:29+09:00">2026年12月18日 15:52</time><h4><a href="/chess/self-play/20261218-1552-blik-connected-pawns-promote/">ビショップで一つ取っても、隣のポーンが昇格する</a></h4><p>白の二つのポーンが昇格を避けられない形になりました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T14:52:29+09:00">2026年12月18日 14:52</time><h4><a href="/chess/self-play/20261218-1452-blik-fivefold-score/">同じ局面の５回目に、駒得の評価が消える</a></h4><p>色交換の第40局は引き分け。対局履歴を探索へ渡す試作で５回目の評価を０にしました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T13:52:29.3285999+09:00">2026年12月18日 13:52</time><h4><a href="/chess/self-play/20261218-1352-blik-queen-rook-pawn-mate/">四つの王手で追い詰め、最後はポーンのb6</a></h4><p>作戦#5を使った試験版が、連続王手から73着手で勝利しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T10:52:29.0339624+09:00">2026年12月18日 10:52</time><h4><a href="/chess/self-play/20261218-1052-blik-e5-before-bishop-mate/">王手がかかる前に、二手詰みを避ける</a></h4><p>一手詰みを避けた13...e5が、白のBg6+から二手詰みを許します。黒の全21候補を比較します。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T09:52:28.9208825+09:00">2026年12月18日 09:52</time><h4><a href="/chess/self-play/20261218-0952-blik-queen-block-or-king-escape/">Kh1に逃げると二手詰み。Qg2とKf2を比べる</a></h4><p>黒のRg4+に、実戦はKh1から二手で詰みました。Qg2とKf2の後に、黒が二手以内で詰ませられるか調べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T02:52:28+09:00">2026年12月18日 02:52</time><h4><a href="/chess/self-play/20261218-0252-blik-g-file-or-f-file/">白Rg2でg筋をふさぐと、黒ルークはf筋へ回る</a></h4><p>白30.Rf4には黒Rg1で一手詰み。白がRg2でg筋をふさぐと、黒はルークをf8へ回して二手で詰ませます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T21:52:28.1089915+09:00">2026年12月17日 21:52</time><h4><a href="/chess/self-play/20261217-2152-blik-rook-stops-nf6/">ナイトが王手をかける前に、ルークをf8へ</a></h4><p>黒は王手を二度かわしました。白23.Qg5のあとも、ルークの置き場所によってナイトの王手への応手が変わります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T18:52:28.1633525+09:00">2026年12月17日 18:52</time><h4><a href="/chess/self-play/20261217-1852-blik-knight-guards-f2/">g4のナイトが、f2に入るクイーンを守る</a></h4><p>白はc6のナイトを取れました。しかし黒クイーンがf2に入ると詰みます。先にg4のナイトを取れば、白キングに逃げ道が残ります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T17:52:27.8698205+09:00">2026年12月17日 17:52</time><h4><a href="/chess/self-play/20261217-1752-blik-queen-diagonal/">黒Kg8で、白クイーンの斜めが詰みになる</a></h4><p>黒がキングをg8へ動かすと、白はd5のポーンを取りながら一手で詰ませられます。黒の別の手も盤図で比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T16:52:30.3896182+09:00">2026年12月17日 16:52</time><h4><a href="/chess/self-play/20261217-1652-blik-kh7-king-escape/">Kh7に逃げると、二つのルークの詰みが残る</a></h4><p>白18.Qg5+への逃げ先はh7とf7。h7では白に二手詰みがあり、f7なら同じ攻めにルークを取り返せます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T15:52:27.7538739+09:00">2026年12月17日 15:52</time><h4><a href="/chess/self-play/20261217-1552-blik-rook-block-delays-mate/">Rd1の合駒で一手延びる。取ったあとも詰み</a></h4><p>a1のルークの王手に、白はRd1なら次の一手で詰みません。それでも黒が合駒を取ると、クイーンで詰む手順が残りました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T14:52:27.7277183+09:00">2026年12月17日 14:52</time><h4><a href="/chess/self-play/20261217-1452-blik-pawn-or-queen-at-c6/">c6を通るクイーン、c6へ進むポーン</a></h4><p>白キングがb5に出たとき、黒はクイーンの斜線でも、cポーンの一歩でも詰ませられました。二つの王手で同じ升が働きます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T13:52:27.5978809+09:00">2026年12月17日 13:52</time><h4><a href="/chess/self-play/20261217-1352-blik-queen-takes-block-on-d6/">d6の合駒では詰み。黒キングはc6へ逃げられた</a></h4><p>黒がRd6で王手を止めると、白Qxd6#で詰みました。黒が先にKc6へ逃げる場合と、白がビショップで合駒を取る場合を比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T12:52:27.6231548+09:00">2026年12月17日 12:52</time><h4><a href="/chess/self-play/20261217-1252-blik-f4-boxes-in-king/">f4で逃げ道を消してから、ルークで詰ます</a></h4><p>すぐRh6+と王手をかけると、黒キングはg5に逃げます。先に白がf4と指すと、白の次の手で必ず詰む形になります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T11:52:27.5963502+09:00">2026年12月17日 11:52</time><h4><a href="/chess/self-play/20261217-1152-blik-pawn-opens-queen-diagonal/">ポーンがg3を空けると、クイーンの斜線で詰む</a></h4><p>黒6…gxh2#で白キングを詰ませたのは、h2に着いたポーンの後ろにいたクイーンです。白には、その一手前に詰みを防ぐ手がありました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T10:52:27.5836514+09:00">2026年12月17日 10:52</time><h4><a href="/chess/self-play/20261217-1052-blik-bishop-covers-c1/">a3のビショップがc1を守り、白がe2をふさぐと詰む</a></h4><p>黒はビショップをa3へ出し、c1に入るクイーンを守りました。白キングにはe2が残っていましたが、白14.Be2でその逃げ道がふさがります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T09:52:27.5658192+09:00">2026年12月17日</time><h4><a href="/chess/self-play/20261217-0952-blik-rook-delays-mate/">ルークを６段目へ。詰みを一手先へ延ばす黒Ra6</a></h4><p>白22.Qg4のあと、黒22…Ra6だけが直後の詰みを防ぎます。そこで白がクイーンをh4へ回すと、黒が何を指しても白Qh7で詰みます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T08:52:27.4319971+09:00">2026年12月17日 08:52</time><h4><a href="/chess/self-play/20261217-0852-blik-knight-guards-d7/">d7を守るナイトを動かすと、クイーンで詰む</a></h4><p>黒7…Nd7で白のクイーンにナイトを取られ、8.Qxd7#で詰みました。黒が7…e5と指してナイトをb8に残せば、白8.Qd7+には8…Nxd7が間に合います。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T04:52:29.3485847+09:00">2026年12月17日 04:52</time><h4><a href="/chess/self-play/20261217-0452-blik-discovered-bishop-mate/">ポーンを一つだけ進めると、開き王手が詰みになる</a></h4><p>白17.d3#は、ビショップの斜線を開きながらe4も押さえる一手です。ポーンを二つ進めると、黒キングにe4への逃げ道が残ります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T03:52:27.1794226+09:00">2026年12月17日 03:52</time><h4><a href="/chess/self-play/20261217-0352-blik-queen-steers-king/">クイーンで白キングの行き先を決め、ルークで詰ます</a></h4><p>黒29...Qxb2は王手をかけずに白キングの逃げ道を絞りました。白は30.Ke1しか指せず、黒30...Rg1#で詰みました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T02:52:26.9659612+09:00">2026年12月17日 02:52</time><h4><a href="/chess/self-play/20261217-0252-blik-two-passed-pawns/">黒の２枚のポーンが分担した昇格と詰み</a></h4><p>c3とc4に並んだ黒ポーンは、別々の役割を果たしました。一方はb1でクイーンに昇格し、もう一方はd3に残って逃げ道を塞ぎました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T01:52:26.9523194+09:00">2026年12月17日</time><h4><a href="/chess/self-play/20261217-0152-blik-two-queens-mate/">クイーンが２枚あるとき、f5はc2から取る</a></h4><p>白にクイーンが２枚ある局面です。どちらもf5の合駒を取れますが、詰みになるのはc2のクイーンで取る手でした。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T00:52:29.3788376+09:00">2026年12月17日</time><h4><a href="/chess/self-play/20261217-0052-blik-promotion-guards-escape/">昇格したルークが逃げ道を押さえ、ナイトが詰ます</a></h4><p>g7のポーンが昇格して王手。黒キングがc7に逃げると、昇格駒が８段目を押さえ、ナイトが詰ませます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T23:52:29.0829932+09:00">2026年12月16日</time><h4><a href="/chess/self-play/20261216-2352-blik-promotion-or-stalemate/">a1でルークに成っても詰み。ナイトを跳ねると引き分け</a></h4><p>白キングはd1、黒のポーンはa2。ルークとクイーンへの昇格は詰み、黒Nd3はステイルメイトになります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T20:45:02.1111741+09:00">2026年12月16日 20:45</time><h4><a href="/chess/self-play/20261216-2045-blik-kb1-knight-mate/">b1へ引くと、ナイトとクイーンに追い詰められる</a></h4><p>b1とb3のどちらに逃げるかで、同じNc3が王手になるかが変わります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T19:45:02.018016+09:00">2026年12月16日 19:45</time><h4><a href="/chess/self-play/20261216-1945-blik-c5-before-rook/">c5を先に打つと、d4のクイーンを取り返せる</a></h4><p>cポーンを進める前後で、d4の取り合いを比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T18:45:01.9765437+09:00">2026年12月16日 18:45</time><h4><a href="/chess/self-play/20261216-1845-blik-knight-fork/">c7のナイトが、キングとクイーンを同時に狙う</a></h4><p>クイーンをa6に残した実戦と、a7に移して王手のナイトを取る手を比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T17:45:01.8856646+09:00">2026年12月16日 17:45</time><h4><a href="/chess/self-play/20261216-1745-blik-bishop-f6/">ビショップをf6へ引くと、クイーンの王手が通る</a></h4><p>g筋を開けたビショップが、クイーンの詰みの着地点g7・h8を守ります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T16:45:01+09:00">2026年12月16日 16:45</time><h4><a href="/chess/self-play/20261216-1645-blik-knight-queen-mate/">クイーンを取ったナイトが、最後の詰みを支える</a></h4><p>黒のクイーンがg2に入る実戦と、f2に入る別の詰み方を再生できます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T15:45:01.6933595+09:00">2026年12月16日 15:45</time><h4><a href="/chess/self-play/20261216-1545-blik-kg8-kh7/">Kg8なら詰み、Kh7ならクイーンを取れる</a></h4><p>同じ王手Qg6が詰みになるか取り返されるかを、黒キングの二つの逃げ先で比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T14:45:01.7027227+09:00">2026年12月16日 14:45</time><h4><a href="/chess/self-play/20261216-1445-blik-qg3-quiet-mate/">クイーンの静かなQg3。白の12応手すべてに一手詰め</a></h4><p>王手をかけずにキングの逃げ道を塞ぐQg3。白ルークの全12応手を調べました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T13:45:01.6552898+09:00">2026年12月16日 13:45</time><h4><a href="/chess/self-play/20261216-1345-blik-h3-h4/">h4では詰み、h3なら取れる。１マスで変わるBg4</a></h4><p>白のhポーンがg4に利いているかで、黒ビショップの王手が詰みになるか変わります。</p></article>
+  <article class="self-play-entry">
+<time datetime="2026-12-16T12:45:01.5623616+09:00">2026年12月16日 12:45</time>
+<h4><a href="/chess/self-play/20261216-1245-blik-rh7-rh6/">黒ルークはh7とh6のどちらへ。白クイーンの詰みが変わる</a></h4>
+<p>黒21手目の合法手は四つ。h4とRh7には異なる一手詰めがあり、Rh6とKg7にはありません。</p>
+</article>
+  <article class="self-play-entry">
+<time datetime="2026-12-16T06:45:03.5304871+09:00">2026年12月16日 06:45</time>
+<h4><a href="/chess/self-play/20261216-0645-blik-ng3-quiet-mate/">チェックをかけないNg3で、次に詰ませる</a></h4>
+<p>クイーンのチェックに残った逃げ道を、ナイトを跳ねてふさぐ二手詰と見比べます。</p>
+</article>
   <article class="self-play-entry"><time datetime="2026-12-13T16:45:04+09:00">2026年12月13日 16:45</time><h4><a href="/chess/self-play/20261213-1645-blik-qe1-re2-mate/">二つの逃げ道に、同じルークの詰み</a></h4><p>ブリキ v0.1.0の自己対局。白のどちらの逃げ道にも同じRe2#があります。</p></article>
   <article class="self-play-entry"><time datetime="2026-12-13">2026年12月13日</time><h4><a href="/chess/self-play/20261213-1045-blik-qxc3-block/">c3の王手を、どの駒で止めるか</a></h4><p>ブリキ v0.1.0の自己対局</p></article>
   <article class="self-play-entry"><time datetime="2026-12-13">2026年12月13日</time><h4><a href="/chess/self-play/20261213-0945-blik-nc7-queen/">ナイトの王手に、クイーンを渡してしのぐ</a></h4><p>ブリキ v0.1.0の自己対局</p></article>
@@ -46,13 +104,17 @@
 </section>
 </div>
 </main>
-<footer class="site-footer wrap self-play-index-footer">
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body>
 </html>

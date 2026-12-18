@@ -7,30 +7,52 @@
   <link rel="canonical" href="https://warabenture.com/chess/tactics/">
   <link rel="stylesheet" href="/assets/portal.css">
   <link rel="stylesheet" href="/assets/chess.css">
-<link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap research-page-frame">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
 </header>
-<main data-research-page="articles" id="main" class="wrap chess-page">
+
+<main id="main" class="wrap chess-page">
   <h1>チェスの作戦ノート一覧</h1>
   <p class="intro">攻め方や守り方を、使える局面とあわせて紹介します。</p>
-  <p>まだ記事はありません。</p>
+  <ol class="card-list takeaway-list" role="list">
+<li><a href="9/">作戦#9：相手の次の一手で五回目の同一局面を作らせない</a><p>優勢な局面で、相手が次の手で引き分けを成立させられるか調べ、別の候補を比較します。</p></li>
+
+<li><a href="8/">作戦#8：王手をかけた後の全応手で、クイーン取りか詰みを探す</a><p>王手への応手が少ないとき、次の詰みとクイーン取りを比較し、取り返しまで確認します。</p></li>
+
+<li><a href="7/">作戦#7：クイーンを取れるのに別の手を選ぶなら、４着手まで比べる</a><p>クイーンを取れる候補がある局面の通常探索を追加します。</p></li>
+
+<li><a href="6/">作戦#6：過去４回の局面を数えて、５回目の評価を０にする</a><p>実対局の着手履歴を検索に渡し、５回目の同一局面を引き分けとして評価します。</p></li>
+
+<li><a href="5/">作戦#5：駒の取り合いが続く局面を、もう少し読む</a><p>浅い探索の終端から取り返しを追加で読みます。</p></li>
+
+<li><a href="4/">作戦#4：王手される前に、王手から始まる二手詰みを調べる</a><p>王手のない局面で、相手の次の王手から詰む手を避けます。</p></li>
+
+<li><a href="3/">作戦#3：王手を受けたら、二手先まで逃げ道を比べる</a><p>相手の二手詰みを許さない逃げ方を探します。ブリキの試験対局では、引き分けまで持ち込めた例がありました。</p></li>
+
+<li><a href="2/">作戦#2：ポーンで逃げ道をふさいで、次の手で詰ます</a><p>王手をかけずに相手キングを動けなくするポーンの手を候補にし、相手の全応手に一手詰みがあるか確認します。</p></li>
+
+<li><a href="1/">作戦#1：一手読みの候補に、相手の一手詰みを確認する</a><p>浅い探索で選んだ手の直後に、相手が詰ませられるかを調べます。別に詰まない合法手があれば、その中から選びます。</p></li>
+</ol>
   <a class="text-link" href="/chess/">チェスへ戻る</a>
 </main>
-<footer class="site-footer wrap research-page-frame">
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body>
 </html>

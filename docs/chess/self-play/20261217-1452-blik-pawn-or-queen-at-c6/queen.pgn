@@ -1,0 +1,12 @@
+[Event "Analysis variation"]
+[Site "?"]
+[Date "2026.12.17"]
+[Round "?"]
+[White "Blik trial 01"]
+[Black "Blik trial 09"]
+[Result "0-1"]
+
+1. f3 Nc6 2. e4 e5 3. c3 a5 4. Qe2 h5 5. Kf2 Bd6 6. Ke1 g6 7. h3 Nf6
+8. Kf2 O-O 9. Ke3 Bc5+ 10. d4 exd4+ 11. Kd2 Ne5 12. f4 d3 13. fxe5 dxe2
+14. a3 exf1=Q 15. Ra2 Qxg2+ 16. Kd1 Qxh1 17. a4 Qxg1+ 18. Kd2 d5
+19. Kd3 dxe4+ 20. Kc4 Be6+ 21. Kb5 Qd7# 0-1

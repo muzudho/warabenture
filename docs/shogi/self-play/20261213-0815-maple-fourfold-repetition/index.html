@@ -16,11 +16,29 @@
     void mountArticleCommentaries(document);
   </script>
 <link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-pager.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body data-research-world="shogi">
-<header><a href="/">ワラベンチャー</a></header>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
 <main id="main">
-  <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/self-play/">自己対局分析</a></nav>
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261213-0515-maple-gold-escape/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  
+</nav>
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/self-play/">自己対局分析</a></nav>
   <h1>角と金が往復して、53手で千日手</h1>
 <section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
 <p><strong>執筆日</strong>　2026-12-13</p>
@@ -41,7 +59,22 @@
   <div data-article-replay="shogi" data-kifu="game.csa" data-commentary="commentary.md">
     <figure><a href="/play-ground/kifuwarabe-studio/shogi/latest/?kifu=%2Fshogi%2Fself-play%2F20261213-0815-maple-fourfold-repetition%2Fgame.csa&amp;commentary=%2Fshogi%2Fself-play%2F20261213-0815-maple-fourfold-repetition%2Fcommentary.md">だれでも棋譜わらべで棋譜と解説を開く</a></figure>
   </div>
-  <p><a href="/shogi/self-play/">自己対局分析一覧へ戻る</a></p>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261213-0515-maple-gold-escape/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  
+</nav>
 </main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+
 </body>
 </html>

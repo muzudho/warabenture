@@ -35,3 +35,14 @@ export function addSelfPlayLink(html, { prefix = '', card = false } = {}) {
   const content = card ? `<h2>${caption}</h2><p>同じ条件で指し比べ、指し手や結果の変化を追う。</p>` : caption;
   return html.replace(neighbour, link => `${link}<a href="${href}" class="article-category-link">${content}</a>`);
 }
+
+export function addExperimentLink(html, { card = false, prefix = '' } = {}) {
+  const caption = categoryCaption('experiment', '自由研究');
+  const content = card ? `<h2>${caption}</h2><p>局面を作って、駒の配置や手順を試す。</p>` : caption;
+  const button = `<a class="article-category-link" href="${prefix}experiments/">${content}</a>`;
+  const options = prefix || '(?:\\/(?:go|shogi|renju|chess)\\/)?';
+  const existing = new RegExp(`<a\\b[^>]*\\bhref="${options}experiments/"[^>]*>[\\s\\S]*?</a>`);
+  if (existing.test(html)) return html.replace(existing, () => button);
+  const neighbour = new RegExp(`<a\\b[^>]*\\bhref="${options}self-play/"[^>]*>[\\s\\S]*?</a>`);
+  return html.replace(neighbour, link => `${link}\n${button}`);
+}

@@ -10,7 +10,7 @@ const stylesheet = '<link rel="stylesheet" href="/assets/game-index-trail.css">'
 const hash = html => createHash('sha256').update(html.replaceAll('\r\n', '\n')).digest('hex');
 
 export function formatResearchPageNavigation(html, game, studio = false) {
-  if (html.includes('site-header wrap research-page-frame')) return html;
+  if (html.includes('site-header wrap research-page-frame') || html.includes('data-site-navigation')) return html;
   const header = `<header class="site-header wrap research-page-frame">
 ${gameIndexTrail(game, 'ページ上部の階層ナビゲーション')}
 </header>`;

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼吸点を一つ埋めたため、外側の黒六石を取る一手が間に合わない | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261218-0823-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>呼吸点を一つ埋めたため、外側の黒六石を取る一手が間に合わない</h1><p class="lead">白F5を打つと、右側の白連は四呼吸点から三呼吸点になります。同じように外の黒石を攻めても、一手早く白連が取られてしまう検討です。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-18T08:23:14+09:00">2026年12月18日 08:23</time>（日本時間）<br>
+<strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br>
+<strong>対局条件</strong>　CGOS第1717369局、９路、コミ７<br><strong>結果</strong>　109手、黒74点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="f5-first.sgf" download>白F5を打つ検討</a> ／ <a href="pass-first.sgf" download>白パスの検討</a>（SGF）</p>
+</section>
+<h2>白F5に打つと、自分の呼吸点が一つ減った</h2>
+<p>黒73手目F1の直後、右側の白十四石はF4・F5・H4・H5を呼吸点としていました。白74手目F5で十五石になりましたが、取った黒石はなく、新しい呼吸点もありません。黒75手目H4のあと、白連にはF4とH5だけが残ります。実戦では白十五石が黒89手目F4で取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦では白F5の後、右の白連が取られる。</figcaption></figure></div>
+<h2>外の黒六石を攻めるには、あと一手必要だった</h2>
+<p>白76手目にE9、78手目にH9を打つ検討をします。E8・F7・F8・F9・G7・G9の黒六石はG8一つのアタリになります。しかし白十五石もH5一つのアタリです。黒79手目H5で白連が取られ、白はG8に打って外側の石を取る前に攻め合いに負けました。</p>
+<div data-article-replay="go" data-kifu="f5-first.sgf" data-commentary="f5-first.md"><figure><figcaption>白F5から、外側の黒石を攻める検討。黒H5で白十五石を取る。</figcaption></figure></div>
+<h2>白74手目をパスして呼吸点を残した場合</h2>
+<p>白F5の代わりにパスし、黒H4・白E9・黒F4・白H9と同じ手を進めます。白連にはまだF5とH5があります。黒79手目F5で白連がアタリになっても、先に白80手目G8で黒六石を取れます。空いたF7とG7も白連の呼吸点になりました。</p>
+<div data-article-replay="go" data-kifu="pass-first.sgf" data-commentary="pass-first.md"><figure><figcaption>自分の空点を一つ残したことで、同じ攻め合いでは外の黒六石を先に取れる。</figcaption></figure></div>
+<details><summary>検証した範囲</summary><p>単純コウ・自殺手禁止で実戦109手と２検討を独立再生しました。白74手目にF4・F5・H4・H5のどれかを自ら埋める場合は、黒が白連の呼吸点を詰める手を調べ、白の全合法応手とパスに対して５着手以内で対象連を取れることを確認しました。白パスの場合、この攻め方だけでは７着手以内の捕獲を強制できませんでした。中国式死活判定CLIは実戦73・74手目とパスの検討80手目を各３秒上限で調べ、対象連はいずれも保留でした。検討80手目の白が最終的に生きるか、白74手目の最善手、相手の他の攻め方は未検証です。</p></details>
+<details><summary>同じ着手方針で終局まで試した結果</summary><p>別の比較では白74手目をF5・F4・パス・E9・H9・H4・H5に固定し、双方を同じ研究用の思考方針で進めました。１手１秒上限、最大60着手で、色とコミを反転した対照を含む全14局が二パス終局し、時間切れはありません。全候補の面積差は白側−74点。地・取り石の暫定差と終局までの着手数はF5とパスが−64点・30着手、E9が−61点・40着手でした。別の打ち方と合わせて試した結果、局所での捕獲可能性だけから対局全体の改善を判定するのは難しいと分かりました。四呼吸点を自分で三つに減らす候補を後回しにする試作も行いましたが、この条件のGTPではオン・オフで白F5の選択が変わらなかったため、配布していません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

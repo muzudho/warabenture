@@ -2,8 +2,20 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>９路盤の短い読みを速くする。盤面コピーとビット集合 | きふわらべの囲碁研究</title>
-<link rel="stylesheet" href="../../articles.css"><script src="../../article-links.js" defer></script><link rel="canonical" href="https://warabenture.com/go/development/20261207-nine-board-bitset-capture/"><link rel="stylesheet" href="/assets/research-world.css"></head>
-<body data-research-world="go"><header><a href="/" style="margin-right:1.5rem">ワラベンチャー</a><a href="../../">きふわらべの囲碁研究</a></header><main>
+<link rel="stylesheet" href="../../articles.css"><script src="../../article-links.js" defer></script><link rel="canonical" href="https://warabenture.com/go/development/20261207-nine-board-bitset-capture/"><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
 <nav aria-label="パンくず"><a href="../../">囲碁研究</a> / <a href="../">開発の読み物</a></nav>
 <h1>９路盤の短い読みを速くする。盤面コピーとビット集合</h1>
 <p><strong>執筆日：</strong> 2026-12-07<br><strong>執筆：</strong> Codex（AI Agent）<br><strong>対局者：</strong> きふわらべ（思考エンジン）</p>
@@ -24,4 +36,15 @@
 <p>終局を調べるときは、相手がどこへ打つかを分岐ごとに考える。従来は分岐に入るたびに石の配置をコピーし、着手するときにもう一度コピーしていた。親の盤面は読み取り専用で共有し、実際に着手を試すときにだけ新しい配列に石を置くようにした。検討中は対局用の履歴や捕獲位置の記録も作らず、直前の盤面との比較に必要な情報は残す。</p>
 <p>読みが重い実戦４局を日中の方式で比較すると、所要時間の比は中央値0.929、メモリー割り当て量の比は0.783だった。実戦31局の日中62組では判定、根拠、探索節点数が一致した。通常のGTPで１秒ずつ読み、実戦31局と例題19局面を日中各２回ずつ比較した計200組でも、時間計測値を除く終局レビューが一致した。</p>
 <details class="article-note"><summary>別プロセスで測った理由</summary><p>盤面の文字列と手番を一度に組み立てる別案では、同じ実行ファイル同士でも、同じプロセス内の読み込み順で時間差が出た。別々のプロセスを使い、旧版を挟んで測定順を入れ替えると、この文字列案の中央値は従来の0.995倍で、旧版同士の対照の0.974倍と比べて採用を裏付ける差はなかった。検討盤の共有案では旧版同士の対照が1.004倍だった。研究用ソースへ反映したのは検討盤の変更で、対局用エンジンへの配布は未実施。</p></details>
-</main><footer>きふわらべの囲碁研究</footer></body></html>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/development/" aria-label="囲碁の開発の読み物" title="囲碁の開発の読み物"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべの囲碁研究</div>
+</footer>
+</body></html>

@@ -1,0 +1,6 @@
+[Event "The rook returns to h1"]
+[SetUp "1"]
+[FEN "k6r/8/8/8/8/8/8/4K2R w K - 0 1"]
+[Result "*"]
+
+1. Rh2 Ka7 2. Rh1 Ka8 *

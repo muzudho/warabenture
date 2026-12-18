@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アタリを待つと間に合わない。下辺の黒二石とG2 | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/self-play/20261218-0222-polypropylene-g2-before-atari/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">自己対局分析</a></nav>
+<h1>アタリを待つと間に合わない。下辺の黒二石とG2</h1><p class="lead">黒がE2に伸びた直後、白にはG2から黒二石を取る手順がありました。黒が先にG2へ伸びる手と、その後でF1に逃げる手を比べます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<strong>対局</strong>　ゲームオアシスのローカルリーグ第28局。９路、中国ルール、コミ７。黒はポリプロピレン 試験02、白は同 試験08。棋譜には実行バイナリーのハッシュが記録されていません。<br>
+<strong>結果</strong>　70手で二パス、白２点勝ち。棋譜で発生した取りは、白48手目の黒２石だけです。</p>
+<p><a href="game.sgf" download>対局棋譜</a> ／ <a href="edge-capture.sgf" download>F1へ逃げる検討</a> ／ <a href="early-g2.sgf" download>先にG2へ伸びる検討</a>（SGF）</p>
+</section>
+<h2>呼吸点が二つ残っていても、両方とも辺にある</h2>
+<p>黒27手目E2で、F2とつながった黒にはG2・E1・F1の呼吸点があります。白28手目G2が先に打つと、黒の呼吸点は下辺のE1とF1だけです。白はその後しばらく別の場所を打ち、46手目E1でアタリにして、48手目F1で２石を取りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白28手目G2から、下辺で２石を取るまで。</figcaption></figure></div>
+<h2>白G2の直後に逃げても、辺を追われる</h2>
+<p>白28手目G2の直後で、黒の合法手とパスの54候補を調べました。どの手にも、白は高々２回の着手でF2を含む黒連を取れます。たとえば黒F1には白G1。黒がE1へ伸びれば、白D1が４石を取ります。</p>
+<div data-article-replay="go" data-kifu="edge-capture.sgf" data-commentary="edge-capture.md"><figure><figcaption>検討。白G2を許した後、黒F1から辺へ逃げると４石になる。</figcaption></figure></div>
+<h2>黒27手目でG2へ伸びると、呼吸点が四つ</h2>
+<p>黒が27手目で先にG2へ伸びると、F2とつながり、E2・F1・G1・H2の４点が残ります。白が黒連の呼吸点を攻める手に限った読みでは、白４着手以内の強制捕獲は見つかりませんでした。G2以降の生存や対局全体の優劣は保留です。</p>
+<div data-article-replay="go" data-kifu="early-g2.sgf" data-commentary="early-g2.md"><figure><figcaption>検討。黒G2で、呼吸点が下辺の二つだけに狭まるのを防ぐ。</figcaption></figure></div>
+<details><summary>検証方法と採点</summary><p>単純コウ・自殺手禁止で全70手を再生しました。白28手目以降の短い読みは、白は対象連の呼吸点への攻撃を、黒は盤全体の合法手とパスを調べています。中国ルールを選んだ死活判定CLI（上限3秒）では、白46手目の直後に白F1、黒がF1に伸びた場合は白G1で取れることも確認しました。対象連の公式な死活は保留です。終局時の石は黒32・白34、囲った空点は黒11・白４で、コミ７を足すと黒43・白45の面積得点になります。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

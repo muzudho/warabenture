@@ -7,12 +7,19 @@
   <link rel="canonical" href="https://warabenture.com/dev-journal/features/joseki/">
   <link rel="stylesheet" href="/assets/portal.css">
   <link rel="stylesheet" href="/assets/gym-journal.css?v=dialogue-paper">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body class="gym-page gym-dialogue-page">
-<header class="site-header wrap">
-  <a class="brand" href="/">ワラベンチャー</a>
-  <nav aria-label="メイン"><a href="/go/">囲碁</a><a href="/shogi/">将棋</a></nav>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/dev-journal/" aria-label="きふわらべ開発通信" title="きふわらべ開発通信"><span class="article-category-mark article-category-mark--dialogue" aria-hidden="true"><span></span></span></a>
+</nav>
 </header>
+
 <main class="wrap">
   <article class="gym-book">
     <nav class="gym-back" aria-label="パンくず"><a href="/dev-journal/">きふわらべ開発通信</a> / <a href="/dev-journal/#features">テーマ対話</a></nav>
@@ -175,6 +182,15 @@
     </ol>
   </article>
 </main>
-<footer class="site-footer wrap">きふわらべと、その作者の冒険。</footer>
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/dev-journal/" aria-label="きふわらべ開発通信" title="きふわらべ開発通信"><span class="article-category-mark article-category-mark--dialogue" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+
 </body>
 </html>

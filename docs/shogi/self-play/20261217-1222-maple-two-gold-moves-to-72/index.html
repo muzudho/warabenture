@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>７二を二枚で狙う。と金でも成香でも詰む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261217-1222-maple-two-gold-moves-to-72/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>７二を二枚で狙う。と金でも成香でも詰む</h1><p class="lead">６一の後手玉を、と金と成香が７二から狙います。二つの詰み筋は、後手が金を６二へ出すと同時に防げました。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
+<p><strong>対局日時</strong>　<time datetime="2026-12-17T12:22:18.7895757+09:00">2026年12月17日 12:22</time></p>
+<p><strong>対局条件</strong>　ローカルリーグ第14局。先手はメープル試験08「7系の現行ビルド」。後手は試験01のランダムムーブ。将棋10分、秒読み10秒。</p>
+<p><strong>結果</strong>　69手目▲７二とで先手勝ち。</p>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="lance.csa" download>成香で詰ます検討</a> ／ <a href="defend.csa" download>△６二金の検討</a>（CSA）</p></section>
+<h2>７二に進む駒を、残った駒が守る</h2>
+<p>67手目▲８二とで、８二にと金、８三に成香が並びます。後手は△５四歩。先手が▲７二とと進めると、成香が７二を守るので、６一の玉はと金を取れません。５一には後手の銀、５二には金があり、ほかにも合法な逃げ先がありません。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。８三の成香が７二のと金を支えます。</figcaption></figure></div>
+<p>▲７二成香でも同じマスから王手をかけられます。今度は８二に残ったと金が成香を支えるので、やはり玉では取れません。</p>
+<div data-article-replay="shogi" data-kifu="lance.csa" data-commentary="lance.md"><figure><figcaption>検討。と金を８二に残し、成香で詰ませます。</figcaption></figure></div>
+<h2>金を６二へ出し、駒を取る手と玉の逃げ先を作る</h2>
+<p>後手が68手目に△６二金と指すと、５二が空き、６二の金が７二へ利くようになります。先手がどちらの駒を７二へ進めても、△同金でその駒を取るか、△５二玉と逃げることができます。</p>
+<div data-article-replay="shogi" data-kifu="defend.csa" data-commentary="defend.md"><figure><figcaption>検討。先手が実戦と同じ▲７二とを指しても、△同金と取れます。</figcaption></figure></div>
+<p>後手68手目の合法16手のうち、直後の詰みを防げたのは△６二金、△４二金、△６二銀、△４二銀でした。銀を動かす二手では５一が、△４二金では５二が玉の逃げ先になります。四手とも、７二の二つの王手に応じられました。</p>
+<details><summary>メープルでの再現</summary><p>詰みがある実戦局面と先後を反転した局面を、１手10ミリ秒で各２回指させました。<code>ImmediateMateFirstPass</code> がオフの試作は４回とも一手詰みを見送り、オンでは４回とも詰ませました。200ミリ秒では両設定とも４回すべて一手で詰ませています。<a href="/shogi/tactics/6/">一手詰みを確認する作戦ノート</a></p></details>
+<details><summary>検証範囲</summary><p>実戦69手を合法再生し、後手68手目の候補と先手の一手詰みを列挙しました。受けたあとの勝敗は調べていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

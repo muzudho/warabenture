@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二パスの前に、上辺の白15石は取れたか | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/self-play/20261217-1906-polypropylene-pass-and-unsettled-stones/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">自己対局分析</a></nav>
+<h1>二パスの前に、上辺の白15石は取れたか</h1><p class="lead">白がパスした時点で、上辺の白15石にはF8とG9が残っていました。黒G9からの取りと、死活判定に残った保留を比べます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>検証条件</strong>　CGOS第1716957局の白72手目D6までを再生し、その後は両側ともきふわらべポリプロピレンの同じ版で対局。９路、コミ７、各手150ミリ秒。<br>
+<strong>結果</strong>　試験対局は101手で二パス。盤上の石をそのまま数えた暫定面積差は黒42点。</p>
+<p><a href="game.sgf" download>試験対局</a> ／ <a href="continue.sgf" download>黒G9から続ける検討</a>（SGF）</p>
+</section>
+<h2>二つ目のパスを打つ前に、取りを比べる</h2>
+<p>白100手目がパスした時点で、上辺の白15石にはF8とG9が残っていました。試験対局の黒は101手目にパスして終えました。黒の合法手19候補を並べてみると、G9かF8に打てば、そこから黒の三着手以内で白の連を取れます。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>試験対局。二パス後も、上辺の白15石は盤上に残っています。</figcaption></figure></div>
+<h2>白が黒２石を取ったあとも、取り返しがある</h2>
+<p>黒101手目G9に白F8と打つと、黒のF9とG9が取れます。黒F9で白の呼吸点を詰め、白がパスすれば、黒G9で白16石を取れます。白F8以外の合法応手も含めて、黒の取りが残ることを確認しました。</p>
+<div data-article-replay="go" data-kifu="continue.sgf" data-commentary="continue.md"><figure><figcaption>検討。白が黒２石を取って伸びた場合も、最後は上辺の白連が取れます。</figcaption></figure></div>
+<h2>死活判定では、保留に捕獲の証拠を添える</h2>
+<p>中国ルールを選び、死活判定CLIを2.5秒の上限で実行しました。100手目直後も終局直後も、白15石の表示は保留で、時間切れはありませんでした。９路にも短い捕獲の探索を追加した版では、保留の表示はそのままで、黒G9からの捕獲と白先の合法14候補を調べた補足が付きました。終局図は、日本ルールを選んだ場合も同じ補足が出ました。この補足は単純コウでの局所的な捕獲の証拠です。</p>
+<details><summary>検証範囲と採点</summary><p>試験対局と検討手順は単純コウ・自殺手禁止で再生しました。黒G9後と白先の合法候補数は、手番が違うため別に数えています。二パスの試験対局では黒が優勢で、追加の捕獲による勝敗の改善は確認していません。正式な死石認定や得点の確定はこの検証の範囲外です。</p></details>
+<p><a href="/go/game-analysis/20261208-0418-gnugo-vs-kifuwarabe/">同じ125着手となった12月8日の実戦棋譜分析</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/self-play/" aria-label="囲碁の自己対局分析" title="囲碁の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

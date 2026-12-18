@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>右辺の連が危ないとき、離れたG9で手を稼ぐ | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/lessons/12/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/lessons/" aria-label="囲碁の気づきメモ" title="囲碁の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="../">気づきメモ</a></nav>
+<h1>右辺の連が危ないとき、離れたG9で手を稼ぐ</h1><p class="lead">白68手目のパスには、黒の三着手以内で右辺の11石を取る手順がありました。白G9なら四着手かかりますが、連の生きまでは確保できません。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p><p><strong>対局日時</strong>　2026年12月17日 23:33（日本時間）</p><p><strong>対局者</strong>　白きふわらべ</p><p><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1</p><p><strong>対局条件</strong>　CGOS第1717094局、９路、コミ７</p><p><strong>結果</strong>　109手、黒74点勝ち</p><p><a href="game.sgf" download>実戦</a> ／ <a href="variation.sgf" download>白G9の検討</a>（SGF）</p></section>
+<h2>実戦のパスで、G9に先着された</h2>
+<p>黒67手目E9直後、H4を含む右辺の白11石の呼吸点はJ6とH5です。白68手目にパスすると、黒はJ6でアタリにし、次にH5で取れます。実戦では黒69手目がG9、その後に黒81手目J6と85手目H5で白11石が取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白68手目のパスから右辺の捕獲まで。</figcaption></figure></div>
+<h2>白G9を先に打っても、右辺の呼吸点は増えない</h2>
+<p>白68手目の全17合法手を調べると、黒三着手以内の強制捕獲を外せる手はG9だけでした。黒がH9でG9を取る手順では、黒は上辺の応手に手を使ったあと、右辺へ回ります。黒四着手まで読んだ範囲では、白G9でも右辺の連は取られます。この手を評価するときは、稼いだ手を別の攻防に使えるかまで見ます。</p>
+<div data-article-replay="go" data-kifu="variation.sgf" data-commentary="variation.md"><figure><figcaption>白68手目G9からの検討。黒75手目H5で捕獲。</figcaption></figure></div>
+<details><summary>検証範囲</summary><p>単純コウ、パスを含めて合法手を確認しました。ポリプロピレンv0.4.1の中国式死活判定は最大３秒で、黒67手直後と検討の白68手直後は保留。実戦の黒69手直後には有限捕獲を確認しました。３局面で時間切れはなく、公式の死石認定は保留です。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/lessons/" aria-label="囲碁の気づきメモ" title="囲碁の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

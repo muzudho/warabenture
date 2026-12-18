@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ルークを逃がすなら、f2の詰みも受けられる場所へ | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-1752-blik-rook-guards-f2/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>ルークを逃がすなら、f2の詰みも受けられる場所へ</h1><p class="intro">a1の白ルークがビショップに狙われています。ところが、ただルークを逃がすと黒のQf2で詰みます。ルークをa2へ逃がすと、同時にf2を守れます。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 17:52 JST<br><strong>対局者</strong>　白・ブリキ試験04（MaxDepth3）<br><strong>対局相手</strong>　黒・ブリキ試験05（MaxDepth4）<br><strong>条件</strong>　同じ1系本体、1着手1000ミリ秒<br><strong>結果</strong>　116着手、黒のチェックメイト（0-1）</p><p><a href="game.pgn" download>実戦</a> ／ <a href="variation.pgn" download>25.Ra2の比較</a> ／ <a href="mate.pgn" download>25.Ra3の詰み</a>（PGN）</p></section>
+<h2>白はクイーンを交換したが、ルークも取られた</h2>
+<p>24...Bxd4の黒ビショップはa1を狙っています。また黒クイーンh4にはf2へ行く詰みの狙いがあります。実戦の25.Qe1はf2を守る手ですが、黒Qxe1+とクイーンを交換する形になりました。王手への白の合法応手はKxe1またはKg2の二つ。実戦はKxe1で黒クイーンを取り返し、黒26...Bxa1で白ルークが取られました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure id="game"><figcaption>25.Qe1から黒がクイーンを交換し、続けて白ルークを取る。</figcaption></figure></div>
+<h2>ルークの逃げ道を調べると、a2だけが詰みを防ぐ</h2>
+<p>白25手目には30通りの合法手があります。そのうち18手には黒の一手詰みQf2#があり、別のKe2には黒Qf2+から二手以内の詰みがあります。残る11手については二手以内の強制詰みを確認できませんでした。</p>
+<p>a1のルークを動かせる手はRa2・Ra3・Rb1の三つです。Ra3やRb1に黒Qf2#で詰みます。</p>
+<div data-article-replay="chess" data-kifu="mate.pgn" data-commentary="mate.md"><figure id="mate"><figcaption>25.Ra3に黒Qf2#。ルークを逃がしても王手を防げない。</figcaption></figure></div>
+<p>Ra2なら白ルークが2段目を横に利かせ、黒Qf2+に白Rxf2で取り返せます。この場合、白に残る王手への合法応手はRxf2だけです。</p>
+<h2>25.Ra2から継続した場合</h2>
+<p>同じエンジンと設定で25.Qe1と25.Ra2を選ぶ比較を行い、盤の上下と駒の色を入れ替えた局面でも試しました。Ra2の場合、黒はg1のルークをBxg1と取りますが、白キングがKxg1と取り返せます。</p>
+<div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md"><figure id="variation"><figcaption>25.Ra2 Bxg1 26.Kxg1からの32着手の検討。</figcaption></figure></div>
+<p>4比較とも32着手の上限で打ち切り。守る側の駒点差（ポーン1、ナイト・ビショップ3、ルーク5、クイーン9）は、Qe1の場合−13、Ra2の場合−4でした。色反転でも同じ差が観測されました。どちらが最終的に勝つかは未確定です。</p>
+<details><summary>検証方法</summary><p>実戦116着手をchess.jsで合法再生し、白25手目の全合法候補に対する黒の一手・二手詰みを合法枝列挙で調べました。継続対局は実戦の本体と深さ上限3・4、各着手1000msで比較しました。Ra2がすべての局面で最善という根拠はまだありません。</p></details>
+<p><a href="/chess/self-play/20261218-1652-blik-recapture-before-checks/">前局のクイーン交換前後の分析</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

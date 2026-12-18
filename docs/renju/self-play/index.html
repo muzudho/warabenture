@@ -10,16 +10,20 @@
 <link rel="stylesheet" href="/assets/research-world.css">
 <link rel="stylesheet" href="/assets/self-play.css">
 <link rel="stylesheet" href="/assets/self-play-index.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head>
 <body data-research-world="renju">
 <a class="skip" href="#main">本文へ</a>
-<header class="site-header wrap">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
 </header>
+
 <main id="main" class="news-page wrap self-play-index">
 <h1>連珠の自己対局分析</h1>
 <ol class="analysis-dialogue" role="list" aria-label="きふわらべと黒吉の対話">
@@ -38,6 +42,9 @@
     </div>
   </li>
 </ol>
+
+
+
 <div class="self-play-index-layout">
 <nav class="self-play-index-archive" aria-labelledby="self-play-months">
   <h2 id="self-play-months">月別一覧</h2>
@@ -48,6 +55,62 @@
 <p class="self-play-index-view">最新記事</p>
 <section aria-labelledby="self-play-2026-12">
   <h3 id="self-play-2026-12">2026年12月（日本時間）</h3>
+  <article class="self-play-entry"><time datetime="2026-12-19T01:37:37+09:00">2026年12月19日 01:37</time><h4><a href="/renju/self-play/20261219-0137-silicone-edge-three-defense/">盤端の三連は、先回りの受けが一つ増える</a></h4><p>三連を一段下に移した作図と比べ、盤端で受けが増える理由を調べました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-19T00:37:36+09:00">2026年12月19日 00:37</time><h4><a href="/renju/self-play/20261219-0037-silicone-two-ends-of-three/">白の三連はどちらの端からも伸びる。黒は12手目の後に先回りできた</a></h4><p>黒F6とJ2の両候補、白の早い五連、先回りと即勝ちの設定を比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T23:37:39+09:00">2026年12月18日 23:37</time><h4><a href="/renju/self-play/20261218-2337-silicone-overline-lost-win/">黒M15が、自分の五連完成点L14を長連に変えた</a></h4><p>黒の即勝ちを六度見送り、残った勝ち点が禁手に変わった棋譜を検証しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T22:37:46+09:00">2026年12月18日 22:37</time><h4><a href="/renju/self-play/20261218-2237-silicone-j11-five-priority/">黒は先回りを重ねても四々で負けた。J11が先なら？</a></h4><p>先回り防御を色交換し、黒が禁手を五連に変える応手を検討しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T21:37:43+09:00">2026年12月18日 21:37</time><h4><a href="/renju/self-play/20261218-2137-silicone-five-preemptions/">白は先回りを5回続け、最後は黒の四々で勝った</a></h4><p>先回り防御を8方向でオン・オフ比較。白5局面で黒の両狙いを消しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T20:37:35+09:00">2026年12月18日 20:37</time><h4><a href="/renju/self-play/20261218-2037-silicone-missed-win/">黒K13の勝ち筋を3回見送ると、白が先に両狙いを作った</a></h4><p>両狙いのオン・オフを8方向で比較し、先に勝てる候補を選ぶ効果を確かめました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T18:37:37+09:00">2026年12月18日 18:37</time><h4><a href="/renju/self-play/20261218-1837-silicone-preempt-g10/">白G10なら、黒が二つの勝ち点を作る前に止められる</a></h4><p>先回り防御のオン・オフで32局を比較したところ、白の勝敗が変わりました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T17:37:34+09:00">2026年12月18日 17:37</time><h4><a href="/renju/self-play/20261218-1737-silicone-delayed-double-threat/">E11の勝ち筋を5回見送ると、対局は10手長くなった</a></h4><p>実戦で残った両狙いを、オンとオフで継続比較しました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T16:37:38.9710485+09:00">2026年12月18日 16:37</time><h4><a href="/renju/self-play/20261218-1637-silicone-separated-winning-points/">離れた二つの勝ち点、黒は反撃の四でも防げる</a></h4><p>白F6からの二つの五連を、黒の直接防御と反撃の四で比べました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T13:37:45.4934013+09:00">2026年12月18日 13:37</time><h4><a href="/renju/self-play/20261218-1337-silicone-five-becomes-six/">54手目なら五連、116手目には六連で勝った白J3</a></h4><p>即勝ちを外した試験で白の四連が六連へ変わりました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T12:37:40.5359066+09:00">2026年12月18日 12:37</time><h4><a href="/renju/self-play/20261218-1237-silicone-counter-four-before-i8/">先に黒C9で四を作れば、白I8の両狙いに先勝ちできる</a></h4><p>白I8の二つの勝ち点を防ぐ候補から、黒自身が先に五連を作れる16手を調べました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T11:37:46.2038524+09:00">2026年12月18日 11:37</time><h4><a href="/renju/self-play/20261218-1137-silicone-nine-wins-before-draw/">白が９回の勝ち点を見送り、225手で引き分け</a></h4><p>白はI6とN6の五連完成点を繰り返し見送り、黒に両方をふさがれて全盤が埋まりました。即勝ちのオン・オフを比較します。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T06:37:41+09:00">2026年12月18日 06:37</time><h4><a href="/renju/self-play/20261218-0637-silicone-j9-double-four-defense/">白J11を先に打つと、黒は四々でJ9をふさげない</a></h4><p>白はJ9とJ11のどちらからでも、残り一つを勝ち点にできます。先にJ9を打った実戦では黒J11が受けと反撃を兼ねました。白がJ11を選ぶと、黒J9は四々の禁手になります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-18T00:38:33.1479194+09:00">2026年12月18日 00:38</time><h4><a href="/renju/self-play/20261218-0037-silicone-counter-both-fours/">二つの四を、白K12の逆襲で止める</a></h4><p>黒にはM8とE8、離れた二つの場所に四を作る手がありました。白K12なら、黒がどちらに打っても先にL12で五連を作れます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T22:37:31.4491353+09:00">2026年12月17日 22:37</time><h4><a href="/renju/self-play/20261217-2237-silicone-three-preventive-points/">黒K10で両狙いになる前に、白が打てる三つの点</a></h4><p>白はK10で黒の石の間をふさげます。H10とM10のどちらかを先に押さえても、黒が一手で二つの勝ち点を作るのを防げます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T21:37:29.1813795+09:00">2026年12月17日 21:37</time><h4><a href="/renju/self-play/20261217-2137-silicone-five-or-overline/">白G9から、五連と長連の二つで勝てる</a></h4><p>白がG9へ打つと、G12で五連、G7で六連ができます。実戦ではこの手を逃し、黒が先に両狙いを作りました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T19:37:31.2403365+09:00">2026年12月17日 19:37</time><h4><a href="/renju/self-play/20261217-1937-silicone-diagonal-after-blocked-four/">縦の四連を止めたあと、斜めの四連ができる</a></h4><p>H列の白四連は両端を黒にふさがれました。白がK10へ打つと、別の斜めの四連にG6とL11の二つの勝ち点ができます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T18:37:31.4176839+09:00">2026年12月17日 18:37</time><h4><a href="/renju/self-play/20261217-1837-silicone-block-before-open-four/">四連になる前に、切れ目か端をふさぐ</a></h4><p>黒がG4をつなぐ前なら、白は切れ目のG4にも、四連の端になるE4・J4にも打てます。黒がつないだ後では、両端を一手でふさげません。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T17:37:33.403362+09:00">2026年12月17日 17:37</time><h4><a href="/renju/self-play/20261217-1737-silicone-four-before-f5/">F5をふさぐ前に、黒F10で先に四連</a></h4><p>白はF5とI10の両方から二つの勝ち点を作れました。黒が先にF10へ打てば、今度は白が受けても黒の勝ち点が残ります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T16:37:36.3426483+09:00">2026年12月17日 16:37</time><h4><a href="/renju/self-play/20261217-1637-silicone-win-on-shared-point/">白の勝ち点を、黒が打って先に五連</a></h4><p>白E13で勝ち点が三つできました。その一つのH10は黒にも五連を作る点で、黒が先に打てます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T12:37:35.5426938+09:00">2026年12月17日 12:37</time><h4><a href="/renju/self-play/20261217-1237-silicone-two-threats-need-finish/">D3で両狙いを作る手と、五連を完成させる手</a></h4><p>黒は横の四連からB3とG3を狙いました。同じエンジンで棋譜を再生すると、両狙いを作る設定と、その場で五連を打つ設定は別々に働きました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T11:37:35.418863+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-1137-silicone-immediate-win-toggle/">34手目で勝てた白が、66手目まで打ち続けた</a></h4><p>白は34手目にJ11かO11で五連を作れました。即勝ちをオフにした実戦ではそのまま続き、途中では黒の勝ち点F14を先に受けました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T10:37:35.6584592+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-1037-silicone-four-finishing-points/">白H6から、五連と七連の四つの勝ち点</a></h4><p>白108手目は、実戦のN7だと次の勝ち点がN8だけでした。H6なら五連になる点が三つ、七連になる点が一つでき、黒の一手ではふさぎきれません。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T09:37:38.699177+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-0937-silicone-extend-either-end/">同じ斜めの三連から、両側に伸びて四連を作れる</a></h4><p>黒は斜めの三連をF13とB9のどちらへ伸ばしても、五連になる点を二つ作れました。実戦では別の列で勝ちましたが、斜めの四連を作れるのは、実戦で横の四連を作る16手前でした。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T05:37:31.1965177+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-0537-silicone-before-open-four/">四連ができる一手前、白には七つの応手があった</a></h4><p>黒G9で斜めの四連ができると、白には五連を防ぐ手がありません。その一手前なら、先に受ける場所が三つあり、別の列で先に勝ちを狙う手も四つありました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T03:37:33.9540104+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-0337-silicone-fill-the-gap/">斜めの五連を止めるには、列の途中のF9</a></h4><p>白はC6・D7・E8・G10に石を置いています。この４石の間に一つだけ空いたF9が、白の勝ち点であり、黒が直後の五連を止める唯一の点でした。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T01:37:38.1287823+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-0137-silicone-shared-winning-point/">同じI10が、黒にも白にも五連の勝ち点</a></h4><p>白がI10に打って縦の五連で勝ちました。その一手前には、黒も同じI10に打てば横の五連で勝てました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-17T00:37:31.570376+09:00">2026年12月17日</time><h4><a href="/renju/self-play/20261217-0037-silicone-open-four/">白の五連を止めてから、黒の両端が空いた四連へ</a></h4><p>黒K6にはH9とM4の二つの勝ち点があります。ただし白O12の五連が残っていると、黒が次に打つ番は来ません。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T23:37:37.7561262+09:00">2026年12月16日</time><h4><a href="/renju/self-play/20261216-2337-silicone-f7-five-or-six/">白F7から、五連と六連の勝ち筋が残る</a></h4><p>白F7の後、C10なら五連、G6なら六連。黒が一方をふさいでも、もう一方の勝ちが残ります。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T21:30:09.8913323+09:00">2026年12月16日 21:30</time><h4><a href="/renju/self-play/20261216-2130-silicone-j8-gap/">黒の四ができる前に、石の間のJ8をふさぐ</a></h4><p>白がJ8に先着する受けを、黒が横の四を作った実戦と比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T20:30:07.887156+09:00">2026年12月16日 20:30</time><h4><a href="/renju/self-play/20261216-2030-silicone-g9-forbidden/">白の勝ち点はG9だけ。黒がふさぐと四々になる</a></h4><p>白J8の両狙いと、白G7から黒の四々を利用する手を比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T19:30:08.1985766+09:00">2026年12月16日 19:30</time><h4><a href="/renju/self-play/20261216-1930-silicone-h7-counter/">白J13を待たず、黒H7の四で先に受けを迫る</a></h4><p>白の斜めをふさぐ手と、黒がH筋で先に四を作る手を比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T18:30:05.3277543+09:00">2026年12月16日 18:30</time><h4><a href="/renju/self-play/20261216-1830-silicone-h10-three-threats/">白H10を通る三つの四。先に打てば黒に受けを迫れる</a></h4><p>F8を先に打つと、H10を通る斜め・縦・横の順に黒へ受けを迫れます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T16:30:07.0522177+09:00">2026年12月16日 16:30</time><h4><a href="/renju/self-play/20261216-1630-silicone-d3-counter/">白D3で五連を止め、三つの勝ち点を残す</a></h4><p>五連を止める唯一のD3で、白は横と斜めに三つの勝ち点を作りました。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T15:30:07.7841897+09:00">2026年12月16日 15:30</time><h4><a href="/renju/self-play/20261216-1530-silicone-n11-o12/">黒N11を先に打てば両端。O12からだと一か所で受かる</a></h4><p>斜めの四連を、N11からつなぐ手とO12から伸ばす手で比べます。</p></article>
+  <article class="self-play-entry"><time datetime="2026-12-16T13:30:06.5741999+09:00">2026年12月16日 13:30</time><h4><a href="/renju/self-play/20261216-1330-silicone-g6-j9/">白G6から二方向。黒が先にH6を受けても白J9が残る</a></h4><p>黒がH6を先に取る場合と、白の起点G6を押さえる場合を比べます。</p></article>
+  <article class="self-play-entry">
+<time datetime="2026-12-16T10:30:06.7600681+09:00">2026年12月16日 10:30</time>
+<h4><a href="/renju/self-play/20261216-1030-silicone-c3-f5/">白C3を急がせない。黒F5から先に五連を迫る</a></h4>
+<p>白C3の縦四連を直接止める３手と、先に白に受けさせる２手を比べます。</p>
+</article>
+  <article class="self-play-entry">
+<time datetime="2026-12-16T09:30:07.4314002+09:00">2026年12月16日 09:30</time>
+<h4><a href="/renju/self-play/20261216-0930-silicone-e3-counter/">白E3は受けと攻めを一手で。黒の五連を止めて白に勝ち点が二つ</a></h4>
+<p>黒の五連を止めた白E3が横四連も作り、黒の全179応手で白に次の勝ち点が残りました。</p>
+</article>
+  <article class="self-play-entry">
+<time datetime="2026-12-16T08:30:06.3334175+09:00">2026年12月16日 08:30</time>
+<h4><a href="/renju/self-play/20261216-0830-silicone-i8-i7/">I8で止めても、I7で別の斜めに四連ができる</a></h4>
+<p>白がI8を止めると、黒I7から別の斜めに四連。白の全169応手を確認しました。</p>
+</article>
+  <article class="self-play-entry">
+<time datetime="2026-12-16T06:30:09.320813+09:00">2026年12月16日 06:30</time>
+<h4><a href="/renju/self-play/20261216-0630-silicone-e5-l14/">黒はE5、白はL14。先に五連を完成させる</a></h4>
+<p>黒E5と白L14がともに勝ち点。実戦の白勝ちと、黒が先にE5から勝つ変化を見比べます。</p>
+</article>
   <article class="self-play-entry"><time datetime="2026-12-13T10:30:05.8110037+09:00">2026年12月13日 10:30</time><h4><a href="/renju/self-play/20261213-1030-silicone-i10-counter/">離れたI10から、白の四連を先に止める</a></h4><p>白の二つの四連を直接ふさぐ手と、黒が先に五連を迫る手を比べます。</p></article>
   <article class="self-play-entry"><time datetime="2026-12-13T08:30:35.6842524+09:00">2026年12月13日 08:30</time><h4><a href="/renju/self-play/20261213-0830-silicone-g10-k10-preempt/">白は一手早くG10かK10へ</a></h4><p>白の全合法手203通りから、黒の連四を先回りで防げる二つの手を探しました。</p></article>
   <article class="self-play-entry"><time datetime="2026-12-13T06:30:52.4079853+09:00">2026年12月13日 06:30</time><h4><a href="/renju/self-play/20261213-0630-silicone-e6-open-four/">白E6から両端を残せば、受けは間に合わない</a></h4><p>同じ白の三連から、次の黒番で受けが一つ残るD6と、受けが間に合わないE6を比べます。</p></article>
@@ -83,13 +146,15 @@
 </section>
 </div>
 </main>
-<footer class="site-footer wrap self-play-index-footer">
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
 </nav>
-<p>きふわらべと、その作者の冒険。</p>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
 </footer>
+
 </body>
 </html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>十九路の大会棋譜で、二眼を囲えない空間を調べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-2252-uec19-closed-spaces/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>十九路の大会棋譜で、二眼を囲えない空間を調べる</h1>
+<p class="lead">前回研究した二眼候補の連結検査を、大会の実際の棋譜に適用しました。十数点の広さがあっても二眼を囲えず、後で全て取られた例が見つかりました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ<br><strong>対象</strong>　UEC杯の19路・日本ルール棋譜14局</p></section>
+<h2>17点の囲いで11石が取られた</h2>
+<div data-article-replay="go" data-kifu="kojigo-412-488.sgf" data-commentary="kojigo-412-488.md"><figure><figcaption>KojiGo戦、白412手目から白488手目。黒11石の捕獲を再生できます。</figcaption></figure></div>
+<p>白412手目O6の直後、白の191石の連に囲まれた17点の領域に黒11石がありました。白には領域外に独立した一目眼が11点あります。黒の眼候補はO14とP13の二点だけでしたが、両方を空けると残りが六つに分かれます。黒の一連が二眼を囲う配置を作れません。実戦では白456手目S13で1石、白488手目M17で残り10石が取られました。</p>
+<h2>打ち足した四石も取られた</h2>
+<div data-article-replay="go" data-kifu="daigo-464-474.sgf" data-commentary="daigo-464-474.md"><figure><figcaption>465～474手目。黒はE1、F1、G1、H1と打ち足します。</figcaption></figure></div>
+<p>別の大会棋譜では、13点の領域で黒が4回着手しました。黒471手目H1の後、白472手目D1に対する黒の合法な59通りの応手（パスを含む）を独立再生しました。すべてに対して白J1でこの4石を取れます。実戦でも白474手目J1で4石が取られました。最初の着手を避ければ、四手を盤の別の場所へ振り向けられる可能性があります。</p>
+<h2>終局で石が残る例もある</h2>
+<div data-article-replay="go" data-kifu="kojigo-398.sgf" data-commentary="kojigo-398.md"><figure><figcaption>別のKojiGo戦の398手目。二眼の配置が不可能でも、実際の捕獲は記録されていません。</figcaption></figure></div>
+<p>15点の領域で黒14石が残りました。外側の白148石の連にはD14、J8、O11の一目眼があり、黒の眼候補はG17だけでした。この検査で黒の二眼の配置は不可能と分かります。終局棋譜には石が残っているため、実際に捕獲された石としては集計しません。</p>
+<h2>検査結果</h2>
+<p>14局の5,789手を合法再生し、180手目以降のきふわらべの非パス着手1,580件を検査しました。領域外に二つ以上の独立した一目眼を持つ相手の連を境界とし、12点以上の領域で二眼配置が不可能な着手が9件ありました。別の全局面検査でも同様の領域を確認しました。</p>
+<details><summary>死活判定CLIと検証の範囲</summary><p>日本ルール、各3秒で白412手目・445手目、黒465手目・471手目、398手目を検査しました。いずれも二眼領域の幾何学的判定は不可でした。探索予算を使い切った局面や連の生死が未確定の局面があるため、公式の死石認定は保留します。今回の検査は、固定された生きた囲いの内側に二眼を配置する可能性を調べるものです。</p></details>
+<p>原棋譜：<a href="/go/official-games/20261128-uec18/day2-4/">2日目第4局</a> ／ <a href="/go/official-games/20261128-uec18/day2-6/">2日目第6局</a> ／ <a href="/go/official-games/20261128-uec18/day1-6/">1日目第6局</a></p>
+<p><a href="../20261218-2237-two-eye-pairs/">関連研究：二つの候補点を空け、残りがつながるか調べる</a></p>
+<p><a href="/go/tactics/57/">この検証を利用した作戦ノート57</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

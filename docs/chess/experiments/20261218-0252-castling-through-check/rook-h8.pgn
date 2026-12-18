@@ -1,0 +1,6 @@
+[Event "Castling with the rook under attack"]
+[SetUp "1"]
+[FEN "k6r/8/8/8/8/8/8/4K2R w K - 0 1"]
+[Result "*"]
+
+1. O-O *

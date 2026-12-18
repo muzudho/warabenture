@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キングを一段下げると、Qg7の詰みが消える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261217-2352-queen-king-spacing/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>キングを一段下げると、Qg7の詰みが消える</h1><p class="intro">白キングがg6ならQg7で詰みます。白キングだけをg5へ下げると、同じQg7に黒のKxg7が残りました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p><p><strong>初期配置</strong>　黒キングh8、白クイーンe7、白キングg6またはg5。白番。キャスリング権とアンパッサンの対象なし。</p><p><strong>棋譜</strong>　<a href="mate.pgn" download>g6からの詰み</a> ／ <a href="stalemate.pgn" download>g6からのステイルメイト</a> ／ <a href="capture.pgn" download>g5からクイーンを取られる手順</a>（PGN）</p></section>
+<h2>白キングがg6にいると、クイーンを守れる</h2>
+<p>1.Qg7#でクイーンは斜め隣のh8に王手をかけます。黒キングの逃げ先g8とh7はクイーンの利きにあり、g7のクイーンは白キングに守られています。黒に合法手が残らず、チェックメイトです。</p>
+<div data-article-replay="chess" data-kifu="mate.pgn" data-commentary="mate.md"><figure><figcaption>白キングg6からの1.Qg7#。</figcaption></figure></div>
+<h2>同じ配置でも、Qf7はステイルメイト</h2>
+<p>1.Qf7も黒キングの逃げ先g8・g7・h7をすべて押さえます。ただしh8に王手はかかっていません。黒番で合法手がないため、引き分けになります。</p>
+<div data-article-replay="chess" data-kifu="stalemate.pgn" data-commentary="stalemate.md"><figure><figcaption>黒キングの逃げ道をふさぐ1.Qf7。</figcaption></figure></div>
+<h2>白キングをg5へ下げると、黒がクイーンを取れる</h2>
+<p>キングがg5にいると、同じQg7にも王手はかかりますが、白キングからg7に利きません。黒の唯一の合法手はKxg7です。クイーンを取った後はキングだけが残るため引き分けです。</p>
+<div data-article-replay="chess" data-kifu="capture.pgn" data-commentary="capture.md"><figure><figcaption>白キングg5では1.Qg7+ Kxg7。</figcaption></figure></div>
+<details><summary>検証範囲</summary><p>ブリキの合法手生成と棋譜盤のchess.js 1.4.0で、両局面の白29合法手を照合しました。白キングg6では即詰み５手・ステイルメイト２手、g5では即詰み０手・ステイルメイト１手でした。二手以上かかる最短の勝ち方は調べていません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

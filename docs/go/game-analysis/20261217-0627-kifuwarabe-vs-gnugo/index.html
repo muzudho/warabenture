@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45手目のパスを、アタリの黒一石から見直す | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261217-0627-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="../../articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<script type="module" src="/assets/go-board-controls.js"></script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main>
+<nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>45手目のパスを、アタリの黒一石から見直す</h1><p class="lead">黒が45手目にパスしたとき、右下のH2はJ2だけのアタリでした。先にJ2へつなげば、白G5のあとも実戦と同じF4で中央をつなげます。</p>
+<section class="article-data" aria-label="対局データ">
+<p><strong>執筆日</strong>　2026-12-17<br><strong>執筆</strong>　Codex<br>
+<strong>対局日時</strong>　<time datetime="2026-12-17T06:27:17.547+09:00">2026-12-17 06:27（日本時間）</time><br>
+<strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go<br>
+<strong>対局条件</strong>　CGOS第1716665局、９路、コミ７<br><strong>結果</strong>　94手、白56点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦棋譜</a> ／ <a href="save-h2.sgf" download>先に黒J2へつなぐ検討</a>（SGF）</p>
+</section>
+<h2>白G5の前に、右下にはすでにアタリがあった</h2>
+<p>白44手目C6の直後、右下の黒H2にはJ2しか呼吸点がありません。黒は45手目にパスし、白J2ならこの一石をすぐ取れる局面でした。実戦の白はG5と打ち、G4・H4の二石をF4だけのアタリにしました。黒47手目F4は周りの黒石をつなぎ、六石の連に五つの呼吸点を作ります。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒45手目パス、白G5、黒F4。右下の黒H2はまだアタリのままです。</figcaption></figure></div>
+<h2>先に黒J2へ打っても、F4は残る</h2>
+<p>検討では黒45手目にJ2でH2とつなぎます。右下の黒二石にはJ1とJ3の呼吸点が残ります。白が実戦と同じG5へ打てば、黒はF4で中央の六石をつなげます。この手順が示すのは、白G5に対して黒が二か所の連絡を両立できたことです。</p>
+<div data-article-replay="go" data-kifu="save-h2.sgf" data-commentary="save-h2.md"><figure><figcaption>検討。黒J2、白G5、黒F4で、黒は右下と中央をそれぞれつなぎます。</figcaption></figure></div>
+<details><summary>エンジンがパスを選んだ理由</summary><p>隔離版の通常評価はB7を選びました。その後の継続比較はB7とパスの二択で、模擬終局の黒の暫定点がB7でマイナス15、パスでマイナス６だったため、パスが選ばれました。J2はその比較に入っていません。同じ進め方でJ2も試すとプラス６でした。この違いから、パスを比較するときにJ2のような救出も候補に入れる余地があります。暫定点はこのエンジン同士の模擬対局で得た値です。</p></details>
+<p>パスを比較するときに、アタリの一石が二呼吸点に回復する着手を候補に加えました。この実戦を修正版で再生すると黒45手目はJ2になります。実戦２局の全223局面を同じ手順で再生した比較では、着手が変わったのはこの局面だけでした。検証済みの修正版を対局用の試験３系に配布し、次局からの切替を要求しました。</p>
+<details><summary>検証範囲</summary><p>実戦94手と検討を合法再生しました。終局の面積は黒16・白65で、コミ７を含めたCGOSの結果と一致します。白G5以外の応手を含めて、黒J2の後の勝敗までは読んでいません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

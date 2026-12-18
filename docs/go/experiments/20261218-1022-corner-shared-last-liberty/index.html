@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2を詰めると、隅の離れた二石をA1で同時に取れる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261218-1022-corner-shared-last-liberty/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>B2を詰めると、隅の離れた二石をA1で同時に取れる</h1>
+<p class="lead">隅のA1は黒石に囲まれています。黒A2・B1がそれぞれ最後に残す呼吸点がA1なら、白はA1に打てます。斜めのB2がどちらの色になるかで、その着手の合法性が変わります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>初期配置</strong>　５路盤、黒A2・B1、白A3・C1を固定。B2の石と手番を変えた作成局面。</p>
+<p><a href="immediate.sgf" download>すぐ取る棋譜</a> ／ <a href="preparation.sgf" download>B2から詰める検討</a> ／ <a href="connection.sgf" download>黒B2でつなぐ検討</a>（SGF）</p></section>
+<h2>B2に白石があると、A1が二石の最後の呼吸点</h2>
+<p>黒A2の隣接点はA1・A3・B2、黒B1の隣接点はA1・B2・C1です。A3・B2・C1に白石があれば、二つの独立した黒連の最後の呼吸点がA1一つになります。白A1で両方を取り上げられるため、白石には新たな呼吸点A2とB1が生まれます。</p>
+<div data-article-replay="go" data-kifu="immediate.sgf" data-commentary="immediate.md"><figure><figcaption>白A1で、つながっていない黒二石を同時に取る。</figcaption></figure></div>
+<h2>B2が空いていれば、先にそこを詰める</h2>
+<p>B2も空点なら黒二石にA1・B2の二呼吸点があり、白A1は自殺手になります。そこで白は先にB2へ打ちます。黒二石はA1一つのアタリとなり、黒がA1へ打ってつなごうとしても自分の最後の呼吸点を埋めてしまいます。</p>
+<p>黒B3には白A3とB2を同時にアタリにする狙いがあります。ここでも白A1で黒二石を取ると、A3とB2の呼吸点が増えます。黒のパスを含めて全20の合法応手を調べ、白A1で元の二石を取れることを確認しました。</p>
+<div data-article-replay="go" data-kifu="preparation.sgf" data-commentary="preparation.md"><figure><figcaption>白B2、黒B3、白A1と進める。</figcaption></figure></div>
+<h2>黒が先にB2を打てるなら、三石が連絡する</h2>
+<p>同じ初期配置で黒の番なら、黒B2と打ってA2とB1をつなげられます。黒三石の呼吸点はA1・B3・C2です。この直後の白A1は打てません。黒の連全体の最終的な生死にはさらに読みが必要です。</p>
+<div data-article-replay="go" data-kifu="connection.sgf" data-commentary="connection.md"><figure><figcaption>黒B2から先に連絡する場合。</figcaption></figure></div>
+<details><summary>検証方法と参考規則</summary><p>単純コウと自殺手禁止で検討し、八方向・黒白交換の16形、黒応手合計320通りで同じ捕獲結果を確認しました。日本式の死活判定CLIを現行ソースから隔離ビルドし、各３秒で黒連を下調べしました。白B2のある二局面では攻撃先手・防御先手の有限捕獲を記録しましたが、公式の死石判定は保留です。黒B2の連絡後も判定は保留でした。本文では具体的な着手と石の増減を比較しています。<a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku04.html">日本棋院の規約解説 第四条</a>、<a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku05.html">第五条</a></p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

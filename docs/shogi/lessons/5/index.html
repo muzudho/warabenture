@@ -6,16 +6,21 @@
 <link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/research-world.css"><script src="/assets/lesson-references.js" type="module"></script>
 <link rel="stylesheet" href="/assets/article-data.css">
 <link rel="stylesheet" href="/assets/article-pager.css">
-<link rel="stylesheet" href="/assets/game-index-trail.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
 </head><body data-research-world="shogi">
-<header class="site-header wrap research-page-frame">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/lessons/" aria-label="将棋の気づきメモ" title="将棋の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
 </nav>
 </header>
-<main data-research-page="articles" data-shogi-article>
+
+<main data-shogi-article>
 <nav class="article-pager article-pager--top" aria-label="冒頭の記事ナビゲーション">
   <a class="article-pager__previous" href="/shogi/lessons/4/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前の記事</span></a>
   <a class="article-pager__index" href="/shogi/lessons/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
@@ -67,11 +72,14 @@
   
 </nav>
 </main>
-<footer class="site-footer wrap research-page-frame">
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
   <span class="game-index-trail__separator" aria-hidden="true">›</span>
-  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/lessons/" aria-label="将棋の気づきメモ" title="将棋の気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
 </nav>
-<div class="research-footer-note">きふわらべと、その作者の冒険。</div>
-</footer></body></html>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

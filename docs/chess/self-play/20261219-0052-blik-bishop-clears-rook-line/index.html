@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビショップの王手でルークの道を空け、相手のルークを取る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261219-0052-blik-bishop-clears-rook-line/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>ビショップの王手でルークの道を空け、相手のルークを取る</h1>
+<p class="intro">自分のビショップが、ルークと相手のルークの間にあります。黒はビショップを動かして道を空ける手と、王手をかける手を一度に行いました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 00:52 JST<br><strong>対局者</strong>　白ブリキ試験04（1系・深さ3）<br><strong>対局相手</strong>　黒ブリキ試験08（1系・深さ7）<br><strong>条件</strong>　ローカルリーグ第50局、1着手1000ms<br><strong>結果</strong>　96着手で黒チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="alternative.pgn" download>王手をせずに道を空けた場合</a>（PGN）</p></section>
+<h2>自分のビショップがルークの道を塞いでいる</h2><p>43.a4の後、黒ルークg4と白ルークd4の間のe4に黒ビショップがいます。このとき黒Rxd4は合法手にありません。</p>
+<p>黒43...Bg2+は、e4からビショップを外して横の道を空けながら、h3の白キングに王手をかけます。白キングからg2のビショップを取る動きは、g4の黒ルークが守っているため違法です。白の全合法応手は44.Kh2だけで、黒44...Rxd4で白ルークが取れます。白は45.Kxg2でビショップを取り返しましたが、ルークとビショップの交換になりました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。43...Bg2+から44...Rxd4、さらに最後の詰みまで。</figcaption></figure></div>
+<h2>王手をかけずに道を空けたらどうなるか</h2><p>同じ局面で黒43...Bf3も横の道を空けますが王手にはなりません。白44.Rd6なら黒の次の一手でそのルークを取れません。王手をかけることで、白がルークを逃がす機会を消したことが分かります。</p>
+<div data-article-replay="chess" data-kifu="alternative.pgn" data-commentary="alternative.md"><figure><figcaption>検討。黒Bf3には白Rd6という退避がある。</figcaption></figure></div>
+<h2>二つのルークから、唯一の二手詰めへ</h2><p>47.Kh3の局面の黒の全33合法手を調べました。黒が二手以内で必ず詰める初手は47...Ra3+だけでした。白48.Kxh4が唯一の合法応手で、48...Rh2#でチェックメイトです。</p>
+<h2>浅い探索では、別の勝ち方もあった</h2><p>実対局と同じDLLを隔離して調べると、深さ1は43...f5を選び、深さ3と上限7ではBg2+でした。そこで王手の唯一の応手後のルーク取りを4着手まで調べる試験設定を作りました。81局面の405応答全合法、設定オフと旧版の差は0、既存のクイーン取り設定の差も0。新設定のオンでこの局面と色反転だけBg2+/Bg7+に変わりました。</p><p>ところが深さ1同士の継続比較では、オフは43...f5、44.Rxe4、44...fxe4で白ルークを取って17着手で詰みました。オンではBg2+から白ルークを取ったあと、三回同一局面を引き分け扱いする試験で38着手の引き分け。色反転でも同じ結果でした。相手の応手や勝ち切り方によって結果が変わるため、この試験設定は採用を見送りました。</p>
+<p>五回同一局面まで進める試験でも、拡張設定オンの両色は46着手で引き分け、オフは17着手で詰みました。詰みを逃す直前の局面から、相手の次の一手で五回目になる往復を避ける<a href="/chess/tactics/9/">作戦ノート9</a>も検証しました。</p><details><summary>検証記録</summary><p>PGNとJSONの96着手が一致し全合法、詰みを独立確認。白黒のDLL SHA-256はF84D979C…6370で1系実体と一致。王手への応手、Bf3の代替、二手詰めの全枝を調べました。勝敗差だけから深さ7の一般的な棋力向上を確定するものではありません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

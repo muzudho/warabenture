@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b8へ逃げると、ビショップが退路を閉じる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/lessons/3/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/lessons/" aria-label="チェスの気づきメモ" title="チェスの気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page" data-research-page="articles"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">気づきメモ</a></nav>
+<h1>b8へ逃げると、ビショップが退路を閉じる</h1>
+<p class="intro">黒には王手をかわす手が４つありました。d7へ逃げれば二手以内の詰みを避けられます。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p><p><strong>対局日時</strong>　<time datetime="2026-12-17T20:52:28.2679001+09:00">2026年12月17日 20:52</time></p><p><strong>対局者</strong>　白 きふわらべブリキ試験05（深さ４）、黒 きふわらべブリキ試験02（深さ１、王手中の二手詰み回避オン）</p><p><strong>記録</strong>　ローカルリーグ第22局。<a href="game.pgn" download>実戦</a> ／ <a href="variation.pgn" download>Kd7で逃げる試験対局</a>（PGN）</p></section>
+<h2>b8では、白がビショップを出す一手を持てる</h2>
+<p>白21.Qxc5+に、黒は21…Kb8と逃げました。白22.Bg2でg2のビショップの斜めの利きがb7とa8まで届きます。黒はa3しか打てず、白23.Rh8#で詰みました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。Bg2で退路を押さえ、次にルークで詰ませます。</figcaption></figure></div>
+<h2>d7なら、少なくとも白にもう一手かかる</h2>
+<p>黒の４合法手を比べると、その後の白の強制詰みを二手以内で防ぐのは21…Kd7だけでした。黒21…Kd8と21…Kb7にも二手以内の詰みがあります。Kd7からの試験対局では、白はRxa4、Ra7、Rh8#と三手かけて詰ませました。</p>
+<div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md"><figure><figcaption>検討。Kd7に白はa4のポーンを取り、ルークでもう一度寄せます。</figcaption></figure></div>
+<h2>同じ回避オプションで、探索上限を比較</h2>
+<p>旧ビルドは二手詰み回避をオンにしてもKb8を選びました。試作版では専用探索の上限を4,096から8,192ノードに調整し、60ミリ秒の上限を維持しました。深さ１・２、持ち時間20・50・1,000ミリ秒の各設定で５回ずつ比べると、試作版のオンは全30回でKd7、オフは全30回でKb8でした。元の局面と色を反転した局面からの短い継続対局では、オンは詰みを遅らせましたが、すべて負けました。</p>
+<p><a href="/chess/tactics/3/">王手中の二手詰み回避の作戦ノート</a> ／ <a href="/chess/self-play/20261213-0845-blik-bg2-rh8/">同じ手順の自己対局分析</a></p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/lessons/" aria-label="チェスの気づきメモ" title="チェスの気づきメモ"><span class="article-category-mark article-category-mark--idea" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
