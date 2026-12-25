@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#15 できるなら、取れる駒は取る | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/shogi/tactics/15/">
+<link rel="stylesheet" href="/go/articles.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<h1>できるなら、取れる駒は取る</h1>
+<p class="lead">駒を取る作戦には、取り返されたときの駒損を避ける方式もあります。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026年12月20日</p>
+<p><strong>USIオプション</strong>　<code>PreferCaptures</code>（既定 0、範囲 0～2）</p>
+<p><strong>実装状況</strong>　きふわらべ将棋メープルのC#ソース、練習対局用WebAssembly</p>
+</section>
+<h2>適用条件</h2><p><code>0</code> はオフ、<code>1</code> は取れる駒を取る、<code>2</code> は取り返されるときは相手より価値の高い駒で取らない方式です。方式2では、着手後に相手が合法手で取り返せるかを調べ、駒損になる交換を避けます。ほかに合法手がない場合は候補を残します。</p>
+<h2>駒の価値</h2><p>玉 ＞ 竜 ＞ 馬 ＞ 飛 ＞ 角 ＞ 金 ＞ 全 ＞ 銀 ＞ 圭 ＞ 杏 ＞ 桂 ＞ 香 ＞ と ＞ 歩。移動前の駒の種類で比較し、取り返しの有無を着手後の局面で判定します。</p>
+<h2>今後の研究</h2><p>わらべもちと酢紺ぶしの練習対局では方式2を使います。角で銀を取り、直後に角を取り返される「角キック」のような交換を減らします。</p>
+</main>
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

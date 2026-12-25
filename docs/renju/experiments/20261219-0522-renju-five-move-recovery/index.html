@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白の三手勝ちを消した黒にも、五手の連四が残っていた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-0522-renju-five-move-recovery/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav>
+<h1>白の三手勝ちを消した黒にも、五手の連四が残っていた</h1><p class="intro">第54局から作った検討図の黒の四を迫る順序を変えると、白の三手以内の勝ち筋が消えました。さらに白の連四を調べると、別の順序でも白J13から勝てることが分かりました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　15路、中央H8初手のルール。第54局32手目からの検討図で、白38J12の直後を全合法黒手から探索。実戦そのものの38手目ではありません。</p><p><strong>検討棋譜</strong>　<a href="n9.sgf" download>N9先</a> ／ <a href="o9.sgf" download>O9先</a> ／ <a href="o10.sgf" download>O10先</a>（SGF）</p></section>
+<h2>黒L10で受けても白J13から始められる</h2><p>前回の<a href="/renju/experiments/20261219-0507-renju-four-order-defense/">四を迫る順序の比較</a>では、黒39O10・白40O9・黒41O14・白42O13・黒43N9・白44M10・黒45L10と進めると、黒が白の即五連を止められることを確認しました。しかし、白46J13で四を作ると、五連完成点はJ14の一つです。</p><p>黒47J14で受けても、今度は白48H13が横の四になります。白の五連完成点はG13とL13です。黒が片方を止めても白がもう片方を打てます。黒G13に対して白L13で勝つ合法手順を盤図で示します。</p>
+<div data-article-replay="renju" data-kifu="o10.sgf" data-commentary="o10.md"><figure><figcaption>黒O10、O14、N9の順でも、白J13から5手で白勝ち。</figcaption></figure></div>
+<h2>黒が先に置く四を変えても、白の勝ち筋が同じになる</h2><p>黒39N9から白40M10・黒41L10と早く止める場合も、黒39O9・白40O10・黒41N9・白42M10・黒43L10と進める場合も、同じ白J13・黒J14・白H13が使えます。</p>
+<div data-article-replay="renju" data-kifu="n9.sgf" data-commentary="n9.md"><figure><figcaption>N9から先に迫った場合。</figcaption></figure></div>
+<div data-article-replay="renju" data-kifu="o9.sgf" data-commentary="o9.md"><figure><figcaption>O9から先に迫った場合。</figcaption></figure></div>
+<table><thead><tr><th>黒L10直後</th><th>白J13の唯一の受け</th><th>白H13後の五連点</th><th>白H13後の全合法黒応手</th></tr></thead><tbody><tr><td>41手目</td><td>J14</td><td>G13、L13</td><td>182</td></tr><tr><td>43手目</td><td>J14</td><td>G13、L13</td><td>180</td></tr><tr><td>45手目</td><td>J14</td><td>G13、L13</td><td>178</td></tr></tbody></table>
+<h2>38手目直後の検討図で白の勝ちを証明できた</h2><p>白38J12直後、黒が打てる186手（パスを含む）をすべて調べました。即五連、白の短い強制勝ち、黒の四を一手受けてからの再検査、白の連四の順に探索し、白が勝てる応手を示せました。同一局面をまとめた21の黒番局面で黒の合法手を延べ3,839手検査し、白が二つの勝ち点や黒の禁手を利用する末端では231,254通りの合法な黒応手を再生しました。この検討図で黒が次に打つ手を含め、最大12着手以内に白勝ちを作れることを確認しました。最短の勝ち手数は未確定です。</p>
+<h2>きふわらべ連珠シリコンの選択</h2><p>現行ソースと一致する隔離ビルドで3局面を8対称にして、計72応答の合法性を確認しました。連四オプションContinuousFourを有効にした48応答はすべて白J13に相当する手を選びました。既存作戦4のPreferShortContinuousFourをオンにしても同じです。連四を無効にした24応答はJ13を選びませんでした。有効時の最大応答時間は9ms未満でした。</p><p>白J13からの勝ち筋は既存の作戦で再現できました。この検証によるプログラム変更や配備はありません。</p><p><a href="/renju/tactics/3/">作戦ノート3　四を続ける攻め</a> ／ <a href="/renju/tactics/4/">作戦ノート4　短い勝ち筋を選ぶ</a> ／ <a href="/renju/self-play/20261219-0437-silicone-six-fours-counter/">元の第54局</a></p></main></body></html>

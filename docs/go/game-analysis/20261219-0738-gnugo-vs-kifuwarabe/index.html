@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ呼吸点を詰める順序でも、取り返される石が変わる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-0738-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>同じ呼吸点を詰める順序でも、取り返される石が変わる</h1>
+<p class="lead">先ほどと同じ相手のGNU Goとほぼ同じ棋譜になりました。違いは黒の三手の順序です。その順序の違いを調べると、黒が白をアタリにしたとき、白から取り返せる場合があることが分かりました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 07:38 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718066局、9路、コミ7<br><strong>結果</strong>　101手、黒74点勝ち（CGOS記録）</p><p><a href="game.sgf" download>実戦SGF</a> ／ <a href="/go/game-analysis/20261219-0618-gnugo-vs-kifuwarabe/">前の対局の分析</a></p></section>
+<h2>三つの呼吸点を詰める順序が入れ替わった</h2>
+<p>第1718027局と第1718066局はいずれも101手で、黒69・85・87手の三手だけが異なります。68手後の左の白十五石にはB4・C2・A3の三呼吸点があります。</p>
+<table><thead><tr><th>対局</th><th>黒69</th><th>黒85</th><th>黒87</th></tr></thead><tbody><tr><td>前の1718027局</td><td>B4</td><td>A3</td><td>C2</td></tr><tr><td>新しい1718066局</td><td>C2</td><td>B4</td><td>A3</td></tr></tbody></table>
+<div data-article-replay="go" data-kifu="old.sgf" data-commentary="old.md"><figure><figcaption>前の対局。黒B4・A3・C2の順。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>新しい対局。黒C2・B4・A3の順。</figcaption></figure></div>
+<p>どちらの実戦でも黒は87手目で左の白十五石を取り、最終的に黒74点勝ちです。69手目の違いが、その後の捕獲の選択に与える影響を調べました。</p>
+<h2>B4の後に、A3を急ぐと白A6が反撃する</h2>
+<p>前の対局の黒69 B4、白70 D9の直後、白十五石はA3・C2の二呼吸点です。ここで黒71 A3を打つと白十五石をアタリにできますが、黒A3・A4・A5・B4の四石にもA6しか呼吸点がありません。白72 A6と打てば四石を取り返し、元の白十五石の呼吸点はB4・C2・A5・A3の四か所になります。</p>
+<div data-article-replay="go" data-kifu="old-a3.sgf" data-commentary="old-a3.md"><figure><figcaption>前の対局からの変化。黒A3の直後に白A6が黒四石を取る。</figcaption></figure></div>
+<p><a href="old-a3.sgf" download>白の反撃の変化SGF</a></p>
+<p>黒71 C2とする場合には白の全九合法応手を調べても、次の黒合法着手で元の白十五石を捕獲できました。黒71 A3の場合、九応手中八応手では次の一手で捕獲できますが、白A6が反例でした。前の実戦では黒75 A6を先に打ったため、85手目のA3ではこの取り返しはできなくなります。</p>
+<h2>C2を先に詰めた対局では、どちらからも取れる</h2>
+<p>新しい対局の黒69 C2、白70 D9の直後に残った呼吸点はB4・A3です。黒71 B4でも黒71 A3でも、それぞれ白の全九合法応手の後に黒の次の一手で元の白十五石を取れます。新しい順序で黒71 A3と打った場合、黒A3・A4・A5の三石にはB4とA6が呼吸点として残り、白がA6に打ってもこの黒三石は取れません。</p>
+<div data-article-replay="go" data-kifu="new-a3.sgf" data-commentary="new-a3.md"><figure><figcaption>新しい対局からの変化。黒A3、白パス、黒B4で白十五石が取られる。</figcaption></figure></div>
+<table><thead><tr><th>黒69の実戦着手</th><th>黒71の候補</th><th>白全合法応手のうち、次に十五石を取れる数</th></tr></thead><tbody><tr><td>B4</td><td>C2</td><td>9 / 9</td></tr><tr><td>B4</td><td>A3</td><td>8 / 9</td></tr><tr><td>C2</td><td>B4</td><td>9 / 9</td></tr><tr><td>C2</td><td>A3</td><td>9 / 9</td></tr></tbody></table>
+<p><a href="old-c2.sgf" download>前局・黒C2変化</a> ／ <a href="new-b4.sgf" download>新局・黒B4変化</a> ／ <a href="new-a3.sgf" download>新局・黒A3変化</a></p>
+<p>複数の呼吸点を詰めるときは、どこから打つかで攻める側への反撃の余地も変わります。短い捕獲読みでは、対象連の最後の呼吸点だけでなく、白が別の石を取る合法応手も検査する必要があります。</p>
+<details><summary>検証条件</summary><p>二局ともCGOS終局ログから101手を復元し、単純コウ、自殺手禁止、捕獲、パスを独立合法再生。終局黒50石・白0石、黒地31・白地0、黒が取った白36石、白が取った黒0石から面積差B+74・死石除去前参考日本式差B+60です。黒71手の四候補について白の盤全体の合法応手各九通りを列挙しました。変化は元の十五石を短く捕獲できるかを比較したもので、全盤の最善手を証明したものではありません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

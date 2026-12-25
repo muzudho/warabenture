@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の歩で塞がれた角道を開くと、どこまで行けるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0622-maple-bishop-blocked-by-pawns/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>自分の歩で塞がれた角道を開くと、どこまで行けるか</h1>
+<p class="lead">前へ進めた自分の歩が、角の斜めの利きを塞いでいます。歩をさらに一つ進め、増えた角の行き先とその安全性を調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　メープル第56局38手目直後（先手4系作戦9オフ、後手6系、80手千日手）。同手順の対局は既刊の自己対局分析にも掲載。</p><p><a href="game.csa" download>実戦</a> ／ <a href="center.csa" download>５四歩の検討</a> ／ <a href="edge.csa" download>７四歩の検討</a>（CSA）</p></section>
+<h2>６六角の斜め前にあるのは、自分の５五歩と７五歩</h2>
+<p>先手は35手目までに、９筋から１筋の歩をそれぞれ二度ずつ進めました。37手目に６六角と上がると、角の斜め前には自分の５五歩と７五歩があるため、これらを飛び越えて進むことはできません。後ろの斜めの７七・５七・８八・４八の４升が合法な行き先です。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>第56局の実戦。６六角の前方の角道が塞がっている。</figcaption></figure></div>
+<h2>５四歩を突くと、３三まで角が動ける</h2>
+<p>38手目の直後に▲５四歩を選び、その次の後手は実戦と同じ△７二飛を指すと仮定しました。５五が空くと、６六角が向かえる場所が４升から７升に増えます。３三では成りと不成のどちらも選べ、合法な角の手は８種類になります。</p>
+<p>ただし▲３三角成で歩を取ると、後手の２一桂、４二銀、３二金、２二角はいずれも３三の馬を取り返せます。先手の駒得評価は歩を取って成った直後の＋400から、取り返された後の−1400に変わります。</p>
+<div data-article-replay="shogi" data-kifu="center.csa" data-commentary="center.md"><figure><figcaption>検討。角道が開いても３三の守備が残る。</figcaption></figure></div>
+<h2>７四歩を突いた側にも守備駒がある</h2>
+<p>今度は▲７四歩で７五を開け、同じ△７二飛のあとを調べます。このときも６六角の行き先は７升、合法な角の手は８種類になります。９三の歩は角で取って成れますが、後手８一桂と９二香のどちらも馬を取り返す手が合法です。</p>
+<div data-article-replay="shogi" data-kifu="edge.csa" data-commentary="edge.md"><figure><figcaption>検討。９三の馬を香で取り返す。</figcaption></figure></div>
+<h2>角が動ける場所の数と、着手の評価を比較する</h2>
+<table><thead><tr><th>39手目</th><th>２着手の駒点</th><th>４着手の駒点</th><th>６着手の駒点</th></tr></thead><tbody><tr><th>▲７七角（実戦）</th><td>0</td><td>0</td><td>-200</td></tr><tr><th>▲５四歩</th><td>-200</td><td>-200</td><td>-200</td></tr><tr><th>▲７四歩</th><td>-200</td><td>-200</td><td>-200</td></tr></tbody></table>
+<p>この局面の角道を開く二つの候補は、２着手の駒点比較で実戦より低い評価でした。行き先が増えることと、相手の駒を安全に取ることには違いがあると分かります。読みが長くなれば別の狙いも発見できるかもしれません。</p>
+<details><summary>検証方法と限界</summary><p>実戦80手すべての合法性と44・56・68・80手目直後の同一局面を確認しました。38手目直後の全47合法候補を２・４着手まで調べ、表の３候補は６着手まで比較。合法な角の手の数は成り・不成を別に数え、後手の応手は比較のため△７二飛に固定しました。３三・９三の角成り後、後手の全合法応手から取り返し手を抽出しました。駒点と詰み判定の限定探索であり、千日手点数や勝敗の有利不利は含みません。棋譜３本を共通ビューアーで再生確認しました。</p></details>
+<p><a href="/shogi/self-play/20261218-1822-maple-equal-repetition/">関連記事　０点同士でも、角と飛車の往復を続けるか</a> ／ <a href="/shogi/self-play/20261219-0422-maple-bishop-exchange/">４四歩で角を呼ぶ手、３四歩で角を交換する手</a></p>
+</main></body></html>

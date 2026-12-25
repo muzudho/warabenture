@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角を守り、金で飛車を取り返す準備をする | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0852-maple-gold-protects-bishop/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>角を守り、金で飛車を取り返す準備をする</h1>
+<p class="lead">飛車に角を狙われたとき、歩で道を塞ぐ手や角を逃がす手以外に、金を寄せて取り返す準備をする手もあります。将棋メープルの実戦を元に、すべての合法候補を四着手先まで比べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　2026-12-19 08:29のFloodgate elmo戦、10手目・12手目の直後<br><strong>比較法</strong>　先手側の駒点、合法手による二着手・四着手ミニマックス<br><strong>検討棋譜</strong>　<a href="cover10.csa" download>10手後の角取りと反撃</a> ／ <a href="worst10.csa" download>10手後の別の応手</a> ／ <a href="cover12.csa" download>12手後の角取りと反撃</a> ／ <a href="worst12.csa" download>12手後の別の応手</a>（CSA）</p></section>
+<h2>角を取った飛車を何で取り返すか</h2><p>実戦では後手飛車が８六に進み、８八の先手角を狙います。▲７八金は駒を取らず、８八角の横に守りを増やす手です。後手の△８八飛成には▲８八金で竜を取り返す合法手があります。この三着手の駒点は0、−1800、＋400と推移します。</p>
+<div data-article-replay="shogi" data-kifu="cover10.csa" data-commentary="cover10.md"><figure><figcaption>角を取られた直後に金で竜を取り返す検討。</figcaption></figure></div>
+<h2>相手が角を取らないときも調べる</h2><p>▲７八金を選んだ後、後手は角を取らず別の駒を狙うこともできます。四着手の読みでは、△６六角、▲６六飛、△６六飛という変化が残り、先手の駒点は−600です。それでも10手後の37合法候補で唯一の最高評価でした。二着手では次の取り返しを読む前に探索が終わるため、▲７八金は−1800でした。</p>
+<div data-article-replay="shogi" data-kifu="worst10.csa" data-commentary="worst10.md"><figure><figcaption>別の駒交換が起きる四着手の手順。</figcaption></figure></div>
+<h2>既に竜が侵入した局面で金を寄せる</h2><p>実戦は先手が９四歩を突き、後手が８七飛成。12手後でも▲７八金から△８八竜、▲８八金が合法で、三着手の駒点は−200、−1800、＋400です。</p>
+<div data-article-replay="shogi" data-kifu="cover12.csa" data-commentary="cover12.md"><figure><figcaption>竜に角を取られても金で取り返せる。</figcaption></figure></div>
+<p>後手が△８二竜と引く四着手の変化では、▲８三歩打、△８三竜となり−400。12手後の39候補の中でも▲７八金が唯一の四着手最高評価です。</p>
+<div data-article-replay="shogi" data-kifu="worst12.csa" data-commentary="worst12.md"><figure><figcaption>竜が引く別の応手。</figcaption></figure></div>
+<table><thead><tr><th>実戦の手数直後</th><th>候補</th><th>二着手</th><th>四着手</th></tr></thead><tbody><tr><td>10手</td><td>▲８七歩打</td><td>−400</td><td>−2000</td></tr><tr><td>10手</td><td>▲９七角</td><td>−840</td><td>−1340</td></tr><tr><td>10手</td><td>▲９四歩（実戦）</td><td>−1800</td><td>−1150</td></tr><tr><td>10手</td><td>▲７八金</td><td>−1800</td><td>−600</td></tr><tr><td>12手</td><td>▲９三歩不成（実戦）</td><td>−1600</td><td>−1150</td></tr><tr><td>12手</td><td>▲９三歩成</td><td>−1150</td><td>−1150</td></tr><tr><td>12手</td><td>▲７八金</td><td>−1800</td><td>−400</td></tr></tbody></table>
+<p>10手後で四着手の次点は９六・９七・９八香の−840。12手後では９三歩成・不成などが−1150で次点でした。四着手の全候補探索には合計約6.7秒を要し、通常の200msの思考設定ではそのまま利用するのが難しい方法です。</p>
+<details><summary>検証と限界</summary><p>全76候補について、通常の合法手生成を使用し、双方の候補からミニマックスで四着手の駒点を求めました。六着手の試行では各候補に30万節点の上限を設けましたが、▲７八金はいずれの開始局面でも上限に達し、六着手での順位は未確定です。二着手の実装に単純に金を優先する規則を足しても一般には成り立つと限りません。守備駒を寄せ、次に高価な相手駒を取り返せるかを選別する研究の材料にします。思考エンジンのソース、稼働設定、配備は変更していません。</p></details>
+<p>関連記事 <a href="/shogi/game-analysis/20261219-082957-kifuwarabe-vs-elmo/">飛車の道を歩で塞いでも、４着手では形勢評価が逆転する</a></p>
+</main></body></html>

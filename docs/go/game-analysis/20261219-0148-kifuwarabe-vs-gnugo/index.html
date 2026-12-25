@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三つの黒連をつなぐと、白は外から取りに来られる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-0148-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>三つの黒連をつなぐと、白は外から取りに来られる</h1><p class="lead">三つの黒連をつないでも、呼吸点を増やせなければ取られやすくなります。相手が外から逃げ道を塞ぐ手もあることを調べました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 01:48 JST<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1717890局、9路、コミ7<br><strong>結果</strong>　88手、白42点勝ち（CGOS記録）</p><p><a href="game.sgf" download>実戦SGF</a></p></section>
+<h2>三連とも二呼吸点、つないでも二呼吸点</h2><p>白54 H7の直後、黒J9一石とH8一石はどちらもH9・J8、黒J6・J7二石はJ8・H6を呼吸点としています。黒55 J8で三連は五石の連になりますが、呼吸点はH9・H6の二つです。白56 H6で五石がアタリになり、白76 H9で取られました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の黒55 J8。三連がつながるが呼吸点は増えない。</figcaption></figure></div>
+<h2>黒五石は三着手以内に取られる</h2><p>黒J8の後、白H6と打つと、黒が次の合法手をどこに打っても白は元の四石を三着手以内に取れます。もし黒がH9へ伸びれば六石ですが、呼吸点はG9だけです。白G9で六石を取れます。白H6はこの三着手以内の捕獲を保証する唯一の最初の白手でした。</p>
+<div data-article-replay="go" data-kifu="proof-j8.sgf" data-commentary="proof-j8.md"><figure><figcaption>黒J8に白H6、黒H9、白G9の検討。</figcaption></figure></div>
+<p>黒H9を先に打つ場合には、上の黒二連は三石につながりますが、白はG9またはH6から元の四石を五着手以内に取れます。</p>
+<div data-article-replay="go" data-kifu="proof-h9.sgf" data-commentary="proof-h9.md"><figure><figcaption>上の黒二石を先につないだ場合。</figcaption></figure></div>
+<h2>直接の呼吸点を攻めなくても、取る準備ができる</h2><p>黒H6から伸びる場合、下の黒三石はJ8一つのアタリです。すぐJ8で三石を取ることもできますが、元の黒四石すべてを五着手以内に取るには、白G9が唯一の最初の手でした。G9はこの時点で三つの対象黒連のどの呼吸点にもなっていません。先に外からH9への逃げ道を妨げる着手です。</p>
+<div data-article-replay="go" data-kifu="proof-h6.sgf" data-commentary="proof-h6.md"><figure><figcaption>黒H6に、白G9と外から打つ検討。</figcaption></figure></div>
+<p>白G9の後の黒全24合法応手（パスを含む）に、残り三着手以内で四石を取る白の応手がありました。23応手には白H9があり、黒H9と打ってきた場合には白J8などで取れます。呼吸点だけを白の攻め手候補にする探索では、この黒H6の反例を七着手上限まで見つけられませんでした。全合法手に広げると五着手で証明できました。</p>
+<h2>全局で選んだ結果も確認する</h2><p>54手後に黒J8、H9、H6、G9、パスを指定して同一エンジン同士で進めました。局所の限定証明では黒J8は三着手、H9とH6は五着手で元四石が取られます。黒G9とパスでは七着手以内の全合法読みは予算切れで保留です。全局で黒が勝った比較はありませんでした。</p>
+<table><thead><tr><th>着手候補</th><th>対象側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">J8</th><td>-33</td><td>34</td><td><a href="old-opponent-root54-J8-normal.sgf" download>通常</a> ／ <a href="old-opponent-root54-J8-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H9</th><td>-33</td><td>34</td><td><a href="old-opponent-root54-H9-normal.sgf" download>通常</a> ／ <a href="old-opponent-root54-H9-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H6</th><td>-37</td><td>34</td><td><a href="old-opponent-root54-H6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root54-H6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">G9</th><td>-36</td><td>34</td><td><a href="old-opponent-root54-G9-normal.sgf" download>通常</a> ／ <a href="old-opponent-root54-G9-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">PASS</th><td>-34</td><td>30</td><td><a href="old-opponent-root54-PASS-normal.sgf" download>通常</a> ／ <a href="old-opponent-root54-PASS-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>逆に黒H6直後の白番を調べると、通常選択はJ8で即三石を取りました。元の四石を五着手以内に取る白G9を指定しても、全局の参考日本式点差は+36で、通常J8の+37よりわずかに小さくなりました。局所の確実な捕獲手順を知ることと、全盤の得点は別の比較が必要です。</p>
+<table><thead><tr><th>着手候補</th><th>対象側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">通常 J8</th><td>+37</td><td>33</td><td><a href="old-opponent-root55-AUTO-normal.sgf" download>通常</a> ／ <a href="old-opponent-root55-AUTO-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">G9</th><td>+36</td><td>35</td><td><a href="old-opponent-root55-G9-normal.sgf" download>通常</a> ／ <a href="old-opponent-root55-G9-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">J8</th><td>+37</td><td>33</td><td><a href="old-opponent-root55-J8-normal.sgf" download>通常</a> ／ <a href="old-opponent-root55-J8-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<details><summary>検証条件</summary><p>終局CGOSログから復元した88手は全合法。終了時黒21石・白42石、黒地2・白地16、黒が取った白1石・白が取った黒17石、面積差W+42が記録と一致、死石除去前の日本式暫定差はW+37。停止記録2系、現在同系DLL SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B。実戦思考上限7.5秒、日本式設定。対照は同SHA隔離本体双方2.5秒、全16局独立合法再生・二パス終局、色・コミ符号反転でも対応の点差と手数が一致しました。局所有限証明は元の黒J9・H8・J6・J7四石を追跡し、単純コウ、自殺手禁止、パス含む合法手を使用。白攻撃の深さ1、3、5、7を順に比較し、黒G9とパスで全四石捕獲の七着手探索は打切り、未確定。参考日本式点差は正式な死石やセキの合意を含みません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

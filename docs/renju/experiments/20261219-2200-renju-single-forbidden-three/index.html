@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>たった一つの五連点が三々禁手になる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-2200-renju-single-forbidden-three/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>たった一つの五連点が三々禁手になる</h1><p class="intro">第70局の白は62手で勝利しました。もっと早く、25手後には黒の禁手を使って三手で勝つ方法がありました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>対象</strong>　第70局25〜35手後<br><strong>条件</strong>　既存設定ContinuousFourのオン・オフ比較</p></section><h2>黒には唯一の受けがない</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="g5.sgf" data-commentary="g5.md"><figure><figcaption>25手後からの検討。</figcaption></figure></div><p>白が二つの五連点を持つ必要はありません。黒の唯一の防ぎ手が禁手なら、もう一手で五連を作れます。26手目からの検討では、黒の198合法応手すべてに対して白が次の一手で勝てました。</p><h2>六つの局面で勝ち筋が残った</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦。</figcaption></figure></div><table><thead><tr><th>開始局面</th><th>白G5直後の黒合法応手</th><th>白の次手で勝てる応手数</th></tr></thead><tbody><tr><td>25手後</td><td>198</td><td>198</td></tr><tr><td>27手後</td><td>196</td><td>196</td></tr><tr><td>29手後</td><td>194</td><td>194</td></tr><tr><td>31手後</td><td>192</td><td>192</td></tr><tr><td>33手後</td><td>190</td><td>190</td></tr><tr><td>35手後</td><td>187</td><td>187</td></tr></tbody></table><h2>設定で選択を比較</h2><p>実戦の白は即勝ち、即負け防御、両狙い、先受けがオンでした。隔離DLLではその四項目を保ったまま連四をオンにすると、25・35手後の八対称すべてでG5を選択。オフでは16応答中0回、オンでは16回でした。</p><details><summary>検証条件と限界</summary><p>第70局62手をOasisRenjuルールで再生。六局面の合計1,157合法応手、32生成着手を照合しました。元棋譜SHA-256 <code>940ED77E27F72B9B413D040148FB99419DA56BA500271E248C193A75605D1E5C</code>。隔離DLL SHA-256 <code>F098061BC71D1CB4D28E1DC763A553DCE43821564F8F7EDCF6533B12D1416D82</code>。最大応答時間オフ38ms、オン21ms。通常候補には乱数が含まれるため、今回の生成結果です。実配備は変更していません。</p></details></main></body></html>

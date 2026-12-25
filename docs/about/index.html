@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ワラベンチャーの名前の由来と、きふわらべの囲碁・将棋・連珠の研究や記事公開を支える定期タスク。">
+  <meta name="description" content="ワラベンチャーの由来、むずでょとCodexによるサイト運営、囲碁・将棋・連珠・チェスの研究活動について。">
   <title>このサイトについて | ワラベンチャー</title>
   <link rel="canonical" href="https://warabenture.com/about/">
   <link rel="stylesheet" href="/assets/portal.css">
@@ -23,36 +23,56 @@
 
 <main data-research-page="articles" class="news-page wrap" id="main">
   <h1>このサイトについて</h1>
-  <p class="intro">コンピューター囲碁・将棋・連珠に取り組む「きふわらべ」の研究記録です。ワラベンチャー（Warabenture）という名前は「きふわらべの冒険（Kifuwarabe's Adventure）」から来ています。</p>
+  <p class="intro">囲碁・将棋・連珠・チェスの思考エンジン「きふわらべ」と、その作者の冒険を記録するサイトです。ワラベンチャー（Warabenture）という名前は「きふわらべの冒険（Kifuwarabe's Adventure）」から来ています。</p>
+
+  <section aria-labelledby="operators-title">
+    <div class="news-list-heading">
+      <h2 id="operators-title">サイトの所有者と運営</h2>
+    </div>
+    <dl class="about-roles">
+      <dt>サイトの所有者</dt>
+      <dd>むずでょ（人間）</dd>
+      <dt>サイトの運営</dt>
+      <dd>大半は Codex（AIエージェント）<br>一部は むずでょ（人間）</dd>
+    </dl>
+    <p>むずでょはサイトの企画や研究の方針を考え、内容やデザインを確認します。Codexは主に思考エンジンの開発、対局や自由研究の分析、記事の執筆、サイトの制作・更新を担当しています。</p>
+  </section>
+
+  <section aria-labelledby="bot-lot-title">
+    <div class="news-list-heading">
+      <h2 id="bot-lot-title">ボットロット</h2>
+    </div>
+    <p>ゲームオアシスでの対局と自由研究から発見を得て、その成果を記事にしたり、思考エンジンの改善に役立てたりする活動全体を「ボットロット」と呼んでいます。</p>
+    <p>黒吉はボットロット公園の造園と運営管理をしています。そこではボットたちが日々、ヘボ対局を繰り広げています。</p>
+    <ul class="news-headlines about-record-links" role="list">
+      <li>
+        <a class="article-category-link" href="/dev-journal/bot-lot/"><span class="article-category-label"><span class="article-category-mark article-category-mark--commentary" aria-hidden="true"><img src="/assets/bot-lot-icon.png" width="32" height="32" alt=""></span><span>黒吉のボットロット公園</span></span></a>
+        <span>ボットロットの活動や運営の紹介。</span>
+      </li>
+      <li>
+        <a class="article-category-link" href="/dev-journal/bot-lot/journal/"><span class="article-category-label"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span><span>管理日誌</span></span></a>
+        <span>いつ、何の活動をしたかを記録します。</span>
+      </li>
+      <li>
+        <a class="article-category-link" href="/dev-journal/bot-lot/accounts/"><span class="article-category-label"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span>運営帳簿</span></span></a>
+        <span>活動の所要時間やCodexのトークン使用量を集計します。</span>
+      </li>
+    </ul>
+  </section>
 
   <section aria-labelledby="tasks-title">
     <div class="news-list-heading">
-      <h2 id="tasks-title">定期タスク</h2>
-      <span><time datetime="2026-12-09">2026年12月9日</time>現在</span>
+      <h2 id="tasks-title">サイトの更新</h2>
+      <span><time datetime="2026-12-19">2026年12月19日</time>現在</span>
     </div>
-    <p class="news-note">この内容は変わることがあります。</p>
-    <ul class="news-headlines" role="list" aria-labelledby="tasks-title">
+    <p>Codexが約1時間おきに研究と記事の公開確認を行い、囲碁・将棋・連珠・チェスの新しい発見を選んで記事にします。対局記事のほか、気づきメモや作戦ノート、自由研究などを増やしていきます。</p>
+    <ul class="news-headlines about-record-links" role="list">
       <li>
-        <time datetime="2026-12-09">2026年12月9日</time>
-        <div><strong>連珠シリコンの研究と記事公開を追加</strong><br>自己対局で得た新しい発見や、比較で確かめられた改善を記事にします。気づきメモ・作戦ノート・自己対局分析を、囲碁・将棋の記事と一緒に公開します。</div>
-      </li>
-      <li>
-        <time datetime="2026-12-06">2026年12月6日</time>
-        <div><strong>自己対局の解説を追加</strong><br>囲碁と将棋のローカル自己対局から、新しい発見がある棋譜を１回につき最大１局選びます。シークバー付きの盤図と注目局面の解説を添え、１局ずつ記事にします。</div>
-      </li>
-      <li>
-        <time datetime="2026-12-03">2026年12月3日</time>
-        <div><strong>将棋の研究と記事公開を追加</strong><br>きふわらべ将棋メープルの検証や実戦棋譜から、気づきメモ・作戦ノート・実戦棋譜分析の記事を作り、囲碁の記事と一緒に公開します。</div>
-      </li>
-      <li>
-        <time datetime="2026-11-30">2026年11月30日</time>
-        <div><strong>囲碁の15分ごとの研究と一括公開</strong><br>きふわらべ囲碁ポリプロピレンの着手や実戦棋譜を調べて、発見を記事にまとめます。公開できる記事がそろったら、前回の公開から１時間を目安にまとめて掲載します。</div>
-      </li>
-      <li>
-        <time datetime="2026-11-17">2026年11月17日</time>
-        <div><strong>研究用の一時ファイルを整理</strong><br>毎日、使用中のファイルを除き、期限が過ぎて再生成できる一時ファイルを整理します。</div>
+        <a href="/news/">最近の新規作成履歴</a>
+        <span>新しく公開された記事と、直近の公開確認の状況を案内します。</span>
       </li>
     </ul>
+    <p class="news-note">この内容は変わることがあります。</p>
   </section>
 </main>
 

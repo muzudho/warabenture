@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#12　利きを当てられた駒がタダで取られるときは逃げる | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/chess/tactics/12/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/chess.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2';
+  void mountArticleCommentaries(document);
+</script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">チェス</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+</header>
+<main data-research-page="articles" id="main" class="wrap chess-page">
+<h1>作戦#12　利きを当てられた駒がタダで取られるときは逃げる</h1>
+<p class="intro">相手が駒を動かして取りに来たら、狙われた駒を逃がします。</p>
+<section class="article-data" aria-labelledby="article-data-title">
+<h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026年12月20日</p>
+<p><strong>UCIオプション</strong>　<code>EvadeNewlyAttackedUndefendedPiece</code>（既定 false）</p>
+<p><strong>実装状況</strong>　きふわらべチェスブリキのC#ソース・練習対局用WebAssembly</p>
+<p><a href="escape.pgn" download>検討図の棋譜（PGN）</a></p>
+</section>
+<h2>ビショップを逃がす</h2>
+<div data-article-replay="chess" data-kifu="escape.pgn" data-commentary="commentary.md"><figure><figcaption>白のポーンが黒のビショップを狙う検討図。</figcaption></figure></div>
+<h2>適用条件</h2>
+<p>相手の直前の着手で生じたタダ取りの狙いを調べます。取られた後に合法的な取り返しができず、狙われた駒を逃がす手があれば、その手を優先します。</p>
+<p>練習対局のわらべもちと酢紺ぶしに採用しました。以前から利きに入っていた駒を、相手が別の手を指したときに慌てて逃がすことはありません。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">チェス</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

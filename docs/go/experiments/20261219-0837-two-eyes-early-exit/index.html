@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二つ目の目が見つかったら、探索を終える | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0837-two-eyes-early-exit/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>二つ目の目が見つかったら、探索を終える</h1>
+<p class="lead">死活の読みでは、同じ連に一目の眼が二つあるかを何度も調べます。二つあると分かった時点で先へ進めば、残りの空点を数える必要がなくなります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　局所の一目二眼検査と大会19路の終局検討<br><strong>条件</strong>　3路全配置、19路合成4条件、大会4局・日本式CLI30秒・各3回</p></section>
+<h2>一つの眼を何度見ても一眼</h2>
+<div data-article-replay="go" data-kifu="one-eye.sgf" data-commentary="one-eye.md"><figure><figcaption>検討用の3路盤。左下の一つの空点を、隣接する二石から見ても一眼です。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="two-eyes.sgf" data-commentary="two-eyes.md"><figure><figcaption>左下と右下に独立した一目の眼を持つ黒連。</figcaption></figure></div>
+<p>各黒石の上下左右を調べると、同じ空点を何度も見ることがあります。従来はすべての空点の重複を取り除いて目の数を数えました。改善版では最初に確認できた一目の位置だけを覚えます。別の一目を確認した時点で結果が真と確定するので、それ以降の探索を終了します。一つしかなければ最後まで調べます。連を表す集合が既にあるときはその集合を読み取り専用で使います。</p>
+<h2>同じ結果を返すか、全配置で確認</h2>
+<p>3×3の各交点を空・黒・白の三状態にした19,683配置について、黒白の連67,558個を独立した計算と比較しました。二眼とされた254連を含め、従来版と改善版、配列から検査する場合もすべて一致しました。合法局面に限らない小さな検査です。公式のセキ・コウ・多目の眼の判定は別の処理が担当します。</p>
+<h2>19路盤で同じ検査を3,000回</h2>
+<p>空点が0、1、2、8個の合成盤で測りました。密集した大きな一連を用い、各条件の従来版と改善版を交互に3回ずつ実行した中央値です。</p>
+<table><thead><tr><th>眼の数</th><th>従来版</th><th>改善版</th></tr></thead><tbody><tr><td>0</td><td>61.90 ms</td><td>31.43 ms</td></tr><tr><td>1</td><td>61.74 ms</td><td>33.83 ms</td></tr><tr><td>2</td><td>62.30 ms</td><td>2.32 ms</td></tr><tr><td>8</td><td>60.16 ms</td><td>1.73 ms</td></tr></tbody></table>
+<p>これは同じ盤を繰り返し調べる局所測定です。通常の対局や死活判定全体で同じ倍率が得られるわけではありません。眼が少ないときも検査を最後まで行い、途中で二つ見つかると早く答えられます。</p>
+<h2>大会棋譜の終局を検討する</h2>
+<table><thead><tr><th>対局</th><th>従来版全体中央値</th><th>改善版全体中央値</th></tr></thead><tbody><tr><td><a href="/go/official-games/20261128-uec18/day1-2/">1日目第2局</a></td><td>934 ms</td><td>930 ms</td></tr><tr><td><a href="/go/official-games/20261128-uec18/day1-5/">1日目第5局</a></td><td>665 ms</td><td>640 ms</td></tr><tr><td><a href="/go/official-games/20261128-uec18/day2-2/">2日目第2局</a></td><td>614 ms</td><td>585 ms</td></tr><tr><td><a href="/go/official-games/20261128-uec18/day2-4/">2日目第4局</a></td><td>1,061 ms</td><td>1,027 ms</td></tr></tbody></table>
+<p>計12対の結果は計時項目以外すべて一致しました。全体の時間短縮は小さく、試行によっては逆に長くなる場合もありましたが、4局の中央値では短くなりました。既存の90,821回の回帰チェックにも合格しました。</p>
+<p>今回の変更は正式ソースへ反映しました。終局判定の定義、証拠の成立条件、採点の方法は従来と同じです。</p>
+<details><summary>比較条件と限界</summary><p>一目二眼判定は、各眼の盤内上下左右の全交点が対象連の石であることを条件とします。試作の実行本体のSHA-256は <code>9748e936e218e58a91cb6443ad05041de6ed7e61e172975d8c06384fce28b67f</code>。対局中の実行版には配備していません。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0822-two-move-cache-overhead/">盤の再利用を増やすと、かえって検証が遅くなることもある</a></p></main></body></html>

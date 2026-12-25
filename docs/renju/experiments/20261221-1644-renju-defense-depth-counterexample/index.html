@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短い連四を止めても、長い連四が残っていた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261221-1644-renju-defense-depth-counterexample/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav><h1>短い連四を止めても、長い連四が残っていた</h1><p class="lead">白が先受けを選んでも、別の長い連四が残る場合がありました。防御候補の検査を五度までそろえました。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-21<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第38局25手後（実戦は白勝ち）</p></section><h2>白G6のあとも連四が続いた</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="old.sgf" data-commentary="old.md"><figure><figcaption>従来の長い連四防御をオンにした継続。</figcaption></figure></div><p><a href="old.sgf" download>棋譜（SGF）</a></p><p>25手後には黒のG8、F8、J8、K8、J11、J10、I12と進む強制手順があります。旧版は白G6を選んだ四方向でもこの手順を止められませんでした。黒I12のあとにはG14とL9の勝ち点が残ります。</p><h2>先受け候補を五度まで再検査</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="fixed.sgf" data-commentary="fixed.md"><figure><figcaption>修正候補の継続。</figcaption></figure></div><p><a href="fixed.sgf" download>棋譜（SGF）</a></p><p>同じ局面で修正候補はG8またはF8を先受けに選び、八方向すべてで五度以内の連四が残らないことを独立検証しました。今回の六局面48方向では、旧オンで残った四件が修正後はゼロでした。対照を含め160応答は全て合法です。</p><p>12継続307手を合法再生。旧版は1勝5敗、修正版は2勝2敗2手数上限。第61局の既知局面10根でも160応答を合法確認しました。35手後の一方向は、115msの制限下で旧・修正版ともに再試行で連四が残りました。時間内での防御を保証できない場合もあります。</p><p><a href="/renju/experiments/20261221-1040-renju-extended-four-defense/">相手の長い連四を先に止める</a>の ExtendContinuousFourDefense を修正しました。既定値はfalse、ソースに反映済み。実配備は保留しています。</p><details><summary>検証条件</summary><p>新着六局すべて合法再生。修正版DLL SHA256 <code>B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43</code>。連四の検査は五度まで、115ms予算を維持。50手上限は保留としました。</p></details></main></body></html>

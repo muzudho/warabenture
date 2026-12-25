@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>辺のコウを残すと、中央十四石を取られるまでの手数が変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0552-corner-ko-delay/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>辺のコウを残すと、中央十四石を取られるまでの手数が変わる</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go<br><strong>条件</strong>　CGOS第1717994局、9路、白70手目B4直後、単純コウ</p><p><a href="/go/game-analysis/20261219-0518-kifuwarabe-vs-gnugo/">実戦棋譜分析</a></p></section>
+<p>中央の大きな黒連には空点が二つありました。辺の空点を黒が埋める場合と残す場合を比べると、残した方はコウで一時的に呼吸点を取り戻せることが分かりました。</p>
+<h2>実戦では黒A2へ伸びた</h2><p>白70 B4直後、黒14石の呼吸点はD6・A2です。黒71 A2と伸びると黒15石、呼吸点はD6とA1になります。白72 A1によってD6だけになり、白76 D6で15石が取られました。黒D6へ先に打つ候補では白A2で直後に取られます。</p>
+<div data-article-replay="go" data-kifu="real.sgf" data-commentary="real.md"><figure><figcaption>実戦。黒71 A2から中央の黒15石が取られる。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="a2.sgf" data-commentary="a2.md"><figure><figcaption>黒A2の後は白A1、黒の他所の一手、白D6の三着手で取れる。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="d6.sgf" data-commentary="d6.md"><figure><figcaption>内側の呼吸点D6を黒が埋めると白A2で取れる。</figcaption></figure></div>
+<h2>パスしてA2を残すと、辺にコウがある</h2><p>黒がパスした検討では、白A2で黒14石をD6一つのアタリにしても、黒A1で白A2を取ればA2が再び呼吸点になります。白は直ちにA2を取り返せません。コウを巡る他所の着手を挟み、白A2の取り返しからD6の取りまで進む手順を確認しました。</p>
+<div data-article-replay="go" data-kifu="pass.sgf" data-commentary="pass.md"><figure><figcaption>黒パス、白A2、黒A1、他所の着手を挟んで白A2、白D6の検討。</figcaption></figure></div>
+<h2>黒の全十二合法手で、捕獲に必要な着手数を比較</h2><p>白70手目後の全黒合法手12種類（パス含む）を列挙。指定の黒一手後から、白は捕獲を短くし、黒は元の連を守るため全合法手とパスを選ぶ有限探索をしました。結果は、どの黒手にも次の白手から最大七着手以内の強制捕獲があるというものです。表では、指定の黒一手を除いた着手数を示します。</p>
+<table><thead><tr><th>黒71手目</th><th>強制捕獲を保証できた最少の着手上限</th></tr></thead><tbody><tr><th scope="row">C9</th><td>7</td></tr><tr><th scope="row">D9</th><td>7</td></tr><tr><th scope="row">E9</th><td>7</td></tr><tr><th scope="row">F9</th><td>7</td></tr><tr><th scope="row">A8</th><td>7</td></tr><tr><th scope="row">A7</th><td>7</td></tr><tr><th scope="row">D6</th><td>1</td></tr><tr><th scope="row">A2</th><td>3</td></tr><tr><th scope="row">J2</th><td>7</td></tr><tr><th scope="row">A1（<a href="a1.sgf" download>検討棋譜</a>）</th><td>3</td></tr><tr><th scope="row">H1（<a href="h1.sgf" download>検討棋譜</a>）</th><td>5</td></tr><tr><th scope="row">PASS</th><td>7</td></tr></tbody></table>
+<p>黒A2はパスより一石増やし、捕獲に抵抗できる手数も短くしました。全部の候補に捕獲の証明があった局面なので、ここから黒は元の連の救出を期待せず、他の利益や得点を比較する必要がありました。ただし黒68手目後には探索予算内で結論が出なかった候補もあり、その時点までさかのぼって同じ断定はできません。</p>
+<details><summary>検証条件</summary><p>元の黒C4を含む連の消失を目的とする有限探索、単純コウ・自殺手禁止・パスを含む全合法手、白最短黒最長。深さ1、3、5、7で順に検査し、この70手後の十二候補で探索時間・節点上限の打切りはなし。黒72手目後の全9合法手にも次の白一手で捕獲できました。掲載検討棋譜は独立合法再生。実戦終了時の得点計算や正式日本式死石の認定は別問題です。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

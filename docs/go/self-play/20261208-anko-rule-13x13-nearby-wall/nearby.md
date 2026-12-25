@@ -14,5 +14,5 @@
 
 ## <span data-replay-at="game:151"><a href="#replay-board" data-replay-ply="151">151手で終局</a></span>
 
-<span data-replay-at="game:151">白150手目と黒151手目が連続パスとなり、白が勝ちました。</span>
+<span data-replay-at="game:151">白150手目と黒<a href="#replay-board" data-replay-ply="151">151手目</a>が連続パスとなり、白が勝ちました。</span>
 

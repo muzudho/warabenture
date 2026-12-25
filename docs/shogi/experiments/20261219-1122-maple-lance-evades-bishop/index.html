@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香を一間だけ逃がすと、馬が隣から取りに来る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1122-maple-lance-evades-bishop/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>香を一間だけ逃がすと、馬が隣から取りに来る</h1>
+<p class="lead">角の斜めから香を逃がす場合、一間と二間では馬が追いかける手数が違います。斜めの途中に歩を打つ手も比較しました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　Floodgate、Daen戦36手後（対局開始10:29:57 JST）<br><strong>対局者</strong>　きふわらべメープル（先手）<br><strong>対局相手</strong>　Daen（後手）<br><strong>実戦結果</strong>　54手、後手勝ち</p><p><a href="game.csa" download>実戦棋譜</a> ／ <a href="short.csa" download>９八香の検討</a> ／ <a href="block.csa" download>６六歩打の検討</a> ／ <a href="counter.csa" download>飛車打ちの検討</a>（CSA）</p></section>
+<h2>一間と二間の違い</h2>
+<p>36手後、後手の５五角は６六・７七・８八を通って９九に届きます。９九の先手香は実戦の▲９七香で斜めから外れます。後手は△４五桂と指しました。ここでは香を逃がしたあと、角を成らせない手まで指したわけではありません。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦で香を二間進めた場面。</figcaption></figure></div>
+<p>候補の▲９七香と▲９八香のどちらにも、後手の△９九角成は合法でした。▲９八香の場合には、９九の馬から縦一間の９八に香がいます。試験候補と旧候補を対戦させると、▲９八香△９九角成▲９七桂△９八馬となり、香が取られました。９七まで進めた香には９九の馬が一手で届きません。</p>
+<div data-article-replay="shogi" data-kifu="short.csa" data-commentary="short.md"><figure><figcaption>一間だけ逃がす検討で、馬が香を取る。</figcaption></figure></div>
+<h2>歩を打って角の斜めをふさぐ</h2>
+<p>▲６六歩打は５五角と９九香の間に駒を置きます。後手の合法応手は９七香・９八香の後が各98手、６六歩打の後が90手でした。角の合法移動はそれぞれ12手・12手・6手で、６六歩打に△９九角成はありません。しかし△６六角で歩を取る手は合法です。一つの検討では、次に先手が９七香と逃げ、後手が５七角成と別の経路で馬を作りました。</p>
+<div data-article-replay="shogi" data-kifu="block.csa" data-commentary="block.md"><figure><figcaption>歩で斜めを遮断した後、角が別の場所から成る。</figcaption></figure></div>
+<p>エンジンの担当を逆にした試行では△６六角に▲９七飛打と反撃し、後手角を７五へ移動させました。</p>
+<div data-article-replay="shogi" data-kifu="counter.csa" data-commentary="counter.md"><figure><figcaption>同じ歩打ちから、持駒の飛車を使って反撃する検討。</figcaption></figure></div>
+<h2>続行結果は相手の応手にもよる</h2>
+<p>この局面の129合法手を二着手と四着手先で比べると、今回の3候補は二着手−200、四着手−640で同点でした。初手を固定して30着手後の駒点を比較した結果は次のとおりです。</p>
+<table><thead><tr><th>候補</th><th>試験候補・元の向き</th><th>試験候補・色交換</th><th>旧候補・元の向き</th><th>旧候補・色交換</th></tr></thead><tbody><tr><td>９七香</td><td>＋500（再試行−1800）</td><td>−1840</td><td>−2650</td><td>0</td></tr><tr><td>９八香</td><td>−1840</td><td>−1840</td><td>−200</td><td>−200</td></tr><tr><td>６六歩打</td><td>−3650</td><td>−3540</td><td>＋1090</td><td>−200</td></tr></tbody></table>
+<p>試験候補の９七香・元の向きは、同じ指定時間で再試行しても途中の進行と得点が異なりました。香の逃げ先から馬の攻撃範囲は説明できますが、その先の優劣までは今回の比較から確定できません。</p>
+<details><summary>検証方法と限界</summary><p>各生成120ms指定、最大30着手。初手3候補×色交換×新旧エンジン割当の12枝、うち試験候補側の6枝を再試行（4枝の全着手一致、2枝は途中着手が変化）。全540着手を合法手生成器で検査し、全枝で着手上限に到達。最大実測136ms。試験候補SHA-256 051237…07C76、旧候補69781C…0002A。駒点は検討側から見た参考評価であり、実戦相手Daenの再現や公式勝敗ではありません。正式ソース・稼働版への変更はありません。</p></details>
+<p>関連記事 <a href="/shogi/game-analysis/20261219-102957-kifuwarabe-vs-daen/">金を動かして玉の逃げ道を塞いでしまった</a></p></main></body></html>

@@ -1,0 +1,11 @@
+[Event "Kifuwarabe study"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "r7/2R2kpQ/bp3n2/p2p1p2/P2PqP2/6P1/1PPB2P1/R1K5 b - - 4 26"]
+
+26. ... Ke6 27. Qxg7 Kd6 28. b4 Qe2 29. Kb2 Re8 30. Ra7 Ke6 31. Qf7+ Kd6 32. Qc7+ Ke6 33. Qxb6# 1-0

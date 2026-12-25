@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "game": "Reversi",
+  "rules": "classical-center-placement-v1",
+  "width": 9,
+  "height": 7,
+  "blueStock": 25,
+  "amberStock": 25,
+  "blueRemaining": 0,
+  "amberRemaining": 0,
+  "black": {
+    "name": "青（比較）"
+  },
+  "white": {
+    "name": "琥珀（比較）"
+  },
+  "moves": [
+    {
+      "number": 1,
+      "color": "black",
+      "square": "D4",
+      "elapsedMilliseconds": 13.2751
+    },
+    {
+      "number": 2,
+      "color": "white",
+      "square": "E3",
+      "elapsedMilliseconds": 3.5596
+    },
+    {
+      "number": 3,
+      "color": "black",
+      "square": "E4",
+      "elapsedMilliseconds": 0.5115
+    },
+    {
+      "number": 4,
+      "color": "white",
+      "square": "D3",
+      "elapsedMilliseconds": 0.2293
+    },
+    {
+      "number": 5,
+      "color": "black",
+      "square": "E2",
+      "elapsedMilliseconds": 0.6768
+    },
+    {
+      "number": 6,
+      "color": "white",
+      "square": "F5",
+      "elapsedMilliseconds": 10.3984
+    },
+    {
+      "number": 7,
+      "color": "black",
+      "square": "F4",
+      "elapsedMilliseconds": 0.7703
+    },
+    {
+      "number": 8,
+      "color": "white",
+      "square": "F1",
+      "elapsedMilliseconds": 0.4055
+    },
+    {
+      "number": 9,
+      "color": "black",
+      "square": "F6",
+      "elapsedMilliseconds": 0.4049
+    },
+    {
+      "number": 10,
+      "color": "white",
+      "square": "E5",
+      "elapsedMilliseconds": 0.2802
+    },
+    {
+      "number": 11,
+      "color": "black",
+      "square": "D5",
+      "elapsedMilliseconds": 0.4683
+    },
+    {
+      "number": 12,
+      "color": "white",
+      "square": "C4",
+      "elapsedMilliseconds": 0.6775
+    },
+    {
+      "number": 13,
+      "color": "black",
+      "square": "C2",
+      "elapsedMilliseconds": 0.5073
+    },
+    {
+      "number": 14,
+      "color": "white",
+      "square": "G5",
+      "elapsedMilliseconds": 0.3478
+    },
+    {
+      "number": 15,
+      "color": "black",
+      "square": "G4",
+      "elapsedMilliseconds": 0.4369
+    },
+    {
+      "number": 16,
+      "color": "white",
+      "square": "E7",
+      "elapsedMilliseconds": 0.4529
+    },
+    {
+      "number": 17,
+      "color": "black",
+      "square": "C3",
+      "elapsedMilliseconds": 0.4389
+    },
+    {
+      "number": 18,
+      "color": "white",
+      "square": "H4",
+      "elapsedMilliseconds": 0.2997
+    },
+    {
+      "number": 19,
+      "color": "black",
+      "square": "B3",
+      "elapsedMilliseconds": 0.4395
+    },
+    {
+      "number": 20,
+      "color": "white",
+      "square": "B4",
+      "elapsedMilliseconds": 0.5059
+    },
+    {
+      "number": 21,
+      "color": "black",
+      "square": "A5",
+      "elapsedMilliseconds": 0.8315
+    },
+    {
+      "number": 22,
+      "color": "white",
+      "square": "B2",
+      "elapsedMilliseconds": 0.4607
+    },
+    {
+      "number": 23,
+      "color": "black",
+      "square": "I4",
+      "elapsedMilliseconds": 0.4706
+    },
+    {
+      "number": 24,
+      "color": "white",
+      "square": "F3",
+      "elapsedMilliseconds": 0.3884
+    },
+    {
+      "number": 25,
+      "color": "black",
+      "square": "A2",
+      "elapsedMilliseconds": 0.4773
+    },
+    {
+      "number": 26,
+      "color": "white",
+      "square": "C6",
+      "elapsedMilliseconds": 0.3088
+    },
+    {
+      "number": 27,
+      "color": "black",
+      "square": "G6",
+      "elapsedMilliseconds": 0.2746
+    },
+    {
+      "number": 28,
+      "color": "white",
+      "square": "A4",
+      "elapsedMilliseconds": 0.4722
+    },
+    {
+      "number": 29,
+      "color": "black",
+      "square": "F2",
+      "elapsedMilliseconds": 0.462
+    },
+    {
+      "number": 30,
+      "color": "white",
+      "square": "G3",
+      "elapsedMilliseconds": 0.4008
+    },
+    {
+      "number": 31,
+      "color": "black",
+      "square": "E1",
+      "elapsedMilliseconds": 0.3489
+    },
+    {
+      "number": 32,
+      "color": "white",
+      "square": "H6",
+      "elapsedMilliseconds": 0.4867
+    },
+    {
+      "number": 33,
+      "color": "black",
+      "square": "H3",
+      "elapsedMilliseconds": 0.2979
+    },
+    {
+      "number": 34,
+      "color": "white",
+      "square": "D1",
+      "elapsedMilliseconds": 0.4545
+    },
+    {
+      "number": 35,
+      "color": "black",
+      "square": "H7",
+      "elapsedMilliseconds": 0.991
+    },
+    {
+      "number": 36,
+      "color": "white",
+      "square": "H5",
+      "elapsedMilliseconds": 0.5198
+    },
+    {
+      "number": 37,
+      "color": "black",
+      "square": "C5",
+      "elapsedMilliseconds": 0.4308
+    },
+    {
+      "number": 38,
+      "color": "white",
+      "square": "H2",
+      "elapsedMilliseconds": 0.326
+    },
+    {
+      "number": 39,
+      "color": "black",
+      "square": "C1",
+      "elapsedMilliseconds": 0.3703
+    },
+    {
+      "number": 40,
+      "color": "white",
+      "square": "G2",
+      "elapsedMilliseconds": 0.2942
+    },
+    {
+      "number": 41,
+      "color": "black",
+      "square": "I6",
+      "elapsedMilliseconds": 0.3438
+    },
+    {
+      "number": 42,
+      "color": "white",
+      "square": "D6",
+      "elapsedMilliseconds": 0.4516
+    },
+    {
+      "number": 43,
+      "color": "black",
+      "square": "E6",
+      "elapsedMilliseconds": 0.7102
+    },
+    {
+      "number": 44,
+      "color": "white",
+      "square": "I7",
+      "elapsedMilliseconds": 0.5301
+    },
+    {
+      "number": 45,
+      "color": "black",
+      "square": "G1"
+    },
+    {
+      "number": 46,
+      "color": "white",
+      "square": "B1"
+    },
+    {
+      "number": 47,
+      "color": "black",
+      "square": "A1"
+    },
+    {
+      "number": 48,
+      "color": "white",
+      "square": "H1"
+    },
+    {
+      "number": 49,
+      "color": "black",
+      "square": "D2"
+    },
+    {
+      "number": 50,
+      "color": "white",
+      "square": "F7"
+    }
+  ],
+  "blackCount": 25,
+  "whiteCount": 25,
+  "result": "draw"
+}

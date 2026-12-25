@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白二十石は、捕獲の三十手前から逃げ切れなかった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261224-1104-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>白二十石は、捕獲の三十手前から逃げ切れなかった</h1>
+<p class="intro">つながった白二十石は、103手目まで盤上に残りました。黒の73手目で最後の呼吸点が一つになった時点から、白はどこへ打っても次に取られる状態でした。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 11:04（日本時間、棋譜ファイルの時刻）<br><strong>対局者</strong>　白 きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1721226局、9路、コミ7<br><strong>結果</strong>　125手、黒74点勝ち（CGOS記録）</p></section>
+<h2>右下へ伸びても、呼吸点の数は増えなかった</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白H2の前後と、白二十石が取られる場面。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>白H2は石を一つ増やして、呼吸点を右のJ2へ移す手でした。黒がそのJ2を詰めるとF4とG2が残ります。白はどちらかを埋めても、新しい呼吸点や捕獲は得られません。</p>
+<h2>黒は白A5の直後にも取りに行ける</h2><div data-article-replay="go" data-replay-format="1" data-kifu="early-capture.sgf" data-commentary="early-capture.md"><figure><figcaption>検討。実戦の白70手A5から、黒G2、白パス、黒F4。</figcaption></figure></div><p><a href="early-capture.sgf" download>棋譜（SGF）</a></p>
+<p>71手目に黒G2なら、白の全合法応手に対して次の黒着手で取れます。実戦は黒A6を挟んでからG2へ打ちました。73手直後でも、白の合法手はパスを含めて7つあり、すべて黒F4で20石を取れます。</p>
+<h2>呼吸点が二つのときは、どうだったか</h2><p>69手直後には、白の全12候補に対し、黒が三回以内に中央の白連を強制捕獲できました。いちばん長く抵抗できる白C1にも黒B1から取りに行けます。67手直後は、同じ範囲で捕獲を証明できなかった白候補もありました。白が生きられる手順や、勝敗を変えられる手はまだ確かめていません。</p>
+<details><summary>検証条件と死活判定</summary><p>新着CGOS6局629手を単純コウ・自殺手禁止で独立再生。面積とコミの差はCGOSの記録と全局一致しました。有限読みではパスを含む全合法手を扱い、二連続パスで打ち切りました。中国式の死活判定CLIは各3秒で実行。65・69・71手後は判定保留、73手後は単純コウ下で捕獲可能と返り、103手後には対象の連が盤上から消えています。この対局で使われたエンジンの実行版は特定できていません。</p></details>
+<p>関連記事 <a href="/go/game-analysis/20261224-0618-kifuwarabe-vs-klent/">コウを取っても、右上の八石は助からない</a></p></main></body></html>

@@ -1,0 +1,11 @@
+[Event "昇格直後の応手比較"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1R6/4P1k1/5np1/p2P3p/2r4P/P7/2n5/6K1 w - - 1 40"]
+
+40. e8=B Nxe8 41. Rxe8 *

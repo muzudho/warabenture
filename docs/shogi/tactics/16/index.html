@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#16 成って強くなる駒はなるべく成る | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/shogi/tactics/16/">
+<link rel="stylesheet" href="/go/articles.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<h1>成って強くなる駒はなるべく成る</h1>
+<p class="lead">同じ移動先で成り・不成を選べるとき、駒の働きに応じて選びます。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026年12月20日</p>
+<p><strong>USIオプション</strong>　<code>PreferPromotions</code>（既定 false）</p>
+<p><strong>実装状況</strong>　きふわらべ将棋メープルのC#ソース、練習対局用WebAssembly</p>
+</section>
+<h2>適用条件</h2>
+<ul><li>歩・角・飛車は成れるなら成ります。</li><li>香車は先手の二段目、後手の八段目に移動するときは成ります。</li><li>桂馬は原則として成ります。不成で相手の駒に当たる、または相手玉の隣のマスを利かせるときは不成を選びます。</li><li>銀と上記以外の香車は成り・不成の両方を候補に残します。</li></ul>
+<h2>今後の研究</h2><p>わらべもちと酢紺ぶしの練習対局ではこの作戦を有効にします。桂馬の利きの判定は盤上の現在の形を調べる簡易判定です。成り・不成の比較を対局で研究していきます。</p>
+</main>
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

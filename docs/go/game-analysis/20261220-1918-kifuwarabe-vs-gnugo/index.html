@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七点の取り跡への一手を、パスに替える | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261220-1918-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>七点の取り跡への一手を、パスに替える</h1><p class="lead">右下で十石を失った直後、取り跡に黒一石を打ち直しました。作戦ノート56の既存オプションをオンにした比較版は、この一手をパスに替えました。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-20 19:18 JST<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go（Gnugo-3.7.10-a1）<br><strong>対局条件</strong>　CGOS第1719029局、9路、コミ7<br><strong>結果</strong>　92手、白42点勝ち</p><p><a href="game.sgf" download>実戦SGF</a></p></section><h2>右下の二連が一度に取られる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦棋譜と解説</figcaption></figure></div><p>84手白J1は、二つの黒連が共有していた最後の呼吸点でした。十石を取り、右下の空点が複数の領域に分かれました。黒J3が打ち込んだ側の領域は七点です。</p><h2>七つの打ち込みを比べる</h2><p>84手直後、七点の合法な打ち込みすべてを調べました。J3、H3、J4、J2、H4、G4、F4のどの点でも、白の三着手以内に対象の黒石を取る手順がありました。境界には二眼の白36石連と白一石がありました。死活判定CLIでは白36石連が生き、白一石と打ち込んだ黒一石は保留でした。</p><p>実戦の黒J3を選ぶ候補と、<a href="/go/tactics/56/">作戦ノート56</a>をオンにした候補を同じ棋譜から比較しました。隔離版のオフはJ3、オンはパスを生成しました。今回の局面では、既存の作戦を有効にすると餡子詰めを一手減らせることが分かりました。</p><p>同じ十二点の取り跡を扱った<a href="/go/game-analysis/20261220-1625-gnugo-vs-kifuwarabe/">前回の実戦分析</a>では新しい条件を追加しました。今回の七点の局面でもオン・オフの差が確認できています。20:31 JST、ローカルリーグ5・6系に同一の検証版を配備し、既存設定のオンとオフを保持しました。次のリーグ対局で比較する予定です。</p><details><summary>検証条件と限界</summary><p>CGOS終局コマンド区間の二回一致と全92手独立合法再生を確認。黒1石、白17石捕獲、面積黒23・白58、コミ7で白42点勝ち。死活CLI中国式・上限3秒、84・85手の直後を調査、時間切れなし。独立検証では対象連の呼吸点を攻める手と全合法防御・パス、単純コウで五手以内の捕獲を確認。実戦の実行本体は未特定。隔離比較版DLL SHA-256 <code>2444867CBCD4B20F3E0278527CB8969CD0DB48CA56791EC53FD1A19D422A7E39</code>、日本式、思考上限7.5秒。全盤の勝敗や公式の死石判定を証明したわけではありません。復元元区間SHA-256 <code>3f015a1c52bf4b1313cb225c5ba95567386788cb5f6f618cb76e698c53cbe0f1</code>。</p></details></main></body></html>

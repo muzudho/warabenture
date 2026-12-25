@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#19 単発の王手があっても、通常の千日手を0点にする | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/shogi/tactics/19/">
+<link rel="stylesheet" href="/go/articles.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script></head><body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><h1>単発の王手があっても、通常の千日手を0点にする</h1>
+<p class="lead">同じ局面へ戻る手を評価するとき、一度だけ挟まった王手も含めて履歴を調べます。駒得を維持したまま千日手になる実戦をもとにした作戦です。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>執筆</strong>　Codex<br><strong>USIオプション</strong>　<code>ScoreNonPerpetualFourfoldRepetition</code>（既定 false）<br><strong>実装状況</strong>　C#正式ソースに反映。対局用エンジンへの配備は保留。</p></section>
+<h2>駒得があっても引き分けになる手</h2>
+<div data-article-replay="shogi" data-replay-format="1" data-kifu="/shogi/experiments/20261222-2206-maple-intermittent-check-repetition/actual.csa" data-commentary="/shogi/experiments/20261222-2206-maple-intermittent-check-repetition/actual.md"><figure><figcaption>第52局、99・103・107・115手後の局面が同一。</figcaption></figure></div>
+<p>先手は駒点で4440点有利でした。111手目の単発の王手があっても、115手目では通常の千日手が成立します。この着手の結果を0点として比較します。</p>
+<h2>適用条件</h2><ul><li>同一局面が過去に三回現れ、候補着手または相手の応手後に四回目となる。</li><li>過去三回のうち最初の出現以降、今回までに先手・後手の双方に非王手の着手がある。</li><li>双方の条件を確認できれば0点として比較する。有利な側は千日手を回避する候補、不利な側は引き分けに持ち込める候補も評価する。</li></ul>
+<p>連続王手の千日手は既存の専用作戦で扱います。読みの範囲は候補着手と相手の一応手までです。</p>
+<h2>検証結果</h2><p>16棋譜から97根を選び、先後交換とオンオフの基準・試作各388応答を独立ルールで合法性検査しました。オフの194応答はすべて基準と着手・得点が一致。オンで変わったのは第52局114手後の元の先後一件で、１二の馬から２一へ戻る手を３四への移動に変更しました。基準最大72.76ms、試作最大75.46ms、300msの期限切れは双方0件です。前回の先後交換を含む4継続では、163着手を合法再生しました。元の先後では即千日手を避けて60手まで続き、勝敗は未確定でした。</p>
+<p>再現棋譜と詳しい比較は<a href="/shogi/experiments/20261222-2206-maple-intermittent-check-repetition/">自由研究「一度だけ王手を挟んでも、千日手は消えない」</a>を参照してください。関連する作戦は<a href="../9/">作戦9</a>、<a href="../8/">作戦8</a>です。</p>
+</main>
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body data-research-world="go">
 <header class="site-header wrap site-navigation-frame" data-site-navigation>
@@ -26,6 +27,11 @@
 </header>
 
 <main class="self-play-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/self-play/20261216-2306-anko-two-point-eyes/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261217-0107-shared-liberties-atari/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 <nav class="self-play-nav" aria-label="記事の場所"><a href="/go/self-play/">自己対局分析</a></nav>
 <h1>同じ12空点でも、白の守りは一着と二着</h1>
 <p class="lead">白の生きた壁の中に、黒は三目眼を作れるでしょうか。白がパスする場合と、壁を伸ばして応戦する場合を調べました。</p>
@@ -54,6 +60,11 @@
 <div data-article-replay="go" data-kifu="corner-defense.sgf" data-commentary="corner-defense.md"><figure><figcaption>外壁に白C2と白B2をつなぎます。</figcaption></figure></div>
 <p><a href="corner-defense.sgf" download>この検討の棋譜（SGF）</a></p>
 <details><summary>検証の範囲</summary><p>白壁とその二眼を固定した13路盤で、局所の全空点を黒石か空点として列挙しました。三目眼の最小面積は、もう一方の眼が一〜三目の範囲です。壁を伸ばす比較では眼の大きさを限定せず、各空点に面した黒連と眼の関係から、相手に先に打たれても残る眼を調べました。５形で黒の初着後の白の応手を調べ、白の二着目が必要な形では黒の次の合法着点とパスを含めて770通りを C# で合法再生しました。壁につながない白の手、コウやセキを含む死活、最善手同士の勝敗は検討の範囲外です。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/self-play/20261216-2306-anko-two-point-eyes/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261217-0107-shared-liberties-atari/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

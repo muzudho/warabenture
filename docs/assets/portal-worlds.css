@@ -38,8 +38,16 @@
 
 .world-copy { grid-area: copy; }
 .world-actions { grid-area: actions; }
-.world-layout > :is(.adventure, .shogi-art, .gym-cover, .chess-illustration) { grid-area: art; }
+.world-layout > :is(.adventure, .shogi-art, .gym-cover, .chess-illustration, .practice-cover) { grid-area: art; }
 .world-actions .world-links { margin-top: 0; }
+
+.world-practice {
+  background: #fff5e3;
+  padding-block: clamp(28px, 5vw, 56px);
+}
+.world-practice .world-layout { min-height: 0; }
+.world-practice .world-links { grid-template-columns: minmax(0, 1fr); }
+.practice-cover { display: block; width: 100%; height: auto; border-radius: 24px; }
 
 .world-renju {
   padding-block: clamp(28px, 5vw, 48px);
@@ -67,7 +75,7 @@
     grid-template-rows: 1fr auto auto 1fr;
     row-gap: 0;
   }
-  :is(.world-shogi, .world-journal, .world-chess) .world-layout {
+  .world:nth-child(even of .world) .world-layout {
     grid-template-areas: ". art" "copy art" "actions art" ". art";
   }
   .world-journal .world-layout {

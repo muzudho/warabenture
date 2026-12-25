@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビショップを取るまでに、クイーンで二度王手をかける | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1107-blik-two-checks-bishop/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>ビショップを取るまでに、クイーンで二度王手をかける</h1><p class="intro">第60局では、白クイーンからすぐに取れない黒ビショップを、二つの王手を挟んで取ることができました。黒の先着と逃げ先を変えて調べます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　ローカルリーグ第60局、32手目以降<br><strong>条件</strong>　白試験05（深さ4）、黒試験09（深さ8）、実戦は101半手で白勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="kh7.pgn" download>34...Kh7の検討</a> ／ <a href="be5.pgn" download>Be5</a> ／ <a href="bg7.pgn" download>Bg7</a> ／ <a href="kh8.pgn" download>Kh8</a>（PGN）</p></section>
+<h2>二つの王手で斜めの利きを作る</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>実戦。32...Be5から35.Qxe5+まで。</figcaption></figure></div>
+<p>32...Be5のあと、白のクイーンはg2、黒ビショップはe5にあります。白は直接このビショップを取れません。そこで33.Qg6+と打つと、黒の合法応手はKh8だけです。次の34.Qe8+で白クイーンはe列に移動し、黒キングがKg7に逃げると35.Qxe5+でビショップを取れます。黒は白クイーンをすぐに取り返せません。</p><div data-article-replay="chess" data-kifu="kh7.pgn" data-commentary="kh7.md"><figure><figcaption>34...Kh7に逃げる検討。</figcaption></figure></div><p>黒が34...Kh7に逃げても、35.Qxe5で同じビショップを取れます。この手は王手にならず、黒には35...Nxb4でポーンを一枚取る余裕があります。白の駒点差は開始時+6から、黒のどちらの応手でも一往復後に+8以上になります。王手の連続でクイーンの利く方向を変えたことがポイントです。</p>
+<h2>黒の先着を変える</h2><p>白32.Qg2の直後、黒の全22合法手を調べました。白は王手を最大二度打ってからビショップを取るか、途中でビショップを取る選択を認めました。黒は全合法応手を調べ、捕獲後の黒の一着で駒点が下がる場合も含めました。18候補で白駒点+7以上の証拠、2候補で白の詰みが見つかり、Bg7とKh8の二候補では同じ探索条件で有利なビショップ捕獲を確認できませんでした。</p><table><thead><tr><th>黒32手目</th><th>検討結果</th></tr></thead><tbody><tr><td>Be5（実戦）</td><td>二度の王手から白Qxe5、+8以上</td></tr><tr><td>Bg5</td><td>白の合法な王手がないが、33.Qxg5で直接捕獲、+8以上</td></tr><tr><td>Bg7・Kh8</td><td>この条件の証拠は未検出</td></tr><tr><td>Kh6・Bh8</td><td>33.Qg6#の詰み</td></tr></tbody></table><p>王手を防ぐだけでは安全とは限りません。Bg5と移動すれば王手はありませんが、白クイーンがビショップを直接取れます。</p>
+<h2>実際に続けて指す比較</h2><table><thead><tr><th>固定初手</th><th>通常・色交換の続行</th><th>終了時の黒側駒点</th></tr></thead><tbody><tr><td>Be5</td><td>両方14半手で詰み負け</td><td>-8</td></tr><tr><td>Bg7</td><td>両方24半手で打切り</td><td>-10</td></tr><tr><td>Kh8</td><td>両方18半手で詰み負け</td><td>-8</td></tr></tbody></table>
+<div data-article-replay="chess" data-kifu="be5.pgn" data-commentary="be5.md"><figure><figcaption>Be5を固定した検討。</figcaption></figure></div><div data-article-replay="chess" data-kifu="bg7.pgn" data-commentary="bg7.md"><figure><figcaption>Bg7を固定した検討。</figcaption></figure></div><div data-article-replay="chess" data-kifu="kh8.pgn" data-commentary="kh8.md"><figure><figcaption>Kh8を固定した検討。</figcaption></figure></div>
+<p>Kh8の比較では白のナイトの王手を受けたあとでBe5が現れ、同じ二つの王手によってビショップが取られました。Bg7は詰みを遅らせたように見えますが、駒点では不利になりました。長期的な勝敗はまだ分かりません。</p>
+<details><summary>検証条件と限界</summary><p>全22黒先着の限定探索10,569節点。ビショップを取るまでの白候補を王手またはビショップ捕獲に限ったものです。白の静かな別の手や四着手以上の勝ち筋は調べていません。駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9。続行は試験DLL E5FDE068…A743、黒側深さ8・相手4、1000ms／2万節点、色交換6枝を二度検証し、全着手が一致しました。原PGN SHA-256 5F49BC80B5A4F952A4F9329255BF3176D0177720121562C363EAF6C72A66375F。公式ソース・配備変更なし。</p></details><p>関連：<a href="/chess/self-play/20261219-1052-blik-knight-check-three-escapes/">ナイトの王手から、黒キングの三つの逃げ先を詰める</a></p></main></body></html>

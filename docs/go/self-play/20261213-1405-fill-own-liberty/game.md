@@ -12,4 +12,6 @@
 
 ## <span data-replay-at="game:96" data-replay-keyframe="96"><a href="#replay-board" data-replay-ply="96">白96手目</a>　白J7が21石を取る</span>
 
-<span data-replay-at="game:95 game:96">黒95手目J9が右上のJ8とつながりました。右辺の黒19石と右上の黒２石は別々の連ですが、どちらも呼吸点はJ7だけです。白J7で合わせて21石を取ります。</span>
+<span data-replay-at="game:95"><a href="#replay-board" data-replay-ply="95">95手目</a>、黒J9が右上のJ8とつながりました。右辺の黒19石と右上の黒２石は別々の連ですが、どちらも呼吸点はJ7だけです。</span>
+
+<span data-replay-at="game:96"><a href="#replay-board" data-replay-ply="96">96手目</a>、白J7で合わせて21石を取ります。</span>

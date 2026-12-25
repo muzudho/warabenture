@@ -14,5 +14,5 @@
 
 ## <span data-replay-at="game:53"><a href="#replay-board" data-replay-ply="53">53手目で終局</a></span>
 
-<span data-replay-at="game:53">12手目のあと黒はさらに20石を置きました。52手目と53手目が連続パスで、白勝ちです。</span>
+<span data-replay-at="game:53">12手目のあと黒はさらに20石を置きました。52手目と<a href="#replay-board" data-replay-ply="53">53手目</a>が連続パスで、白勝ちです。</span>
 

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一手で二つの連を助ける、二つの連を取る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0752-grouped-move-goals/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>一手で二つの連を助ける、二つの連を取る</h1><p class="lead">終局の検討で、同じ着手で二つ以上の目的が達成できる例が見つかりました。色と着手点が同じものをまとめ、一度の合法再生で複数の証拠を同時に確認できるか調べました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　第18回UEC杯 19路終局三局の仮除去コピー<br><strong>検証</strong>　29証拠を19着手へまとめ、1,554局所再生を独立確認</p></section>
+<h2>二つの味方連を一度につなぐ</h2><p><a href="/go/official-games/20261128-uec18/day1-2/">1日目第2局</a>の367手直後から、以前の小領域証拠で黒11石を仮に除去しました。白J12を含む五石の連と白K9を含む二石の連は、どちらも白J9を打つとH19を含む生き白壁につながります。</p><div data-article-replay="go" data-kifu="double-connect.sgf" data-commentary="double-connect.md"><figure><figcaption>白J9で五石と二石、さらに生き白壁が連絡。</figcaption></figure></div><p>黒の全94合法手（パスを含む）から白J9と打つ場合と、白J9先着を合わせた95条件で、元の白七石は全て同じ127石の生き白連に含まれました。</p>
+<h2>二つの相手連を一度に取る</h2><p>同じコピーでは、黒Q15を含む四石と黒O12を含む四石が白P13で同時に取られます。</p><div data-article-replay="go" data-kifu="double-capture.sgf" data-commentary="double-capture.md"><figure><figcaption>白P13で黒二連をまとめて八石取る。</figcaption></figure></div><p>この八石取りも、黒の全94合法応手の直後と白先着の場合の95条件で成立しました。</p>
+<h2>連絡と捕獲を一度に行う</h2><p><a href="/go/official-games/20261128-uec18/day1-5/">1日目第5局</a>の402手直後は逆に黒側が証拠を持っています。白13石を小領域証拠で仮に除去したコピーで、黒E18は黒D19を含む二石をA19の生き黒壁に連絡し、白D18一石を取ります。</p><div data-article-replay="go" data-kifu="mixed.sgf" data-commentary="mixed.md"><figure><figcaption>黒E18で連絡と一石取り。</figcaption></figure></div><p>白の全66合法応手と黒先着の67条件で、黒の元の二石は生きた75石の黒連につながり、白一石は取られました。</p>
+<h2>目標の数と着手の数を区別する</h2><p>三局で成功していた29の個別証拠を、色と着手点でまとめると19着手になりました。</p><table><thead><tr><th scope="col">対局</th><th scope="col">成功した目標の証拠</th><th scope="col">異なる着手</th><th scope="col">個別の再生回数</th><th scope="col">まとめた再生回数</th></tr></thead><tbody><tr><td>1日目第2局</td><td>15</td><td>8</td><td>1,425</td><td>760</td></tr><tr><td>1日目第5局</td><td>9</td><td>8</td><td>603</td><td>536</td></tr><tr><td>2日目第6局</td><td>5</td><td>3</td><td>430</td><td>258</td></tr><tr><td>計</td><td>29</td><td>19</td><td>2,458</td><td>1,554</td></tr></tbody></table><p>十の着手が二つの目標を達成しました。内訳は二連の連絡三着手、二連の捕獲二着手、連絡と捕獲の同時成立五着手です。残り九着手は単一の目標です。</p><p>今回の再生では、同じ子盤で全ての目標を確認し直しました。独立証拠の結果と全件一致し、連絡目標同士が同じ連に属することも確かめました。再生を共有することで904回、約37％の着手再生を省けます。これは先の診断における総時間の37％短縮を測定したものではありません。盤のコピー・合法着手の再生を共有しても、各目標の連の照合と生存証拠の確認は必要です。</p><details><summary>次の診断設計と検証条件</summary><p>各候補を手番色・着手点でまとめ、相手の全合法応手を一回だけ再生して子盤を共有する設計が考えられます。個々の目標の成功・保留・反例は別々に保持し、同じ一手であることを理由に成功を他の目標へ転用しません。三局では成功目標の証拠をまとめて再確認した結果、すべて成立しました。</p><p>元盤から小領域で仮除去した石は、1日目第2局で黒11石（C14、D14、E13、C12、D12、D11、A10、C7、E7、C6、R5）、1日目第5局では白13石（M19、P17、Q17、F16、G16、G14、H14、T11、Q10、Q9、T8、Q7、R7）です。2日目第6局は<a href="/go/experiments/20261219-0737-one-move-with-completed-ko-scans/">前回の記事</a>と同じ黒30石の仮除去コピーです。単純コウ、自殺手禁止、連絡後の静的生存証拠を確認しました。正式な死活、セキ、地、アゲハマと勝敗は保留し、思考エンジンのソースは変更していません。</p></details></main></body></html>

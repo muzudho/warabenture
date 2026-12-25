@@ -5,8 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderCreationHistoryPage } from './creation-history.mjs';
 import { mergeTakeawayList } from './takeaway-list.mjs';
-import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.4.0/shared/commentary-markdown.js';
-import { formatSiteNavigation } from './site-navigation.mjs';
+import { articleListBadges } from './article-mastheads.mjs';
+import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-markdown.js';
+import { formatSiteNavigation, removeTakeawayReturnLinks } from './site-navigation.mjs';
+import { normalizeArticleDataPanels } from './article-data.mjs';
+import { formatSelfPlayEntries } from './self-play-indexes.mjs';
+import { addSelfPlayPlayerCharacters } from './self-play-players.mjs';
+import { articlePagerPlans, renderArticlePager } from './article-pagers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = await realpath(path.join(root, 'docs'));
@@ -31,7 +36,21 @@ async function local(file, optional = false) {
   try {
     if (await realpath(name) !== name) throw Error(`Redirected local file: ${file}`);
     const bytes = await readFile(name);
-    return file.endsWith('.html') ? Buffer.from(formatSiteNavigation(bytes.toString('utf8'), file)) : bytes;
+    if (!file.endsWith('.html')) return bytes;
+    let html = formatSiteNavigation(bytes.toString('utf8'), file);
+    if (articlePattern.test('/' + file.replace(/index\.html$/, ''))) {
+      html = normalizeArticleDataPanels(html);
+      if (/^(?:go|shogi|renju|chess)\/self-play\//.test(file)
+        && await publicFile('assets/characters/girl-board-front-oblique-480x672-v4.png', 'HEAD')
+        && await publicFile('assets/characters/warabemochi-portrait-v1.png', 'HEAD')) {
+        html = await addSelfPlayPlayerCharacters(html, file, docs, {
+          allowSukonbushi: Boolean(await publicFile('assets/characters/sukonbushi-portrait-v6.png', 'HEAD')),
+          allowTsumerandamushi: Boolean(await publicFile('assets/characters/tsumerandamushi-portrait-v1.png', 'HEAD')),
+          allowRandamushi: Boolean(await publicFile('assets/characters/randamushi-portrait-v1.png', 'HEAD')),
+        });
+      }
+    }
+    return Buffer.from(html);
   } catch (error) {
     if (optional && error.code === 'ENOENT') return null;
     throw error;
@@ -125,6 +144,25 @@ function addContent(file, bytes, old = null) {
   if (!old?.equals(bytes)) planned.set(file, { old, next: bytes });
 }
 
+// Include only the generated public journal and accounts pages, once the
+// park has been published. The underlying activity records are private.
+const botLot = 'dev-journal/bot-lot';
+if (await publicFile(botLot + '/index.html', 'HEAD')) {
+  for (const section of ['journal', 'accounts']) {
+    const directory = botLot + '/' + section;
+    const main = await local(directory + '/index.html', true);
+    if (!main) continue;
+    const names = (await readdir(path.join(docs, directory), { recursive: true }))
+      .map(name => name.replaceAll('\\', '/'))
+      .filter(name => /^\d{4}\/\d{2}\/index\.html$/.test(name));
+    for (const name of ['index.html', ...names]) {
+      const file = directory + '/' + name;
+      const bytes = name === 'index.html' ? main : await local(file);
+      addContent(file, bytes, await publicFile(file));
+    }
+  }
+}
+
 const goRedirects = JSON.parse(await readFile(path.join(root, 'content/go-permalinks.json'), 'utf8'));
 for (const url of missing.filter(Boolean)) {
   const file = htmlPath(url);
@@ -147,6 +185,43 @@ for (const url of corrections) {
   if (!/<main\b/i.test(html) || /<meta[^>]+http-equiv=["']refresh/i.test(html)) throw Error(`Correction is not an article: ${file}`);
   addContent(file, bytes, old);
   correctedArticles.set(url, { html });
+}
+
+// Link a newly published self-play article to the already public sequence.
+// Refresh its immediate neighbours as part of the same publication.
+const changedSelfPlay = [...articles.keys(), ...correctedArticles.keys()]
+  .filter(url => /^\/(?:go|shogi|renju|chess)\/self-play\//.test(url));
+for (const game of new Set(changedSelfPlay.map(url => url.split('/')[1]))) {
+  const base = `${game}/self-play/`;
+  const pages = new Map([...indexes].filter(([file]) => file.startsWith(base))
+    .map(([file, entry]) => [file, entry.html]));
+  const folders = await readdir(path.join(docs, base), { withFileTypes: true });
+  const articleFiles = folders.filter(entry => entry.isDirectory() && /^\d{8}-[\w-]+$/.test(entry.name))
+    .map(entry => base + entry.name + '/index.html');
+  await concurrent(articleFiles, async file => {
+    const url = '/' + file.replace(/index\.html$/, '');
+    if (articles.has(url) || await publicFile(file, 'HEAD')) {
+      pages.set(file, await readFile(path.join(docs, file), 'utf8'));
+    }
+  });
+  const plans = articlePagerPlans(pages);
+  const touched = new Set();
+  for (const url of changedSelfPlay.filter(url => url.startsWith('/' + base))) {
+    const file = htmlPath(url);
+    const plan = plans.get(file);
+    if (!plan) continue;
+    for (const entry of [file, plan.previous, plan.next]) if (entry) touched.add(entry);
+  }
+  for (const file of touched) {
+    const url = '/' + file.replace(/index\.html$/, '');
+    const article = articles.get(url) ?? correctedArticles.get(url);
+    const old = planned.get(file)?.old ?? await publicFile(file);
+    const source = article?.html ?? old?.toString('utf8');
+    if (!source) continue;
+    const html = renderArticlePager(source, file, plans.get(file));
+    if (article) article.html = html;
+    addContent(file, Buffer.from(html), old);
+  }
 }
 
 const dependencies = new Set();
@@ -263,7 +338,8 @@ for (const [file, index] of indexes) {
     addContent(file, Buffer.from(index.html));
     continue;
   }
-  const before = old.toString('utf8');
+  const original = old.toString('utf8');
+  const before = index.category === 'self-play' ? formatSelfPlayEntries(original) : original;
   const liveCards = articleCards(before, index.url);
   const additions = selected.filter(([url]) => !liveCards.has(url));
   let after = before;
@@ -273,7 +349,11 @@ for (const [file, index] of indexes) {
     if (liveCard !== card) after = after.replace(liveCard, () => card);
   }
   if (additions.length) after = mergeIndex(after, index, additions.reverse());
-  if (after !== before) planned.set(file, { old, next: Buffer.from(after) });
+  if (index.category === 'lessons' || index.category === 'tactics') {
+    after = removeTakeawayReturnLinks(articleListBadges(after, index.category), file);
+  }
+  if (index.category === 'self-play') after = formatSelfPlayEntries(after);
+  if (after !== original) planned.set(file, { old, next: Buffer.from(after) });
 }
 await concurrent([...dependencies].filter(file => !planned.has(file)), async file => {
   if (!await publicFile(file, 'HEAD')) throw Error(`Article references a file that is not published: ${file}`);

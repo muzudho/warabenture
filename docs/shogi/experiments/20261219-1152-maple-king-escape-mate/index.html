@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玉を逃がした先で、持駒の角や桂に詰まされる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1152-maple-king-escape-mate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>玉を逃がした先で、持駒の角や桂に詰まされる</h1>
+<p class="lead">王手への応手は、玉を逃がす手も、歩で遮る手も合法でした。玉の逃げ先を一つだけ変えると、相手の持駒によって３手で詰まされる場面が二度ありました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 11:29:57 JST<br><strong>対局者</strong>　きふわらべメープル（後手）<br><strong>対局相手</strong>　kerokero_human（先手）<br><strong>対象</strong>　27・33手後の王手への応手</p><p><a href="game.csa" download>実戦棋譜</a> ／ <a href="branch-1.csa" download>検討１A</a> ／ <a href="branch-2.csa" download>検討１B</a> ／ <a href="branch-3.csa" download>検討２A</a> ／ <a href="branch-4.csa" download>検討２B</a></p></section>
+<h2>28手目に４一へ逃げると角打ち</h2>
+<p>27手目の▲５三竜は王手です。応手は△４一玉、△５二歩打、△５二金の３手。実戦では５二に歩を打って王手を防ぎました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の王手への対応。</figcaption></figure></div>
+<p>△４一玉に対して▲２三角打とすると、角が３二を通って玉に王手をかけます。合駒は△３二金と△３二歩打の２つしかありません。前者は▲４二銀打、後者は▲３三桂打で詰みます。実戦の△５二歩打の場合、同じ２三角打は王手になりません。</p>
+<div data-article-replay="shogi" data-kifu="branch-1.csa" data-commentary="branch-1.md"><figure><figcaption>金で合駒をした場合。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="branch-2.csa" data-commentary="branch-2.md"><figure><figcaption>歩で合駒をした場合。</figcaption></figure></div>
+<h2>34手目に６二へ逃げると桂打ち</h2>
+<p>33手目の▲３三角成も王手です。ここでも合法応手は３手。実戦の△６一玉に代えて△６二玉とすると、▲５四桂打が王手になります。桂馬の王手に対する逃げ道は７一と６一の２つですが、両方に▲６二銀打で詰みます。実戦の６一玉なら、同じ５四桂打は王手になりません。</p>
+<div data-article-replay="shogi" data-kifu="branch-3.csa" data-commentary="branch-3.md"><figure><figcaption>７一玉と逃げる検討。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="branch-4.csa" data-commentary="branch-4.md"><figure><figcaption>６一玉と逃げる検討。</figcaption></figure></div>
+<p>王手から逃れる合法手で、どの逃げ道を選ぶかを考えるときは、相手が持駒を打てる位置と、その直後の全応手を調べるとよいでしょう。この実戦でも、後手は最終的に55手で詰まされました。</p>
+<details><summary>検証方法と限界</summary><p>原棋譜SHA-256 499A2E9E55B15CB99B0989D54EEB2923400DD9766C47556B8673ADC50A350190。局面を合法手生成器で再生し、各指定した角打ち・桂打ちの後の全合法応手と、次の合法な詰み手を列挙しました。添付の４検討は詰み終局まで独立再生し、応手0を確認。実戦の応手に対して他の詰み手順が存在しないことまで証明したわけではありません。正式ソース・配備は変更していません。</p></details>
+<p>関連記事 <a href="/shogi/game-analysis/20261219-112957-kifuwarabe-vs-kerokero-human/">飛車先の歩を交換される前に、金を２筋へ利かせる</a></p></main></body></html>

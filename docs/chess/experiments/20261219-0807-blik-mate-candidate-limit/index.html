@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合法手が多い終盤でも、三手詰みの探索範囲を広げる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0807-blik-mate-candidate-limit/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>合法手が多い終盤でも、三手詰みの探索範囲を広げる</h1>
+<p class="intro">作戦10の三手詰み探索は、合法手が48以下の局面を対象にしています。第57局の詰みは51手と56手の合法手のある局面で見つかりました。上限を64へ広げた隔離試作を検証しました。</p>
+<section class="article-data" aria-label="検証データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>題材</strong>　第57局106着手後・108着手後<br><strong>オプション</strong>　CheckingMateInThree（既定オフ）<br><strong>変更</strong>　合法候補の上限48→64。120ms・20000節点の追加探索制限は維持。</p></section>
+<h2>合法手の数と王手の数は違う</h2>
+<p>第57局106着手後は合法51手、王手5手です。王手を続ける読みで、Qf8+にのみ白三手詰みが見つかりました。108着手後では合法56手、王手8手でRh1+に白二手詰みがあります。黒の各応手が唯一であることも独立に確認しています。既存の候補上限48では両局面が対象外です。</p>
+<h2>隔離版の比較</h2>
+<p>106・108着手後を色交換し、深さ1～3、1000／3000／10000／30000節点上限、新旧版・オンオフで計192応答を比較しました。すべて合法で、オフ時の着手差0、オン時の着手差23。旧版では追加の詰み証明が0回、試作版では31回でした。短い節点上限で証明を完了できない場合はありました。</p>
+<p>第52・53・54・55・57局から選んだ55根でも従来範囲50根と拡張対象5根を比較し、深さ1・2の440合法応答でオフ差0、従来範囲差0。変更は第57局の根だけです。既存21検査も通過しました。</p>
+<h2>同じ条件から対局を続ける</h2>
+<p>試作版の同一DLLを使い、対象側は深さ1・2・3、相手側は深さ3、1000ms・20000節点上限、最大60半手で比較。二つの局面・色交換を含め24局。下表は各条件の2局をまとめた結果で、半手は検証開始後の着手数です。</p>
+<table><thead><tr><th scope="col">開始／対象の深さ</th><th scope="col">作戦10オフ</th><th scope="col">作戦10オン</th></tr></thead><tbody><tr><td>106／1</td><td>49・51半手で引分け</td><td>各5半手で詰み勝ち</td></tr><tr><td>106／2</td><td>各43半手で詰み勝ち</td><td>各5半手で詰み勝ち</td></tr><tr><td>106／3</td><td>各5半手で詰み勝ち</td><td>各5半手で詰み勝ち</td></tr><tr><td>108／1</td><td>51・41半手で引分け</td><td>各3半手で詰み勝ち</td></tr><tr><td>108／2</td><td>各41半手で詰み勝ち</td><td>各3半手で詰み勝ち</td></tr><tr><td>108／3</td><td>各3半手で詰み勝ち</td><td>各3半手で詰み勝ち</td></tr></tbody></table>
+<p>深さ1のオフでは両方の局面で五回の同一局面による引き分けになりました。オンでは既知の詰み手順を選びました。同じ条件の24局を再実行し、全着手と結果が一致しました。</p>
+<div data-article-replay="chess" data-kifu="p106-off.pgn" data-commentary="p106-off.md"><figure><figcaption>106着手後。オフの比較では引き分け。</figcaption></figure></div><div data-article-replay="chess" data-kifu="p106-on.pgn" data-commentary="p106-on.md"><figure><figcaption>106着手後。オンの比較では三手詰み。</figcaption></figure></div><div data-article-replay="chess" data-kifu="p108-off.pgn" data-commentary="p108-off.md"><figure><figcaption>108着手後。オフの比較では引き分け。</figcaption></figure></div><div data-article-replay="chess" data-kifu="p108-on.pgn" data-commentary="p108-on.md"><figure><figcaption>108着手後。オンの比較では二手詰み。</figcaption></figure></div>
+<p><a href="/chess/tactics/10/">作戦10</a> ／ <a href="/chess/self-play/20261219-0752-blik-blocking-bishop-mate/">第57局の棋譜分析</a></p>
+<details><summary>検証記録</summary><p>旧DLL 16E6F1A…3EC0、新DLL E5FDE068…A743。予定した24継続を全着手合法再生し、詰みと同一局面5回を検査。色交換は黒白の配置と手番を反転。5半手・3半手の詰みを独立に証明できる二局面から開始した比較で、初期局面からの一般棋力差は未確定です。試作版は実配備していません。</p></details></main></body></html>

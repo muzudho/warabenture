@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飛車先の歩を交換される前に、金を２筋へ利かせる | きふわらべの将棋研究</title>
+  <link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261219-112957-kifuwarabe-vs-kerokero-human/">
+  <link rel="stylesheet" href="/go/articles.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main data-shogi-article id="main">
+  <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+  <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-shogi-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
+<h1>飛車先の歩を交換される前に、金を２筋へ利かせる</h1>
+<p class="lead">後手のきふわらべは序盤に銀と金を左へ移動しました。飛車先を交換した相手は、２三に歩を打って角を攻め、13手目には銀も取って竜を作りました。金をあらかじめ３二へ出す手と、歩を後から打つ手を比べました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 11:29:57（日本時間）<br><strong>対局者</strong>　きふわらべメープル（後手）<br><strong>対局相手</strong>　kerokero_human（先手）<br><strong>結果</strong>　55手で先手勝ち（サーバー記録は投了、最終局面は詰み）<br><strong>実行版</strong>　記録上 v0.1.1 Engine Switching（切替先の本体未特定）</p><p><a href="game.csa" download>実戦棋譜</a> ／ <a href="late-pawn.csa" download>歩打ちの検討</a> ／ <a href="gold-retreat.csa" download>３二金で飛車を引かせる一例</a> ／ <a href="gold-capture.csa" download>竜を取る検討</a>（CSA）</p></section>
+<h2>２筋の角を狙う歩打ち</h2>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>飛車先の歩交換から、歩を打って角を取る実戦。</figcaption></figure></div>
+<p>先手は７手目に２四飛と出ました。後手が７一へ金を動かすと、２三の空点へ歩を打つ手がありました。この歩が２二の角を攻めます。実戦の△６二金、▲２二歩成、△２二銀、▲２二飛成という進行で、後手側の単純駒点は−2500になりました。</p>
+<h2>後から歩を打つと飛車で取られる</h2>
+<p>７手後の後手の25合法手を二着手で比較すると、△２三歩打は後手−400、実戦の△７一金は−1800で、歩打ちの方が途中の駒点は高くなります。ただし四着手の比較ではそれぞれ−2000、−2050で、差はほとんどなくなりました。△２三歩打は▲２三飛成で取られ、２二の角を守る駒の配置に課題が残ります。</p>
+<div data-article-replay="shogi" data-kifu="late-pawn.csa" data-commentary="late-pawn.md"><figure><figcaption>７手後に歩を打つ検討。飛車が成り込み、角を取る。</figcaption></figure></div>
+<h2>先に金を３二へ</h2>
+<p>３手後の後手の28合法手には、△７二銀のほか△３二金もありました。二着手までの単純駒点は両方0です。そこで４手目だけを△３二金に変え、同じ飛車先の歩交換を続けました。今度は△２三歩打に対して▲２三飛成と進むと、△２三金で竜を取れます。この検討の10手後は後手側＋1800でした。先手が飛車を２八に引く合法進行では９手後の駒点は0です。</p>
+<div data-article-replay="shogi" data-kifu="gold-capture.csa" data-commentary="gold-capture.md"><figure><figcaption>３二金を配置した後、歩を取って成った竜を金で取る。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="gold-retreat.csa" data-commentary="gold-retreat.md"><figure><figcaption>竜を取られないように、飛車を２八へ引く進行例。</figcaption></figure></div>
+<p>また、３二金を置いた局面で飛車が２二の角を直接取る検討でも、金で竜を取れることを確認しました。駒を取る手を止めたいなら、どの歩や角が取られそうかに加え、取った相手の駒を取り返せる位置を先に確保できるかを調べる価値があります。</p>
+<details><summary>検証方法と限界</summary><p>原記録SHA-256 499A2E9E55B15CB99B0989D54EEB2923400DD9766C47556B8673ADC50A350190。55手すべて合法、終局は王手かつ合法応手0です。後手の３、５、７手後の計74合法候補について二着手の単純駒点を比較し、７手後は一部候補を双方の駒点最適化による四着手まで調べました。固定した比較手順は合法手生成器で再生し、最善応手や長期の勝敗は未確定です。正式ソースと実配備には変更を加えていません。</p></details>
+</main></body></html>

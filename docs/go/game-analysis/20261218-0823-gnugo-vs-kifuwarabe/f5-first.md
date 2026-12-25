@@ -1,6 +1,6 @@
 ## <span data-replay-at="game:74" data-replay-keyframe="74"><a href="#replay-board" data-replay-ply="74">白F5で呼吸点が減る</a></span>
 
-<span data-replay-at="game:74">実戦と同じ白74手目です。</span>
+<span data-replay-at="game:74">実戦と同じ白<a href="#replay-board" data-replay-ply="74">74手目</a>です。</span>
 
 ## <span data-replay-at="game:76" data-replay-keyframe="76"><a href="#replay-board" data-replay-ply="76">白E9で外の黒六石に迫る</a></span>
 

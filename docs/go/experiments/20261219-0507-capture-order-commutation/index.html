@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二つの着手順が同じ形になるとき、途中で別の手を打つとどうなるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0507-capture-order-commutation/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>二つの着手順が同じ形になるとき、途中で別の手を打つとどうなるか</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go<br><strong>条件</strong>　CGOS第1717266局、9路、2026-12-18 04:59 JST、125手、黒74点勝ち（CGOS記録）</p><p><a href="/go/game-analysis/20261218-0459-gnugo-vs-kifuwarabe/">実戦棋譜分析</a> ／ <a href="real.sgf" download>実戦SGF</a></p></section>
+<p>右下の黒一石を取り直す際、G2とH1のどちらを先に打っても同じ盤面に至る手順がありました。ところが、続くもう一手をエンジンに任せると、順序によって全盤点差が大きく変わりました。</p>
+<h2>黒G1の呼吸点は二つ</h2><p>実戦の白62 F2で黒三石を取った後、黒63 G1と再侵入しました。白G2が先なら右下の白F2連・G4連はつながる一方、白H1を先に打つとこの二連は別々のままです。どちらも黒G1を一呼吸点にします。実戦では白72 G2と74 H1で取りました。</p>
+<div data-article-replay="go" data-kifu="real.sgf" data-commentary="real.md"><figure><figcaption>実戦の黒G1再侵入と白の取り直し。</figcaption></figure></div>
+<h2>同じ黒応手を挟んだ二手は、順番を交換できる</h2><p>黒63、65、67、69、71手直後の五局面で、白G2→黒の全合法応手→白H1と、白H1→同じ黒応手→白G2を比較しました。全84応手（19、17、18、16、14）で三着手が合法で、黒G1を取った直後の盤面と捕獲した石が完全一致しました。さらにその直後の黒全1,364合法応手で、合法性、石の配置と捕獲も一致しました。</p>
+<p>これは中間に同じ黒手を置き、白が二手目まで確実に打つ場合の結果です。直前の盤面の履歴そのものは異なるため、この比較で単純コウの次手を照合しています。将来の反復制約や相手の選択まで常に同じとは限りません。</p>
+<h2>二手目を打つのが遅れると、結果が変わった</h2><p>黒71 A6の直後から、白G2を指定した対照では黒73 H9、白74 H1と進んで、参考日本式点差は+19でした。白H1を指定すると、同じ黒73 H9の後、エンジンは白74 J3を選択しました。白76 G2で遅れて黒G1を取ったものの、黒83 G1で白17石が取られ、参考点差は−65となりました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root71-G2-normal.sgf" data-commentary="old-opponent-root71-G2-normal.md"><figure><figcaption>G2を先に置き、直後のH1で取る検討。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="old-opponent-root71-H1-normal.sgf" data-commentary="old-opponent-root71-H1-normal.md"><figure><figcaption>H1を先に置くと、生成手がJ3へ向かった検討。</figcaption></figure></div>
+<p>そこで白72 H1、黒73 H9、白74 G2を三手指定してみると、G2先の結果と同じ盤面・同じ継続着手、参考点差+19へ戻りました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root71-H1-H9-G2-normal.sgf" data-commentary="old-opponent-root71-H1-H9-G2-normal.md"><figure><figcaption>H1先でも、二手目G2まで打つ検討。</figcaption></figure></div>
+<p>ただし実戦と同じ黒73 E1を指定した対照では、G2先でもH1先でも参考点差は−69でした。どちらの順序でも勝てるという証明ではありません。</p>
+<h2>先に別の連をつなぐと、取られる石が増える反例</h2><p>実戦の黒73 E1の後、白H1を取る代わりに白J3で上の白五石へつなぐと、黒J7で白15石はH1一つになります。白H1で黒G1を取っても白16石はG1一つのアタリです。黒G1でまとめて取れます。黒75 J7の直後、全白11合法応手を検査して全て次黒一手で元の白G4石を取れることを確かめました。</p>
+<div data-article-replay="go" data-kifu="late-link.sgf" data-commentary="late-link.md"><figure><figcaption>先に15石を連絡してしまう短い反例。</figcaption></figure></div>
+<h2>全局対照</h2><h3>63手後</h3><table><thead><tr><th>指定着手</th><th>参考日本式点差（元白側）</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">J5</th><td>-63</td><td>60</td><td><a href="old-opponent-root63-J5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root63-J5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">G2</th><td>-60</td><td>58</td><td><a href="old-opponent-root63-G2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root63-G2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H1</th><td>-60</td><td>58</td><td><a href="old-opponent-root63-H1-normal.sgf" download>通常</a> ／ <a href="old-opponent-root63-H1-reverse.sgf" download>色反転</a></td></tr></tbody></table><h3>65手後</h3><table><thead><tr><th>指定着手</th><th>参考日本式点差（元白側）</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">J4</th><td>-60</td><td>66</td><td><a href="old-opponent-root65-J4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root65-J4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">G2</th><td>-63</td><td>64</td><td><a href="old-opponent-root65-G2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root65-G2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H1</th><td>-63</td><td>64</td><td><a href="old-opponent-root65-H1-normal.sgf" download>通常</a> ／ <a href="old-opponent-root65-H1-reverse.sgf" download>色反転</a></td></tr></tbody></table><h3>71手後</h3><table><thead><tr><th>指定着手</th><th>参考日本式点差（元白側）</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">G2</th><td>+19</td><td>21</td><td><a href="old-opponent-root71-G2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root71-G2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H1</th><td>-65</td><td>54</td><td><a href="old-opponent-root71-H1-normal.sgf" download>通常</a> ／ <a href="old-opponent-root71-H1-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H1 → H9 → G2</th><td>+19</td><td>21</td><td><a href="old-opponent-root71-H1-H9-G2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root71-H1-H9-G2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">G2 → E1 → H1</th><td>-69</td><td>44</td><td><a href="old-opponent-root71-G2-E1-H1-normal.sgf" download>通常</a> ／ <a href="old-opponent-root71-G2-E1-H1-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">H1 → E1 → G2</th><td>-69</td><td>44</td><td><a href="old-opponent-root71-H1-E1-G2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root71-H1-E1-G2-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>短い手順が同値になっても、途中の判断をエンジン任せにすると同値性が消えることがあります。取る狙いが確認できたときは、続く応手まで見て着手を比較する必要があります。</p>
+<details><summary>検証条件</summary><p>実戦125手は公開棋譜から独立合法再生、面積B+74一致。隔離本体SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B、双方1手2.5秒。同一隔離本体との22全局対照は独立合法・二パス終局、色とコミ符号反転で対応する点差と手数が全一致しました。局所は単純コウ、自殺手禁止、パス含む全合法着手。参考日本式点差は盤上の地、取った石・コミの集計で、正式な死石・セキの合意は含みません。この研究による実エンジン変更はありません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

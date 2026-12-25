@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昇格した駒を取らせて、ルークでビショップを取り返す | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1749-blik-promotion-decoys-bishop/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>昇格した駒を取らせて、ルークでビショップを取り返す</h1><p class="intro">ポーンが昇格しても黒ビショップに取られる局面です。白は昇格した駒を取らせ、同じ列のルークでビショップを取り返せました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 16:52（日本時間）<br><strong>対象棋譜</strong>　ローカルリーグ第66局、48...Be7直後（96半手）<br><strong>条件</strong>　白試験09（深さ8）、黒試験06（深さ5）、白勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="rook.pgn" download>ルーク昇格</a> ／ <a href="king.pgn" download>キングの逃げ</a> ／ <a href="knight.pgn" download>ナイト昇格</a>（PGN）</p></section><h2>昇格先にビショップが利いている</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>白49.d8=Q+に黒Bxd8、白Rxd8+。</figcaption></figure></div><p>黒e7ビショップが白d7ポーンの昇格先d8を攻めています。しかし、白のd4ルークも同じ列にいます。白は49.d8=Q+、黒Bxd8に対して50.Rxd8+でビショップを取り返しました。ルークと二つのポーンが黒の二つのポーンに対して残り、その後白55.a8=Qと二つ目のポーンを昇格させ、58.Rg8#で勝ちました。</p><h2>どの昇格先を選ぶか</h2><div data-article-replay="chess" data-kifu="rook.pgn" data-commentary="rook.md"><figure><figcaption>ルークでも王手になり、黒が取ればクイーンの場合と同じ盤面。</figcaption></figure></div><div data-article-replay="chess" data-kifu="king.pgn" data-commentary="king.md"><figure><figcaption>黒がキングで逃げると、白クイーンでe7を取れる。</figcaption></figure></div><div data-article-replay="chess" data-kifu="knight.pgn" data-commentary="knight.md"><figure><figcaption>ナイトに昇格する場合は王手にならない。</figcaption></figure></div><p>クイーンへの昇格に対する黒の合法応手はKa7とBxd8の二つ。Ka7には白Qxe7が合法です。ルーク昇格なら黒はKc7も選べます。ビショップ、ナイトへの昇格は王手にならないため、黒にはそれぞれ15、16通りの応手があります。</p><table><thead><tr><th>白49手目</th><th>黒の合法応手数</th><th>三半手先の白駒点下限</th></tr></thead><tbody><tr><td>d8=Q+</td><td>2</td><td>+5</td></tr><tr><td>d8=R+</td><td>3</td><td>+5</td></tr><tr><td>d8=B</td><td>15</td><td>+5</td></tr><tr><td>d8=N</td><td>16</td><td>+5</td></tr><tr><td>a6</td><td>16</td><td>+4</td></tr></tbody></table><p>26合法手について白・黒・白の三半手を全合法枝で調べ、黒が白駒点を最小にするよう比較しました。昇格する四候補はいずれも+5で、黒Bxd8、白Rxd8+がその値になる手順です。昇格が直後に取られる場合でも、取り返しにより利益を得られることを確認しました。四つの昇格先はこの短い駒点比較では同点ですが、黒の応手の数は異なります。</p><details><summary>検証条件と限界</summary><p>第65・66局のPGNとJSONの着手を照合して全合法再生。第65局は50半手で五回反復、第66局は115半手で白勝ち。全26候補9,060節点。簡易駒点はポーン1、ナイトとビショップ3、ルーク5、クイーン9。元PGN SHA-256 1CC0C61DEB0652C0AC2E28CF30CC0BE56945E14D0E04F5927168B040412A1926。短い駒点比較であり全局の最善手を証明したものではありません。正式ソースと配備の変更なし。</p></details></main></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>８筋の歩を三度打ち、角を逃がす先を比べる | きふわらべの将棋研究</title>
+  <link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261219-092958-kifuwarabe-vs-c-madoka/">
+  <link rel="stylesheet" href="/go/articles.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main data-shogi-article id="main">
+  <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+  <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-shogi-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
+<h1>８筋の歩を三度打ち、角を逃がす先を比べる</h1>
+<p class="lead">後手の香が８筋を進む間に、先手は持駒の歩を三度打ちました。どこまで手を粘る価値があったのか、角の逃げ場所も含めて全合法候補を比べました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 09:29:58（日本時間）<br><strong>対局者</strong>　きふわらべ（先手）<br><strong>対局相手</strong>　C-MADOKA-675F-A（後手）<br><strong>結果</strong>　86手、後手勝ち（Floodgate）</p></section>
+<h2>歩で香を止める</h2>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。先手は８筋へ歩を三度打った後、角を６六へ逃がした。</figcaption></figure></div>
+<p>48手目の△８三香打に対して、先手は▲８四歩打。香に歩を取られると▲８五歩打、さらに▲８六歩打と続けました。メープルの駒点による二着手の読みでは、各局面で合法の候補の中でこの歩打ちは最良の値を取りました。四着手まで全候補を比較すると、最初の二回は同じ順位でしたが三回目で変わりました。</p>
+<table><thead><tr><th>実戦手</th><th>二着手</th><th>四着手</th><th>四着手最良の候補</th></tr></thead><tbody><tr><td>49手 ▲８四歩打</td><td>−200</td><td>−450</td><td>▲８四歩打</td></tr><tr><td>51手 ▲８五歩打</td><td>−400</td><td>−650</td><td>▲８五歩打</td></tr><tr><td>53手 ▲８六歩打</td><td>−600</td><td>−1800</td><td>▲８三歩打（−1490）</td></tr><tr><td>55手 ▲６六角</td><td>−1490</td><td>−2400</td><td>▲７七角（−2000）</td></tr></tbody></table>
+<div data-article-replay="shogi" data-kifu="pawn.csa" data-commentary="pawn.md"><figure><figcaption>53手目に香の後ろの８三へ歩を打つ検討。後手飛車の応手も調べる。</figcaption></figure></div>
+<h2>角は逃げる先から香を狙う</h2>
+<p>55手目の合法手は31候補です。二着手では６六・９七・７七・９九の角移動は同じ−1490でした。四着手では７七角が唯一の最高値で、△８四竜に▲８六角で香を取る手順が残ります。</p>
+<div data-article-replay="shogi" data-kifu="bishop.csa" data-commentary="bishop.md"><figure><figcaption>７七から８六の香を狙う候補。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="actual-bishop.csa" data-commentary="actual-bishop.md"><figure><figcaption>実戦手の６六角についても四着手を比較。</figcaption></figure></div>
+<p>この四着手の探索では計154候補、483,152節点を調べました。実戦終局では後手86手目の△６八とで先手玉に王手がかかり、合法手はありません。駒を取られる手を四着手先まで確かめることで、同順位の逃げ手を再比較できますが、長期的な勝敗や実戦時間内にこの比較を実現できるかは未確認です。</p>
+<details><summary>検証条件</summary><p>実戦86手を合法手の列挙で再生。検討は同じメープルの駒点を使ったミニマックス探索で、先後双方の合法手と詰みを確認しました。実測16.4秒は実戦の一着手の時間より長く、思考ルーチン・配備は変更していません。原棋譜 SHA256 F6891F082CA79DC7837884D3E5429C939858A3E0B4F32296C9AA91A29EF689BF。</p></details>
+</main></body></html>

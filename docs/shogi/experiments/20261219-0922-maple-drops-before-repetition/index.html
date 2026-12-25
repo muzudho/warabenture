@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千日手になる前に、持駒を使って角や金を取る選択 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0922-maple-drops-before-repetition/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+<h1>千日手になる前に、持駒を使って角や金を取る選択</h1>
+<p class="lead">第59局では先手が多くの駒を持ちながら千日手になりました。馬を往復させる前に、持駒で別の攻めを作れるかを四着手の読みで比べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 09:22:21（日本時間）<br><strong>対象</strong>　メープル第59局、先手試験09（8系）、後手試験05（4系、ScoreQuietFourfoldRepetition=false）、121手で千日手</p></section>
+<h2>先手は王手を飛車で解除した</h2>
+<p>82手目は△５八歩打、先手玉への王手です。応手は六つあり、うち▲５八飛・▲５八金（左右二枚）・▲５八玉の四手はすべて歩を取ります。四着手の駒点は四手とも先手＋4440。実戦は飛車で取りました。玉が４八または６八へ逃げる場合の評価は＋4240でした。</p>
+<p>以後、先手の馬と後手の金が動く手順が続き、85・97・109・121手目直後は同じ盤面・持駒・手番に戻ります。十二着手周期で、四回目に千日手となりました。先手の駒点は＋4440のままです。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。82手目の王手から、121手目の千日手まで。</figcaption></figure></div>
+<h2>最初の往復の前に１二香を打つ</h2>
+<p>84手目直後の240合法候補を四着手まで調べました。実戦の▲３二馬は＋4440。最も高い値を得た▲１二香打は＋5440でした。△７一金と応じたとき、▲１一香成で角を取って△１一銀に成香を取られても、先手の駒点は実戦より1000点高くなります。</p>
+<div data-article-replay="shogi" data-kifu="lance84.csa" data-commentary="lance84.md"><figure><figcaption>１二香から角を取る比較。</figcaption></figure></div>
+<p>次点の▲２三桂打は、二着手では＋3800に下がります。△２三銀と桂を取らせた後、▲１一馬で角を取る手順があるため、四着手評価は＋5400となりました。駒を犠牲にする手を判断するには、次の取り返しも読む必要があります。</p>
+<div data-article-replay="shogi" data-kifu="knight84.csa" data-commentary="knight84.md"><figure><figcaption>桂を銀に取らせて馬で角を取る。</figcaption></figure></div>
+<h2>千日手の直前にも金を取る香の手があった</h2>
+<p>120手目直後の242合法候補を同じように調べると、▲６四香打・▲６五香打・▲６六香打の三手が四着手の最高値＋4940で並びました。たとえば▲６四香打は王手で、△７一玉に▲６一香成で金を取り、△６一玉に香を取られても500点分の駒得が残ります。この比較では１二香打の評価は＋4490に下がっていました。持駒の使い方は局面の違いで変わります。</p>
+<div data-article-replay="shogi" data-kifu="lance120.csa" data-commentary="lance120.md"><figure><figcaption>121手目の千日手を生む手の代わりに６四香を打つ。</figcaption></figure></div>
+<table><thead><tr><th>根</th><th>候補</th><th>二着手</th><th>四着手</th></tr></thead><tbody><tr><td>84</td><td>▲３二馬</td><td>4440</td><td>4440</td></tr><tr><td>84</td><td>▲１二香打</td><td>4440</td><td>5440</td></tr><tr><td>84</td><td>▲２三桂打</td><td>3800</td><td>5400</td></tr><tr><td>120</td><td>▲３二馬</td><td>4440</td><td>4440</td></tr><tr><td>120</td><td>▲６四香打</td><td>4440</td><td>4940</td></tr></tbody></table>
+<details><summary>検証条件と限界</summary><p>第59局の全121着手と検討の4着手線を合法再生し、第49〜58局と照合した結果、55・58局と全着手が同一であったため、自由研究として局面を比較しました。81・82・84・120手目直後の全47・6・240・242合法候補を駒点の二・四着手最小最大探索で比較しました。計2,723,211節点。千日手や詰み以外の長期的評価は駒点に含みません。本文の数値は四着手の限定結果で、代替手で勝てることまでは確認していません。棋譜4本と解説の共通表示も検証しました。</p></details>
+<p>関連記事 <a href="/shogi/tactics/9/">作戦ノート9：駒得を保つ千日手回避</a></p></main></body></html>

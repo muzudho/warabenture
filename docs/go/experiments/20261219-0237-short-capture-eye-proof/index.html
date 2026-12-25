@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>黒二石の取り跡を使い、あと五手以内で二眼を保証する | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0237-short-capture-eye-proof/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>黒二石の取り跡を使い、あと五手以内で二眼を保証する</h1>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　CGOS第1717877局から派生した白H4・黒J3の検討局面（9路）<br><strong>対象連</strong>　元の右側の白12石、G4を含む連</p><p><a href="/go/experiments/20261219-0222-capture-for-two-eyes/">前回の二眼の研究</a> ／ <a href="direct.sgf" download>直接二眼</a> ／ <a href="exception.sgf" download>黒J4の例外</a> ／ <a href="current-choice.sgf" download>現行候補の反例</a> ／ <a href="block-counter.sgf" download>先の黒J6の反例</a>（棋譜）</p></section>
+<p>前回は連絡を止められた右の白の大連が、黒J4を取って二眼を作りました。今回は黒の応手を限定せず、何手で二眼を作れるかを調べます。白58 H4に黒59 J3と応じた時点では、白60 J5で黒二石を取れます。</p>
+<h2>白J5で取ってから、黒すべての応手を調べる</h2>
+<div data-article-replay="go" data-kifu="direct.sgf" data-commentary="direct.md"><figure><figcaption>黒61 A5に、白62 J4で二眼を作る例。</figcaption></figure></div>
+<p>黒J3とJ4の二石を取って、白H5とJ3を使う狙いです。白60 J5後、黒の全23合法応手（パスを含む）を独立再生しました。このうち22件では次の白J4が合法で、H5とJ3が同じ白連に囲まれる一目の眼になります。</p>
+<h2>唯一の例外、黒J4の打ち込み</h2>
+<div data-article-replay="go" data-kifu="exception.sgf" data-commentary="exception.md"><figure><figcaption>黒61 J4には白62 J6から白64 J3。</figcaption></figure></div>
+<p>黒61 J4の場合だけ、白J4には打てません。代わりに白62 J6でつなぎ、続く黒の全20合法応手（パスを含む）に対し白64 J3で黒J4を取ると、H5とJ4に独立した一目の二眼ができます。元の白12石をすべて維持したままです。</p>
+<p>黒の二回目の合法応手を含め、22件の即時成立と20件の例外の計42終端を調べました。図の2つの終局ではない検討局面を死活CLI（日本式・上限3秒）でも調べ、15石・16石の対象連はともに生き石（二眼）、タイムアウトなしでした。黒59 J3の直後から白三着手・黒二着手以内、すなわち五着手以内で二眼を作れることを確認しました。</p>
+<h2>最新の思考エンジンは別の手を選んだ例</h2>
+<div data-article-replay="go" data-kifu="current-choice.sgf" data-commentary="current.md"><figure><figcaption>白60 J6に対する黒61 J5。</figcaption></figure></div>
+<p>最新の試験用思考エンジンは白58 H4、黒59 J3後に白60 J6を選びました。この場合、黒61 J5とされると白の残り二着手で二眼を保証することができません。白58 J5、黒59 J3という順序からなら、現行エンジンは白60 H4で黒二石を取ります。順序によって捕獲の見落としが生じました。色とコミを入れ替えた照合でも同じ着手でした。白60で二石を取った後の黒61全23応手に対する最新版の白62は、21件でJ4に即二眼を作りました。黒J4にはF1、黒C1にはD1で一石を取る手を選び、残りの手数内の二眼保証を失いました。</p>
+<h2>黒がもっと早く連絡点を奪う場合は別</h2>
+<div data-article-replay="go" data-kifu="block-counter.sgf" data-commentary="block.md"><figure><figcaption>白58 H4に黒59 J6と先着される反例。</figcaption></figure></div>
+<p>白58 H4の段階で黒59 J6やJ5を選ばれると、その後の二眼を同じ手数で保証することはできません。同一思考エンジン同士で黒J6を固定した検討では白の大連が取られ、参考日本式点差は白側−60目、黒J5では−65目でした。白58 H4やJ5がどんな黒の応手にも勝つ手だと証明できたわけではありません。</p>
+<h2>思考エンジンへの反映候補</h2>
+<p>すでに隣接する小さな相手連を取れる局面では、その取りで元の大連に独立二眼が短い読みで成立するか、黒の合法応手とパスを検査する方法を検討します。従来選択手で同じ証明が成立しないときだけ比較対象に加えます。ほかの連の救出や取りとの兼ね合い、時間制限、広い実戦根の回帰、最終点差への効果は未検証です。正式得点や対局者合意、実稼働エンジンは変更していません。</p>
+<details><summary>検証条件</summary><p>9路の実局面を単純コウ・自殺手禁止で独立合法再生。双方のパスによる停止、対象連の元12石保持、同じ連の相互に独立した一目二眼を条件に有限探索しました。白の合法着手・パスも候補に含め、黒の全合法応手を調べています。最新DLL 21C7DEFA56BE1562444D879A52E77F2655FB1F4F0812FD71BD7770C95E3D1B1D で同じ根の通常候補を照合しました。全盤の勝敗証明ではありません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

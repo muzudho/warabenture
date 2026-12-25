@@ -1,5 +1,5 @@
 @import url("../assets/replay-board-tools.css");
-@import url("../assets/commentary-board.css");
+@import url("../assets/commentary-board.css?v=20261220-square-labels");
 
 :root { color-scheme: light; font-family: "Yu Gothic", "Meiryo", sans-serif; color: #202d32; background: #f7f5ef; line-height: 1.9; }
 * { box-sizing: border-box; }
@@ -40,7 +40,7 @@ footer { border-top: 1px solid #d8ddd6; }
 .go-black { background: radial-gradient(circle at 32% 25%, #515151, #101010 65%); border: 1px solid #111; }
 .go-white { background: radial-gradient(circle at 32% 25%, #fff, #e4e3df 75%); border: 1px solid #89877f; }
 .go-last::after { content: ''; position: absolute; width: 9px; height: 9px; left: 7px; top: 7px; border: 2px solid #e63d36; border-radius: 50%; background: #fff; }
-.go-candidate { background: #fff2cb; border: 1px solid #805f32; border-radius: 3px; min-width: 20px; height: 22px; text-align: center; font: bold 16px/20px Consolas, monospace; color: #71310d; }
+.go-candidate { display: grid; place-items: center; box-sizing: border-box; background: #fff2cb; border: 1px solid #805f32; border-radius: 3px; width: 76%; aspect-ratio: 1; text-align: center; font: bold clamp(.58rem, 2vw, .95rem)/1 Consolas, monospace; color: #71310d; }
 .go-unspecified { color: #645c4c; background: #e6ce9c; border-radius: 50%; font: 14px Consolas, monospace; }
 .go-text { margin-top: 8px; }
 

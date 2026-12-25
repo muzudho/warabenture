@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一線の捕獲読みと、現在の作戦が選ぶ手を比べる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0722-edge-existing-options/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>第一線の捕獲読みと、現在の作戦が選ぶ手を比べる</h1>
+<p class="lead">前回の第一線の捕獲読みで見つけた局面を、既存の作戦を切り替えたきふわらべに入力し直しました。すでに避けられる手と残っている手を調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>研究対象</strong>　CGOS四局の第一線着手直前53局面<br><strong>関連記事</strong>　<a href="/go/experiments/20261219-0707-edge-capture-threshold/">三手で取れる第一線の石は、実戦でもすぐ取られるのか</a></p></section>
+<h2>既存作戦のオンとオフを比較する</h2>
+<p>確かめたのはCGOS第1717938・1717994・1718027・1718040局の計53根です。対局版と同じDLL、隔離版の追加四作戦オフ、追加四作戦オンの三条件でGTPの着手を生成しました。餡子詰め回避の作戦#51はすべてオンです。隔離版で切り替えた四作戦は閉じた呼吸点への着手回避、大連の連絡救出、閉じた領域への再侵入判定、19路の閉領域への侵入判定です。</p>
+<table><thead><tr><th>条件</th><th>実戦手と一致</th><th>短期捕獲が保証された第一線手</th><th>最大応答時間</th></tr></thead><tbody><tr><th scope="row">対局版</th><td>53 / 53</td><td>32</td><td>1254ms</td></tr><tr><th scope="row">隔離版・追加作戦オフ</th><td>53 / 53</td><td>32</td><td>1262ms</td></tr><tr><th scope="row">隔離版・追加作戦オン</th><td>50 / 53</td><td>30</td><td>1320ms</td></tr></tbody></table>
+<p>対局版と隔離版の追加作戦オフは、53手すべて実戦の手と一致しました。追加作戦をオンにすると、短期捕獲が保証された第一線の手は32件から30件に減りました。</p>
+<table><thead><tr><th>対局・手数</th><th>オフ</th><th>オン</th></tr></thead><tbody><tr><td>1717938 白60</td><td>A9</td><td>J8</td></tr><tr><td>1717938 白86</td><td>J7</td><td>G4</td></tr><tr><td>1717994 黒109</td><td>E1</td><td>パス</td></tr></tbody></table>
+<h2>捕獲を避けるだけで勝敗がよくなるとは限らない</h2><p>白86 J7・黒109 E1は短期捕獲を証明できた手でした。一方、白60 A9は実戦では黒A8を取る手です。オンで着手が変わった理由や、その変更で全局の勝敗がよくなるかは今回の比較だけでは判断できません。</p><div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>第1717938局の実戦。白60 A9の捕獲と白86 J7の打ち込み。</figcaption></figure></div>
+<p><a href="game.sgf" download>実戦SGF</a> ／ <a href="/go/game-analysis/20261219-0327-gnugo-vs-kifuwarabe/">対局分析</a></p>
+<h2>着手を選び直す際の研究課題</h2><p>短期捕獲を証明できた32根について、相手の二呼吸点以下の連が距離二以内にある手などを残す候補を検討しました。これは白50 A6のように、取られ得る石から周囲の攻めを作る手を保持するためです。また、通常の同順位候補と先回り救出候補を抽出する既存処理を、三十二根で調べました。GTPの最終着手と直接の思考処理は三十二根すべてで一致し、順位だけで選んだ初手は二十四根で一致しました。近傍の弱い敵連への攻めを保つ条件を加えたうえで、短期捕獲が未証明の内側の代替手が見つかったのは一根でした。第一線も含めれば八根ですが、その着手が安全、または全局で得と確定したわけではありません。候補の比較範囲を広げる検討と、全局の結果の確認が必要です。</p>
+<details><summary>検証条件</summary><p>対局版DLL SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B（7.5秒、日本式）、隔離版DLL SHA256 9FC6FEA601E28A3BA81D8AF9005E1D0EA29A7348360903FD84AD94CDE5154CE9（2.5秒、日本式）。追加四作戦以外の設定は同じ隔離版の全53根で比較条件を維持しました。全159生成着手を独立合法再生し、短期捕獲検査の時間切れはありません。候補抽出試験は棋譜とGTPの行方向の違いを補正し、32根すべてで通常GTPの最終着手を再現してから集計しました。全局の対照対局は未実施、実エンジン・設定の反映は行っていません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

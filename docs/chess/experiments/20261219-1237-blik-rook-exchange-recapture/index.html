@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ビショップを取るルークと、ルーク同士を交換する手 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1237-blik-rook-exchange-recapture/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>ビショップを取るルークと、ルーク同士を交換する手</h1><p class="intro">ビショップを取れるルークがあっても、取り返されると駒得が減ります。二枚のルークがある局面で、相手のルークを先に交換する手と比較しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 11:52（日本時間）<br><strong>対象棋譜</strong>　ローカルリーグ第61局、22.Rc7直後（43半手）<br><strong>条件</strong>　白試験06（深さ5）、黒試験07（深さ6）、各手1秒、114半手で黒勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="capture-bishop.pgn" download>ビショップ取り</a> ／ <a href="exchange-rook.pgn" download>ルーク交換</a> ／ <a href="pawn-before-rook.pgn" download>ポーンを先に伸ばす例</a>（PGN）</p></section>
+<h2>実戦ではビショップでルークを取り返す</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>実戦の22.Rc7から23...Bxc8。</figcaption></figure></div><p>黒にはe8とb1のルークがあります。白のc7ルークに黒22...Rc8と打つと、白23.Rxc8+、黒Bxc8で交換でき、黒のb1ルークが盤上に残ります。この三手では黒の駒点差は+3のままでした。</p>
+<h2>ビショップ取りでは黒の駒点が減る</h2><div data-article-replay="chess" data-kifu="capture-bishop.pgn" data-commentary="capture-bishop.md"><figure><figcaption>黒Rxf1から白Kxf1で取り返す検討。</figcaption></figure></div><p>黒のb1ルークからはf1の白ビショップを取れます。しかし、そのf1は白キングe2とh1ルークの両方に守られています。白23.Kxf1または23.Rxf1で取り返せるため、ルーク5点を失ってビショップ3点を得る交換になり、黒の駒点差は+1に下がります。検討の黒Rf8に対しては白Rxd7も可能で、さらに黒駒点が下がります。</p>
+<h2>ルークをナイトで取り返す</h2><div data-article-replay="chess" data-kifu="exchange-rook.pgn" data-commentary="exchange-rook.md"><figure><figcaption>黒22...Rb7、白Rxb7、黒Nxb7。</figcaption></figure></div><p>黒22...Rb7も白のc7ルークに近づく候補です。b7を黒c5ナイトが守っており、白Rxb7ならNxb7と取り返せます。この交換では黒のe8ルークとd7ビショップが残ります。</p><div data-article-replay="chess" data-kifu="pawn-before-rook.pgn" data-commentary="pawn-before-rook.md"><figure><figcaption>三着手の駒点では良かったg5も、四着手で駒を取り返される。</figcaption></figure></div><p>別候補の黒g5は、白a4に黒Nxa4と進むと、d7が黒ナイトの利きから外れ、白Rxd7が可能になります。</p>
+<h2>三着手と四着手の比較</h2><table><thead><tr><th>黒22手目</th><th>三着手の黒駒点下限</th><th>四着手の黒駒点下限</th></tr></thead><tbody><tr><td>Rc8（実戦）</td><td>+3</td><td>+2</td></tr><tr><td>Rb7</td><td>+3</td><td>+3</td></tr><tr><td>Rxf1</td><td>+1</td><td>−2</td></tr><tr><td>g5</td><td>+5</td><td>+1</td></tr><tr><td>Ra8</td><td>+5</td><td>+2</td></tr></tbody></table><p>根の34合法手から三着手・四着手の全合法枝を列挙しました。四着手ではRb7とRb2が同じ最高点+3でした。</p>
+<h2>既存の静止探索で選ばれる手</h2><p>同一の隔離検証DLLに、深さ1〜6・色交換・CaptureQuiescenceオンオフを指定して計24合法応答を検証しました。元の向きでは深さ1のオフがRxf1、オンがg5、深さ2のオフがRxf1、オンがRa8でした。深さ3では双方g5、深さ4〜6の指定では双方Rb7でした。深さ5〜6の指定は20,000節点の上限で深さ4まで完了しました。</p>
+<h2>続けて指した結果</h2><table><thead><tr><th>固定初手</th><th>元の向き</th><th>色交換</th></tr></thead><tbody><tr><td>Rc8</td><td>+3</td><td>+3</td></tr><tr><td>Rb7</td><td>+3</td><td>+3</td></tr><tr><td>Rxf1</td><td>−1</td><td>−1</td></tr><tr><td>g5</td><td>+3</td><td>+3</td></tr></tbody></table><p>黒側深さ6・相手深さ5、色交換を含む8枝では、ビショップを取るRxf1だけが駒点を減らしました。既存の静止探索が浅い読みで取り返しを考慮する例になりました。ただし、すべて24半手の上限で打ち切っており、全局の勝敗と一般的な棋力の改善は未確定です。</p>
+<details><summary>検証条件と限界</summary><p>原棋譜114半手の合法再生とPGN・記録の着手列、チェックメイトを照合。根34候補の三着手19,003節点、四着手353,070節点。簡易駒点はポーン1、ナイトとビショップ3、ルーク5、クイーン9。根の黒駒点差は+3。検証側深さ6・相手深さ5、各手1秒・20,000節点の8枝・192合法半手を再試行し、全着手列は一致しました。検証DLL SHA-256 E5FDE068C76C7B5FD48E58DE85BC49B01111DCF7D99945839CCEA56AEA27A743、元PGN SHA-256 3858D2673A422732C8A73F9E39683E9243185DD7ABD82F2523ABDCE5F9D0E0C2。正式ソース・配備の変更はありません。</p></details><p>関連記事 <a href="/chess/experiments/20261219-1222-blik-discovered-check-recapture/">開き王手でビショップを取っても、ナイトが取り返される</a></p></main></body></html>

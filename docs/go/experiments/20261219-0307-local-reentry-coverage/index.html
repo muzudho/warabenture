@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>局所の再侵入証拠を、盤全体で数えてみる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0307-local-reentry-coverage/"><link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script></head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap"><a class="brand" href="/">ワラベンチャー</a></header><main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>局所の再侵入証拠を、盤全体で数えてみる</h1>
+<p class="lead">思考エンジンが囲いの中の相手石を取れると確認した局面でも、調べた範囲は盤の一部です。今回の研究では、局所の証拠がまだ揃っていない領域を表示できるようにしました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路と5路の合成局面、固定壁・セキ形・コウ形の比較</p></section>
+<h2>向かい合う二つの二眼壁</h2><p>黒の連は右、白の連は左に置き、それぞれ一目眼を二つ持たせます。4点の眼では相手の着手が不合法だと確認できます。中央E列の9点は両色の生き石に接するダメなので、単一の固定壁内という再侵入読みの条件に該当しません。</p>
+<div data-article-replay="go" data-kifu="opposing-walls-normal.sgf" data-commentary="opposing-walls-normal.md"><figure><figcaption>両色の二眼壁と、E列のダメ。</figcaption></figure></div>
+<h2>同じ色の二眼壁が向かい合う</h2><p>今度は上下に二つの白連を置きます。白の二眼壁同士に囲まれた5段の9点も、これまでの仮除去盤の眼の条件は満たします。一方、単一の外壁に関する局所の再侵入読みでは、上下が別々の連なので、この9点を調べていません。</p>
+<div data-article-replay="go" data-kifu="same-color-walls-normal.sgf" data-commentary="same-color-walls-normal.md"><figure><figcaption>上下の白連に囲まれた9点は、単一外壁の読みの対象外。</figcaption></figure></div>
+<h2>一眼ずつの白黒で呼吸点を共有する</h2><p>5路の局面で黒白が一眼と共有の呼吸点を持つ形を作りました。現行エンジンは相互に取り合いを仕掛けた場合の応手証拠を記録していますが、両連とも独立二眼ではありません。3空点すべてが今回の固定二眼壁の調査対象外です。</p>
+<div data-article-replay="go" data-kifu="shared-seki-normal.sgf" data-commentary="shared-seki-normal.md"><figure><figcaption>黒A5の眼、白C3の眼、共有のC5。</figcaption></figure></div>
+<h2>離れたところにコウがある</h2><p>下側に独立二眼を持つ黒壁を作り、上側の黒C8で白C7を取ります。直後はコウのため、今回の局所再侵入読みは下側の二眼も保留します。対象の眼が2点あることと、実際に証拠を確認できたことを分けて表示します。</p>
+<div data-article-replay="go" data-kifu="remote-ko.sgf" data-commentary="remote-ko.md"><figure><figcaption>上側のコウ取り後、遠くにある黒の二眼にも未調査の理由が残る。</figcaption></figure></div>
+<h2>調べた領域とまだ調べていない領域</h2>
+<p>表は空点数で比較した結果です。「対象」は、同色の独立二眼を持つ単一の境界連に囲まれた領域を指します。現在の読みの対象外となる空点も全体数に含めています。</p>
+<table><thead><tr><th scope="col">局面</th><th scope="col">対象の点</th><th scope="col">証拠あり</th><th scope="col">対象内の未確認</th><th scope="col">対象外</th><th scope="col">従来の全盤眼条件</th></tr></thead><tbody>
+<tr><th scope="row">十字5点と二眼</th><td>7</td><td>7</td><td>0</td><td>0</td><td>成立</td></tr>
+<tr><th scope="row">対向する黒白壁</th><td>4</td><td>4</td><td>0</td><td>9</td><td>保留</td></tr>
+<tr><th scope="row">向かい合う同色壁</th><td>4</td><td>4</td><td>0</td><td>9</td><td>成立</td></tr>
+<tr><th scope="row">一眼・共有呼吸点</th><td>0</td><td>0</td><td>0</td><td>3</td><td>保留</td></tr>
+<tr><th scope="row">遠隔コウ直後</th><td>2</td><td>0</td><td>2</td><td>38</td><td>保留</td></tr>
+<tr><th scope="row">長方形15点と二眼</th><td>17</td><td>2</td><td>15</td><td>0</td><td>成立</td></tr>
+</tbody></table><p>長方形15点と二眼は<a href="/go/experiments/20261219-0252-empty-wall-clearance/">前回の研究</a>の形です。15点には二眼を作れる配置があるため、局所の捕獲証拠は保留しています。同じ色の二眼壁が向かい合う場合も、全盤の眼条件が成立している一方で9点は今回の局所読みの対象外です。</p>
+<details><summary>検証範囲</summary><p>色反転も含めた合成局面を確認しました。既存の再侵入証拠を、原局面から空点だった領域と、侵入石を仮に除去した領域に分けて数えています。局所の対象全域が覆われた場合でも、正式な死活、地、終局の合意、セキやコウのルールをすべて確認したという意味ではありません。対象が0点の場合に全領域の証拠が揃ったと扱わないようにしています。</p></details><p><a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.html">日本棋院・日本囲碁規約第8条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku09.html">第9条の解説</a></p></main></body></html>

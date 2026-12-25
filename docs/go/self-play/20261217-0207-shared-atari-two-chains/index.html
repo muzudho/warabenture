@@ -7,12 +7,13 @@
 <link rel="canonical" href="https://warabenture.com/go/self-play/20261217-0207-shared-atari-two-chains/">
 <link rel="stylesheet" href="/go/articles.css">
 <link rel="stylesheet" href="/assets/self-play.css">
-<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results">
 <link rel="stylesheet" href="/assets/commentary-board.css">
 <script type="module" src="/assets/go-board-controls.js"></script>
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body data-research-world="go">
 <header class="site-header wrap site-navigation-frame" data-site-navigation>
@@ -26,14 +27,29 @@
 </header>
 
 <main class="self-play-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/self-play/20261217-0107-shared-liberties-atari/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261217-0307-ko-adds-a-liberty/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 <nav class="self-play-nav" aria-label="記事の場所"><a href="/go/self-play/">自己対局分析</a></nav>
 <h1>呼吸点を共有すると、離れた二つの連も一着で取られる</h1>
 <p class="lead">黒は左上に４石、その下に１石。互いにつながっていませんが、両方の最後の呼吸点がB7なので、白B7で合わせて５石が取られます。</p>
-<section class="article-data" aria-label="対局データ">
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
 <p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
 <p><strong>対局</strong>　ゲームオアシスのローカルリーグ第４局、９路、中国ルール、コミ７。黒は試験01のランダムムーブ、白は試験03のPolypropylene 2。</p>
 <p><strong>棋譜保存時刻</strong>　<time datetime="2026-12-17T02:07:50+09:00">2026年12月17日 02:07</time> ／ <strong>結果</strong>　120手、白88点勝ち</p>
 <p><a href="game.sgf" download>対局全体の棋譜</a> ／ <a href="join-at-b7.sgf" download>黒がB7でつなぐ検討</a>（SGF）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="黒" data-player-source-name="Polypropylene 試験 01 / ランダムムーブ"><strong>黒</strong><span class="article-data-player-identity">きふわらべポリプロピレン</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 01 ／ ランダムムーブ</span></span></p>
+<p class="article-data-player-name" data-player-side="白" data-winner="true" data-player-source-name="Polypropylene 試験 03 / Polypropylene 2"><strong>白</strong><span class="article-data-player-identity">きふわらべポリプロピレン</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 03 ／ 登録名 Polypropylene 2</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="randamushi"><img src="/assets/characters/randamushi-portrait-v1.png" width="120" height="168" alt="らんだむし"><figcaption>黒</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
 </section>
 <h2>B7を二つの連が頼っている</h2>
 <p>白112手目A6の直後、左上の黒３石にはC8とB7の二呼吸があり、B6の黒１石にはB7しかありません。実戦の黒113手目C8は石を一つ増やしますが、左上の呼吸点をB7だけにします。左上の四つとB6の一つはつながらないまま、同じB7のアタリです。白114手目B7で一度に５石が取れました。</p>
@@ -43,6 +59,11 @@
 <div data-article-replay="go" data-kifu="join-at-b7.sgf" data-commentary="join-at-b7.md"><figure><figcaption>検討。黒B7でつなぎ、白C8が取ります。</figcaption></figure></div>
 <p>隔離した試験版では、112手目の局面から黒はパスを選びました。黒がC8かB7へ打った検討では、続く白がどちらも５石を取る手を選びました。３局面をそれぞれ回転・反転と黒白の入れ替えで16通りずつ試し、同じ結果でした。</p>
 <details><summary>検証範囲</summary><p>実戦120手と捕獲変化42線を隔離したC#エンジンで再生。黒113手目の合法着点とパスを全て比較しました。前の局面で左上に打ち込んだ石の生死や、対局全体の最善手は調べていません。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/self-play/20261217-0107-shared-liberties-atari/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261217-0307-ko-adds-a-liberty/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

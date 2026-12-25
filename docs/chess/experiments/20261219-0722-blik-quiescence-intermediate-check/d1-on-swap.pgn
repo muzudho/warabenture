@@ -1,0 +1,11 @@
+[Event "Blik CaptureQuiescence comparison"]
+[Site "?"]
+[Date "2026.12.19"]
+[Round "?"]
+[White "Blik opponent 3"]
+[Black "Blik test 1 on"]
+[Result "0-1"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1"]
+
+1. ... Nc6 2. c3 Ne5 3. e3 Nf6 4. Nf3 Nfg4 5. d4 Nxf3+ 6. Qxf3 Nh6 7. Bd3 a5 8. O-O g5 9. Qh5 e6 10. f4 g4 11. h3 gxh3 12. gxh3 a4 13. Qe5 Rg8+ 14. Kh2 Qh4 15. Qg5 Rxg5 16. fxg5 Bd6+ 17. Kh1 Qxh3+ 18. Kg1 Qh2# 0-1

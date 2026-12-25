@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十七石を取った黒の一石を、白は取り返せるか | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261224-1654-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>十七石を取った黒の一石を、白は取り返せるか</h1>
+<p class="intro">白十七石がごっそり消えた跡に、黒が一石だけ残りました。周りは空いています。白がこの一石を囲みにいったら、黒にはどんな逃げ道があるでしょうか。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 16:54（日本時間、棋譜ファイルの時刻）<br><strong>対局者</strong>　白 きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1721382局、9路、コミ7<br><strong>結果</strong>　129手、黒74点勝ち（CGOS記録）</p></section>
+<h2>実戦の白は、もう一度四石を打った</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>105手目の捕獲と、その後の白の打ち込み。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>黒F7の直後、取られた跡には17の空点がつながっています。横はBからH、縦は5段から9段にまたがります。その中で黒F7を囲めるか、先に黒のつながりを調べました。</p>
+<h2>黒が三回パスすると、白四手で取れる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="take.sgf" data-commentary="take.md"><figure><figcaption>検討図。黒が手を抜き続ける場合。</figcaption></figure></div><p><a href="take.sgf" download>棋譜（SGF）</a></p>
+<p>F7の呼吸点を一つずつ詰めると、四つの点をどの順に選んでも白の四手目で取れます。全24通りを再生しました。黒が途中で応じると、この読みは変わります。</p>
+<h2>黒G7の連絡を止めても、下へ出られる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="connect.sgf" data-commentary="connect.md"><figure><figcaption>検討図。白が最初にG7を押さえた場合。</figcaption></figure></div><p><a href="connect.sgf" download>棋譜（SGF）</a></p>
+<p>105手目の後、白が盤上に置ける24手のうち23手には、黒G7でF7とH7が直接つながります。白が唯一の例外のG7を選ぶと、黒はF6に伸びられます。</p>
+<p>そこで白に残る合法手はパスを含めて22通り。すべてに対して黒はG6かF5から右の黒連につながれました。白がG6に打つと、黒はF5を使います。相手の一石を追う前に、どの石に逃げ込めるかを見るのが、この局面の手掛かりです。</p>
+<h2>白がパスした場合の手数</h2><p>実戦では黒105手から終局までに、白が四石を置き、黒がその四石を取り、最後は二連続パスになりました。仮に白106手と黒107手がともにパスなら、実戦より22手早く終わります。その場で石と片方の色だけが囲む空点を数えると、実戦と同じ黒81、白0で、コミを引いて黒74点勝ちです。黒がパスに応じるかは未確認です。</p>
+<details><summary>検証条件と読みの範囲</summary><p>新着CGOS3局313手を単純コウ・自殺手禁止で合法再生し、面積差とコミで記録結果を照合しました。本局で中国式の死活判定CLIを各3秒で実行。104手後の白十七石は単純コウ下で捕獲可能。105手後の黒40石は二眼で生存と判定され、F7単独は判定保留です。106手後の白E6も保留。112手後の白E6・F6は捕獲可能、白C7とG8は保留。127手後は黒61石が二眼で生存と判定されました。全5回で時間切れはありません。検討ではF7の連絡までを確認しました。全域で白の生存が不可能かどうかや、対局時の実行版は未確認です。</p></details>
+<p>関連記事 <a href="/go/game-analysis/20261224-1104-gnugo-vs-kifuwarabe/">白二十石は、捕獲の三十手前から逃げ切れなかった</a></p></main></body></html>

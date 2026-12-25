@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼吸点を詰める前に、攻める黒石を連絡する | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-1358-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>呼吸点を詰める前に、攻める黒石を連絡する</h1>
+<p class="lead">白の15石は二呼吸点になっていました。黒が先にアタリをかけると黒二石を取り返されますが、一手連絡してから攻めると白のすべての応手に対して捕獲できることが分かりました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 13:58 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718262局、9路、コミ7<br><strong>結果</strong>　121手、黒74点勝ち（CGOS記録）</p><p><a href="game.sgf" download>実戦SGF</a></p></section>
+<h2>白の15石を取るまでの準備</h2>
+<p>白64手A9の直後、左側にある白15石にはA5・C5の二呼吸点があります。C5は同じ白連に囲まれた一目の眼です。黒は65手目にA7を選び、自分のA6を上辺の連へ接続しました。この一手では白連の呼吸点は減りません。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒65手A7で連絡し、黒81手A5でアタリ、黒107手C5で15石を取る。</figcaption></figure></div>
+<h2>アタリを先にすると取り返される</h2>
+<p>黒65手をA5とした検討では、白の呼吸点がC5だけになります。しかし黒A5・A6の二石もA7一か所のアタリです。白A7で黒二石を取ると、白15石にはA5、A6、C5の三呼吸点が残ります。</p>
+<div data-article-replay="go" data-kifu="atari-first.sgf" data-commentary="atari-first.md"><figure><figcaption>黒A5を先に打つ場合の取り返し。白A7で黒二石を取る。</figcaption></figure></div>
+<h2>攻める石を連絡すると反撃を防げる</h2>
+<p>実戦の黒A7なら、A6を含む黒連は19石となり、十か所の呼吸点を持ちます。この後に黒A5を置いても、白はA7で取り返せません。白がパスした場合は黒A5、白パス、黒C5と進めて15石を捕獲できます。</p>
+<div data-article-replay="go" data-kifu="connect-first.sgf" data-commentary="connect-first.md"><figure><figcaption>黒A7を先に打つ場合の二回攻撃の検討。</figcaption></figure></div>
+<p>64手後の黒の合法候補21通り（パスを含む）を調べました。黒A7にだけ、白の全合法応手から二回の攻撃で対象連を取れる証拠がありました。黒A5や他の19候補は三回の攻撃までの範囲で確定できませんでした。黒A7の直後、白の合法応手20通りをすべて調べても二回の攻撃による捕獲の証拠が残ります。</p>
+<p>白64手でA7を先に打つ検討も考えられますが、黒A9と応じられると白A7・A8の二石を失います。白の15石を確実に生かす手順は未確定です。攻める側が自分の連を補強する一手にも注意して、取られる前の段階から検討する必要があります。</p>
+<details><summary>検証条件と限界</summary><p>棋譜の全121手を単純コウ、自殺手禁止、捕獲、パスの独立した処理で合法再生。終局面の面積は黒81、白0、コミ7で黒74点勝ちと一致しました。候補比較は攻撃側を対象連の呼吸点への着手に限定、防御側は盤全体の合法手とパス。死活判定CLIでも中国式・上限3秒で63手後は保留、65手後と81手後は攻撃先手・防御先手の双方で有限捕獲の証拠、公式の死石認定は未確定でした。元棋譜SHA-256 <code>a1cae1a6137e801aea72768f5b1338ee9854f403f033089d4764b30c49a8cb3b</code>。検証用DLL <code>717d84da317ea9417bdd6cddd13ad30348cfbde8de19a0b3ef1e71121bb51694</code>。この比較で着手優先を変更することは決めていません。</p></details>
+<p>関連記事 <a href="/go/game-analysis/20261219-0738-gnugo-vs-kifuwarabe/">同じ呼吸点を詰める順序でも、取り返される石が変わる</a></p></main></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短い捕獲読みと、全局の比較で着手が異なることがある | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0737-edge-candidate-continuations/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>短い捕獲読みと、全局の比較で着手が異なることがある</h1><p class="lead">相手が三着以内に取れると分かった第一線の手を見つけたとき、他の候補へ変更すると局面の評価は必ず改善するでしょうか。既存の固定継続比較を使って六つの実戦根で調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路CGOS四局の六実戦根<br><strong>関連研究</strong>　<a href="/go/experiments/20261219-0707-edge-capture-threshold/">第一線の短期捕獲検査</a> ／ <a href="/go/experiments/20261219-0722-edge-existing-options/">既存作戦との比較</a></p></section>
+<h2>元の手を残し、別の候補を加えて比較する</h2>
+<p>前回調べた短期捕獲保証の32根で、棋譜とGTPの行方向を一致させて既存候補を抽出しました。直接の思考処理の最終手はGTPと32根すべてで一致しています。近傍の弱い相手連を攻める手を残し、着手後の連が四石以下で、短期捕獲を証明できなかった同順位などの代替候補は八根で見つかりました。</p>
+<p>八根から、従来は候補数が多く継続比較を見送った四根と、既存の比較結果がある二根を選びました。元の着手と比較候補一手を残して、きふわらべの既存の固定継続方針を用いて二本ずつ終局まで打ちました。</p>
+<table><thead><tr><th>対局・候補手数</th><th>元の候補・参考点差</th><th>比較候補・参考点差</th></tr></thead><tbody><tr><th scope="row">1717938 86</th><td>J7 -38<br><a href="1717938-86-J7-normal.sgf" download>通常</a> ／ <a href="1717938-86-J7-reverse.sgf" download>色反転</a></td><td>G4 -39<br><a href="1717938-86-G4-normal.sgf" download>通常</a> ／ <a href="1717938-86-G4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1717994 43</th><td>E1 -32<br><a href="1717994-43-E1-normal.sgf" download>通常</a> ／ <a href="1717994-43-E1-reverse.sgf" download>色反転</a></td><td>G1 -37<br><a href="1717994-43-G1-normal.sgf" download>通常</a> ／ <a href="1717994-43-G1-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1717994 55</th><td>J1 -43<br><a href="1717994-55-J1-normal.sgf" download>通常</a> ／ <a href="1717994-55-J1-reverse.sgf" download>色反転</a></td><td>A4 -39<br><a href="1717994-55-A4-normal.sgf" download>通常</a> ／ <a href="1717994-55-A4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1718027 56</th><td>A9 +8<br><a href="1718027-56-A9-normal.sgf" download>通常</a> ／ <a href="1718027-56-A9-reverse.sgf" download>色反転</a></td><td>G9 -58<br><a href="1718027-56-G9-normal.sgf" download>通常</a> ／ <a href="1718027-56-G9-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1718040 43</th><td>F1 -43<br><a href="1718040-43-F1-normal.sgf" download>通常</a> ／ <a href="1718040-43-F1-reverse.sgf" download>色反転</a></td><td>A4 -43<br><a href="1718040-43-A4-normal.sgf" download>通常</a> ／ <a href="1718040-43-A4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1718040 45</th><td>E1 -81<br><a href="1718040-45-E1-normal.sgf" download>通常</a> ／ <a href="1718040-45-E1-reverse.sgf" download>色反転</a></td><td>G1 -81<br><a href="1718040-45-G1-normal.sgf" download>通常</a> ／ <a href="1718040-45-G1-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>点差は元の着手側から見た死石除去前の参考日本式差です。24本とも独立合法再生で得点が一致し、色とコミの符号を交換した比較でも点差・着手数が一致しました。二候補の比較にかかった最長時間は410msでした。</p>
+<h2>局所で取られ得る手から別の手へ進む</h2>
+<p>第1717994局の黒55 J1は相手二着以内の捕獲を証明できた手です。固定継続でも白66手でJ1の黒石が取られ、参考点差は−43でした。</p>
+<div data-article-replay="go" data-kifu="1717994-55-J1-normal.sgf" data-commentary="1717994-55-J1-normal.md"><figure><figcaption>黒J1から続けた場合。</figcaption></figure></div>
+<p>一方、黒55 A4は今回の短い読みでは捕獲を証明できなかった候補です。固定継続ではA4の石が終局まで残り、黒の参考点差は−39でした。黒はどちらの変化でも負けですが、この比較ではA4の選択が四目有利でした。</p>
+<div data-article-replay="go" data-kifu="1717994-55-A4-normal.sgf" data-commentary="1717994-55-A4-normal.md"><figure><figcaption>黒A4から続けた場合。</figcaption></figure></div>
+<h2>短期捕獲を証明した候補が勝つこともある</h2>
+<p>第1718027局の白56 A9では、相手が適切に答えれば白の元の石を三着以内に取れることが分かっています。ところがきふわらべの固定継続方針は黒57 H6と右辺を選びました。白A9は終局まで残り、その変化では白の参考点差が+8です。</p>
+<div data-article-replay="go" data-kifu="1718027-56-A9-normal.sgf" data-commentary="1718027-56-A9-normal.md"><figure><figcaption>白A9の固定継続は参考日本式で白+8。</figcaption></figure></div>
+<p>白56 G9は短い捕獲読みで保証を得られなかった候補でした。しかしこの変化では黒119手にG9の白石が取られ、白の参考点差は−58となりました。</p>
+<div data-article-replay="go" data-kifu="1718027-56-G9-normal.sgf" data-commentary="1718027-56-G9-normal.md"><figure><figcaption>白G9の固定継続は参考日本式で白−58。</figcaption></figure></div>
+<p>元の候補を短期捕獲の条件だけで除外すると、この比較では勝ちから負けに転じます。短い捕獲読みは候補選択の材料として使い、元の候補も保持したまま全局を比較する方法を検討します。全六根では代替手へ変更した場合の勝敗が改善した例はありませんでした。</p>
+<details><summary>検証条件と限界</summary><p>隔離版DLL SHA256 9FC6FEA601E28A3BA81D8AF9005E1D0EA29A7348360903FD84AD94CDE5154CE9。通常の研究継続と同じ固定着手方針を反映した隔離実験で、候補二手に合計1.5秒、最大120続行着手を設定し、すべて二パスで終了しました。既存の比較で確認できた二根では参考点差を再現しています。固定方針の対照でありGNU Goとの再試合ではありません。単純コウ、自殺手禁止、捕獲、パスを独立再生し、死石を取り除く前の地とアゲハマ・コミの暫定差を計算しました。短期捕獲の未証明は生存証明ではなく、貪欲な固定対局結果は一般の勝率を保証しません。設定や正式エンジンへの反映は保留しました。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

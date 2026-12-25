@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十一石を取られた跡、最初は四呼吸点でも七手で取られる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261221-0128-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>十一石を取られた跡、最初は四呼吸点でも七手で取られる</h1>
+<p class="intro">取られた石の跡に打ち直すと、呼吸点が多く見えることがあります。この対局では左上、右辺、左下の三つの取り跡を比較しました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-21<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-21 01:28（日本時間）<br><strong>対局者</strong>　白 きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1719191局、9路、コミ7<br><strong>結果</strong>　129手、黒74点勝ち（CGOS記録）</p></section>
+<h2>三つの取り跡</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の129手。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>左上7点の取り跡のB8は、黒の三着手以内で捕獲できます。右辺16点のH4も、黒H5から三着手以内の有限捕獲を確認しました。最後に黒B1で十一石が取られ、白はC3に入りました。</p>
+<table><thead><tr><th>取り跡</th><th>縦×横・空点数</th><th>境界の黒連</th><th>白の打ち直し</th><th>黒の限定捕獲</th></tr></thead><tbody><tr><td>91手後</td><td>4×3・7</td><td>37石、1石</td><td>B8</td><td>5手以内</td></tr><tr><td>103手後</td><td>8×4・16</td><td>41石、2石</td><td>H4</td><td>5手以内</td></tr><tr><td>117手後</td><td>4×5・11</td><td>49石、3石、1石</td><td>C3</td><td>7手以内</td></tr></tbody></table>
+<h2>四呼吸点の石を黒C2から読む</h2><div data-article-replay="go" data-replay-format="1" data-kifu="alternative.sgf" data-commentary="alternative.md"><figure><figcaption>比較手順。白118手C3から黒125手A1で捕獲。</figcaption></figure></div><p><a href="alternative.sgf" download>棋譜（SGF）</a></p>
+<p>117手後の11点はすべて合法な白の着手候補でした。独立した探索ではその全てについて、黒が七手以内に最初の侵入石を取る手順を確認しました。実戦のC3に対しては黒C2が七手以内の捕獲を保証する最初の手でした。図の白の応手はその一例です。</p>
+<p>死活CLIの中国式3秒では、117手後の黒49石は二眼生き、黒3石は静的生存、黒B1の一石は保留でした。118手後の白C3も保留でした。局所の有限捕獲の証拠を得ても、境界の全ての連の生死まで確定するわけではありません。</p>
+<h2>追試　最初の石を取っても、黒B1を失うことがある</h2><div data-article-replay="go" data-replay-format="1" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>同じ118手後からの別の合法応手。白は黒B1を取ってからC3を失います。</figcaption></figure></div><p><a href="counter.sgf" download>棋譜（SGF）</a></p><p>捕獲の途中に黒が一石も取られない、という条件を加えて11候補を読み直しました。C3以外の10候補は七手以内に無損失で捕獲できましたが、C3は七手の範囲で証明できませんでした。黒C2に白B2またはA1と応じると、その条件での捕獲証明が成立しません。</p><p>図では、黒は最初の白C3を取ることに成功していますが、白は途中で黒B1を取っています。捨て石の利益になり得るため、捕獲される証拠だけではその着手を除外できません。既存の静かな再侵入回避に無損失の有限読みを試作したところ、終盤21局面の着手はオン・オフで従来と同一でした。今回の試作は正式反映を見送ります。</p><h2>パスに替えると、終局は早くなるか</h2><p>現行の同じ実行版を用いて<a href="/go/tactics/56/">作戦56</a>のオン・オフを終盤21局面で比較しました。すべて同じ着手を返し、117手後は両方C3でした。そこで117手後の最初の一手だけをパスに替え、1系の読み取りコピーとの継続対局を色交換も含め四回行いました。</p>
+<table><thead><tr><th>条件</th><th>C3から続ける</th><th>パスから続ける</th></tr></thead><tbody><tr><td>総手数（両色）</td><td>133</td><td>135</td></tr><tr><td>対象側の追加着手</td><td>4</td><td>3</td></tr><tr><td>対象側の面積点差</td><td>−74</td><td>−74</td></tr><tr><td>対象側の日本式参考点差</td><td>−55</td><td>−53</td></tr></tbody></table>
+<p>一度パスしても相手が別の場所へ打った後にC3へ打ち込み直しました。日本式参考点は2目改善しましたが、対局は2手長く続きました。今回の比較だけでは新しいパス条件を採用できません。再侵入する候補の検討を続けます。</p>
+<details><summary>検証条件と限界</summary><p>保存されたSGFとCGOSログの着手列129手一致。全合法再生、黒の捕獲46、白6、面積黒81白0。SGF SHA-256 <code>80D397F630D324895CA2134BA68BD025E790291DD771EC40A19B99B1EF4CCBDB</code>、復元区間 SHA-256 <code>2c4eca993b308364e81bd083c675b8b15dd2f1e5dace961f653ff4a4704fdee5</code>。有限読みは単純コウ・自殺禁止、黒は対象の連の呼吸点を攻撃し、白は全合法手とパスを調べました。探索上限内で11候補を証明。検討手順は黒の勝ちを確定する対局結果ではなく対象連捕獲の一例。日本式参考点は空点領域の地、捕獲数、コミを用いました。実戦の使用本体は未特定で、隔離比較と区別しています。</p></details></main></body></html>

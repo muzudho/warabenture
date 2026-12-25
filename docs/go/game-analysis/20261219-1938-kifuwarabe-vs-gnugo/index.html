@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つないだ五石も、次のアタリから逃れられなかった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-1938-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>つないだ五石も、次のアタリから逃れられなかった</h1><p class="lead">右辺の黒石を一つにつないでも、次に白が呼吸点を詰めると逃げ場を失っていました。つなぐ場所と順序を調べました。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 19:38 JST<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718437局、9路、コミ7<br><strong>結果</strong>　92手、白42点勝ち</p><p><a href="game.sgf" download>実戦SGF</a></p></section>
+<h2>五石につないだ時点で二呼吸点</h2><div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦、右上の五石と右下の十石が取られる。</figcaption></figure></div><p>54手後のJ9一石、H8一石、J7の二石を黒J8でつなぐと、五石の呼吸点はH9とH6だけです。白H6の後、黒の合法手24通りを調べても次の白手でJ9を含む連が取られます。黒がH9へ伸びても白G9に六石を取られます。</p><h2>つなぐ場所を上辺へ変えた場合</h2><div data-article-replay="go" data-kifu="top.sgf" data-commentary="top.md"><figure><figcaption>黒H9から上辺をつなぐ比較。</figcaption></figure></div><p>黒H9なら上辺の連は三石ですが、白G9の後もJ8だけが呼吸点になります。黒J8とつなぐと白H6で六石が取られます。この白G9の後の黒合法応手24通り全てから、次の白の一手で元のJ9を取れることを確認しました。54手後には26合法候補があり、J8とH9の二手は白二回攻撃でJ9の捕獲が成立します。他候補の生存は未確定です。</p>
+<h2>一手早くつないでみる</h2><div data-article-replay="go" data-kifu="early.sgf" data-commentary="early.md"><figure><figcaption>黒53手J8と早めにつなぐ検討。白H7を固定した代表手順。</figcaption></figure></div><p>52手後の黒J8を選ぶと四石の呼吸点が四つ残ります。しかし白H7と応じられた後の黒26合法候補すべてについて、その後の白三回以内の攻撃でJ9を取れる手順がありました。早くつなぐ案もこの白の応手に対しては救出になりません。さらに前の段階や、相手の攻めを誘わない打ち方を検討する必要があります。</p>
+<details><summary>検証条件と限界</summary><p>全92手の独立合法再生、終局面積は黒23、白58、コミ7で白42点勝ちと一致。捕獲を読む探索では攻撃側を対象連の呼吸点、防御側は全合法手（パス含む）としました。死活判定CLIで52・54手後のJ9は保留、56・72手後は有限捕獲を確認、タイムアウトなし（中国式、各3秒）。公式の死石認定は保留。元棋譜SHA-256 <code>1E2F3DD70EB63CE3CEC495B5601EAC3A8715DB1359E6AA399C10367E26847817</code>。</p></details><h2>追試、47手目からつなぐ場合（12月19日20時55分）</h2>
+<p>実戦では黒J7・J6の二石がまだ三呼吸点の46手後に、別の黒石をJ9に打ちました。ここから黒J8で先に連絡する場合、黒三石の呼吸点はH7・H8・J9・H6の四つになります。黒H7は三石三呼吸点、黒H8は元の連とは別の石です。</p>
+<p>黒の候補を固定して、検証用エンジン同士で終局まで打ち継ぎました。思考時間設定0.6秒と1.2秒、元の色と黒白を交換した条件で比較した結果です。着手生成は日本式設定、得点は独立に中国式面積（コミ7）を計算しました。</p>
+<table><thead><tr><th>黒47手</th><th>0.6秒 元色</th><th>0.6秒 色交換</th><th>1.2秒 元色</th><th>1.2秒 色交換</th></tr></thead><tbody><tr><td>J9</td><td>-35 (2回時間切れ)</td><td>-28 (0回時間切れ)</td><td>-42 (0回時間切れ)</td><td>-28 (0回時間切れ)</td></tr><tr><td>J8</td><td>-42 (0回時間切れ)</td><td>-28 (0回時間切れ)</td><td>-42 (0回時間切れ)</td><td>-28 (0回時間切れ)</td></tr><tr><td>H7</td><td>-42 (0回時間切れ)</td><td>-28 (0回時間切れ)</td><td>―</td><td>―</td></tr><tr><td>H8</td><td>-42 (0回時間切れ)</td><td>-28 (0回時間切れ)</td><td>―</td><td>―</td></tr></tbody></table>
+<div data-article-replay="go" data-kifu="forty-six-j9.sgf" data-commentary="forty-six-j9.md"><figure><figcaption>1.2秒、実戦のJ9からの打ち継ぎ。黒J7・J6は84手で捕獲。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="forty-six-j8.sgf" data-commentary="forty-six-j8.md"><figure><figcaption>1.2秒、J8で先に連絡した検討。黒J7・J6は74手で捕獲。</figcaption></figure></div>
+<p>12試行すべて二パス、合計1088手を独立に合法再生して面積差も一致しました。すべてで元のJ7・J6は取られ、1.2秒設定ではJ9とJ8の面積差は同じです。0.6秒元色J9の試行は2回時間切れがあり、1.2秒では結果が変わりました。今回の候補では、連絡を早めるだけでの救出や得点改善は確認できませんでした。</p><details><summary>追試の検証版</summary><p>検証用DLL <code>717D84DA317EA9417BDD6CDDD13AD30348CFBDE8DE19A0B3EF1E71121BB51694</code>。各試行で同じエンジンを使用。色交換後も白へのコミ7は固定しています。全盤の最善手を解いた結果ではなく、着手の優先順位は変更していません。</p></details>
+</main></body></html>

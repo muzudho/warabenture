@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飛車の道を歩で塞いでも、４着手では形勢評価が逆転する | きふわらべの将棋研究</title>
+  <link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261219-082957-kifuwarabe-vs-elmo/">
+  <link rel="stylesheet" href="/go/articles.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main data-shogi-article id="main">
+  <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+  <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-shogi-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
+<h1>飛車の道を歩で塞いでも、４着手では形勢評価が逆転する</h1>
+<p class="lead">８筋を突破した相手の飛車。先手のきふわらべには、その道へ持駒の歩を打つ手もありました。しかし、飛車の次の着手だけで評価するのと、さらに一往復するのとでは、三つの候補の順位が変わります。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時（初手確認）</strong>　<time datetime="2026-12-19T08:29:57.8654421+09:00">2026年12月19日 08:29</time><br><strong>先手</strong>　きふわらべ（将棋メープル、v0.1.1切替ラッパー）<br><strong>後手</strong>　elmo_WCSC27_479_1000k<br><strong>対局サーバー</strong>　Floodgate<br><strong>結果</strong>　52手、後手勝ち。<br><strong>棋譜</strong>　<a href="game.csa" download>実戦CSA</a> ／ <a href="block.csa" download>歩打ち</a> ／ <a href="retreat.csa" download>角の移動</a> ／ <a href="continue.csa" download>歩を進める検討</a></p></section>
+<h2>９筋を攻めている間に、８筋へ飛車が入る</h2>
+<p>10手目△８六飛の後、▲９四歩と突くと12手目に△８七飛成が来ました。先手は９筋の攻めを続けますが、22手目の△９八香成で香が取られ、角と桂も後手の手に渡りました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦52手。終局直前の王手もシークして確認できる。</figcaption></figure></div>
+<h2>８七の歩と、９七への角移動</h2>
+<p>10手目直後の先手全37合法候補を、先手が指し後手が指す二着手の駒点で比較しました。先手から見た最低点では、▲８七歩打が−400、▲９七角が−840、実戦の▲９四歩は−1800です。</p>
+<div data-article-replay="shogi" data-kifu="block.csa" data-commentary="block.md"><figure><figcaption>▲８七歩打の四着手検討。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="retreat.csa" data-commentary="retreat.md"><figure><figcaption>▲９七角の四着手検討。</figcaption></figure></div>
+<p>一往復を追加すると、▲８七歩打には△８七飛成、▲９四歩に△８八竜と続き、角を取られます。角を逃がす▲９七角でも、△８九飛成、▲５三角成、△７九竜と桂・銀を取られます。</p>
+<h2>▲９四歩も読みを進めると順位が変わる</h2>
+<div data-article-replay="shogi" data-kifu="continue.csa" data-commentary="continue.md"><figure><figcaption>実戦の▲９四歩から、13手目で歩を成る検討。</figcaption></figure></div>
+<p>同じ駒点を四着手先まで調べると、比較した三候補の順位は逆転しました。</p>
+<table><thead><tr><th>11手目</th><th>二着手</th><th>四着手</th></tr></thead><tbody><tr><td>▲８七歩打</td><td>−400</td><td>−2000</td></tr><tr><td>▲９七角</td><td>−840</td><td>−1340</td></tr><tr><td>▲９四歩（実戦）</td><td>−1800</td><td>−1150</td></tr></tbody></table>
+<p>さらに12手目直後の39合法候補では、▲９三歩成が二着手−1150、実戦の▲９三歩不成が−1600ですが、四着手ではどちらも−1150です。短い読みだけで歩打ちや成りを常に優先する作戦には慎重さが要ります。三候補の四着手の比較は実戦の着手を含む限定検証であり、全37候補の四着手順位や長期の棋力は未確定です。</p>
+<h2>最後はどこへ逃げても金打ち</h2>
+<p>48手目△６八馬の王手に対する先手の合法応手は三つ。▲４八玉・▲４九玉には△５八金打で詰み。実戦の▲６八玉だけは一手詰みを免れるものの、△６七銀打の後には三つの逃げ先それぞれに金打ちの一手詰みがありました。52手目△７八金打の直後、先手は王手されており、合法手は0です。</p>
+<details><summary>検証条件</summary><p>将棋メープルの合法手列挙を用いて実戦52着手を再生し、同じ駒点評価でミニマックス探索。先手・後手をともに合法候補から選び、追加の二着手比較は記事で示す三候補のみ。ルール上の詰みは王手と合法応手0で別途照合した。棋譜には切替先DLLの識別情報がなく、実際の系統は不明。実戦では11手目の評価値は−200、研究の数値は別条件。今回の検証から配布版や設定は変更していない。</p></details>
+</main></body></html>

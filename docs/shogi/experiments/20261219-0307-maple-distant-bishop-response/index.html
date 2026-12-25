@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>９筋の香打ちに、３四歩で角道を開ける | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0307-maple-distant-bishop-response/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>９筋の香打ちに、３四歩で角道を開ける</h1>
+<p class="lead">９筋の香打ちに、後手は３筋の歩を進めました。離れた場所の角の利きが通り、香を成った得点を相殺する手が生まれます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　メープル第52局58手直後（８系対３系、71手千日手）。59手目の検討候補。</p><p><a href="four.csa" download>４着手の読み</a> ／ <a href="six.csa" download>６着手の読み</a>（CSA）</p></section>
+<h2>９二香打に対し、３四歩を選ぶ</h2>
+<p>実戦59手目は▲９二竜でした。58手直後の合法候補92通りを４着手まで比較すると、▲９二香打は駒得評価＋850となり、このとき最も高い候補でした。</p>
+<p>この香打ちへの後手の合法応手25通りを調べると、△３四歩が先手の駒得評価を最も小さくできる応手でした。２二角を遮っている３三歩が前に進むことで、４四を通って５五まで角の利きが通ります。先手が予定どおり▲９一香成と成ると、後手は△５五角で歩を取れます。</p>
+<div data-article-replay="shogi" data-kifu="four.csa" data-commentary="four.md"><figure><figcaption>４着手の検討。９筋の香成りの間に５五を角で取る。</figcaption></figure></div>
+<h2>６着手まで読むと、先手は３筋にも対応する</h2>
+<p>６着手まで伸ばすと、同じ△３四歩に今度は▲同歩が選ばれました。後手は３筋の盤上の自分の歩が取られたので△３六歩打が合法となります。先手が▲９一香成とすると、後手も△３七歩成と成れるため、駒得評価は＋800です。４着手より50点低くなりました。</p>
+<div data-article-replay="shogi" data-kifu="six.csa" data-commentary="six.md"><figure><figcaption>６着手の検討。互いに離れた場所で駒が成る。</figcaption></figure></div>
+<h2>離れた場所の利きも読む</h2>
+<table><thead><tr><th>59手目</th><th>２着手</th><th>４着手</th><th>６着手</th></tr></thead><tbody><tr><th>▲９二竜（実戦）</th><td>800</td><td>350</td><td>350</td></tr><tr><th>▲９二香打</th><td>800</td><td>850</td><td>800</td></tr><tr><th>▲８四竜</th><td>800</td><td>800</td><td>800</td></tr></tbody></table>
+<p>９二香打は４着手で最も高い評価でしたが、選んだ候補の６着手比較では８四竜と同じでした。香への直接の受けだけを調べると、盤の反対側で角の利きを開ける応手を見逃す可能性があります。</p>
+<details><summary>検証方法と限界</summary><p>実戦棋譜をメープルの合法手生成器で再生し、58手直後の全92合法手について駒点と詰み判定を用いた４着手探索を行いました。一部の候補は６着手まで、９二香打への25応手はすべて４・６着手まで読みました。両深さとも△３四歩が唯一の評価最小の応手でした。６着手は全候補の比較を時間内に完了できていません。千日手を点数にする作戦9や対局結果は今回の探索に含めません。二つの検討棋譜を共通ビューアーで再生確認済みです。</p></details>
+<p><a href="../20261219-0152-maple-repetition-depth/">関連研究　竜の往復を変えるなら、相手の歩成りも４着手先まで読む</a> ／ <a href="../20261219-0222-maple-lance-silver-block/">８二歩と８三歩。銀が香成りを取れるのはどちら？</a></p>
+</main></body></html>

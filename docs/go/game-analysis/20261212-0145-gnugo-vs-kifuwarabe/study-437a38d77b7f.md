@@ -2,4 +2,4 @@
 
 ## <span data-replay-at="game:90" data-replay-keyframe="90"><a href="#replay-board" data-replay-ply="90">90手目</a></span>
 
-<span data-replay-at="game:90">同じ2系で、白90手目をC7に固定した検討。</span>
+<span data-replay-at="game:90">同じ2系で、白<a href="#replay-board" data-replay-ply="90">90手目</a>をC7に固定した検討。</span>

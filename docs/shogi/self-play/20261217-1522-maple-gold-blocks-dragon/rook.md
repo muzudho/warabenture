@@ -4,7 +4,7 @@
 
 ## <span data-replay-at="game:77" data-replay-keyframe="77"><a href="#replay-board" data-replay-ply="77">77手目　▲６七金</a></span>
 
-<span data-replay-at="game:77">実戦と同じ先手77手目です。</span>
+<span data-replay-at="game:77">実戦と同じ先手<a href="#replay-board" data-replay-ply="77">77手目</a>です。</span>
 
 ## <span data-replay-at="game:78" data-replay-keyframe="78"><a href="#replay-board" data-replay-ply="78">78手目　△９九飛打</a></span>
 

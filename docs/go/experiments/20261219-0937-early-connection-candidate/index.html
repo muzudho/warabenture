@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連絡候補を一つに絞っても、思考時間内に比較できるか | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0937-early-connection-candidate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>連絡候補を一つに絞っても、思考時間内に比較できるか</h1>
+<p class="lead">15石を失う前のD8を、通常手と並べて比較する狭い条件を作りました。候補自体は抽出できましたが、現行の着手選択を改善できるかは別に調べる必要があります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路ローカルリーグの重複除去根と、第59局の36・42・46手後<br><strong>条件</strong>　単純コウ・通常着手、隔離GTPオプションのオン／オフ、0.2秒と1秒</p></section>
+<h2>早い連絡の候補を見つける条件</h2>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>第59局の46手後。黒D8と実戦G8、続く白D8を比較する。</figcaption></figure></div>
+<p><a href="/go/experiments/20261219-0922-d8-connection-before-cut/">前の検討</a>で、47手目にD8へ打つと黒15石をB8・C8の二石につなげ、参考日本式得点を改善する続行がありました。一方、37手目では同じ場所へ打つと点差が悪化する例がありました。</p>
+<p>そこで次の構造を満たす候補を、独立した棋譜読み取りプログラムで抽出しました。</p>
+<ul><li>9路の12〜20石の連で、呼吸点が4〜5、単点の眼が一つ以下。</li><li>従来候補は捕獲を伴わず、対象連の呼吸点にも打たない。</li><li>つなぐ候補で、対象連の石数と呼吸点がともに3以上増える。</li><li>従来候補の後で相手が連絡点を押さえると、対象連の呼吸点が減って4以下になる。</li><li>この条件を満たす候補が一つだけ。</li></ul>
+<p>最近のローカルリーグ棋譜から盤面・直前盤・手番・実戦手が同じものを除き、281の着手前局面を調べました。該当したのは一つ、47手目のD8だけでした。石15→18、呼吸点5→8、相手が押さえれば5→4となります。37手目および43手目は別の連への直接の連絡条件を満たしません。</p>
+<h2>この条件で捕獲を断定しない</h2>
+<p>47 G8、白48 D8の直後から、攻めを対象連の呼吸点、守りを全合法手とパスに限って、白4着手までの強制捕獲を再検証しました。黒の先手で2040節点を検査したところ、全合法応手に対する明確な捕獲証拠は得られませんでした。黒A9、B9、C9の応手後にも同じ範囲で捕獲を保証できませんでした。これは生存証明ではなく、この読みの範囲では強制捕獲を断定できないという結果です。</p>
+<h2>候補追加の試作</h2>
+<p>隔離版の一時的な切替 CompareEarlyLargeConnection を設けました。通常の合法性・地・眼・反復・即時損失の検査を通る候補を一つ追加し、従来候補と比較する構造です。二つの続行を同じ上限まで完了できないときは、従来の候補へ戻します。</p>
+<table><thead><tr><th>根</th><th>0.2秒 OFF／ON</th><th>1秒 OFF／ON</th></tr></thead><tbody><tr><td>37</td><td>H6／H6</td><td>H6／H6</td></tr><tr><td>43</td><td>H4／H4</td><td>H4／H4</td></tr><tr><td>47</td><td>D8／D8</td><td>G8／G8</td></tr></tbody></table>
+<p>全12応答で着手はオン・オフ同じでした。47根は0.2秒ではD8、1秒ではG8であり、前の研究と同じ時間依存が残っています。今回の構造条件を候補として追加する試作だけでは、十分な時間がある場合にもD8を選ぶようにはなりませんでした。候補の抽出と、比較の計算を時間内に終える方法をさらに検討します。</p>
+<p>内部APIで同じ三局面を1.5秒、60着手と120着手の継続上限で別に調べると、46手後の通常候補は既にD8であり、同順位候補にはG8もありました。D8の固定続行は56着手で終了し参考点＋37、G8は42着手で終了し−12。選択はオン／オフともD8で、新しい候補は追加されませんでした。通常のGTPと内部APIの選択が異なる要因は未確定です。少なくとも、実戦手G8を基準にした形の抽出だけでは、エンジンの通常候補の生成過程を説明できません。</p><details><summary>検証と限界</summary><p>候補の出現数は最近の同系列の自己対局を重複除去した範囲だけであり、一般的な出現率ではありません。捕獲読みは単純コウ下の有限手順です。隔離DLL SHA-256 <code>fa370ac7dd0436aeab74cc7f2afa2730adf86fab8a03d5b8c1af6143482309fb</code>。試験オプションは公式のソースや配布済みのエンジンへ反映していません。</p></details></main></body></html>

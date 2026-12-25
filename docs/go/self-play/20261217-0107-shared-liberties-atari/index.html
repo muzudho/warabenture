@@ -7,12 +7,13 @@
 <link rel="canonical" href="https://warabenture.com/go/self-play/20261217-0107-shared-liberties-atari/">
 <link rel="stylesheet" href="/go/articles.css">
 <link rel="stylesheet" href="/assets/self-play.css">
-<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results">
 <link rel="stylesheet" href="/assets/commentary-board.css">
 <script type="module" src="/assets/go-board-controls.js"></script>
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body data-research-world="go">
 <header class="site-header wrap site-navigation-frame" data-site-navigation>
@@ -26,13 +27,28 @@
 </header>
 
 <main class="self-play-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/self-play/20261217-0051-anko-three-point-eyes/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261217-0207-shared-atari-two-chains/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 <nav class="self-play-nav" aria-label="記事の場所"><a href="/go/self-play/">自己対局分析</a></nav>
 <h1>二つの連が同じ二呼吸。つなぐと19石がアタリ</h1>
 <p class="lead">石がつながると、連は大きくなります。この９路の自己対局では、二つの連をつないだ瞬間に呼吸点が一つになりました。</p>
-<section class="article-data" aria-label="検証データ">
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
 <p><strong>執筆日</strong>　2026-12-17</p>
 <p><strong>執筆</strong>　Codex</p>
 <p><strong>対局</strong>　2026-12-17、ゲームオアシス ローカルリーグ第３局、９路</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="黒" data-winner="true" data-player-source-name="Polypropylene 試験 03 / Polypropylene 2"><strong>黒</strong><span class="article-data-player-identity">きふわらべポリプロピレン</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 03 ／ 登録名 Polypropylene 2</span></span></p>
+<p class="article-data-player-name" data-player-side="白" data-player-source-name="Polypropylene 試験 01 / ランダムムーブ"><strong>白</strong><span class="article-data-player-identity">きふわらべポリプロピレン</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 01 ／ ランダムムーブ</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+  <figure data-character="randamushi"><img src="/assets/characters/randamushi-portrait-v1.png" width="120" height="168" alt="らんだむし"><figcaption>白</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
 </section>
 <h2>下辺で、石が一つ増えて呼吸点が一つ減る</h2>
 <p>白62手目H2は下辺の白を13石から14石に増やします。黒石を取る手でも外に出る手でもないので、H2にあった呼吸点が一つ減ります。黒がJ3を詰めると呼吸点はG2だけ。白には盤上17か所の合法着点とパスがありますが、そのどれに対しても黒G2で白14石を取れます。</p>
@@ -46,6 +62,11 @@
 <div data-article-replay="go" data-kifu="white-passes.sgf" data-commentary="white-passes.md"><figure><figcaption>白98手目をパスに置き換えた検討。白が一石取った直後に取り返されます。</figcaption></figure></div>
 <p>連をつなげるかを見るときは、着手後の呼吸点を数えます。特に、両方が同じ空点を呼吸点にしていると、その一つを埋めてつなぐ手は、つながった連の呼吸点を減らすことがあります。</p>
 <details><summary>棋譜と検証の範囲</summary><p>Game Oasis ローカルリーグ第３局。黒はPolypropylene試験03（Polypropylene 2）、白はPolypropylene試験01（ランダムムーブ）。９路・中国ルール・コミ７、119手で黒74点勝ち。元の棋譜と短い捕獲変化130線と、三着以内の捕獲を確かめた23線を隔離したC#エンジンで再生しました。図は注目局面からの抜粋です。</p><p><a href="game.sgf" download>対局全体の棋譜（SGF）</a></p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/go/self-play/20261217-0051-anko-three-point-eyes/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261217-0207-shared-atari-two-chains/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

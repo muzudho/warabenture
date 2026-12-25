@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>離れた一眼が、盤全体の地の判定を変える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0207-whole-board-one-eye/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script></head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap"><a class="brand" href="/">ワラベンチャー</a></header>
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>離れた一眼が、盤全体の地の判定を変える</h1>
+<p class="lead">白の囲いから離れた黒の眼を一つ埋めてみます。ダメを詰め終えていても、盤全体の地の条件と、一つの囲いの地の条件は異なることが分かりました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　13路の合成局面、コミ0、白先のダメ詰めからの検討。</p><p><a href="remote-one-eye.sgf" download>検討棋譜（SGF）</a></p></section>
+<h2>二つの陣地でダメがなくなった局面</h2>
+<p><a href="/go/experiments/20261219-0137-fill-dame/">前回のダメ詰め研究</a>と同じ13路盤を使います。白黒がH列のダメを交互に埋めた13手目の局面では、白壁81石と黒壁69石がそれぞれ二眼を持っています。白の囲いの中に黒三石が残っています。</p>
+<div data-article-replay="go" data-kifu="remote-one-eye.sgf" data-commentary="remote-one-eye.md"><figure><figcaption>最後のダメを詰めた後、黒がK3を埋め、白がM3で取り切る検討。</figcaption></figure></div>
+<p>この時点で、再侵入の検証がそろった黒三石を仮に除いた盤を観測すると、黒2目、白17目が同色の二眼生きの石だけに囲まれています。混色の空点と未確定の連は残りません。ここでは全盤の眼の条件がそろいます。</p>
+<h2>黒がK3を埋めると残る眼は一つ</h2>
+<p>黒14手目K3は合法手です。黒壁は70石になりますが、残る呼吸点はM3だけです。白壁の二眼とその囲いには変化がなく、白17目の眼の条件はそのままです。その一方で黒70石の生死は思考エンジンの正式な判定では保留されます。混色の空点が0でも、全盤の眼の条件は成立しません。</p>
+<h2>白M3で70石を取ったあとにも未確定点がある</h2>
+<p>白15手目M3で黒70石を実際に取れます。ただし白M3は白壁と離れた一石です。これを思考エンジンは未確定と判定しました。この白石に接する70点の空き領域も境界の生死が未確定です。同じ白壁がその領域にも接するため、従来の白17目についても、今回の全盤診断では眼の条件を保留します。</p>
+<h2>全盤診断と仮得点を並べて比較</h2>
+<table><thead><tr><th scope="col">局面</th><th scope="col">未確定の連</th><th scope="col">未確定の空点</th><th scope="col">白／黒の眼の条件を満たす点数</th><th scope="col">全盤の条件</th><th scope="col">仮除去集計</th></tr></thead><tbody>
+<tr><th scope="row">13手・白H13</th><td>0</td><td>0</td><td>17／2</td><td>成立</td><td>白18目有利</td></tr>
+<tr><th scope="row">14手・黒K3</th><td>黒70石</td><td>1（M3）</td><td>17／0</td><td>保留</td><td>白19目有利</td></tr>
+<tr><th scope="row">15手・白M3</th><td>白1石</td><td>70</td><td>0／0</td><td>保留</td><td>白160目有利</td></tr>
+</tbody></table>
+<p>仮除去集計は黒三石の除去を想定しています。最終行では白が実際に取った黒70石と、仮除去した黒三石がアゲハマに入っています。大きな仮点差があっても、残る空点の所属や全盤の死活まで確認済みとは限りません。</p>
+<h2>思考エンジンでどう調べるか</h2>
+<p>今回の判定は、仮除去盤の空点をすべて連続した領域に分け、領域に接する連を調べます。同色の二眼生きの連だけで囲まれる領域を観測し、同じ連が混色や未確定の領域にも接している場合は、その連の眼も保留します。未確定の連が直接接する場合も別に記録します。</p>
+<p>両方のダメ詰め順の4時点を日本式・中国式で調べた16例と、一眼の反例2例の計18例で、既存診断の内容が変化しないことを確認しました。今回の70石捕獲までの変化も3秒指定で追加検証しました。この全盤診断は、死活と地の確認を進める参考情報です。</p>
+<details><summary>検証範囲</summary><p>存続するすべての連の独立した一目二眼、全空点の境界、仮除去後と実捕獲後の再侵入証拠、現在のコウ形の観測を条件として使用します。複数目の眼、セキ、コウの確認手順や履歴、対局者の合意は研究途上です。日本囲碁規約第8条の地の定義、第9条の終局、第10条の死に石の処理を参照しました。正式な地・勝敗は全時点で未確定です。</p></details>
+<p><a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.html">日本棋院・日本囲碁規約第8条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku09.html">第9条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku10.htm">第10条の解説</a></p>
+<details><summary>全盤の眼の条件と再侵入について</summary><p>全盤の眼の条件が成立しても、すべての空点領域への侵入を防げるとは確認していません。白M3の孤立石を白壁につないだ後、白が手を休めると、黒が残る67点の空間で独立二眼を作れる合法変化が見つかりました。<a href="/go/experiments/20261219-0222-connect-and-reentry/">関連研究：連絡して地の条件がそろっても、再び侵入できる</a>。</p></details>
+
+</main></body></html>

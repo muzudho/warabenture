@@ -14,9 +14,10 @@
   <link rel="stylesheet" href="/assets/replay-board-tools.css">
   <link rel="stylesheet" href="/assets/position-notes.css">
   <script type="module">
-    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0';
+    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2';
     void mountArticleCommentaries(document);
   </script>
+<link rel="stylesheet" href="/assets/game-index-trail.css">
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
@@ -33,7 +34,7 @@
 </nav>
 </header>
 
-<main id="main" class="wrap renju-page">
+<main data-research-page="articles" id="main" class="wrap renju-page">
   <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">作戦ノート</a></nav>
   <p class="eyebrow">作戦#3</p>
   <h1>四を続けて、二つの勝ち点を作る</h1>
@@ -59,8 +60,8 @@
   <details class="position-note"><summary>シリコンの隔離試作での確認</summary>
     <p>即勝ち・即負けの受け・その場で作れる両狙いを先に調べ、そのあとに四を続ける勝ち筋を読む試作を作った。白F5後の局面を回転・反転した8形で各3回試し、連四を有効にした24回すべてで、検証した黒F11またはG11に相当する手を選んだ。別途、実戦6局の447局面では、従来の着手に替えてこの手順を優先できた局面が20あった。先後各10局面で、共有ルールに沿って受けと勝ちを照合した。</p>
   </details>
-  <a class="text-link" href="../">作戦ノート一覧へ戻る</a>
-</main>
+  </main>
+
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>

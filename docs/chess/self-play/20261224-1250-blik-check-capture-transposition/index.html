@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="先に王手、先に交換。どちらも同じルーク得">
+  <title>先に王手、先に交換。どちらも同じルーク得 | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/chess/self-play/20261224-1250-blik-check-capture-transposition/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/chess.css">
+  <link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>先に王手、先に交換。どちらも同じルーク得</h1>
+<p class="intro">黒はナイトで王手をかけてから、白ルークを取りました。二つの黒着手の順序を入れ替えると、同じ盤面にたどり着くことが分かりました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 12:50（日本時間）<br><strong>対局者</strong>　黒 ブリキ試験05（深さ4）<br><strong>対局相手</strong>　白 ブリキ試験03（深さ2）<br><strong>結果</strong>　98半手、黒チェックメイト勝ち</p></section>
+<h2>実戦はナイトの王手から</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>リーグ第34局、白32.Re2から黒34...Nxf5まで。</figcaption></figure></div><p><a href="game.pgn" download>棋譜（PGN）</a></p>
+<p>黒の狙いは、e3のナイトでf5のクイーンを取り、クイーン同士の交換に白ルーク一枚を加えることです。黒32...Ne3+に白がキングを逃がした後、黒にそのための二着手が残っています。</p>
+<h2>ルークを先に取った場合</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="variation.pgn" data-commentary="variation.md"><figure><figcaption>同じ白32.Re2の直後から、黒32...Qxe2+を選んだ検討。</figcaption></figure></div><p><a href="variation.pgn" download>棋譜（PGN）</a></p>
+<p>クイーンで先に取ると、白はナイトで黒クイーンを取り返せます。そこで黒がナイトの王手を挟めば、白キングを逃がしてから相手のクイーンを取れます。図の二手順は黒34...Nxf5の直後に、駒の配置と手番が一致します。</p>
+<h2>白の応手をすべて比べる</h2><p>ナイトで先に王手をすると、白の合法応手は七手。ルークを先に取る場合は五手です。各応手からさらに黒、白、黒の三半手を読み、白が駒の損を抑える手を選んでも、黒はいずれの順序で五点分の駒得を確保できました。白が別の応手を選べば、黒にさらに大きな駒得や詰みがある変化もあります。</p>
+<details><summary>検証条件</summary><p>リーグ第32〜35局の棋譜を独立再生し、全544半手と結果を照合しました。対象は白32.Re2後の局面。駒点はポーン1、ナイトとビショップ3、ルーク5、クイーン9。王手の二候補に対し、合法応手以降の探索で計14656の末端を評価しました。駒得はこの手数範囲の結論です。</p></details>
+<p>関連記事 <a href="/chess/self-play/20261218-2252-blik-knight-fork-rooks/">ナイトの両取りから、王手でもう一つのルークを取る</a></p></main></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#14　盤端のキングに王手をせず二手詰みを探す | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/chess/tactics/14/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/chess.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2';
+  void mountArticleCommentaries(document);
+</script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">チェス</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+</header>
+<main data-research-page="articles" id="main" class="wrap chess-page"><h1>作戦#14　盤端のキングに王手をせず二手詰みを探す</h1><p class="intro">大駒が二枚以上あり相手キングが最外周にいると、次の一手詰みを準備する手が候補になります。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>UCIオプション</strong>　<code>ReviewQuietEdgeMateInTwo</code>（既定 false）<br><strong>実装状況</strong>　C#ソースへ反映、実対局への配備待ち</p></section><h2>適用条件と手順</h2><ul><li>深さ1・2、相手キングが外周、自分のクイーンまたはルークが合計二枚以上。自分が王手を受けているときは対象外。</li><li>合法着手のうち王手をかけない手を確認し、相手の合法応手が1〜12通りなら、その全てで次の一手詰みを証明する。</li><li>引き分け条件や探索予算に達した枝では証明を採用しない。残時間の半分、最大80msおよび12000追加節点以内。</li></ul><h2>検証</h2><p>第50局55半手後と第53局86半手後の二手詰みを確認。新着5棋譜の59局面・177応答は全合法で、旧版とオフの着手は全一致。オンは二局面で証明済みの詰みへ変更し、対象外12局面では証明が出ませんでした。色交換・深さ交換の16継続ではオン8局全て3半手で詰み、オフ4局勝ち・4局上限。自作回帰43件成功。</p><p>手順の盤図、棋譜、比較条件は<a href="/chess/experiments/20261222-0553-blik-quiet-edge-mate/">自由研究「王手をせず、キャスリングやポーンの前進で二手詰み」</a>を参照。</p></main></body></html>

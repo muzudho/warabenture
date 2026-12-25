@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パスの代わりに打つと、三点増えたように見える | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1107-go-pass-false-area-gain/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>パスの代わりに打つと、三点増えたように見える</h1>
+<p class="lead">終局直前、黒がパスすると白2点勝ちになる局面で、黒が打てば暫定面積だけは逆転する場所が二つあった。相手の一手まで調べると、どちらの利益も消えてしまう。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　ローカルリーグ第61局（試験06対07）、70手、白2点勝ち、中国式9路コミ7<br><strong>条件</strong>　68手直後の盤面、単純コウ、自殺手禁止、面積で比較</p></section>
+<h2>見かけ上の三点</h2>
+<p>第61局は既刊の<a href="/go/self-play/20261217-1507-polypropylene-b9-territory-and-invasion/">第17局</a>と全70着手が同じだった。今回はその終局前、白68手目B6の直後を調べた。黒43点・白38点でコミ7を含め白2点勝ち。実戦は黒、白がパスした。</p>
+<div data-article-replay="go" data-kifu="e2.sgf" data-commentary="e2.md"><figure><figcaption>黒E2、白F2の検討。黒の着手直後の得点を、白の応手まで比較する。</figcaption></figure></div>
+<p>黒E2は合法で、一時的に黒44点、白36点。黒1点勝ちに見えるが、黒E2の呼吸点はF2だけなので白F2で一石取られる。すると黒43点、白38点へ戻る。</p>
+<div data-article-replay="go" data-kifu="f2.sgf" data-commentary="f2.md"><figure><figcaption>黒F2、白E2に向きを入れ替えた検討。</figcaption></figure></div>
+<p>黒F2も同様だ。白E2で一石を取られる。面積が三点動いた理由は、着手した石の色によって、まわりの空点が黒地・白地・中立のどれに見えるかが変わるためだ。</p>
+<table><thead><tr><th>黒69手目</th><th>直後の黒−白−コミ</th><th>白の即捕獲</th><th>応手後</th></tr></thead><tbody><tr><td>パス</td><td>−2</td><td>なし</td><td>−2（白パス）</td></tr><tr><td>E2</td><td>＋1</td><td>F2</td><td>−2</td></tr><tr><td>F2</td><td>＋1</td><td>E2</td><td>−2</td></tr></tbody></table>
+<p>得点を比べるなら、打った直後だけでなく、相手が呼吸点を詰めて石を取った場合まで調べたい。ここでは黒石を置くことによる暫定面積の上昇が、そのまま残らなかった。日本式では取られた石の減点も生じる。</p>
+<p>死活判定CLIでも、中国式・上限1秒で黒E2と黒F2の着手直後を診断した。どちらも単純コウ下の有限捕獲と、二眼を持つ白連に囲まれていることを根拠に死に石と表示された。時間切れはなかった。</p>
+<details><summary>検証範囲</summary><p>元棋譜70手と2枝を独立に合法再生し、各候補後の全合法応手から即捕獲地点を調べた。元棋譜の面積集計は記録結果と一致。検討は一往復までであり、その後の最善手、正式な日本式の死活は確定していない。思考エンジンや配備は変更していない。</p></details>
+</main></body></html>

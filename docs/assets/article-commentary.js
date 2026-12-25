@@ -1,11 +1,11 @@
-import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './vendor/kifuwarabe-studio-0.4.0/shared/commentary-board.js';
-import { readCommentary, renderCommentary, replayKey } from './vendor/kifuwarabe-studio-0.4.0/shared/commentary-markdown.js';
-import { boardDiagram, mountReplayControls, replayMoveLabel, replayStart, showReplayFrame, viewerKeyframes } from './vendor/kifuwarabe-studio-0.4.0/shared/commentary-player.js';
-import { loadSharedCommentary } from './vendor/kifuwarabe-studio-0.4.0/shared/commentary-shared-files.js';
-import { linkedPositionNotes, positionNotes } from './vendor/kifuwarabe-studio-0.4.0/shared/position-notes.js';
-import { replayBoardCopy, replayBoardHelp } from './vendor/kifuwarabe-studio-0.4.0/shared/replay-board-tools.js';
+import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './vendor/kifuwarabe-studio-0.6.0/shared/commentary-board.js?v=20261223-reversi-practice';
+import { readCommentary, renderCommentary, replayKey } from './vendor/kifuwarabe-studio-0.6.0/shared/commentary-markdown.js';
+import { boardDiagram, mountReplayControls, replayMoveLabel, replayStart, showReplayFrame, viewerSegments } from './vendor/kifuwarabe-studio-0.6.0/shared/commentary-player.js';
+import { loadSharedCommentary } from './vendor/kifuwarabe-studio-0.6.0/shared/commentary-shared-files.js';
+import { linkedPositionNotes, positionNotes } from './vendor/kifuwarabe-studio-0.6.0/shared/position-notes.js';
+import { replayBoardCopy, replayBoardHelp } from './vendor/kifuwarabe-studio-0.6.0/shared/replay-board-tools.js';
 import { connectReplayReader } from './replay-reader.js?v=20261219-toolbar';
-import { studioGameOptions } from './studio-game-options.js?v=0.4.0';
+import { studioGameOptions } from './studio-game-options.js?v=0.6.0';
 
 export function articleStudioUrl(type, pageUrl, kifu, commentary) {
   const url = new URL(`/play-ground/kifuwarabe-studio/${type}/latest/`, pageUrl);
@@ -25,7 +25,7 @@ export function articleEditorLink(type, shareUrl) {
   link.className = 'article-commentary-editor-link';
   link.setAttribute('aria-label', 'この局面をだれでも棋譜わらべで編集する（新しいタブ）');
   const icon = document.createElement('img');
-  icon.src = new URL(`./vendor/kifuwarabe-studio-0.4.0/${type}/img/title.png`, import.meta.url).href;
+  icon.src = new URL(`./vendor/kifuwarabe-studio-0.6.0/${type}/img/title.png`, import.meta.url).href;
   icon.alt = '';
   icon.width = 28;
   icon.height = 28;
@@ -86,7 +86,7 @@ async function mount(section, oldFigure, { record, notes }, pageUrl) {
   const help = replayBoardHelp({ replay: max > 0, note: shogi
     ? '駒の向きが前方です。アイコンの●は１マス、棒は走れる方向、桂の斜め棒は前２段・横１筋への跳躍を表します。コピーした盤図では▲が先手、△が後手です。'
     : type === 'chess' ? 'コピーした盤図には、駒の配置と手番を表すFENも含まれます。'
-    : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' });
+    : type === 'reversi' ? 'コピーした盤図では x・o が青石・琥珀石、X・O が直前の着手、. が空マスです。' : 'コピーした盤図では x・o が黒石・白石、X・O が直前の着手、. が空点です。' });
   if (legend) help.append(legend.cloneNode(true));
   if (interruptedStones) {
     const note = document.createElement('p');
@@ -110,11 +110,18 @@ async function mount(section, oldFigure, { record, notes }, pageUrl) {
     link.setAttribute('href', `#${figure.id}`);
   }
   figure.append(boardRoot, toolbar, status, help);
-  if (caption) figure.append(caption.cloneNode(true));
+  if (caption) {
+    const copyCaption = caption.cloneNode(true);
+    for (const node of copyCaption.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE) continue;
+      node.textContent = node.textContent.replace('◆←／→◆', '▰←／→▰').replace(/◆のボタンで|◆で/g, '解説範囲のボタンで');
+    }
+    figure.append(copyCaption);
+  }
   figure.append(editLink.element);
 
-  const marks = viewerKeyframes(model, max);
-  let current = replayStart(pageUrl, max, marks[0] ?? 0);
+  const segments = viewerSegments(introduction && firstHeading >= 0 ? model.pieces.slice(firstHeading) : model.pieces, max);
+  let current = replayStart(pageUrl, max, segments[0]?.start ?? 0);
   let icons = pieceStyle?.initialIcons(pageUrl) ?? false;
   let board = mountCommentaryBoard(boardRoot, game, { icons, pieceStyle });
   const labelFor = step => replayMoveLabel(game.frames[step], icons ? pieceStyle.notation(game.frames[step].label) : undefined);
@@ -177,7 +184,7 @@ async function mount(section, oldFigure, { record, notes }, pageUrl) {
   }
 
   function setupNavigation() {
-    mountReplayControls(toolbar, { current, max, marks, labelFor, copy, onMove(step, motion) {
+    mountReplayControls(toolbar, { current, max, segments, stepOffset: game.study ? 1 : 0, labelFor, copy, onMove(step, motion) {
       current = step;
       copy.status.textContent = '';
       paint(undefined, motion);

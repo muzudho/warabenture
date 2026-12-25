@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昇格を先にしても、ルークを先に動かしても四手詰み | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261222-0046-blik-promotion-four-mate/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav><h1>昇格を先にしても、ルークを先に動かしても四手詰み</h1><p class="lead">昇格を待ってルークを動かした実戦と、先に昇格する変化を比較しました。27合法手のうち五手で、相手の応手にかかわらず四手以内に詰ませられます。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第46局79半手後（84半手で黒勝ち）<br><strong>対局者</strong>　白ブリキ試験04・深さ3、黒試験06・深さ5、1000ms</p></section><h2>実戦のルークは昇格を待った</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>第46局の実戦。</figcaption></figure></div><p><a href="actual.pgn" download>棋譜（PGN）</a></p><p>Rd8から白には五つの合法応手があります。実戦のKh1に対してRd2と打つと、次に白が動けるのはKg1だけ。ここでルークまたはクイーンの昇格が詰みになります。</p><h2>先に昇格した場合</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="promotion.pgn" data-commentary="promotion.md"><figure><figcaption>四手詰みを証明した変化の一つ。</figcaption></figure></div><p><a href="promotion.pgn" download>棋譜（PGN）</a></p><p>79半手後の全27合法手を検査しました。三手以内の詰みはなく、Rd8、Re8、g4、c1=R+、c1=Q+の五候補で四手詰みを証明しました。昇格後の白の応手は三つで、全てに詰みの手順がありました。</p><h2>深さ3でも証明できるか</h2><p>隔離オプションReviewPromotionMateInFourで、深さ3・相手が裸のキング・昇格候補がある場合に限り四手詰みを追加探索しました。オフはNe3（色反転Ne6）、オンはc1=Q+（色反転c8=Q+）を選択し、四手以内の詰みを確認。12根×深さ1～4×オンオフ96合法応答のうち変更2件、最大追加検証後160ms。色交換の4継続は全て7半手で詰み、対局の速さに差はありませんでした。候補は隔離のままです。</p><details><summary>検証条件</summary><p>記録の実行本体SHA-256 <code>F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370</code>。独立ルール検査で27初手・12,559検査節点、時間切れなし。隔離DLL <code>01470DBB2D9B1E7AA175134C2568F18CE8281EB16A1F1A92606A8BA482586E61</code>、500msまたは残りの3/4、16万節点まで、引分・反復を保守的に除外。既存回帰37項目成功。実配備なし。</p></details><p><a href="/chess/tactics/11/">関連する作戦ノート・大駒一枚の終盤で王手をしない二手詰みを探す</a></p></main></body></html>

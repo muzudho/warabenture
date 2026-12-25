@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十二石を取られた跡に打つと、五手でまた取られる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261220-1625-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>十二石を取られた跡に打つと、五手でまた取られる</h1><p class="lead">左辺で十二石を取られたあと、きふわらべは一石を打ち直しました。その石には三呼吸点ありましたが、相手が適切な順番で詰めると五手で捕獲される形でした。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-20 16:25 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go（Gnugo-3.7.10-a1）<br><strong>対局条件</strong>　CGOS第1718951局、9路、コミ7<br><strong>結果</strong>　97手、黒74点勝ち</p><p><a href="game.sgf" download>実戦SGF</a> ／ <a href="alternative.sgf" download>検討SGF</a></p></section><h2>パスを始めたときと、取られる直前</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦棋譜と解説</figcaption></figure></div><p>白が最初にパスした62手目の直前は、左・右・下辺の三つの連の死活が保留でした。75手目の後は三連がそれぞれ二呼吸点となり、どの連も相手の呼吸点攻撃で五手以内の捕獲を確認しました。パスを選ぶ前に調べるべきなのは、まだ生きる可能性のある連が残っているかどうかです。</p><h2>取り跡へ打つ前に読む</h2><div data-article-replay="go" data-replay-format="1" data-kifu="alternative.sgf" data-commentary="alternative.md"><figure><figcaption>黒C4を先に打った場合の検討</figcaption></figure></div><p>白C5の直後、黒の攻撃をC4、C6、D5の三候補で比較しました。黒C4からは白の全17合法応手（パスを含む）について、黒の三着手以内でC5を捕獲できました。黒C6からは白C4への伸び、黒D5からは白C7への応手が五手捕獲の反例でした。黒C6の直後に七手まで読むと捕獲を確認できました。</p><p>実戦では白C5の後に二回パスし、その石を失いました。短い読みで相手の捕獲が証明できるなら、取り跡への再侵入を選ぶ前にパスや盤の外の候補と比べたいところです。相手の眼を奪う中手や、別の利益を得る捨て石もあり得るため、捕獲されることだけで全ての打ち込みを禁止することはできません。</p><h2>2026年12月20日　再侵入を減らす試作の結果</h2><p>取り跡の十二交点すべてについて、相手の三着手以内に捕獲できる限定読みを確認しました。<a href="/go/tactics/56/">作戦ノート56</a>の既存オプションをオンにすると、この局面で打ち直す候補を延期し、実戦のC5の代わりにパスを選びました。色を交換した比較を含む四局はすべて二パス終局し、対象側の追加着手が各8手から3手に減りました。面積点差は同じで、日本式参考点差はそれぞれ1目、2目改善しました。検証済みの限定条件を正式ソースに反映しました（既定オフ）。実稼働版には未配備です。</p>
+<details><summary>検証条件と限界</summary><p>CGOSの終局コマンド区間を二回読み取り一致を確認し、97手を独立合法再生。黒35石捕獲、白0石捕獲、面積黒81・白0、コミ7で黒74点勝ち。死活CLI中国式・上限3秒、61・75・81・82手の直後を調査し、いずれも時間切れなし（82手のC5は節点または時間上限で保留）。独立検証では対象連の呼吸点を攻撃する手と全合法防御・パス、単純コウを使用。C5の五手捕獲は有限の局所証明で、終局の正式な死石認定や全盤の代替手の勝率は調査していません。実対局の実行本体は未特定です。復元元区間SHA-256 <code>72d1230bddd706b7ce467948fd6fcf11037b2bd2b271adbdff640be38a84d115</code>。</p></details></main></body></html>

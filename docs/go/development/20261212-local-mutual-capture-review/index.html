@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>共有する駄目に先に打つと、いつ取られるか | きふわらべの囲碁研究</title>
-<link rel="stylesheet" href="../../articles.css"><script src="../../boards.js" defer></script><script src="../../article-links.js" defer></script>
+<link rel="stylesheet" href="../../articles.css?v=20261220-square-labels"><script src="../../boards.js" defer></script><script src="../../article-links.js" defer></script>
 <link rel="canonical" href="https://warabenture.com/go/development/20261212-local-mutual-capture-review/"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes"><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
@@ -49,7 +49,7 @@
      A B C D E F G H J</code></pre></div><figcaption>図15の確認用配置。Aは両者が打てる駄目C16。19路盤の左上を表示。</figcaption></figure>
 <h2>SGF診断に、先着と応手を記録する</h2>
 <p>きふわらべの棋譜診断は図13の四通りを <code>LocalMutualCaptures</code> に出す。図の外に別の連があっても、条件を満たす二つの連を調べる。図15は四通りの即時捕獲の条件を満たさず、この項目は出ない。</p>
-<p><a href="../20261207-two-shared-liberties-review/index.html">二つの呼吸点を共有する形の研究</a>では、盤全体で黒白が一連ずつの形と、近くの別の連につながる実戦例を扱った。今回は、一つの共有点と黒白それぞれの目がある局所に対象を広げた。</p>
+<p><a href="../20261207-two-shared-liberties-review/">二つの呼吸点を共有する形の研究</a>では、盤全体で黒白が一連ずつの形と、近くの別の連につながる実戦例を扱った。今回は、一つの共有点と黒白それぞれの目がある局所に対象を広げた。</p>
 <details><summary>検証と採点の範囲</summary><p>図13、図15、既存の４路盤を日本式・中国式の診断で各１回照合。図13の４応手は別の合法手実装でも再生した。自己テスト77,855件が通った。出力は単純コウ・自殺手禁止の再生で確認した着手と応手。正式なセキと地の判定、採点、対局中のエンジンには接続していない。</p></details>
 <p><a href="article8-13.sgf" download>図13の確認用SGF</a> ／ <a href="article8-15.sgf" download>図15の確認用SGF</a></p>
 <p><a href="../">開発の読み物へ戻る</a></p>

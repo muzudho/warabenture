@@ -1,0 +1,20 @@
+[Event "Isolated continuation trial"]
+[Site "?"]
+[Date "2026.12.21"]
+[Round "?"]
+[White "Blik depth 2"]
+[Black "Blik depth 3 promotion review"]
+[Result "*"]
+
+1. Nc3 Nc6 2. Nf3 Nb4 3. a3 Nc6 4. e4 Nf6 5. e5 Ng4 6. d4 a5 7. Ng5 h5 8. h3 Nh6 9. Bb5 Nf5
+10. Be3 Na7 11. Bd3 d5 12. Qf3 Nxe3 13. fxe3 Be6 14. Nb5 Nxb5 15. Bxb5+ c6 16. Bd3 b5 17. O-O-O h4
+18. c4 bxc4 19. Bxc4 dxc4 20. Nxf7 Bxf7 21. Qxc6+ Qd7 22. Qxa8+ Qd8 23. Qc6+ Qd7 24. d5 Bxd5
+25. Qxd7+ Kxd7 26. Rxd5+ Kc7 27. Rc5+ Kb8 28. a4 Rh5 29. Rf1 Rh8 30. e4 g5 31. e6 Bg7 32. Rxg5 Bh6
+33. Rf5 Bxg5+ 34. Rxg5 Rh6 35. Rc5 Rxe6 36. Rxc4 Re5 37. b3 e6 38. Kc2 Kb7 39. Kc1 Kb8 40. Kc2 Kb7
+41. Kc1 Kb8 42. Kc2 Kb7 43. Kc1 Kb8 44. Kc2 Kb7 45. b4 axb4 46. Rxb4+ Ka8 47. Rc4 Kb8 48. Kc1 Kb7
+49. Kc2 Kb6 50. Kc1 Ka5 51. Kc2 Rg5 52. e5 Rh5 53. Re4 Ka6 54. Kc1 Ka7 55. a5 Ka8 56. a6 Ka7
+57. g4 hxg3 58. h4 g2 59. Rg4 Rxe5 60. Rxg2 Rc5+ 61. Rc2 Rxc2+ 62. Kxc2 Kxa6 63. h5 Kb6 64. h6 Kc7
+65. h7 e5 66. h8=Q e4 67. Qe5+ Kc8 68. Qxe4 Kb8 69. Qc4 Kb7 70. Kc1 Kb8 71. Kc2 Kb7 72. Kc1 Kb8
+73. Kc2 Kb7 74. Kc1 Kb8 75. Kc2 Kb7 76. Kc1 Kb8 77. Qc5 Kb7 78. Kc2 Kb8 79. Kc1 Kb7 80. Kc2 Kb8
+81. Kc1 Kb7 82. Kc2 Kb8 83. Kc1 Kb7 84. Kc2 Kb8 85. Qc6 Ka7 86. Qd5 Kb8 87. Qc5 Kb7 88. Kc1 Kb8
+89. Kc2 Kb7 90. Kc1 Kb8 91. Kc2 *

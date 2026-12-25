@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "game": "Reversi",
+  "rules": "classical-center-placement-v1",
+  "width": 9,
+  "height": 7,
+  "blueStock": 25,
+  "amberStock": 25,
+  "blueRemaining": 0,
+  "amberRemaining": 0,
+  "blackCount": 26,
+  "whiteCount": 24,
+  "result": "black-win",
+  "black": {
+    "name": "青（比較手順）"
+  },
+  "white": {
+    "name": "琥珀（比較手順）"
+  },
+  "moves": [
+    {
+      "number": 1,
+      "color": "black",
+      "square": "D3"
+    },
+    {
+      "number": 2,
+      "color": "white",
+      "square": "E3"
+    },
+    {
+      "number": 3,
+      "color": "black",
+      "square": "E4"
+    },
+    {
+      "number": 4,
+      "color": "white",
+      "square": "D4"
+    },
+    {
+      "number": 5,
+      "color": "black",
+      "square": "F3"
+    },
+    {
+      "number": 6,
+      "color": "white",
+      "square": "F4"
+    },
+    {
+      "number": 7,
+      "color": "black",
+      "square": "F5"
+    },
+    {
+      "number": 8,
+      "color": "white",
+      "square": "G4"
+    },
+    {
+      "number": 9,
+      "color": "black",
+      "square": "H5"
+    },
+    {
+      "number": 10,
+      "color": "white",
+      "square": "F6"
+    },
+    {
+      "number": 11,
+      "color": "black",
+      "square": "C4"
+    },
+    {
+      "number": 12,
+      "color": "white",
+      "square": "C2"
+    },
+    {
+      "number": 13,
+      "color": "black",
+      "square": "E5"
+    },
+    {
+      "number": 14,
+      "color": "white",
+      "square": "D5"
+    },
+    {
+      "number": 15,
+      "color": "black",
+      "square": "F7"
+    },
+    {
+      "number": 16,
+      "color": "white",
+      "square": "G7"
+    },
+    {
+      "number": 17,
+      "color": "black",
+      "square": "C3"
+    },
+    {
+      "number": 18,
+      "color": "white",
+      "square": "E7"
+    },
+    {
+      "number": 19,
+      "color": "black",
+      "square": "B1"
+    },
+    {
+      "number": 20,
+      "color": "white",
+      "square": "F2"
+    },
+    {
+      "number": 21,
+      "color": "black",
+      "square": "E6"
+    },
+    {
+      "number": 22,
+      "color": "white",
+      "square": "D6"
+    },
+    {
+      "number": 23,
+      "color": "black",
+      "square": "C5"
+    },
+    {
+      "number": 24,
+      "color": "white",
+      "square": "H3"
+    },
+    {
+      "number": 25,
+      "color": "black",
+      "square": "H4"
+    },
+    {
+      "number": 26,
+      "color": "white",
+      "square": "B5"
+    },
+    {
+      "number": 27,
+      "color": "black",
+      "square": "H2"
+    },
+    {
+      "number": 28,
+      "color": "white",
+      "square": "B2"
+    },
+    {
+      "number": 29,
+      "color": "black",
+      "square": "C7"
+    },
+    {
+      "number": 30,
+      "color": "white",
+      "square": "D2"
+    },
+    {
+      "number": 31,
+      "color": "black",
+      "square": "A1"
+    },
+    {
+      "number": 32,
+      "color": "white",
+      "square": "B3"
+    },
+    {
+      "number": 33,
+      "color": "black",
+      "square": "G5"
+    },
+    {
+      "number": 34,
+      "color": "white",
+      "square": "I2"
+    },
+    {
+      "number": 35,
+      "color": "black",
+      "square": "G6"
+    },
+    {
+      "number": 36,
+      "color": "white",
+      "square": "I6"
+    },
+    {
+      "number": 37,
+      "color": "black",
+      "square": "A5"
+    },
+    {
+      "number": 38,
+      "color": "white",
+      "square": "C6"
+    },
+    {
+      "number": 39,
+      "color": "black",
+      "square": "G1"
+    },
+    {
+      "number": 40,
+      "color": "white",
+      "square": "A4"
+    },
+    {
+      "number": 41,
+      "color": "black",
+      "square": "A3"
+    },
+    {
+      "number": 42,
+      "color": "white",
+      "square": "H7"
+    },
+    {
+      "number": 43,
+      "color": "black",
+      "square": "G3"
+    },
+    {
+      "number": 44,
+      "color": "white",
+      "square": "H1"
+    },
+    {
+      "number": 45,
+      "color": "black",
+      "square": "A6"
+    },
+    {
+      "number": 46,
+      "color": "white",
+      "square": "E2"
+    },
+    {
+      "number": 47,
+      "color": "black",
+      "square": "D1"
+    },
+    {
+      "number": 48,
+      "color": "white",
+      "square": "D7"
+    },
+    {
+      "number": 49,
+      "color": "black",
+      "square": "I7"
+    },
+    {
+      "number": 50,
+      "color": "white",
+      "square": "A2"
+    }
+  ]
+}

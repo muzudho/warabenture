@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角交換を先にするか、歩を伸ばしてからにするか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1107-maple-bishop-exchange-order/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>角交換を先にするか、歩を伸ばしてからにするか</h1>
+<p class="lead">角を打つと、相手に取られる途中の駒点は下がります。取り返すところまで読めば、角打ちの評価は変わります。実戦の角打ちと、先に８筋・７筋の歩を伸ばす手からの進行を比較しました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　Floodgate、Daen戦38手後（対局開始10:29:57 JST）<br><strong>対局者</strong>　きふわらべメープル（先手）<br><strong>対局相手</strong>　Daen（後手）<br><strong>実戦結果</strong>　54手、後手勝ち</p><p><a href="game.csa" download>実戦棋譜</a> ／ <a href="pawn.csa" download>８四歩の検討</a> ／ <a href="delayed.csa" download>角交換を後にする検討</a> ／ <a href="bishop.csa" download>角交換を先にする検討</a>（CSA）</p></section>
+<h2>角を取られたところで評価を止めるとどうなるか</h2>
+<p>38手後、後手の角が５五、桂が４五にいます。実戦の▲４六角打には△４六角と取られます。二着手の駒点は−1400ですが、次の▲４六歩で角を取ると−200まで戻ります。駒を交換する手の途中で読むのを止めると、交換全体の価値が見えません。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の角の交換。続いて後手の桂が５七に進んだ。</figcaption></figure></div>
+<p>この局面の126合法手で二着手の駒点を比べたとき、▲８四歩と▲７四歩はいずれも−230でした。しかし候補手から四着手まで双方の駒点を最適化すると、角打ちのほうがわずかに上回りました。ここからどこまで違いが生じるか、検討エンジンを使って調べました。</p>
+<table><thead><tr><th>候補</th><th>二着手</th><th>四着手</th></tr></thead><tbody><tr><td>▲４六角打</td><td>−1400</td><td>−440</td></tr><tr><td>▲８四歩</td><td>−230</td><td>−680</td></tr><tr><td>▲７四歩</td><td>−230</td><td>−680</td></tr></tbody></table>
+<h2>歩を先に伸ばす進行</h2>
+<p>検討用試験候補を先手、保存した旧候補を後手に置き、初手を変えて比較しました。▲８四歩では後手が△５七桂成と歩を取ったため、先手も▲８三歩成と敵陣で成り込みました。30着手まで進めた先手の駒点は＋840でした。</p>
+<div data-article-replay="shogi" data-kifu="pawn.csa" data-commentary="pawn.md"><figure><figcaption>歩を伸ばした試行。棋譜は30着手までの検討対局。</figcaption></figure></div>
+<p>エンジンの割当を逆にすると、同じ▲８四歩に△８四歩と応じました。ここで先手は▲４六角打、△４六角、▲４六歩と、実戦で先に行った角交換を二着手遅れて行いました。この試行では最後の駒点は＋1080です。先に角を打った同じ割当の検討は−5360でした。</p>
+<div data-article-replay="shogi" data-kifu="delayed.csa" data-commentary="delayed.md"><figure><figcaption>歩交換を挟んでから同じ角交換をする。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="bishop.csa" data-commentary="bishop.md"><figure><figcaption>先に４六角打を固定した場合。</figcaption></figure></div>
+<h2>色とエンジンの割当を変える</h2>
+<table><thead><tr><th>候補</th><th>試験候補・元の向き</th><th>試験候補・色交換</th><th>旧候補・元の向き</th><th>旧候補・色交換</th></tr></thead><tbody><tr><td>４六角打</td><td>−1400</td><td>−1130</td><td>−5360</td><td>−4370（詰み負け）</td></tr><tr><td>８四歩</td><td>+840</td><td>−2070</td><td>+1080</td><td>−4570（詰み負け）</td></tr><tr><td>７四歩</td><td>+170</td><td>−2940</td><td>−390</td><td>−4570（詰み負け）</td></tr></tbody></table>
+<p>元の向きの検討では歩を先に進めた候補の駒点が高くなりましたが、色を交換するとこの優位は維持されませんでした。旧候補を検討側にした色交換では、いずれも詰み負けになりました。順序の効果は相手の応手とその先の着手に依存しています。</p>
+<details><summary>検証方法と限界</summary><p>各生成着手120ms指定、最大30着手の継続対局。初手3候補、色交換、2種類のエンジン割当を比較し、試験候補を検討側とした6枝は再試行で着手が一致しました。合法手生成器で全538着手を検査しました。使用したエンジンは試験候補SHA-256 051237…07C76、旧候補69781C…0002Aです。駒点は検討側から見た評価で、未終局の正式結果や棋力の推定値ではありません。実戦相手Daenの応手を再現する試験ではありません。正式ソースと実行ファイルの配備には変更を加えていません。</p></details>
+<p>関連記事 <a href="/shogi/game-analysis/20261219-102957-kifuwarabe-vs-daen/">金を動かして玉の逃げ道を塞いでしまった</a></p></main></body></html>

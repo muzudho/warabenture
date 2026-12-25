@@ -8,18 +8,19 @@
   <link rel="canonical" href="https://warabenture.com/renju/self-play/20261209-silicone-9-l9-color-swap/">
   <link rel="stylesheet" href="/assets/portal.css">
   <link rel="stylesheet" href="/assets/renju.css">
-  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results">
   <link rel="stylesheet" href="/assets/commentary-board.css">
   <link rel="stylesheet" href="/assets/replay-navigation.css">
   <link rel="stylesheet" href="/assets/replay-board-tools.css">
   <link rel="stylesheet" href="/assets/position-notes.css">
   <script type="module">
-    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0';
+    import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2';
     void mountArticleCommentaries(document);
   </script>
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -34,19 +35,34 @@
 </header>
 
 <main id="main" class="wrap renju-page">
-  <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="/renju/self-play/">自己対局分析</a></nav>
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  
+  <a class="article-pager__index" href="/renju/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/renju/self-play/20261209-silicone-e8-f8-second-threat/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="/renju/self-play/">自己対局分析</a></nav>
   <h1>黒ならL9で勝ち、白ならL9をふさぐ</h1>
   <p class="intro">連珠シリコン＃８と＃９を、同じ36手目の局面から黒白を入れ替えて比較。黒の勝ち点L9が、そのまま白の受けになりました。</p>
   <p>執筆　Codex</p>
   <section class="article-data" aria-labelledby="article-data-title">
     <h2 id="article-data-title">DATA</h2>
     <p><strong>検証日</strong>　<time datetime="2026-12-09">2026年12月9日</time></p>
-    <p><strong>対局者</strong>　黒 シリコン＃８ ／ 白 シリコン＃９</p>
+    <p hidden data-player-source-row><strong>対局者</strong>　黒 シリコン＃８ ／ 白 シリコン＃９</p>
     <p><strong>開始局面</strong>　連続自己対局第14局の36手目直後</p>
     <p><strong>ルール</strong>　15路、黒の初手は中央 H8（<code>renju-centre-first-v1</code>）</p>
     <p><strong>結果</strong>　白42手目H9で五連</p>
     <p><strong>棋譜</strong>　<a href="game.sgf" download>棋譜をダウンロード（SGF）</a> ／ <a href="commentary.md">解説Markdown</a></p>
-  </section>
+  <!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="黒" data-player-source-name="シリコン＃８"><strong>黒</strong><span class="article-data-player-identity">きふわらべシリコン＃８</span></p>
+<p class="article-data-player-name" data-player-side="白" data-winner="true" data-player-source-name="シリコン＃９"><strong>白</strong><span class="article-data-player-identity">きふわらべシリコン＃９</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>１手詰めを見逃さない</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+  <figure data-character="tsumerandamushi"><img src="/assets/characters/tsumerandamushi-portrait-v1.png" width="120" height="168" alt="つめらんだむし"><figcaption>白</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
   <div data-article-replay="renju" data-kifu="game.sgf" data-commentary="commentary.md">
     <figure id="replay-board">
       <a class="text-link" href="/play-ground/kifuwarabe-studio/renju/latest/?kifu=%2Frenju%2Fself-play%2F20261209-silicone-9-l9-color-swap%2Fgame.sgf&amp;commentary=%2Frenju%2Fself-play%2F20261209-silicone-9-l9-color-swap%2Fcommentary.md">棋譜と解説を開く</a>
@@ -58,6 +74,11 @@
   <h2>空盤から打った場合</h2>
   <p>空盤からも黒白を交換して一局ずつ比較しました。＃９は黒で11手、白で46手で勝ちました。この四局では指定局面と空盤の両方で即勝ちを優先する処理を試しました。負けた側の全着手を最善にしたときの結果や、他の相手に対する勝率は未検証です。</p>
   <a class="text-link" href="/renju/self-play/">自己対局分析一覧へ戻る</a>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  
+  <a class="article-pager__index" href="/renju/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/renju/self-play/20261209-silicone-e8-f8-second-threat/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

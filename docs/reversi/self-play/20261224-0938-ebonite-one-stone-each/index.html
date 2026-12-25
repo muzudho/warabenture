@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最後の一枚で、青勝ち・引き分け・琥珀勝ち | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/reversi/self-play/20261224-0938-ebonite-one-stone-each/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/reversi.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+</head>
+<body><header class="site-header wrap site-navigation-frame" data-site-navigation><a href="/">ワラベンチャー</a></header>
+<main id="main" class="wrap reversi-research-page">
+<h1>最後の一枚で、青勝ち・引き分け・琥珀勝ち</h1>
+<p>持ち石が一枚ずつ残ったリバーシの終盤。実戦は引き分けでしたが、青にも琥珀にも、別の手なら勝てた場面がありました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 09:38 JST<br><strong>対局者</strong>　きふわらべリバーシエボナイト #06（青）<br><strong>対局相手</strong>　同 #01（琥珀）<br><strong>対局条件</strong>　9×7、持ち石各25、双方v0.2.0。角を渡さない作戦は青のみオン<br><strong>実戦結果</strong>　25対25</p></section>
+<h2>青も琥珀も、勝つ手を見送った</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="record.json" data-commentary="record.md"><figure id="record-board"><figcaption>リーグ第10局の実戦。</figcaption></figure></div>
+<p><a href="record.ggf" download>棋譜（GGF）</a>　<a href="record.json" download>着手記録（JSON）</a></p>
+<h2>青はI7なら勝ち切れる</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="blue-i7.json" data-commentary="blue-i7.md"><figure id="blue-i7-board"><figcaption>実戦の48手目直後を起点に、青の最後の一枚をI7へ。</figcaption></figure></div>
+<p><a href="blue-i7.ggf" download>棋譜（GGF）</a>　<a href="blue-i7.json" download>着手記録（JSON）</a></p>
+<p>青の合法手は8つ。I7なら、琥珀が石数差を最も縮めるA2で応じても、青が二枚差で勝ちます。E1とB6では、互いに最善を選ぶと引き分けです。</p>
+<details><summary>青の候補8手を比較する</summary><table><thead><tr><th>青の着手</th><th>最善応手後の終局の石数差（青−琥珀）</th></tr></thead><tbody><tr><td>E1</td><td>0</td></tr>
+<tr><td>F1（実戦）</td><td>−4</td></tr>
+<tr><td>I1</td><td>−4</td></tr>
+<tr><td>I3</td><td>−4</td></tr>
+<tr><td>I5</td><td>−6</td></tr>
+<tr><td>B6</td><td>0</td></tr>
+<tr><td>H6</td><td>−4</td></tr>
+<tr><td>I7</td><td>＋2</td></tr></tbody></table></details>
+<h2>青F1の後は琥珀C1</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="amber-c1.json" data-commentary="amber-c1.md"><figure id="amber-c1-board"><figcaption>実戦の49手目直後を起点に、琥珀の最後の一枚をC1へ。</figcaption></figure></div>
+<p><a href="amber-c1.ggf" download>棋譜（GGF）</a>　<a href="amber-c1.json" download>着手記録（JSON）</a></p>
+<p>48手目の局面では青が勝ちを確保できました。青がF1を選んだ後は、琥珀に勝ちが移ります。最後の一枚をどこに打つかだけで、青勝ち、琥珀勝ち、引き分けの三通りが現れます。</p>
+<details><summary>検証条件と試験版の結果</summary><p>実戦50手を独立再生し、石数と持ち石の残りを照合しました。46手目以降は盤面、手番、残り枚数を区別し、パスを含めた合法な手順を終局まで比較しました。第10局の検証では5573局面を評価しました。</p><p>持ち石の少ない終盤を読む隔離試験版で、同局面の作戦オンとオフを比較しました。2局の終盤計8局面、色交換と各6乱数種で96組。最善応手を仮定した勝ち・引き分け・負けの分類が36組で改善し、悪化は0組でした。青I7は48手直後のオン設定12組すべてで選ばれ、琥珀C1も49手直後のオン設定12組すべてで選ばれました。全応答は合法で、オンの応答時間の最大は約59msでした。試験版は未配備です。</p></details>
+<p><a href="/reversi/tactics/3/">作戦#3・持ち石が少なくなったら終局まで読む</a> ／ <a href="/reversi/self-play/">リバーシの自己対局分析一覧</a></p>
+</main><footer class="site-footer wrap site-navigation-frame" data-site-navigation><a href="/reversi/">リバーシ研究の入口</a></footer></body></html>

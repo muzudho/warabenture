@@ -1,0 +1,13 @@
+[Event "第44局37半手後・防御作戦オン"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "比較・深さ4"]
+[Black "比較・深さ3・作戦オン"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "r2qkb1r/3p1ppp/1p6/p1p1P1P1/2P1NB2/PP5P/5P2/R2Q1RK1 b kq - 0 19"]
+
+19. ... Qe7 20. Nd6+ Kd8 21. a4 Rb8 22. Nf5 Qe6 23. Nd6 f5 24. Nb5 g6 25. Qd5 Qe7
+26. Rad1 Bg7 27. e6 d6 28. Nxd6 Qxe6 29. Qxe6 Kc7 30. Nxf5+ Kb7 31. Nxg7 Rbd8
+32. Qe4+ Ka7 33. Ne6 Rxd1 34. Rxd1 Ka6 35. Rd7 Rb8 36. Bxb8 h5 37. Nc7# 1-0

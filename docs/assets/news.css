@@ -14,7 +14,23 @@
 .news-back a { text-decoration:underline; text-underline-offset:4px; }
 .creation-history-footer { justify-content: space-between; }
 .creation-history-footer p { margin: 0; }
+.about-roles {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 2fr;
+  margin: 0 0 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.about-roles dt,
+.about-roles dd { margin: 0; padding: .85rem .25rem; border-bottom: 1px solid var(--line); }
+.about-roles dt { font-weight: 700; }
+.about-record-links li { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
 @media(max-width:650px) { .news-headlines li { grid-template-columns:1fr; gap:6px; padding-block:18px; } .news-page { padding-top:26px; } .latest-pages { padding-bottom:40px; } }
+@media(max-width:650px) { .about-record-links li { grid-template-columns:1fr; } }
+@media(max-width:480px) {
+  .about-roles { grid-template-columns: 1fr; }
+  .about-roles dt { border-bottom: 0; padding-bottom: .15rem; }
+  .about-roles dd { padding-top: 0; }
+}
 
 .welcome .latest-pages {
   margin-top: 1.3rem;
@@ -34,4 +50,16 @@
 .welcome .latest-pages > .text-link { display: inline-block; margin-top: .4rem; font-size: .82rem; }
 @media (min-width: 1080px) {
   .welcome .news-headlines li { grid-template-columns: max-content minmax(0, 1fr); gap: .6rem; }
+}
+
+/* A pinned announcement occupies the full width of the headline list. */
+.welcome .news-headlines li.portal-announcement {
+  display: block;
+  padding: .45rem .5rem;
+  background: #fff0d4;
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: bold;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }

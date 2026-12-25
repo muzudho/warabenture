@@ -37,14 +37,31 @@ export function selfPlayLogo() {
 
 export function articleListBadges(html, seriesName) {
   const logo = series[seriesName];
-  return newestTakeawaysFirst(html
-    .replace(/<a href="(\d+\/)">(気づき|作戦)\s*[#＃]\s*(\d+)(?:\s*[:：]\s*|\s+)([^<]+)<\/a>/g,
-      (original, href, label, number, title) => {
-        if (label !== logo.name) return original;
-        const parity = Number(number) % 2 ? 'odd' : 'even';
-        return `<a class="takeaway-title" href="${href}"><span class="takeaway-badge" data-series-parity="${parity}">${mastheadLogo(logo)} <span>#${number}</span></span><span class="takeaway-title-text">${title}</span></a>`;
-      })
-    .replace(/\/assets\/takeaway-list\.css(?:\?v=[^"]+)?"/, '/assets/takeaway-list.css?v=mini-series"'));
+  const list = /<(ol|ul) class="(?:card-list(?: takeaway-list)?|news-headlines)"([^>]*)>([\s\S]*?)<\/\1>/;
+  const prefix = new RegExp(`^${logo.name}\\s*[#＃]\\s*\\d+\\s*(?:[:：]\\s*|\\s+)?`);
+  const numberLink = /<a\b([^>]*\bhref="(?:\.\/|\/(?:go|shogi|renju|chess|reversi)\/(?:lessons|tactics)\/)?(\d+)\/(?:index\.html)?"[^>]*)>([\s\S]*?)<\/a>/;
+  const formatted = html.replace(list, (_, tag, attrs, body) => {
+    const rows = body.replace(/<li\b[^>]*>[\s\S]*?<\/li>/g, row => {
+      const link = row.match(numberLink);
+      if (!link) return row;
+      const [original, attributes, number, content] = link;
+      const title = content.match(/<span class="takeaway-title-text">([\s\S]*?)<\/span>$/)?.[1] ?? content.replace(prefix, '');
+      const parity = Number(number) % 2 ? 'odd' : 'even';
+      const linkAttrs = attributes.replace(/\s*class="[^"]*"/, '').trim();
+      const rendered = `<a class="takeaway-title" ${linkAttrs}><span class="takeaway-badge" data-series-parity="${parity}">${mastheadLogo(logo)} <span>#${number}</span></span><span class="takeaway-title-text">${title}</span></a>`;
+      // Older lists put the series number in a separate span immediately before the link.
+      const before = row.slice(0, link.index).replace(/<span>\s*(?:気づき|作戦)\s*[#＃]\s*\d+\s*<\/span>\s*$/, '');
+      const after = row.slice(link.index + original.length).replace(/\s*<p\b[^>]*>[\s\S]*?<\/p>/g, '');
+      return before + rendered + after;
+    });
+    return `<${tag} class="card-list takeaway-list"${attrs}>${rows}</${tag}>`;
+  });
+  if (formatted === html && !list.test(html)) return html;
+  const style = '<link rel="stylesheet" href="/assets/takeaway-list.css?v=20261220-titles">';
+  const styles = /<link\b[^>]*href="\/assets\/takeaway-list\.css(?:\?v=[^"]+)?"[^>]*>/;
+  return newestTakeawaysFirst(styles.test(formatted)
+    ? formatted.replace(styles, style)
+    : formatted.replace('</head>', style + '\n</head>'));
 }
 
 export function articleMasthead(html, game, file) {

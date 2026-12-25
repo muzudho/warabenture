@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>クイーンを取る前に、ナイトの王手で詰ませる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261218-2152-blik-knight-mate-before-capture/">
-<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
 <script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
@@ -16,17 +17,41 @@
 </nav>
 </header>
 
-<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<main id="main" class="wrap chess-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261218-2052-blik-rook-backed-promotion/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261218-2252-blik-knight-fork-rooks/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
 <h1>クイーンを取る前に、ナイトの王手で詰ませる</h1>
 <p class="intro">黒ルークは白クイーンを取れる位置にあります。しかしナイトで王手をかけると、白キングの逃げ道を一つずつ限定でき、黒の三着手で詰みました。</p>
-<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 21:52 JST<br><strong>対局者</strong>　白ブリキ試験04（1系・深さ3）<br><strong>対局相手</strong>　黒ブリキ試験07（1系・深さ6）<br><strong>条件</strong>　ローカルリーグ第47局、1着手1000ms<br><strong>結果</strong>　62着手で黒チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="mate.pgn" download>白Kb1の検討</a> ／ <a href="capture.pgn" download>クイーン取りの検討</a>（PGN）</p></section>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-18 21:52 JST<br><span hidden data-player-source-row><strong>対局者</strong>　白ブリキ試験04（1系・深さ3）<br></span><span hidden data-player-source-row><strong>対局相手</strong>　黒ブリキ試験07（1系・深さ6）<br></span><strong>条件</strong>　ローカルリーグ第47局、1着手1000ms<br><strong>結果</strong>　62着手で黒チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="mate.pgn" download>白Kb1の検討</a> ／ <a href="capture.pgn" download>クイーン取りの検討</a>（PGN）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="白" data-player-source-name="ブリキ試験04（1系・深さ3）"><strong>対局者（白）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 04 ／ 1系・深さ3</span></span></p>
+<p class="article-data-player-name" data-player-side="黒" data-winner="true" data-player-source-name="ブリキ試験07（1系・深さ6）"><strong>対局相手（黒）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 07 ／ 1系・深さ6</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
 <h2>黒Qc3+からは、白のどちらの応手にも詰みがある</h2><p>白28.Bh6の直後、黒の合法35手のうち王手はQc3+とQb2+の二つです。黒Qc3+に白の合法応手はKd1とKb1だけでした。白Kd1には黒Nf2+、白Ke2、黒Qd3+、白Ke1、黒Qd1#と進みます。白の二度のキング移動はそれぞれ唯一の合法手です。白Kb1には黒Qb2#で詰みます。</p>
 <div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。黒クイーンとナイトで白キングの逃げ道を狭める。</figcaption></figure></div>
 <div data-article-replay="chess" data-kifu="mate.pgn" data-commentary="mate.md"><figure><figcaption>白29.Kb1なら次の黒の一手で詰む。</figcaption></figure></div>
 <h2>白クイーンを取る手も合法だった</h2><p>白29.Kd1の直後、黒はRxe8で白クイーンを取れます。別の隔離版を深さ上限3で検査したときはRxe8を選びました。深さ上限5・6ではNf2+を選び、どちらもmate 3と評価しました。</p><p>黒29...Rxe8と進める検討も行いました。白30.Bg7は合法で、その応手後の黒の残り2着手以内には、黒の全合法手と白の全合法応手を調べても強制詰みがありませんでした。この局面ではクイーン取りより、王手を続ける方が速く詰ませられます。</p>
 <div data-article-replay="chess" data-kifu="capture.pgn" data-commentary="capture.md"><figure><figcaption>検討。黒がクイーンを取ると、白Bg7でも短い詰みを避けられる。</figcaption></figure></div>
 <p><a href="/chess/self-play/20261218-2052-blik-rook-backed-promotion/">第46局</a>と47着手目までは同一で、黒24...Rf2+で今回の進行になりました。<a href="/chess/self-play/20261218-1652-blik-recapture-before-checks/">第42局</a>のクイーン取りと王手の比較に続く別の詰みの例です。</p>
-<details><summary>検証記録</summary><p>PGNとJSONの全62着手が一致し合法。黒白の記録DLL SHA-256 F84D979C…6370を現行1系DLLで照合。Qc3+の黒の王手だけを候補にした読みでは白の全合法応手を検査し、黒4着手以内の詰みを確認。もう一つの王手Qb2+にはKd1の分岐に対して黒4着手以内の王手限定詰みを証明できませんでした。クイーン取りの検討は全合法手を対象に残り黒二着手の詰みを検査。隔離版は試験用ビルドで深さ上限と1000msを比較し、実戦版と同じ本体ではありません。作戦8を搭載した試験02は不出場です。</p></details></main>
+<details><summary>検証記録</summary><p>PGNとJSONの全62着手が一致し合法。黒白の記録DLL SHA-256 F84D979C…6370を現行1系DLLで照合。Qc3+の黒の王手だけを候補にした読みでは白の全合法応手を検査し、黒4着手以内の詰みを確認。もう一つの王手Qb2+にはKd1の分岐に対して黒4着手以内の王手限定詰みを証明できませんでした。クイーン取りの検討は全合法手を対象に残り黒二着手の詰みを検査。隔離版は試験用ビルドで深さ上限と1000msを比較し、実戦版と同じ本体ではありません。作戦8を搭載した試験02は不出場です。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261218-2052-blik-rook-backed-promotion/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261218-2252-blik-knight-fork-rooks/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>

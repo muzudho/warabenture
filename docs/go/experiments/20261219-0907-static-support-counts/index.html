@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>眼を支える連が外れると、別の連の証明も変わる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0907-static-support-counts/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>眼を支える連が外れると、別の連の証明も変わる</h1>
+<p class="lead">眼のように見える空点でも、外側の石が生きていることが条件になる場合があります。静的生存証明から連を除外したとき、他の連への影響を調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路の静的生存証明、既存回帰図CGOS1708496と改変図<br><strong>条件</strong>　3路全配置・乱数2,000配置・大会4終局のCLI各3反復</p></section>
+<h2>一つの領域を複数の連が支える</h2>
+<div data-article-replay="go" data-kifu="original.sgf" data-commentary="original.md"><figure><figcaption>既存回帰図。黒A9を含む14石の連にはC8、E7、F6の三領域、F7を含む7石の連にはE7、F6の二領域が証拠として残る。</figcaption></figure></div>
+<p>一つの領域のすべての空点が対象連の呼吸点であり、領域を囲む石も支持を保つことを条件に、独立した二領域以上を求めます。図では同じE7とF6が黒の二連にとって証拠になります。</p>
+<h2>D8の黒石を取り除いた検討図</h2>
+<div data-article-replay="go" data-kifu="broken.sgf" data-commentary="broken.md"><figure><figcaption>比較のためD8を最初から空点にした図。黒E8が一石の別の連になる。</figcaption></figure></div>
+<p>これは通常着手で取り除いた棋譜ではなく、条件を変えた検討図です。黒E8の連の証拠領域が一つしかないため、まず候補から除外します。すると、E8が囲っていたC8・D8領域とE7領域も支持を失います。</p>
+<table><thead><tr><th>黒連</th><th>初期の候補領域数</th><th>E8の連を除外した後</th></tr></thead><tbody><tr><td>A9の12石</td><td>3</td><td>1</td></tr><tr><td>F7の7石</td><td>2</td><td>1</td></tr><tr><td>E8の1石</td><td>1</td><td>除外</td></tr></tbody></table>
+<p>A9とF7の連も証拠領域が一つになり、静的生存証明から外れます。生存の十分条件を満たさなくなったことを確認したのであり、捕獲を読み切った証明ではないため、これだけで死に石と判断することはできません。</p>
+<p>この二図を日本式CLIで各3秒まで調べた結果、時間切れはなく、元の黒14石・7石は静的な生存証明あり、改変図の黒12石・1石・7石はすべて判定保留でした。</p>
+<h2>毎回すべて数え直す必要がない</h2>
+<p>従来は候補となる全連について、残った全領域を数え直す処理を反復していました。改良版では初回に領域数を数え、領域を取り除いたときだけ、その領域が証拠だった連の数から1を引きます。連をまとめて除外する順番と領域の判定は維持しました。上の改変図を独立実装でも再現し、各反復で両方式の領域数が一致することを確かめました。</p>
+<p>3×3全19,683配置と3×4・5×7・9×9・19×19各500乱数配置、全21,683件で従来版の証拠と完全一致しました。大会4終局を日本式30秒設定で各3回比較した12対すべてでも、計時以外の出力が一致しています。</p>
+<h2>小さな連が多数ある盤ほど効果が大きい</h2>
+<p>19路の合成盤で静的検査を400回行う処理をそれぞれ3反復した中央値です。</p>
+<table><thead><tr><th>盤</th><th>旧</th><th>新</th></tr></thead><tbody><tr><td>空の盤</td><td>6.7 ms</td><td>8.2 ms</td></tr><tr><td>疎らな石</td><td>11.6 ms</td><td>14.2 ms</td></tr><tr><td>混在</td><td>28.2 ms</td><td>27.0 ms</td></tr><tr><td>二眼あり</td><td>19.0 ms</td><td>16.3 ms</td></tr><tr><td>黒石と空点の市松配置</td><td>263.8 ms</td><td>156.5 ms</td></tr><tr><td>縦縞</td><td>12.6 ms</td><td>11.7 ms</td></tr></tbody></table>
+<p>市松配置は多数の小さい連を含む合成例で、約41％短縮しました。空盤や疎らな盤ではやや遅くなりました。大会棋譜の全体中央値は旧873.6→新881.4ms、625.8→623.5ms、580.1→582.3ms、1,113.7→1,102.3msと、時間差は小さく混在しました。</p>
+<p>全92,145件の既存回帰に合格したため、連が多い盤の再計算を抑える変更として正式ソースへ反映しました。</p>
+<details><summary>検証版と限界</summary><p>試作DLL SHA-256 <code>b50a87e38d980c248d59e30df70ae238bc364cd48b5a90eee8055f4f132ecae9</code>。静的な生存証明の判定条件を変えていません。公式死活・セキ・コウの最終判定や、実対局の思考エンジンの配備は今回の対象外です。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0852-shared-empty-regions/">黒と白で同じ空点領域を一度だけ調べる</a></p></main></body></html>

@@ -1,11 +1,11 @@
-import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
+import {commentaryKeyframes, commentaryRanges, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, seekReplay} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js?v=20261219-toolbar";
 import {replayBoardHelp} from "./replay-board-tools.js";
 import {useSharedGoBoards} from "./article-board-adapter.js";
 
 (async () => {
-  const shared = document.querySelector('[data-article-replay], figure[data-studio-kifu]') ? await import('./article-commentary.js?v=0.4.0') : null;
+  const shared = document.querySelector('[data-article-replay], figure[data-studio-kifu]') ? await import('./article-commentary.js?v=0.5.2') : null;
   if (document.querySelector('[data-article-replay]')) {
     await shared.mountArticleCommentaries(document);
   }
@@ -15,9 +15,13 @@ import {useSharedGoBoards} from "./article-board-adapter.js";
   const article = document.querySelector('main') || document.body;
   const keyframesByRecord = new Map();
   const replays = [...document.querySelectorAll('.go-replay')];
-  const commentaryKeys = new Map(replays.map((controls, index) => [
-    controls, controls.closest('figure')?.dataset.replayKey || controls.dataset.replayId || `go-${index + 1}`,
-  ]));
+  const commentaryKeys = new Map(replays.map((controls, index) => {
+    const figure = controls.closest('figure');
+    const fallback = controls.dataset.replayId || `go-${index + 1}`;
+    const key = figure?.dataset.replayKey || [figure?.id, fallback, `go-${index + 1}`]
+      .find(candidate => candidate && linkedPositionNotes(article, candidate).length) || fallback;
+    return [controls, key];
+  }));
   for (const controls of replays) {
     const id = replayId(controls);
     const marks = keyframesByRecord.get(id) || new Map();
@@ -45,9 +49,10 @@ import {useSharedGoBoards} from "./article-board-adapter.js";
     if (!input || !previous || !next || !marks) return;
     const notes = linkedPositionNotes(article, key);
     const steps = replayKeyframes(commentaryKeyframes(figure, notes, marks.keys()), input);
-    const syncNav = addReplayNavigation(input, previous, next, steps, { track, labelFor: step => marks.get(step) });
+    const segments = commentaryRanges(figure, notes, steps, input, step => marks.get(step));
+    const syncNav = addReplayNavigation(input, previous, next, steps, { track, segments, labelFor: step => marks.get(step) });
     new MutationObserver(syncNav).observe(controls, {attributeFilter: ['data-ply']});
-    const first = articleReplayStart(input, steps[0] ?? (figure.dataset.replayFormat === '1' ? Number(input.min) : Number(input.value)));
+    const first = articleReplayStart(input, segments[0]?.start ?? (figure.dataset.replayFormat === '1' ? Number(input.min) : Number(input.value)));
     if (Number(input.value) !== first) seekReplay(input, first);
   }
 
@@ -81,7 +86,7 @@ import {useSharedGoBoards} from "./article-board-adapter.js";
       fallback.hidden = focusNotes(step);
       followReader(step);
       if (fallback.hidden) return;
-      const keyframe = controls.querySelector('.replay-mark[aria-current="step"]');
+      const keyframe = controls.querySelector('.replay-segment[aria-current="step"]');
       current.textContent = keyframe?.title || controls.querySelector(".go-seek-input")?.getAttribute("aria-valuetext") || "";
       fallback.hidden = !current.textContent;
     }

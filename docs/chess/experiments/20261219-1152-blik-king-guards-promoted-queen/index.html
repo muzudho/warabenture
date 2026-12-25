@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王手から逃げるキングで、昇格したクイーンを守る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1152-blik-king-guards-promoted-queen/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>王手から逃げるキングで、昇格したクイーンを守る</h1><p class="intro">第61局では双方が昇格しましたが、白の新しいクイーンは50手目には取られました。王手に対応するキングの逃げ先を三つ比べます。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 11:52（日本時間）<br><strong>対象棋譜</strong>　ローカルリーグ第61局、49...e5+直後（98半手）<br><strong>条件</strong>　白試験06（深さ5）、黒試験07（深さ6）、各手1秒、114半手で黒勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="guard.pgn" download>Kd5の検討</a> ／ <a href="take.pgn" download>Kxc4の検討</a>（PGN）</p></section><h2>昇格したクイーンが王手を防ぐ</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>47.a7から49...e5+、そして実戦の結末。</figcaption></figure></div><p>黒47...c1=Qに続き、白48.a8=Qで両者にクイーンができました。黒48...Qxf4+に対して白49.Qe4と合駒をします。白クイーンの背後にはd4のキングがいて、黒がすぐQxe4+と取っても白キングで取り返せます。そこで黒は49...e5+と白キングの移動を促しました。白は50.Kc5、黒50...Qxe4で白のクイーンを手に入れます。</p><h2>クイーンの守りを残せる逃げ先</h2><div data-article-replay="chess" data-kifu="guard.pgn" data-commentary="guard.md"><figure><figcaption>50.Kd5を選んだ検討の一例。</figcaption></figure></div><p>49...e5+に対する合法手はKc5、Kd5、Kxc4の三つです。Kd5なら白キングがe4に隣接し続けます。黒が50...Qxe4+とクイーンを取れば、51.Kxe4で取り返せます。そのため白はクイーン一枚を一方的に失う場合を避けられます。</p><div data-article-replay="chess" data-kifu="take.pgn" data-commentary="take.md"><figure><figcaption>50.Kxc4を選んだ検討の一例。</figcaption></figure></div><p>Kxc4なら黒ポーンを一つ取れますが、今度はe4を守れません。黒50...Qxe4+が合法で、白は黒クイーンを取り返せません。逃げるキングが次に何を守るかで違いが出ます。</p><h2>三つの応手を短く読む</h2><table><thead><tr><th>白50手目</th><th>黒の合法応手数</th><th>白側の駒点下限</th></tr></thead><tbody><tr><td>Kc5（実戦）</td><td>33</td><td>−14</td></tr><tr><td>Kd5</td><td>32</td><td>−6</td></tr><tr><td>Kxc4</td><td>32</td><td>−14</td></tr></tbody></table><p>白の候補を一つずつ打ち、黒の全合法応手と次の白の全合法応手を調べました。黒が白の駒点を最も減らし、その次に白が駒点を最大化する計算では、Kd5が他の二手より8点高くなりました。Kd5には黒Qxf1というビショップを取る応手もあり、白はQxb1でナイトを取り返せます。王手を防げる手が複数あるときは、そのあとも大駒を守れるか確認するとよさそうです。</p><details><summary>検証条件と限界</summary><p>初期局面から114半手をライブラリーで合法再生し、PGNと記録の着手列を照合しました。白50手目の三候補について、黒の97応手と白の全合法応手を含む2,277節点を評価。簡易駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9。3半手の駒点比較であり、長い手順での勝敗や最善手は未確定です。実戦のエンジン本体は両者ともSHA-256 f84d979c…19b6370、設定深さのみ異なります。原PGN SHA-256 3858D2673A422732C8A73F9E39683E9243185DD7ABD82F2523ABDCE5F9D0E0C2。正式ソース・配備変更なし。</p></details><p>関連：<a href="/chess/experiments/20261219-1137-blik-pawn-decoy-knight/">ポーンを進めてナイトを誘うと、守られたビショップを取れる</a></p></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒に十三の合法手があっても、石を残せない終局 | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261224-2048-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>黒に十三の合法手があっても、石を残せない終局</h1>
+<p class="intro">きふわらべは黒87手目にパスしました。このとき盤上には、黒が合法に置ける場所が十三もあります。どこへ置いても、白は次の二回の手番までに、その黒石を取れました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 20:48（日本時間、棋譜ファイルの時刻）<br><strong>対局者</strong>　黒 きふわらべ<br><strong>対局相手</strong>　白 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1721482局、9路、コミ7<br><strong>結果</strong>　88手、白42点勝ち（CGOS記録）</p></section>
+<h2>八石を取られて、黒がパスした場面</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の白86手G5の直前と直後。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>空点は全部で18か所。左の黒の眼が二つ、上辺に横三つの空き、右下に八石の取り跡、残りは白に囲まれた一目ずつの空点五つです。最後の五つには黒が打つと自殺手になります。</p>
+<h2>自分の眼を埋める二手</h2><div data-article-replay="go" data-replay-format="1" data-kifu="inside.sgf" data-commentary="inside.md"><figure><figcaption>検討図。黒D6に白B4。</figcaption></figure></div><p><a href="inside.sgf" download>棋譜（SGF）</a></p>
+<p>黒B4を先に選べば、今度は白D6で取られます。もともと生きていた黒の連まで失うので、自分の眼に打つ二手は特に危険です。</p>
+<h2>黒J2には、どちらから詰めるか</h2><div data-article-replay="go" data-replay-format="1" data-kifu="corner.sgf" data-commentary="corner.md"><figure><figcaption>検討図。白J3で隅へ追い込みます。</figcaption></figure></div><p><a href="corner.sgf" download>棋譜（SGF）</a></p>
+<p>黒J2に白J3と応じた後、黒はパスを含めて12通りの手を選べます。黒がJ1へ伸びたら白H1。黒がH1なら白J1。ほかの十手には、白J1でJ2を取れます。</p>
+<h2>白が隅から詰めると取り返される</h2><div data-article-replay="go" data-replay-format="1" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>検討図。白J1から詰める場合の反例。</figcaption></figure></div><p><a href="counter.sgf" download>棋譜（SGF）</a></p>
+<p>白J1も黒J2をアタリにしますが、黒は白一石を取って呼吸点を二つに戻せます。白がすぐ捕獲するには、最初にどちらを埋めるかが重要でした。この変化で黒が最後まで生きられるかは未確認です。</p>
+<h2>黒の全候補と白の取り方</h2><p>盤上の十三手のうち、六手は白がすぐ取れます。残り七手には、最初の白の応手を一つずつ固定し、次の黒の合法手を全盤から列挙しました。合計81通りの黒の応手すべてに、最初に打った黒石を取る白の手がありました。</p>
+<table><thead><tr><th>黒の候補</th><th>白の応手例</th><th>捕獲まで</th><th>調べた黒の再応手数</th></tr></thead><tbody><tr><th scope="row">E9</th><td>F9</td><td>白一手で1石</td><td>―</td></tr><tr><th scope="row">F9</th><td>E9</td><td>白二手以内</td><td>11</td></tr><tr><th scope="row">G9</th><td>F9</td><td>白一手で1石</td><td>―</td></tr><tr><th scope="row">D6</th><td>B4</td><td>白一手で22石</td><td>―</td></tr><tr><th scope="row">B4</th><td>D6</td><td>白一手で22石</td><td>―</td></tr><tr><th scope="row">F4</th><td>G4</td><td>白一手で1石</td><td>―</td></tr><tr><th scope="row">G4</th><td>F4</td><td>白二手以内</td><td>12</td></tr><tr><th scope="row">H4</th><td>G4</td><td>白二手以内</td><td>11</td></tr><tr><th scope="row">H3</th><td>H4</td><td>白二手以内</td><td>12</td></tr><tr><th scope="row">J3</th><td>H3</td><td>白二手以内</td><td>12</td></tr><tr><th scope="row">J2</th><td>J3</td><td>白二手以内</td><td>12</td></tr><tr><th scope="row">H1</th><td>J1</td><td>白一手で1石</td><td>―</td></tr><tr><th scope="row">J1</th><td>J2</td><td>白二手以内</td><td>11</td></tr></tbody></table>
+<p>黒パスに白もパスして、実戦は黒23点、白58点、コミ7で白42点勝ち。どの打ち込みにも短い捕獲手順があり、この局面で黒がパスを選んだ理由を盤上から説明できます。途中の捕獲だけで、すべての変化の最終点差が同じとまでは言えません。</p>
+<details><summary>再現条件と死活の下調べ</summary><p>CGOSの新着3局342手を独立再生し、面積とコミの計算が全局の記録結果と一致しました。第1721482局の白86手直後を中国式で死活判定CLIにかけました。上限3秒、約86ミリ秒で時間切れなし。左の黒21石と白38石は独立した二眼、左下の白四石は領域の反復検査で生存と判定されました。単純コウ・自殺手禁止の別の手順検査では、盤上の全合法手とパスを扱い、二連続パスで終了します。対局で使った実行版は特定できていません。</p></details>
+<p>関連記事 <a href="/go/game-analysis/20261224-1654-gnugo-vs-kifuwarabe/">十七石を取った黒の一石を、白は取り返せるか</a></p></main></body></html>

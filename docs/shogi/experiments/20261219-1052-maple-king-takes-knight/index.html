@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桂を取って玉を逃がすと、金を取る静かな手で詰みが近づいた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1052-maple-king-takes-knight/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>桂を取って玉を逃がすと、金を取る静かな手で詰みが近づいた</h1>
+<p class="lead">相手の桂を玉で取って王手をかわすと、すぐの駒点はよくなりました。ところが検討対局を続けると、相手は金を取って馬を作り、次の王手で玉を追い詰めました。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　Floodgate、Daen戦44手後（対局開始10:29:57 JST）<br><strong>対局者</strong>　きふわらべメープル（先手）<br><strong>対局相手</strong>　Daen（後手）<br><strong>実戦結果</strong>　54手、後手勝ち</p><p><a href="game.csa" download>実戦棋譜</a> ／ <a href="king.csa" download>５七玉の検討</a> ／ <a href="block.csa" download>６七歩打の検討</a>（CSA）</p></section>
+<h2>王手への八つの応手</h2>
+<p>44手目、後手が７六角を打って王手をかけました。先手には八つの合法応手があり、玉で５七の桂を取る応手と、６七に歩・角・飛車を打って合駒にする応手が含まれます。候補を打った後に後手が駒点を最も悪化させる一手を選ぶ二着手の比較では、▲５七玉が−660、実戦の▲６七歩打が−1330でした。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦では６七歩打で王手を受けた。</figcaption></figure></div>
+<table><thead><tr><th>45手目</th><th>二着手の駒点</th><th>後手の連続王手による詰み</th></tr></thead><tbody><tr><td>▲５七玉</td><td>−660</td><td>七着手以内未検出</td></tr><tr><td>▲４七玉・▲６八玉・▲４八玉・▲６七歩打</td><td>各−1330</td><td>七着手以内未検出</td></tr><tr><td>▲５九玉</td><td>−1330</td><td>三着手以内に詰み</td></tr><tr><td>▲６七角打</td><td>−1800</td><td>七着手以内未検出</td></tr><tr><td>▲６七飛打</td><td>−2200</td><td>七着手以内未検出</td></tr></tbody></table>
+<h2>金を取る手は王手ではなかった</h2>
+<p>▲５七玉を固定して検討用メープル同士で続けました。後手は７六の角を４九で成り、金を取ります。この手は王手ではありません。先手の次の合法応手は174通りあり、そのうち139通りについて後手の連続王手による三着手以内の詰みを確認しました。残り35通りでは同じ範囲で詰みを確認できませんでした。</p>
+<p>検討エンジンが実際に指した▲２八銀には、△６七飛打、▲５六玉、△６五金打で詰みました。後手が入手した金を使う攻撃です。</p>
+<div data-article-replay="shogi" data-kifu="king.csa" data-commentary="king.md"><figure><figcaption>５七玉に対する検討手順。後手は静かに金を取ってから飛車と金の王手をかける。</figcaption></figure></div>
+<h2>検討を二度実行し、先後も交換</h2>
+<p>同じ候補を固定して通常方向と先後反転で各2回、最大30着手まで続けました。▲５七玉は全4回で六着手目に詰み、対応する着手も一致しました。▲６七歩打は通常方向の1回目だけ12着手で詰み、再試行と先後反転の3回は30着手の上限まで続きました。</p>
+<div data-article-replay="shogi" data-kifu="block.csa" data-commentary="block.md"><figure><figcaption>６七歩打からの最初の検討では12着手で詰み。再試行は別の続行になった。</figcaption></figure></div>
+<p>王手だけを続ける探索では、最初に挟まる△４九角成のような手は対象外です。全応手に対する勝ちを証明した局面ではありませんが、金を取る手が次の王手を支えることは比較手順で確認できました。</p>
+<details><summary>検証方法と限界</summary><p>44手後の全8合法手を二着手の駒点と、最長七着手の王手限定詰みで比較しました。金を取った後の174合法手からは後手の三着手以内の詰みを検査しました。続行は候補固定を含む126合法着手、1手120ms指定（最大実測148.2ms）、上限30着手。検証用DLL <code>051237…07C76</code> と旧版 <code>69781C…0002A</code>、先後交換時も候補を打つ側を新版としました。作戦オプション ScoreQuietFourfoldRepetition、CheckForcedMateInThree はオフ。30着手打切を勝敗とは扱いません。実戦と別条件の検討で、長期勝敗や最善手は未確定です。正式ソース・配備は変更していません。</p></details>
+<p>関連記事 <a href="/shogi/game-analysis/20261219-102957-kifuwarabe-vs-daen/">金を動かして玉の逃げ道を塞いでしまった</a></p></main></body></html>

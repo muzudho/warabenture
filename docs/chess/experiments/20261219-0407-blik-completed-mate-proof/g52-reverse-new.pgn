@@ -1,0 +1,11 @@
+[Event "完了した詰み証明の保持を比較"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Blik"]
+[Black "Blik"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "5k2/8/4Q3/1Pqp2P1/p7/4R1P1/4R3/6K1 w - - 3 43"]
+
+43. Rf2+ Kg7 44. Qf7+ Kh8 45. Rh2# 1-0

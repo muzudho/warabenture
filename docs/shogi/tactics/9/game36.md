@@ -8,4 +8,4 @@
 
 ## <span data-replay-at="game:84" data-replay-keyframe="84"><a href="#replay-board" data-replay-ply="84">84手目△７一飛</a></span>
 
-<span data-replay-at="game:84">48・60・72・84手目の直後が同じ局面になり、千日手が成立しました。</span>
+<span data-replay-at="game:84">48・60・72・<a href="#replay-board" data-replay-ply="84">84手目</a>の直後が同じ局面になり、千日手が成立しました。</span>

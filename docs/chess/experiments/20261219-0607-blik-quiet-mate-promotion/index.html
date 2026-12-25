@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーンの昇格先で、王手をしない二手詰みが変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0607-blik-quiet-mate-promotion/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>ポーンの昇格先で、王手をしない二手詰みが変わる</h1><p class="intro">キングとクイーンで黒キングを隅に追い詰めた同じ配置に、黒ポーンを一つ加えます。ポーンの位置によって、ステイルメイトだった手が二手詰みになったり、昇格したルークに詰みを防がれたりしました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　白キングc6、クイーンd6、黒キングa8。白番。黒ポーンなし、a2、b2を比較。</p><p><a href="stale.pgn" download>ポーンなし</a> ／ <a href="a2.pgn" download>a2ポーン</a> ／ <a href="b2-fail.pgn" download>b2反例</a> ／ <a href="b2-win.pgn" download>b2の二手詰み</a> ／ <a href="rook.pgn" download>ルークの例</a></p></section>
+<h2>ポーンがあるとステイルメイトが消える</h2><p>ポーンがない状態で白Qc7と打つと、黒キングの合法手がなく王手もかかっていません。ステイルメイトです。黒a2にポーンが一つあれば、黒にはa1=N、a1=B、a1=R、a1=Qの四つの昇格手があります。そのどれにも白Qb7#が成立します。</p>
+<div data-article-replay="chess" data-kifu="stale.pgn" data-commentary="stale.md"></div><div data-article-replay="chess" data-kifu="a2.pgn" data-commentary="a2.md"></div>
+<h2>黒のポーンをb2に移すと、詰みの形を選ぶ必要がある</h2><p>黒b2にポーンを移すと、白Qc7の後に黒b1=Rまたはb1=Qで白Qb7+を取り返されます。b1=N・b1=Bに対しては白Qb7#です。昇格先を一つだけ調べると、詰みを見誤ります。</p>
+<div data-article-replay="chess" data-kifu="b2-fail.pgn" data-commentary="b2-fail.md"></div>
+<p>そこで白Kc7を先に打ちます。黒Ka7なら白Qa3#、黒b1=Nなら白Qa6#、黒b1=B・R・Qには白Qa3#またはQa6#があり、全5応手で二手詰みです。この配置で二手詰みになる初手はKc7だけでした。</p>
+<div data-article-replay="chess" data-kifu="b2-win.pgn" data-commentary="b2-win.md"></div>
+<h2>ルークにも使える</h2><p>白キングc6・ルークd7、黒キングa8・ポーンa2の配置では白Kb6が二手詰みです。黒Kb8と四つの昇格手、全5応手に白Rd8#が残ります。</p><div data-article-replay="chess" data-kifu="rook.pgn" data-commentary="rook.md"></div>
+<h2>作戦11の適用範囲を広げる</h2><p>独立した合法手探索で、黒ポーンを加えたクイーン3,254局面とルーク915局面を調べました。そのうち、王手から始まる二手詰みはなく非王手から二手詰みがある1,729+182＝1,911局面を比較しました。従来版の浅い探索は深さ1で479、深さ2で65局面の二手詰み初手を選びました。試作版で作戦11をオンにすると、両深さとも全1,911局面で詰みのある初手を選びました。従来の大駒一枚だけの703根の比較5,624応答、実戦52〜55局85根の680応答、およびオフの選択は一致しました。</p>
+<p>クイーンの6局面で色交換・攻撃深さ1/2・守備深さ3の継続対局を24組比較しました。オフでは相手に詰まされた2局や三回反復参考打切り、24着手上限もありました。オン24局は全て3着手で詰みました。作戦11の対象を相手ポーン一枚が残る場合にも広げ、昇格の全応手を確認する条件を既定オフで正式ソースへ追加しました。稼働枠への配備は保留しています。</p>
+<p><a href="/chess/tactics/11/">作戦ノート11　大駒一枚の終盤で王手をしない二手詰みを探す</a></p></main></body></html>

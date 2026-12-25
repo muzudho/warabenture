@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポーンを進めてナイトを誘うと、守られたビショップを取れる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1137-blik-pawn-decoy-knight/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>ポーンを進めてナイトを誘うと、守られたビショップを取れる</h1><p class="intro">第60局の白はaポーンを進めました。黒がそれを取ると、守っていたビショップからナイトが離れます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　ローカルリーグ第60局、38...Bd7直後（76半手）<br><strong>条件</strong>　白試験05（深さ4）、黒試験09（深さ8）、実戦101半手で白勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="decoy.pgn" download>ナイト誘引</a> ／ <a href="pawn.pgn" download>a6</a> ／ <a href="queen.pgn" download>Qc7</a> ／ <a href="check.pgn" download>Qg6+</a>（PGN）</p></section>
+<h2>ナイトは何を守っているか</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>実戦の38...Bd7から39.a6。</figcaption></figure></div><p>白クイーンはd6にいて黒d7ビショップを攻めていますが、黒b8ナイトがd7を守っています。すぐ39.Qxd7+と取ると、黒は39...Nxd7と取り返せます。白は39.a6とポーンを進めました。</p>
+<h2>ポーンを取ると守りが外れる</h2><div data-article-replay="chess" data-kifu="decoy.pgn" data-commentary="decoy.md"><figure><figcaption>39...Nxa6を選んだ場合の検討。</figcaption></figure></div><p>39.a6に対する黒の合法手は9手です。このうち39...Nxa6なら白ポーンを取れますが、b8ナイトがa6へ移動してd7の守りを外します。白40.Qxd7+に対する合法応手はKf8・Kg8・Kf6の3手のみで、どの応手にも続いて41.Rxa6が合法です。白は先にクイーンでビショップを取り、次にルークでナイトも取れます。実戦の黒はポーンを取らず39...Bc8とビショップを引きました。</p><p>短い駒点比較では白全35合法候補を双方全合法の4半手まで調べると、a6・Qc7・Qg6+はいずれも+9でした。一方、すぐ取るQxd7+は+3でした。ポーンを進めた場合、黒には駒損を避ける他の選択肢も残っています。</p>
+<h2>三つの候補を続けて比べる</h2><div data-article-replay="chess" data-kifu="pawn.pgn" data-commentary="pawn.md"><figure><figcaption>39.a6の固定初手検討。</figcaption></figure></div><div data-article-replay="chess" data-kifu="queen.pgn" data-commentary="queen.md"><figure><figcaption>39.Qc7の固定初手検討。</figcaption></figure></div><div data-article-replay="chess" data-kifu="check.pgn" data-commentary="check.md"><figure><figcaption>39.Qg6+の固定初手検討。</figcaption></figure></div><table><thead><tr><th>白の初手</th><th>通常・色交換</th><th>白側換算駒点</th></tr></thead><tbody><tr><td>a6</td><td>両方15半手詰み勝ち</td><td>+10／+10</td></tr><tr><td>Qc7</td><td>両方24半手打切り</td><td>+25／+25</td></tr><tr><td>Qg6+</td><td>両方24半手打切り</td><td>+13／+13</td></tr></tbody></table><p>今回の続行ではa6の枝が詰み勝ちまで進みました。黒はNxa6を選ばずKg8と逃げたため、ナイト誘引の変化とは別の勝ち方でした。Qc7では駒点差が大きくなりましたが、検査範囲内で詰みませんでした。ポーンを取れるときも、その駒が守っていた別の駒を考えると判断の幅が広がります。</p>
+<details><summary>検証条件と限界</summary><p>4半手駒点ミニマックスとa6後の応手検査合わせて130,510節点。簡易駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9、チェックメイトは別扱い。固定初手3候補×色交換の6枝、各24半手以内、試験DLL E5FDE068…A743、候補側深さ4・相手8、1秒／2万節点。2回の検査で6/6枝の全着手が一致しました。有限手数の比較であり、最善応手の詰みや棋力向上は未確定です。原PGN SHA-256 5F49BC80B5A4F952A4F9329255BF3176D0177720121562C363EAF6C72A66375F。正式ソース・配備変更なし。</p></details><p>関連：<a href="/chess/experiments/20261219-1122-blik-en-passant-or-check/">ルークを攻めるポーンを、アンパッサンで取れる一手</a> ／ <a href="/chess/self-play/20261219-1052-blik-knight-check-three-escapes/">ナイトの王手から、黒キングの三つの逃げ先を詰める</a></p></main></body></html>

@@ -12,7 +12,7 @@
   let mode = readShogiPieceMode();
   const article = document.querySelector('main[data-shogi-article]');
   if (article?.querySelector('[data-article-replay]')) {
-    const {mountArticleCommentaries} = await import('./article-commentary.js?v=0.4.0');
+    const {mountArticleCommentaries} = await import('./article-commentary.js?v=0.5.2');
     await mountArticleCommentaries(article);
     if (article.querySelector('[data-active-commentary]') && !article.querySelector('.shogi-static:not([data-active-commentary] *)')) return;
   }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相手の長い連四を先に止める | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261221-1040-renju-extended-four-defense/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav><h1>相手の長い連四を先に止める</h1><p class="lead">四を五度まで続ける勝ち筋を、攻める側だけでなく受ける側も探す試作です。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-21<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　2026-12-19 11:37（日本時間）、第61局<br><strong>対局者</strong>　白シリコン＃１４（先受けあり）<br><strong>対局相手</strong>　黒シリコン＃１４（両狙いまで）<br><strong>結果</strong>　81着手、黒勝ち</p></section><h2>連四が長いと、短い先受けでは見落とす</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="proof.sgf" data-commentary="proof.md"><figure><figcaption>実戦の白42手目K3からの検討。黒の七手勝ち。</figcaption></figure></div><p><a href="proof.sgf" download>棋譜（SGF）</a></p><p>白K3後の黒J14にはH14、黒I13にはI11で受ける必要があります。続く黒H12には勝ち点が二つあります。全179合法応手（パスを含む）について、黒の次の勝ち点が残ることを確認しました。</p><h2>白J14で始点をふさぐ</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="off.sgf" data-commentary="off.md"><figure><figcaption>先受け拡張オフで黒勝ち。</figcaption></figure></div><p><a href="off.sgf" download>棋譜（SGF）</a></p><div data-article-replay="renju" data-replay-format="1" data-kifu="on.sgf" data-commentary="on.md"><figure><figcaption>先受け拡張オンで白勝ち。</figcaption></figure></div><p><a href="on.sgf" download>棋譜（SGF）</a></p><p><a href="/renju/tactics/5/">作戦ノート5</a>では攻撃側の連四を五度まで延長しました。今回は守備側も二度の四が見つからなければ、同じ115msの時間枠内で最大五度まで調べ、候補を打った後の再検査まで完了した手を選ぶExtendContinuousFourDefenseを試しました。</p><table><thead><tr><th>条件</th><th>相手の強制勝ちが残る着手</th><th>継続対局</th></tr></thead><tbody><tr><td>オフ</td><td>71/80</td><td>4勝4敗</td></tr><tr><td>オン</td><td>0/80</td><td>6勝2敗</td></tr></tbody></table><p>第61局の10局面を8対称に変換した計80局面で、それぞれ両設定の合法手を独立再生しました。候補後の五度までの連四を別実装で調べた結果です。4局面について元の向きと反転で継続対局も行い、全16局が終局しました。35手後の白はオンでも負けているため、連四を一つ防いでも勝てるとは限りません。</p><details><summary>検証条件と限界</summary><p>四つの新着棋譜も独立合法再生しましたが、該当の長い連四の先受け候補は見つからず、既存の<a href="/renju/experiments/20261219-1237-renju-continuous-four-full-match/">第61局の研究</a>を再利用しました。160応答と16継続140着手は全合法。候補後の限定連四探索は全160完了。着手検証最大115.1ms、攻防を併用した継続の最大211.1ms。オフは無作為着手を含む。重複した局面と対称形の比較で棋力全般は未確定。隔離DLL SHA-256 <code>9653A1D40349594AE629A982268E5ED87F542561A389BD4D3700DADA7C4DA810</code>。オプションの既定値false、ソース反映済み、実配備保留。</p></details></main></body></html>

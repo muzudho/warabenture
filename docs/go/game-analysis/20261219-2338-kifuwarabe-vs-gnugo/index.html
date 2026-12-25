@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼吸点を詰める前に、相手の切り返しを防ぐ | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-2338-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>呼吸点を詰める前に、相手の切り返しを防ぐ</h1><p class="lead">白GNU Goは、黒の大きな連をアタリにする前に、自分の石を取られる急所を埋めました。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 23:38 JST<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718547局、9路、コミ7<br><strong>結果</strong>　118手、白88点勝ち</p><p><a href="game.sgf" download>実戦SGF</a></p></section><h2>黒23石の呼吸点を詰める順序</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の66手後から捕獲まで。</figcaption></figure></div><p>黒はF4・F5と自分の呼吸点を埋め、E1とA2の二点を残しました。E1は白がすぐには打てませんが、A2には白が打てます。二つの呼吸点があっても独立した二眼とは限りません。</p><h2>先にA2を詰めるとどうなるか</h2><div data-article-replay="go" data-replay-format="1" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>白70手A2への切り返し。</figcaption></figure></div><p>白がA2を先に選ぶと左辺の白六石もアタリになります。黒A5でその六石を取り、呼吸点を増やせます。実戦の白70手A5には、この切り返しを防ぐ狙いがあります。</p><p>黒側は、白A5の直後にもB9と打てば短い捕獲読みを回避する一例がありました。白A2に黒B6で白20石を取る手順です。ただし、白の別の応手もあり、黒の生存や勝利は未確定です。</p><details><summary>検証条件と限界</summary><p>全118手を独立再生し、面積黒0・白81、コミ7でCGOSの白88点勝ちと一致。黒69手の一つ前の局面では合法11候補中、E1だけが白三回以内の呼吸点攻撃で捕獲されることを確認。白70手A5後の黒10候補のうちB9以外の9候補は同じ限定読みで捕獲を確認しました。攻撃側は対象連の呼吸点、防御側は全合法候補とパスを検査。死活判定CLI（中国式・上限3秒）では68・70手後は保留、84・86手後は有限捕獲を確認、時間切れなし。公式の死石認定は保留。元棋譜SHA-256 <code>99DB229DE09D1BBD57E5A0B428F8C7AF77B94AF476A834D40AB286715C885583</code>。</p></details></main></body></html>

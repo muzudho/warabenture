@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角道が開いても、奥の歩をすぐ取れるとは限らない | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0352-maple-bishop-center-pawn/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>角道が開いても、奥の歩をすぐ取れるとは限らない</h1>
+<p class="lead">中央の歩を一段戻すと先手角の行ける升が増えます。増えた候補がどのような反撃を受けるかを調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　メープル第53局36手直後と、５筋の先手歩だけを移した比較図。</p><p><a href="actual.csa" download>実戦の配置</a> ／ <a href="capture.csa" download>３三角成</a> ／ <a href="advance.csa" download>４四角</a>（CSA）</p></section>
+<h2>５五の歩が遮る角道</h2>
+<p>36手直後、先手は各筋の歩を二度ずつ進めています。８八の角から見て、７七・６六は空いていますが、５五に自分の歩があります。角の合法手は９七・７七・６六の３手です。</p>
+<div data-article-replay="shogi" data-kifu="actual.csa" data-commentary="actual.md"><figure><figcaption>実戦36手直後の配置と次の▲６六角。</figcaption></figure></div>
+<h2>５筋の歩を一段戻して比較する</h2>
+<p>５五歩だけを５六に移した作図では、５五・４四・３三にも角を進めることができ、３三での成・不成を合わせて合法手は７手に増えます。ところが３三角成には２二角または２一桂による取り返しがあります。４四角にも４三歩が届きます。</p>
+<div data-article-replay="shogi" data-kifu="capture.csa" data-commentary="capture.md"><figure><figcaption>比較図。３三で成っても２二角が取り返す。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="advance.csa" data-commentary="advance.md"><figure><figcaption>比較図。４四の角は４三歩に取られる。</figcaption></figure></div>
+<table><thead><tr><th>角の候補</th><th>２着手評価</th><th>４着手評価</th></tr></thead><tbody><tr><td>▲６六角（実戦の配置）</td><td>0</td><td>0</td></tr><tr><td>▲５五角（歩を５六へ）</td><td>0</td><td>0</td></tr><tr><td>▲３三角成（歩を５六へ）</td><td>−1400</td><td>−1600</td></tr><tr><td>▲４四角（歩を５六へ）</td><td>−1600</td><td>−1400</td></tr></tbody></table>
+<p>遠くへ動けることと、その手が安全であることには違いがあります。歩をどこまで進めるかを考えるとき、角道が開く升だけでなく相手の取り返しまで調べます。</p>
+<details><summary>検証条件と限界</summary><p>元棋譜36手を合法再生し、歩が５五、５六、５七にある三つの配置でメープルの合法手生成器を使用しました。全合法手43・47・47、角の全候補3・7・7を取り上げ、相手の全合法応手を駒点で比較し、さらに４着手まで探索しました。17,354節点、時間切れなし。５六・５七の作図は同じ角の合法手と評価でした。評価は駒得の短期比較で、対局の勝率や最善手は確定していません。</p></details>
+<p><a href="/shogi/self-play/20261219-0322-maple-pawn-exchange/">元の第53局</a> ／ <a href="../20261219-0307-maple-distant-bishop-response/">関連研究　９筋の香打ちに、３四歩で角道を開ける</a></p>
+</main></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ応手と着手の盤面を再利用して死活の検証を減らす | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0807-one-move-replay-cache/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>同じ応手と着手の盤面を再利用して死活の検証を減らす</h1><p class="lead">固定一手の証拠を調べる際、同じ相手応手や同じ着手から得られる盤面を共有するよう試作しました。各目標の成否と反例は残したまま、大会の三局で着手の実行を6割以上減らせました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　第18回UEC杯の三つの19路終局の仮除去コピー<br><strong>検証</strong>　60候補・44の旧新CLI出力比較・90,821回帰確認</p></section>
+<h2>相手が同じ手を打った後の盤面</h2><p><a href="/go/official-games/20261128-uec18/day1-2/">1日目第2局367手後</a>の仮除去コピーで、白E19の一石を生きた白壁につなぐ候補として白F19とE18があります。以下は黒がパスした場合です。</p><div data-article-replay="go" data-kifu="f19.sgf" data-commentary="f19.md"><figure><figcaption>黒パス、白F19で連絡と黒三石取り。</figcaption></figure></div><div data-article-replay="go" data-kifu="e18.sgf" data-commentary="e18.md"><figure><figcaption>黒パス、白E18で白二連を連絡。</figcaption></figure></div><p>どちらの白候補も、黒がパスした段階の盤面は同じです。今まで候補ごとに黒パスを再生していましたが、一度作った黒パス後の盤面を次の候補の検討にも使えます。同じ黒の着手点についても同様です。</p>
+<h2>同じ固定着手を使う複数の目標</h2><p>白F19なら白一石の連絡と黒三石の捕獲、白E18なら二つの白連の連絡という、別々の目標が同じ白の一手によって実現します。同じ白着手で得られる子盤も一度だけ作り、各目標に必要な確認を順に行います。</p><p>連絡先の静的生存、元石の捕獲、相手に先着された場合の成否を目標ごとに記録する順序は維持しました。ある目標の検査が失敗しても、それだけで同じ固定着手の他の目標を失敗扱いにすることはありません。</p>
+<h2>実際の着手実行数の比較</h2><p>前回根と仮除去後のコウ形走査の結果を使って調べた三局、60候補（成功29、保留や反例31）を、新しい共有処理で再検証しました。相手手と固定手の再生要求に対し、実際に着手処理を行った回数を記録しました。非合法着手の確認もこの回数に含みます。</p><table><thead><tr><th scope="col">対局</th><th scope="col">相手手要求→実再生</th><th scope="col">固定手要求→実再生</th></tr></thead><tbody><tr><td>1日目第2局</td><td>2,842 → 172</td><td>2,465 → 1,639</td></tr><tr><td>1日目第5局</td><td>1,231 → 94</td><td>858 → 791</td></tr><tr><td>2日目第6局</td><td>601 → 113</td><td>459 → 287</td></tr><tr><td>計</td><td>4,674 → 379</td><td>3,782 → 2,717</td></tr></tbody></table><p>合計は8,456要求に対して3,096回の実行、約63％の削減でした。60候補の目標、成立・反例の有無、検査した合法応手数は従来と同じでした。</p>
+<h2>全体の処理時間</h2><p>同じPCで日本式CLIを各局面について従来版と試作版で三回ずつ、順番を入れ替えながら実行しました。次の表は局所検証だけでなく死活判定CLI全体の計測の中央値です。</p><table><thead><tr><th scope="col">対局</th><th scope="col">従来版</th><th scope="col">試作版</th></tr></thead><tbody><tr><td>1日目第2局</td><td>913 ms</td><td>887 ms</td></tr><tr><td>1日目第5局</td><td>622 ms</td><td>626 ms</td></tr><tr><td>2日目第6局</td><td>1,129 ms</td><td>1,118 ms</td></tr></tbody></table><p>一手診断の着手処理回数は大きく減りましたが、CLI全体の処理時間の差は小さく、試行によるばらつきもあるため、全体が同じ割合で高速になることは確認できていません。</p><details><summary>共有方法と検証条件</summary><p>相手の子盤は着手色・着手点で保持し、同じ固定手を持つ目標が複数ある場合だけ各入力盤からの固定手子盤を保持します。共有盤は読み取り専用として使い、次の着手時はコピーを作ります。各目標の最後の使用後に固定手のキャッシュを解放します。時間切れで未検査の目標は保留とし、従来の時間上限・根条件・公式採点を変更していません。</p><p>44回のCLI比較と、三局の旧新三試行ずつの比較で、追加した再生回数の観測項目と計時以外の既存出力は一致しました。全90,821回の回帰確認にも成功しました。今回表示する検討棋譜は過去の小領域証拠に従って黒11石を仮に除去したコピーです。正式な死活、セキ、地、アゲハマ、勝敗は保留のままです。</p><p><a href="/go/experiments/20261219-0752-grouped-move-goals/">前回の複数目標を同時に調べる研究</a></p></details></main></body></html>

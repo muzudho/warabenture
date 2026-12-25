@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昇格の一手先に、クイーンを取り返す手がある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261221-0637-blik-promotion-recapture-horizon/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>昇格の一手先に、クイーンを取り返す手がある</h1><p class="intro">ポーンをクイーンに変える直前の局面で、黒はルークを白ポーンに取らせました。探索を一半手伸ばすと着手が変わります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-21<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　ローカルリーグ第31局、06:25開始（日本時間）<br><strong>条件</strong>　黒ブリキ0.1.0 深さ3、白ブリキ0.1.0 深さ2・静止探索・五回反復評価・王手の詰み回避、双方1手1秒<br><strong>結果</strong>　161半手、白チェックメイト勝ち</p></section>
+<h2>クイーンを作った直後の取り返し</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>実戦。57手目から64手目までのポーンとルークの攻防。</figcaption></figure></div><p><a href="actual.pgn" download>棋譜（PGN）</a></p>
+<p>黒は59...Rg5の後、白ポーンにルークを取られます。黒にはg1への昇格がありますが、白ルークはg筋にいるため昇格駒を取れます。白は自分のポーンも昇格させ、駒得を広げました。</p>
+<h2>深さ3と4を比較</h2><p>117半手後を実戦の黒と同じDLLで再現すると、深さ3はRg5、深さ4はRxe5を選びました。時間制限はいずれも1000msです。候補を一つに限定した評価値は次の通りです。</p>
+<table><thead><tr><th>候補</th><th>深さ3</th><th>深さ4</th><th>深さ5</th></tr></thead><tbody><tr><td>Rg5</td><td>76cp</td><td>−685cp</td><td>−683cp</td></tr><tr><td>Rxh4</td><td>−43cp</td><td>−47cp</td><td>−37cp</td></tr><tr><td>Rxe5</td><td>−24cp</td><td>−31cp</td><td>−22cp</td></tr><tr><td>g1=Q+</td><td>−159cp</td><td>−166cp</td><td>−28cp</td></tr></tbody></table>
+<p>Rg5を選んだ場合、三半手目までなら昇格の駒点が評価に入ります。四半手目にそのクイーンを回収できるため、評価が大幅に下がる手順があります。</p>
+<h2>昇格がある局面で静止探索を延長</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="review.pgn" data-commentary="review.md"><figure><figcaption>隔離試作の継続。黒はRxe5を選んだものの、白が別のポーンを昇格させました。</figcaption></figure></div><p><a href="review.pgn" download>棋譜（PGN、64半手で打切り）</a></p>
+<p><a href="/chess/tactics/5/">作戦ノート5</a>の静止探索を、昇格の合法手がある深さ3の局面でも試すReviewPromotionAtDepthThreeを隔離実装しました。既定値はオフです。元局面と色・上下反転を含む21局面組の42応答は全て合法。オフは元局面でRg5、オンはRxe5。オンの探索完了は48msと49msでした。ほかに二つの黒局面で昇格手へ変化しました。</p>
+<table><thead><tr><th>相手設定</th><th>オフ（色交換各1局）</th><th>オン（色交換各1局）</th></tr></thead><tbody><tr><td>深さ3</td><td>26半手で負け、駒点差−15</td><td>48半手で五回反復、駒点差−9</td></tr><tr><td>実戦の白と同じオプション、深さ2</td><td>44半手で負け、駒点差−23</td><td>64半手で打切り、駒点差−9</td></tr></tbody></table>
+<p>局面限定ではルークを失う悪手を回避できました。他の昇格局面でも効果があるか追試を行います。</p>
+<h2>45局面での追試</h2>
+<p>既存の公開棋譜136本から、重複を除いた昇格可能局面45件を抽出しました。深さ3のオフ・オンと深さ4の候補を、1手600msで比較しました。19局面で手が変化し、全45局面のうち深さ4と同じ手を選んだのはオフ29件、オン32件でした。深さ3で既に詰みを読めた3局面では静止探索を行わず、残り42局面の再評価が完了しました。この試行でオンの探索時間は最大191msでした。</p>
+<p><a href="/chess/self-play/20261218-1552-blik-connected-pawns-promote/">二つのポーンが成り込む対局</a>の105半手後では、オフはg5、オンはBb1を選びます。継続試験は色を交換した両局でオフ24半手で負け、オン17半手で勝ちました。一方、同じ棋譜の107半手後ではオフのKc8は43半手で勝ち、オンのBd5は48半手で勝敗が決まりませんでした。160半手まで延長するとオンも81半手と147半手で勝ちました。早く決着する手を選ぶ点には改善の余地があります。</p>
+<table><thead><tr><th>作戦</th><th>勝ち</th><th>負け</th><th>48半手で保留</th></tr></thead><tbody><tr><td>オフ</td><td>10</td><td>8</td><td>14</td></tr><tr><td>オン</td><td>16</td><td>0</td><td>16</td></tr></tbody></table>
+<p>表は前回の第31局の3局面を除いた16局面を色交換し、各設定32局ずつ続けた結果です。双方深さ3・1手200ms・五回反復評価あり、対象側だけ作戦を切り替えました。上の集計は48半手で区切るため、延長で勝った局も保留に含めています。</p>
+<p>改めて基準ビルドと試験ビルドを比較しました。昇格可能45局面と、昇格手がない12対照局面の計57局面で、オフの着手と探索節点数は基準と全て一致し、対照のオンによる変更もありません。既存チェックも通過しました。2026年12月21日、試験オプションを思考エンジンのソースへ反映しました。既定値は引き続きfalseです。実際の対局への配備は未実施です。</p>
+<p>追試ビルドDLL SHA-256 <code>5ECB55F1BBFB1DE1B612DFA1B10226E51281053D818305A6069E781F0EC6AA5C</code>。比較は同じ試作プログラムによる限られた継続局面で、全体の棋力や最善手を証明するものではありません。</p>
+<details><summary>検証条件と限界</summary><p>実戦PGNと記録JSONの161半手は独立合法再生で一致。最大反復4回、一手詰みの逸失なし。実対局黒DLL SHA-256 <code>F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370</code>、隔離試作DLL <code>2DE7DDE82D9E48E3D8C41CB9F0860A8E4F0BF02C503D3D64BF8E82A6AF1A4024</code>、元PGN <code>B00E937AE328C5AAB8085F0C98A7A3D8D94514C8C93B4E00AEF73B6901661283</code>。既存チェック全成功。継続試験は同じ試作DLLを双方に使い、対象側だけ作戦を切り替え、1手300ms。駒点差はポーン1、ルーク5、クイーン9等の盤上駒点。64半手打切りの勝敗は保留。実戦で使用する本体・設定は変更していません。</p></details></main></body></html>

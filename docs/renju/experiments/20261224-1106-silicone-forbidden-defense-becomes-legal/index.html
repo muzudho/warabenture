@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒J14の一石で、三々だった受けが合法になる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261224-1106-silicone-forbidden-defense-becomes-legal/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-research-page"><h1>黒J14の一石で、三々だった受けが合法になる</h1><p class="intro">白が相手の禁手を利用して五連を狙える局面でも、その禁手は盤面が変わると合法になる場合があります。実戦で置かれた黒J14の影響を調べました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>題材</strong>　ローカルリーグ第25局、2026年12月24日01:24（日本時間）、60手白勝ち<br><strong>対局者</strong>　シリコン＃１４（黒・即勝ち）<br><strong>対局相手</strong>　シリコン＃１４（白・即勝ち、受け、先受け）<br><strong>条件</strong>　15路・中央初手・黒三々、四々、長連禁手</p></section>
+<h2>白H11の直後、黒の受けは禁手</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="before.sgf" data-commentary="before.md"><figure><figcaption>49手後から白H11を選ぶ検討。</figcaption></figure></div><p><a href="before.sgf" download>棋譜（SGF）</a></p>
+<p>黒G11を仮に置くと、G8・G9・G11の縦の三と、F10・G11・I13の斜めの三ができます。前者はG10、後者はH12で両端の空いた四に伸ばせる形です。黒G11は三々になります。白H11の後の黒合法応手175手を検査すると、すべての応手で白の五連が残ります。</p>
+<h2>黒J14が加わった局面</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="after.sgf" data-commentary="after.md"><figure><figcaption>実戦の51手後から、同じ白H11を選ぶ検討。</figcaption></figure></div><p><a href="after.sgf" download>棋譜（SGF）</a></p>
+<p>黒J14が加わると、G11への黒着手は斜めの四と縦の三を作ります。H12でF10、G11、H12、I13、J14の五連を作れるため、斜めの形は三として数えられません。黒G11は合法となり、白の五連を防いで黒H12の五連を狙います。</p>
+<p>50手後の黒の全175合法候補で、次の白H11を試しました。</p><table><thead><tr><th>白H11と黒G11の状況</th><th>黒候補数</th></tr></thead><tbody><tr><td>黒G11が禁手、黒に即勝ちなし</td><td>157</td></tr><tr><td>黒G11が合法</td><td>9</td></tr><tr><td>黒に別の即勝ちがある</td><td>8</td></tr><tr><td>白H11が打てなくなった</td><td>1</td></tr></tbody></table>
+<p>G11が合法になる9手はK15・J14・G13・G12・H12・G10・E9・G7・G6。G11からの縦・斜めの線にある点です。</p>
+<h2>実戦とエンジン比較</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>第25局の実戦。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p>
+<p>既存の連続四オプション（ContinuousFour）を試し、49手後・51手後の八対称で着手を比較しました。オフでは16候補中1手、オンでは16候補すべてが短い連続四または禁手を使った勝ち筋になりました。さらに拡張読み（ExtendContinuousFour）もオンにした16候補もすべて勝ち筋がありました。連続四がオンのとき、H11を選んだのは49手後の対称形だけです。51手後には別の勝ち筋を選びました。</p>
+<details><summary>検証条件</summary><p>新着12局516着手を独立した連珠ルール実装で合法再生し、記録結果と一致。対象黒白同一本体SHA-256 <code>6A0D6205524D1DFC68D57B5E4896EA809D6C17AAB3A03B236287F1E1561718DC</code>、比較DLL <code>B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43</code>。48応答すべて合法、最大外部応答52.59ms。勝ち筋の検査は有限の連続四で行いました。一般棋力の向上とエンジンへの新しい変更は未検証です。</p></details>
+<p>関連 <a href="/renju/experiments/20261222-1404-renju-four-needs-final-five/">四を続けても、最後の五連を選ばないと勝てない</a>。 <a href="/renju/experiments/20261223-0003-renju-own-stone-forbids-defense/">黒石を一つ増やすと、自分の受けが三々禁手になった</a>。</p></main></body></html>

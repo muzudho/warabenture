@@ -1,0 +1,16 @@
+[Event "昇格応手の継続比較"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "1R6/4P1k1/5np1/p2P3p/2r4P/P7/2n5/6K1 w - - 1 40"]
+
+40. e8=B Rg4+ 41. Kf1 Ne3+ 42. Ke1 Rg1+ 43. Kf2 Rg4 44. Rb7+ Kg8 45. Bf7+ Kg7
+46. Be6+ Kh8 47. Rb8+ Kg7 48. Rb7+ Kh8 49. Rb8+ Kg7 50. Rb7+ Kh8 51. Rb8+ Kg7
+52. Rb7+ Kh8 53. Rb8+ Kh7 54. Rb7+ Kh6 55. Kxe3 Re4+ 56. Kf2 a4 57. Rf7 Rf4+
+58. Kg3 Nxd5 59. Rxf4 Nxf4 60. Kxf4 Kh7 61. Bd7 Kg7 62. Bxa4 Kg8 63. Bd1 Kg7
+64. a4 Kg8 65. a5 Kg7 66. a6 Kg8 67. a7 g5+ 68. hxg5 h4 69. a8=Q+ Kg7 70. Kg4 Kh7
+71. Bb3 Kg7 72. Qg8# 1-0

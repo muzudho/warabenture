@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大連を守る九呼吸点、離れた白石とつながれるのはどの手か | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0207-upstream-connection/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap">
+<h1>大連を守る九呼吸点、離れた白石とつながれるのはどの手か</h1>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>対象</strong>　CGOS第1717877局（9路、黒GNU Go、白きふわらべ、コミ7）の55手後と69手後<br><strong>思考エンジン</strong>　ポリプロピレン検証用DLL C12264D…FC3、1手1秒上限、日本式の仮採点、追加作戦54・55・56既定オフ</p><p><a href="source.sgf" download>実戦棋譜（SGF）</a> ／ <a href="/go/game-analysis/20261218-0823-gnugo-vs-kifuwarabe/">関連する実戦棋譜分析</a></p></section>
+<p>右辺の白の大きな連は、白74手目に自ら呼吸点を減らし、相手に取られました。その直前に別の手を打つ自己対局では最終結果が改善しませんでした。今回は連絡先が残っている、さらに早い55手目の後へさかのぼりました。</p>
+<h2>白56 J1から進めた比較</h2>
+<p>55手後、G4を含む白連は11石、呼吸点は9つあります。実戦の白56 J1では12石となりますが、呼吸点が8つに減ります。この一手だけ固定し、以降は同じ思考エンジン同士で検討すると、黒57 F1が下辺の経路を先に取ります。白は左下の七石と連絡できず、黒71 A2でその七石を取られました。</p>
+<div data-article-replay="go" data-kifu="root55-J1-normal.sgf" data-commentary="baseline.md"><figure><figcaption>白56 J1を固定した条件。</figcaption></figure></div>
+<h2>白56 F2から下辺を延ばす</h2>
+<p>白56 F2なら、12石へ増えながら九呼吸点を保てます。この自己対局では黒57 A5、白60 F1・62 E1・64 D1・66 C1の順で下辺へ連絡を進め、白連は16石から24石へ増えました。白70 H4・74 G2では合計黒四石を取りました。</p>
+<div data-article-replay="go" data-kifu="root55-F2-normal.sgf" data-commentary="f2.md"><figure><figcaption>白56 F2の比較。66手目で左下の白石がつながる。</figcaption></figure></div>
+<p>白56 J6でも九呼吸点を維持できますが、暫定日本式点差はJ1と同じ−26目でした。白56 H5も九呼吸点を維持する一手でしたが、黒87 J4で白十八石を取られ、−62目になりました。F2の条件では白側−4目となり、J1の条件より22目改善しました。呼吸点の数が同じ候補でも、実際の連絡経路と相手の応手によって差が生じます。</p>
+<h2>もっと遅い69手後も比べる</h2>
+<p>69手後に残る白連は12石・7呼吸点です。白70 J3を白F2に変えると7呼吸点を維持できますが、今回の継続ではF2でも白連を取られ、得点差はさらに1目低下しました。55手後では選べた連絡を、69手後では再現できませんでした。</p>
+<table><thead><tr><th scope="col">固定着手</th><th scope="col">日本式仮点差（白側）</th><th scope="col">中国式面積差（白側）</th><th scope="col">残り着手数</th><th scope="col">G4の白連を取られた手</th><th scope="col">検証用棋譜</th></tr></thead><tbody><tr><th scope="row">55手後・白J1</th><td>-26目</td><td>-30点</td><td>32</td><td>未捕獲</td><td><a href="root55-J1-normal.sgf" download>通常</a> ／ <a href="root55-J1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白J6</th><td>-26目</td><td>-30点</td><td>32</td><td>未捕獲</td><td><a href="root55-J6-normal.sgf" download>通常</a> ／ <a href="root55-J6-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白H5</th><td>-62目</td><td>-74点</td><td>60</td><td>87手</td><td><a href="root55-H5-normal.sgf" download>通常</a> ／ <a href="root55-H5-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白F2</th><td>-4目</td><td>-6点</td><td>30</td><td>未捕獲</td><td><a href="root55-F2-normal.sgf" download>通常</a> ／ <a href="root55-F2-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">69手後・白J3</th><td>-61目</td><td>-74点</td><td>40</td><td>83手</td><td><a href="root69-J3-normal.sgf" download>通常</a> ／ <a href="root69-J3-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">69手後・白F2</th><td>-62目</td><td>-74点</td><td>38</td><td>87手</td><td><a href="root69-F2-normal.sgf" download>通常</a> ／ <a href="root69-F2-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h2>相手が下辺の連絡を妨げる場合</h2>
+<p>白56 F2が有効かを確かめるため、黒57も固定しました。黒F1では白側の暫定点差が−26目に戻ります。黒E1では白58 F1から先へつながれず、白十八石が黒83 H1に取られて−64目となりました。黒D1、C1、G2の応手も比較しました。</p>
+<div data-article-replay="go" data-kifu="root55-F2-E1-normal.sgf" data-commentary="counter.md"><figure><figcaption>白56 F2に対して黒57 E1を固定した反例。</figcaption></figure></div>
+<table><thead><tr><th scope="col">固定着手</th><th scope="col">日本式仮点差（白側）</th><th scope="col">中国式面積差（白側）</th><th scope="col">残り着手数</th><th scope="col">G4の白連を取られた手</th><th scope="col">検証用棋譜</th></tr></thead><tbody><tr><th scope="row">55手後・白F2、黒F1</th><td>-26目</td><td>-30点</td><td>32</td><td>未捕獲</td><td><a href="root55-F2-F1-normal.sgf" download>通常</a> ／ <a href="root55-F2-F1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白F2、黒E1</th><td>-64目</td><td>-74点</td><td>60</td><td>83手</td><td><a href="root55-F2-E1-normal.sgf" download>通常</a> ／ <a href="root55-F2-E1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白F2、黒D1</th><td>-20目</td><td>-24点</td><td>36</td><td>未捕獲</td><td><a href="root55-F2-D1-normal.sgf" download>通常</a> ／ <a href="root55-F2-D1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白F2、黒C1</th><td>-3目</td><td>-6点</td><td>36</td><td>未捕獲</td><td><a href="root55-F2-C1-normal.sgf" download>通常</a> ／ <a href="root55-F2-C1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">55手後・白F2、黒G2</th><td>-3目</td><td>-6点</td><td>30</td><td>未捕獲</td><td><a href="root55-F2-G2-normal.sgf" download>通常</a> ／ <a href="root55-F2-G2-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>F2で大きく改善した継続は、相手が黒57 A5を選んだことにも依存していました。応手固定の5種類は黒の全合法手の探索ではありません。白の最善手や連絡の保証を判定するには、黒の遮断手に対する白の応手まで調べる必要があります。</p>
+<h2>検証条件</h2>
+<p>6候補の通常継続12条件と、黒応手5候補の通常・色反転の10条件を調べました。全22条件は合法に進行して両者パスで停止し、時間切れはなく、色とコミを反転すると白側の得点差・残り手数が同じになりました。表の「白側」は色を反転した条件でも元の白の役割を指します。日本式は死石除去・セキ・対局者合意を行っていない参考得点で、別途空点と取り石の集計でも思考エンジンの値に一致しました。中国式欄は盤上の石と空点による参考面積差です。今回の比較で思考エンジンの着手評価は変更していません。</p>
+<section class="position-notes"><details><summary>検証用思考エンジンの識別情報</summary><p>DLL SHA-256 C12264D3993F5203CF9CE222F0290AB4C7C5BAEFB6574DE77F4C56EBA07C0FC3</p><p>根局面までの着手は第1717877局の棋譜から合法再生し、比較する一手（応手比較では二手）を固定しました。以降は双方同じ設定で選んだ手を相手へ渡し、単純コウ・自殺手禁止の独立再生を行いました。各条件は最大120着手・25秒の上限としました。</p></details></section>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

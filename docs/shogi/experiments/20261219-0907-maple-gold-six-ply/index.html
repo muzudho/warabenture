@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角を守る金の一手を、六着手先まで比べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0907-maple-gold-six-ply/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>角を守る金の一手を、六着手先まで比べる</h1>
+<p class="lead">角を飛車に狙われたとき、角を逃がすか、金を寄せて守るか。前の研究では四着手を比べました。今回は各局面から四つの候補を選び、六着手先での駒点を確認しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　2026年12月19日08:29のFloodgate elmo戦、10・12手目直後<br><strong>比較法</strong>　先手から見た駒点、限定四候補の四着手・六着手ミニマックス<br><strong>検討棋譜</strong>　<a href="gold10.csa" download>金を寄せてから角打ちの王手へ</a> ／ <a href="pawn10.csa" download>実戦の初手から二着手遅れて金を寄せる</a> ／ <a href="gold12.csa" download>竜の引きと歩による攻防</a> ／ <a href="pawn12.csa" download>端歩を進めた後の別の攻防</a>（CSA）</p></section>
+<h2>10手目の直後、金を先に寄せる</h2><p>▲７八金の直後、後手が△６六角で歩を取れば、先手は飛車でその角を取り、後手飛車も６六に来ます。そこから▲１五角打の王手に△６二玉が応じた六着手の検討では、先手の駒点は−600です。</p>
+<div data-article-replay="shogi" data-kifu="gold10.csa" data-commentary="gold10.md"><figure><figcaption>▲７八金から六着手を検討する。</figcaption></figure></div>
+<p>実戦の▲９四歩から始めた別の応手では、後手が９四の歩を取り、先手がその後に金を寄せる手順もありました。同じ６六での交換が起きても、先手の六着手の駒点は−800です。これらは検討時の応手で、対局の続きにはありません。</p>
+<div data-article-replay="shogi" data-kifu="pawn10.csa" data-commentary="pawn10.md"><figure><figcaption>▲９四歩を初手とした別の検討。</figcaption></figure></div>
+<h2>12手目の後、竜との攻防</h2><p>竜が８七まで侵入した後の▲７八金は四着手の駒点が−400でした。六着手では後手が竜を８二へ引き、先手が８七へ歩を打ち、さらに９筋の歩を進める手と竜の歩取りが続き、−600になります。</p>
+<div data-article-replay="shogi" data-kifu="gold12.csa" data-commentary="gold12.md"><figure><figcaption>▲７八金、竜が引いた後の六着手。</figcaption></figure></div>
+<p>実戦の▲９三歩不成を初手にすると、△９八歩打という別の応手がありました。先手が金を寄せ、角を逃がしても、後手が９九で香を取って成る検討は−1050となりました。</p>
+<div data-article-replay="shogi" data-kifu="pawn12.csa" data-commentary="pawn12.md"><figure><figcaption>▲９三歩不成、端の香を取る六着手の検討。</figcaption></figure></div>
+<table><thead><tr><th>実戦の手数直後</th><th>候補</th><th>四着手</th><th>六着手</th></tr></thead><tbody><tr><td>10手</td><td>▲７八金</td><td>−600</td><td>−600</td></tr><tr><td>10手</td><td>▲９四歩（実戦）</td><td>−1150</td><td>−800</td></tr><tr><td>10手</td><td>▲８七歩打</td><td>−2000</td><td>−1500</td></tr><tr><td>10手</td><td>▲９七角</td><td>−1340</td><td>−1340</td></tr><tr><td>12手</td><td>▲７八金</td><td>−400</td><td>−600</td></tr><tr><td>12手</td><td>▲９三歩不成（実戦）</td><td>−1150</td><td>−1050</td></tr><tr><td>12手</td><td>▲９三歩成</td><td>−1150</td><td>−800</td></tr><tr><td>12手</td><td>▲９七角</td><td>−1150</td><td>−1340</td></tr></tbody></table>
+<p>10手目直後では▲７八金が実戦の初手より200点高く、12手目直後では450点高くなりました。四着手で最高だったこの金の手が、今回比較した四候補の中では六着手でも最高でした。</p>
+<details><summary>検証と限界</summary><p>合法手生成と駒点定義は前回と共通。六着手での詰みの評価も維持しました。探索の枝刈りに同一盤面・持駒・手番・残り深さに対応する駒点の上下限を再利用して、8候補の四着手と六着手の比較を2,950,137節点、約19.4秒で完了しました。キャッシュを使わず同点候補の順序を変えた独立探索でも六着手の全8評価が一致しました。実戦の思考時間200msを超えています。六着手の全合法候補順位、長期的な形勢、千日手に関する判定、対局での勝敗はこの検査の範囲外です。ソース・配備は変更していません。</p></details>
+<p>関連記事 <a href="/shogi/experiments/20261219-0852-maple-gold-protects-bishop/">角を守り、金で飛車を取り返す準備をする</a> ／ <a href="/shogi/game-analysis/20261219-082957-kifuwarabe-vs-elmo/">飛車の道を歩で塞いでも、４着手では形勢評価が逆転する</a></p></main></body></html>

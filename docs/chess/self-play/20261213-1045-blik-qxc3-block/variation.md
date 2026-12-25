@@ -1,7 +1,13 @@
-## <span data-replay-at="game:15 game:17" data-replay-keyframe="15"><a href="#replay-board" data-replay-ply="15">白8手目</a>　クイーンをd2に置く</span>
+## <span data-replay-at="game:15"><a href="#replay-board" data-replay-ply="15">15〜17手目</a></span><span data-replay-at="game:17">　クイーンをd2に置く</span>
 
-<span data-replay-at="game:15 game:16 game:17">8.Qd2なら、黒Nxc2+への応手はKd1の一つです。自分のクイーンがd1を空けたため、キングがそこへ逃げられます。</span>
+<span data-replay-at="game:15"><a href="#replay-board" data-replay-ply="15">15手目</a>、8.Qd2なら、自分のクイーンがd1を空けています。</span>
 
-## <span data-replay-at="game:18 game:19" data-replay-keyframe="19"><a href="#replay-board" data-replay-ply="19">白10手目</a>　クイーンを取り返す</span>
+<span data-replay-at="game:16"><a href="#replay-board" data-replay-ply="16">16手目</a>、黒Nxc2+の王手への応手はKd1だけです。</span>
 
-<span data-replay-at="game:18 game:19">黒が9...Qxd2+と白クイーンを取った場合、白はKxd2で取り返せます。これは両者がクイーンを失う変化です。黒の最善手や、この先の勝敗までは調べていません。</span>
+<span data-replay-at="game:17"><a href="#replay-board" data-replay-ply="17">17手目</a>、白キングがそのd1へ逃げられます。</span>
+
+## <span data-replay-at="game:18"><a href="#replay-board" data-replay-ply="18">18〜19手目</a></span><span data-replay-at="game:19">　クイーンを取り返す</span>
+
+<span data-replay-at="game:18"><a href="#replay-board" data-replay-ply="18">18手目</a>、黒9...Qxd2+で白クイーンを取ります。</span>
+
+<span data-replay-at="game:19"><a href="#replay-board" data-replay-ply="19">19手目</a>、白Kxd2で取り返せます。両者がクイーンを失う変化です。黒の最善手や、その先の勝敗までは調べていません。</span>

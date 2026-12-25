@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竜の往復を変えるなら、相手の歩成りも４着手先まで読む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0152-maple-repetition-depth/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>竜の往復を変えるなら、相手の歩成りも４着手先まで読む</h1>
+<p class="lead">同じ着手列を何度も繰り返して千日手になった棋譜から、反復が始まった早い局面を取り出しました。読みを２着手から４着手まで伸ばすと、駒得を維持する候補が変わります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　ローカルリーグ第51局、54手直後。先手メープル試験04（3系）、後手試験09（8系）。実戦は71手千日手。</p><p><a href="actual.csa" download>実戦着手からの検討</a> ／ <a href="dragon.csa" download>竜を戻す検討</a> ／ <a href="pawn.csa" download>歩打ちの検討</a>（CSA）</p></section>
+<h2>同じ評価の手が多い54手直後</h2>
+<p>この局面は実戦60・66手目の直後にも現れます。全87合法候補を調べると、２着手での駒得評価は実戦の▲９一竜も、▲８二竜も▲８二歩打も＋800です。４着手の評価まで比較すると、下のようになりました。</p>
+<table><thead><tr><th>55手目</th><th>２着手</th><th>３着手</th><th>４着手</th></tr></thead><tbody><tr><th>▲９一竜</th><td>800</td><td>1440</td><td>350</td></tr><tr><th>▲８二竜</th><td>800</td><td>1700</td><td>800</td></tr><tr><th>▲８二歩打</th><td>800</td><td>1890</td><td>350</td></tr></tbody></table>
+<h2>▲９一竜には、△８六歩打からの成りがある</h2>
+<p>９一竜は実戦の選択で、そのあとは後手飛車と竜が往復しました。しかし後手はここで８六に歩を打つこともできます。４着手の読みでは、後手の歩が８七で成り、先手側の駒得が350まで縮む手順があります。</p>
+<div data-article-replay="shogi" data-kifu="actual.csa" data-commentary="actual.md"><figure><figcaption>実戦の着手から分岐した４着手の検討。</figcaption></figure></div>
+<h2>▲８二竜は４着手まで駒得を保つ</h2>
+<p>全87候補中、４着手評価が＋800となるのは▲８二竜、▲８七歩打、▲８七香打の３候補でした。▲８二竜に対する合法応手26通りを調べ、先手が最善の手を選ぶと４着手評価の最低値は＋800でした。この比較では同一局面から外れる選択と駒得維持を一緒に検討できます。</p>
+<div data-article-replay="shogi" data-kifu="dragon.csa" data-commentary="dragon.md"><figure><figcaption>４着手評価が＋800になる応手列の一例。</figcaption></figure></div>
+<h2>３着手評価が高い▲８二歩打も、４着手で様子が変わる</h2>
+<p>３着手評価では３候補中▲８二歩打が最も高くなります。しかし後手には８七歩打、続いて８八歩成という応手があり、４着手では＋350になります。相手が次の手を指した後の得点まで見る大切さが表れた例です。</p>
+<div data-article-replay="shogi" data-kifu="pawn.csa" data-commentary="pawn.md"><figure><figcaption>３着手から４着手に伸ばすと評価が変わった検討手順。</figcaption></figure></div>
+<details><summary>検証方法と限界</summary><p>第51局の棋譜の54手直後をメープルの合法手生成器で再現。合法着手87通りについて２着手と４着手、表示した３候補について３着手を、駒点評価と詰み判定を用いる限定的なαβ探索で比較しました。手前の候補は先手が駒点を最大に、後手が最小にするように選びます。深い読みでの千日手判定や棋力向上、対局結果は今回の比較の外です。実戦で現れなかった手順は検討棋譜です。３本とも共通ビューアーで再生範囲と解説を確認しました。</p></details>
+<p><a href="/shogi/tactics/9/">関連記事　作戦ノート #9 相手が選べる千日手も０点で評価する</a></p>
+</main></body></html>

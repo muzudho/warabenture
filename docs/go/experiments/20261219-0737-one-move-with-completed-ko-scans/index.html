@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全体の死活が保留でも、一手の連絡と捕獲を検証できるか | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0737-one-move-with-completed-ko-scans/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>全体の死活が保留でも、一手の連絡と捕獲を検証できるか</h1><p class="lead">基本探索の節点上限に達しても、根と仮除去盤のコウ形走査が両方とも完了している場合があります。この独立した観測を使い、以前は保留していた大会終局三局を対象に、局所の固定一手を検証しました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　第18回UEC杯の三つの19路終局からの仮除去盤<br><strong>条件</strong>　日本式CLI3秒上限、追加の局所診断250ミリ秒・空点128点上限</p></section>
+<h2>以前の保留を維持しながら、一手の証拠を追加する</h2><p>三局とも全体の基本探索予算が切れ、既存の死活・採点診断では保留が残ります。一方、前回の診断で根と仮除去後のコウ形走査がそれぞれ完了し、いずれにもコウ形が観測されなかったことが分かりました。元の局面への正式な判定は保ち、仮除去コピーで固定一手を調べる別の診断を試作しました。</p><table><thead><tr><th scope="col">対局</th><th scope="col">仮除去後の空点</th><th scope="col">検証した候補数</th><th scope="col">全合法応手に成功</th><th scope="col">重複をまとめた着手数</th></tr></thead><tbody><tr><td><a href="/go/official-games/20261128-uec18/day1-2/">1日目第2局367手後</a></td><td>110</td><td>36</td><td>15</td><td>8</td></tr><tr><td><a href="/go/official-games/20261128-uec18/day1-5/">1日目第5局402手後</a></td><td>93</td><td>15</td><td>9</td><td>8</td></tr><tr><td><a href="/go/official-games/20261128-uec18/day2-6/">2日目第6局526手後</a></td><td>112</td><td>9</td><td>5</td><td>3</td></tr></tbody></table><p>旧診断の空点上限64点にも三局は該当していたので、局所の全合法応手を検討する新診断に限り128点までとしました。60候補のうち29候補が成功し、いずれも独立した再生プログラムの全合法応手検証と一致しました。</p>
+<h2>連絡点によって結果が違う実戦</h2><p>2日目第6局526手直後の元盤から、別の領域で捕獲と再侵入の証拠がそろった黒30石を仮に除去しました。上辺の白H19、J19、K19、L19の四石は、まだ静的生存を証明できていません。白G19、白M19、白L18が大きな生き白壁へ連絡する候補です。</p><p>白G19は、相手が黒G19に先着するとその点には打てなくなります。一方、白M19は黒の全85合法応手（パス含む）に対して同じ白M19で連絡できました。</p><div data-article-replay="go" data-kifu="upper-connect.sgf" data-commentary="upper-connect.md"><figure><figcaption>黒G19で一つの連絡点を塞がれても、白M19で連絡できる。</figcaption></figure></div><p>白L18も同じ85合法応手に連絡が成功しました。しかも黒H18・J18・K18の三石を捕獲する目的も同じ着手で成立します。</p><div data-article-replay="go" data-kifu="upper-capture-connect.sgf" data-commentary="upper-capture-connect.md"><figure><figcaption>白L18の連絡と黒三石取り。</figcaption></figure></div><p>左上の白A17・B17・A16の三石についても同様です。白A18・B18・A15には同一点を相手に先着される反例がありました。白B16なら黒の全85合法手に連絡でき、黒C17・C16の二石を取ることもできます。</p><div data-article-replay="go" data-kifu="left-capture-connect.sgf" data-commentary="left-capture-connect.md"><figure><figcaption>黒がパスした対照例。白B16で連絡と黒二石取り。</figcaption></figure></div>
+<details><summary>局所証拠の条件</summary><p>根・仮除去後のコウ形走査がどちらも完了し、どちらにもコウ形がないこと、元の基本探索は予算切れであることを確認したコピーだけが対象です。相手の全合法応手を調べ、固定点への着手後に対象連の元の石と静的生存壁がすべて残り実際に連絡し、着手後にも静的生存の証拠がある場合に成功とします。捕獲は元の対象石が消失することを確認します。単純コウと自殺手禁止を用い、残予算内に終わらない場合は保留します。</p><p>2日目第6局の仮除去した黒30石は、Q18、R18、P17、Q17、J14、C13、F13、C12、F12、C11、Q11、Q10、M9、C8、J8、M8、O8、C7、Q7、C6、Q6、C5、K5、L5、Q5、Q3、R3、S3、F1、G1です。</p><p>追加候補の証拠は仮除去コピー内部の通常着手についてのものです。正式な終局後死活、セキ・地・アゲハマ・勝敗は変更していません。全90,818回の回帰確認に成功し、44回のCLI比較では追加診断と経過時間以外の既存出力が一致しました。旧出力および全盤の採点保留も維持しています。</p><p><a href="/go/experiments/20261219-0722-ko-scan-completion/">前回の根・仮除去盤のコウ走査完了の研究</a></p></details></main></body></html>

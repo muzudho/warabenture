@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三回の王手で詰む金の移動を、思考時間内に避けられるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0722-maple-avoid-checking-mate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>三回の王手で詰む金の移動を、思考時間内に避けられるか</h1>
+<p class="lead">対Daen戦で、金を５八へ動かすと短い詰みがありました。金銀や玉を玉の近くから動かす候補について、王手が三回続く詰みを検査する試作を比較します。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　<a href="/shogi/game-analysis/20261219-063009-kifuwarabe-vs-daen/">Daen戦38手目直後</a><br><strong>隔離試作</strong>　AvoidCheckingMateInThree（既定オフ、未配備）<br><strong>検討棋譜</strong>　<a href="off.csa" download>オフ</a> ／ <a href="on.csa" download>オン</a></p></section>
+<h2>通常選択の５八金を３八金へ変えた</h2>
+<p>通常の二着手比較が終わった後、玉の近くの金銀・玉の移動で駒点が悪化し、相手に飛車か角の持駒があるときにだけ候補を再検査します。通常候補について攻撃側は王手のみ、守備側は全合法手で三回の王手以内に詰むか調べ、詰みを証明できたら通常の二着手評価の順に別候補を調べます。期限内に比較手の検査を完了できなければ通常候補を維持します。</p>
+<p>この根の通常版は５八金、試作オフも５八金、オンは３八金。全45実戦根を確認しオンで変わった手はこの一つだけ、旧版とオフは全一致。実戦根の反復五回でもすべて同じ変化を確認しました。色反転時は通常版が既に対応する安全な金の移動を選んでおり、オンも同じでした。200ms以内の比較では最大時間は旧32ms・オフ35ms・オン100ms。ただし冷えた起動直後の一部では時間切れで通常手が残りました。</p>
+<h2>続けて自己対局すると、勝敗や駒点も変わる</h2>
+<div data-article-replay="shogi" data-kifu="off.csa" data-commentary="off.md"><figure><figcaption>オフの継続。36着手で守備側が詰まされた。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="on.csa" data-commentary="on.md"><figure><figcaption>オンの継続。40着手で検証を打ち切った。</figcaption></figure></div>
+<table><thead><tr><th>守備色</th><th>設定</th><th>継続結果</th><th>守備側駒点</th></tr></thead><tbody><tr><td>先手</td><td>オフ</td><td>36着手で詰み負け</td><td>−5350</td></tr><tr><td>先手</td><td>オン</td><td>40着手打ち切り</td><td>−8080</td></tr><tr><td>後手（色反転）</td><td>オフ</td><td>21着手で同一局面4回</td><td>−4040</td></tr><tr><td>後手（色反転）</td><td>オン</td><td>同じ21着手</td><td>−4040</td></tr></tbody></table>
+<p>先手のオンで詰みが遅れても駒点は悪化しました。後手の色反転比較は同一局面4回の到達までで千日手の規則判定はしていません。局所的な三回の王手の回避は確認できましたが、勝率改善は未確認です。候補は隔離版のまま保持します。</p>
+<details><summary>検証条件</summary><p>両者同じ隔離版、1着手200ms、ImmediateMateFirstPassオン、守備側のみ新設定を比較し、最大40着手。全合法手検証、時間切れ0、最大121ms。合法性・予算・千日手・角交換の既存回帰成功。試作DLL先頭1CF19F4D…、最後43C049A。三回の王手以外の詰みは探索範囲外。</p></details>
+</main></body></html>

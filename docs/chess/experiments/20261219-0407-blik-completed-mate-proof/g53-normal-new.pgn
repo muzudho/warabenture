@@ -1,0 +1,11 @@
+[Event "完了した詰み証明の保持を比較"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Blik"]
+[Black "Blik"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "rn2Q3/p1k5/P7/1ppp1p2/1P1P1N2/R1P1PP2/3B4/6K1 w - - 1 50"]
+
+50. Ne6+ Kb6 51. bxc5# 1-0

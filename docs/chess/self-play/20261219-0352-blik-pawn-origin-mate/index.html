@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じc5でも、残すポーンで詰みが変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261219-0352-blik-pawn-origin-mate/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261219-0252-blik-rook-check-mate/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261219-0452-blik-bishop-blocks-skewer/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>同じc5でも、残すポーンで詰みが変わる</h1>
+<p class="intro">白はb4とd4のどちらのポーンでも、c5の黒ポーンを取って王手をかけられます。黒キングがd6へ逃げたときは、d4のポーンを残すことが詰みにつながります。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 03:52 JST<br><span hidden data-player-source-row><strong>対局者</strong>　白ブリキ試験05（1系・深さ4）<br></span><span hidden data-player-source-row><strong>対局相手</strong>　黒ブリキ試験06（1系・深さ5）<br></span><strong>条件</strong>　ローカルリーグ第53局、1着手1000ms<br><strong>結果</strong>　101着手で白チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="b6-d.pgn" download>黒Kb6・白dxc5#</a> ／ <a href="d6-b.pgn" download>黒Kd6・白bxc5#</a> ／ <a href="d6-d.pgn" download>黒Kd6・白dxc5+</a>（PGN）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="白" data-winner="true" data-player-source-name="ブリキ試験05（1系・深さ4）"><strong>対局者（白）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 05 ／ 1系・深さ4</span></span></p>
+<p class="article-data-player-name" data-player-side="黒" data-player-source-name="ブリキ試験06（1系・深さ5）"><strong>対局相手（黒）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 06 ／ 1系・深さ5</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
+<h2>黒Kb6ではどちらのポーンでも詰み</h2>
+<p>白50.Ne6+で、黒の合法応手はKb6とKd6だけになりました。実戦では黒50...Kb6、白51.bxc5#と進みました。白dxc5#も詰みです。c5に着いた白ポーンの王手と、白のルークa3、ポーンa6、ナイトe6、クイーンe8が黒キングの逃げ道を押さえます。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。白b4のポーンで黒c5を取って詰み。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="b6-d.pgn" data-commentary="b6-d.md"><figure><figcaption>検討。黒Kb6なら、d4のポーンから取っても詰み。</figcaption></figure></div>
+<h2>黒Kd6ではd4のポーンを残したい</h2>
+<p>もう一つの合法応手50...Kd6なら、51.bxc5#で詰みます。51.dxc5+も王手ですが、白のd4ポーンがいなくなり、黒51...Ke5が唯一の合法応手として残ります。同じc5への着手でも、出発点の違いで盤面に残る駒が変わるからです。</p>
+<div data-article-replay="chess" data-kifu="d6-b.pgn" data-commentary="d6-b.md"><figure><figcaption>検討。bxc5ならd4ポーンがe5を押さえて詰み。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="d6-d.pgn" data-commentary="d6-d.md"><figure><figcaption>検討。dxc5では黒はe5へ逃げられる。</figcaption></figure></div>
+<p>50.Ne6+のあと、黒のどちらの応手にも白bxc5#があります。ポーンの取り方を判断するとき、移動先の利きと移動元に残る利きを調べることが役立ちます。</p>
+<p><a href="/chess/self-play/20261217-0152-blik-two-queens-mate/">クイーンをどちらから動かすかを比べた実戦</a>でも、着手先が同じで出発点が違う例があります。</p>
+<details><summary>検証記録</summary><p>PGNとJSONの全101着手が一致し合法。両エンジンの本体DLL SHA-256 F84D979C…6370を現行1系DLLで照合。白50.Ne6+後の全2合法応手と二つのc5捕獲を調べました。黒Kb6の詰み図において盤面から白の駒を一つずつ外す比較でも、ルークa3を除くとKxa6、ポーンa6を除くとKb7、ナイトe6を除くとKc7、クイーンe8を除くとKc6が合法になることを確認しました（この駒を外す比較は実戦の着手ではありません）。作戦8・10の実配備を示す対局ではありません。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261219-0252-blik-rook-check-mate/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261219-0452-blik-bishop-blocks-skewer/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二つの詰み筋を、クイーンを差し出して防ぐ | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1551-blik-queen-blocks-double-mate/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>二つの詰み筋を、クイーンを差し出して防ぐ</h1><p class="intro">クイーンとルークの二つの詰みを、黒クイーンを使って同時に防いだ実戦局面です。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 14:52（日本時間）<br><strong>対象棋譜</strong>　ローカルリーグ第64局、31.Qe8直後（61半手）<br><strong>条件</strong>　白試験06、黒試験08、白勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="queen-mate.pgn" download>クイーンの詰み</a> ／ <a href="rook-mate.pgn" download>ルークの詰み</a>（PGN）</p></section><h2>二つの詰み筋</h2><div data-article-replay="chess" data-kifu="queen-mate.pgn" data-commentary="queen-mate.md"><figure><figcaption>黒Rh7に白Qd8#。</figcaption></figure></div><div data-article-replay="chess" data-kifu="rook-mate.pgn" data-commentary="rook-mate.md"><figure><figcaption>黒Bg7に白Rd7#。</figcaption></figure></div><p>31.Qe8直後にはQd8とRd7の二つの詰み筋があります。例えば黒Rh7ならQd8#。黒Bg7に対してはRd7#です。</p><h2>クイーンがルークの進路を塞ぐ</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>黒Qd3で白ルークの縦の利きを遮る。</figcaption></figure></div><p>黒の19合法手と、その直後の白の全合法手を列挙したところ、18手は白の一手詰みを許しました。残る唯一の手は実戦のQd3でした。d3が塞がるため白ルークはd7へ行けず、Qd8+には黒Kxd8またはQxd8が合法です。白はRxd3でクイーンを取り、黒exd3がルークを取り返しました。黒はこの局面での一手詰みを避けましたが、42.Qa7#で白勝ちとなりました。</p><details><summary>検証条件と限界</summary><p>第63・64局のPGNとJSONの着手を照合して全合法再生しました。第64局の19候補から白の即詰みを列挙。Qd3以降の最善手や勝敗の完全な証明は未実施です。正式ソースと配備の変更はありません。</p></details></main></body></html>

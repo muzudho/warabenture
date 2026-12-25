@@ -1,0 +1,11 @@
+[Event "第46局79半手後の検証"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "0-1"]
+[SetUp "1"]
+[FEN "2k4r/8/8/pp3npp/8/8/2p5/6K1 b - - 1 40"]
+
+40. ... c1=Q+ 41. Kf2 Qd2+ 42. Kf3 Nh4+ 43. Ke4 Re8# 0-1

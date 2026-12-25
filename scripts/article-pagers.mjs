@@ -20,7 +20,7 @@ export function articlePagerPlans(pages) {
     const files = [...new Set(members)].filter(file => !plans.has(file) && isArticle(pages.get(file) || ''));
     files.forEach((file, i) => plans.set(file, { index, games, previous: files[i - 1], next: files[i + 1] }));
   }
-  for (const game of ['go', 'shogi']) {
+  for (const game of ['go', 'shogi', 'renju', 'chess']) {
     const articles = [...pages.keys()].filter(file => file.startsWith(`${game}/`));
     for (const index of articles.filter(file => /\/official-games\/[^/]+\/index\.html$/.test(file))) {
       const tournament = index.slice(0, -'index.html'.length);
@@ -28,7 +28,9 @@ export function articlePagerPlans(pages) {
         || (file.startsWith(tournament) && file !== index));
       group(members, index, true);
     }
-    for (const category of ['lessons', 'tactics', 'game-analysis', 'self-play']) {
+    const categories = game === 'go' || game === 'shogi'
+      ? ['lessons', 'tactics', 'game-analysis', 'self-play'] : ['self-play'];
+    for (const category of categories) {
       const index = `${game}/${category}/index.html`;
       if (!pages.has(index)) continue;
       const games = category === 'game-analysis' || category === 'self-play';
@@ -36,10 +38,15 @@ export function articlePagerPlans(pages) {
       const pattern = new RegExp(`^${game}/${category}/${slug}/index\\.html$`);
       const members = articles.filter(file => pattern.test(file));
       if (category === 'self-play') {
-        // A local comparison can publish a pair with no comparable start times; keep the index order for that day.
-        const order = [...new Set([...linkTargets(pages.get(index), index).filter(file => members.includes(file)), ...members.sort(chronological)])];
+        // For comparisons without precise start times, follow the newest-first
+        // article lists in reverse when constructing the chronological chain.
+        const archives = articles.filter(file => new RegExp(`^${game}/self-play/\\d{4}/\\d{2}/index\\.html$`).test(file))
+          .sort((a, b) => chronological(b, a));
+        const listed = [...new Set([index, ...archives].flatMap(file => linkTargets(pages.get(file), file))
+          .filter(file => members.includes(file)))];
+        const order = [...listed.reverse(), ...members.filter(file => !listed.includes(file)).sort(chronological)];
         const dayOf = file => file.split('/')[2].slice(0, 8);
-        const timeOf = file => /\/\d{8}-((?:[01]\d|2[0-3])[0-5]\d)-/.exec(file)?.[1];
+        const timeOf = file => /\/\d{8}-((?:[01]\d|2[0-3])[0-5]\d(?:[0-5]\d)?)-/.exec(file)?.[1].padEnd(6, '0');
         order.sort((a, b) => dayOf(a).localeCompare(dayOf(b)));
         const timedByDay = new Map();
         order.forEach((file, position) => {
@@ -70,6 +77,13 @@ export function renderArticlePager(html, file, plan) {
   const pager = (position, label) => `<nav class="article-pager article-pager--${position}" aria-label="${label}の${games ? '対局' : '記事'}ナビゲーション">${links}</nav>`;
   const top = pager('top', '冒頭');
   const bottom = pager('bottom', '末尾');
+  if (index.endsWith('/self-play/index.html')) {
+    const eol = html.includes('\r\n') ? '\r\n' : '\n';
+    return html.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/, (_, opening, body, closing) => {
+      body = body.replace(/<nav\b[^>]*class="(?:article-pager(?: [^"]*)?|pager)"[^>]*>[\s\S]*?<\/nav>/g, '');
+      return [opening, top.replaceAll('\n', eol), body.trim(), bottom.replaceAll('\n', eol), closing].join(eol);
+    }).replace('</head>', ending => html.includes('/assets/article-pager.css') ? ending : styles + eol + ending);
+  }
   return html.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/, (_, opening, body, closing) => {
     body = body.replace(/^\s*<nav\s+class="article-pager article-pager--top"[^>]*>[\s\S]*?<\/nav>/, '');
     const start = `${opening}\n${top}\n`;
@@ -95,10 +109,11 @@ export function renderArticlePager(html, file, plan) {
 
 const hash = text => createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex');
 
-export async function updateArticlePagers({ root }) {
+export async function updateArticlePagers({ root, categories = ['official-games', 'game-analysis', 'self-play', 'lessons', 'tactics'] }) {
   const pages = new Map();
-  for (const game of ['go', 'shogi']) {
-    for (const category of ['official-games', 'game-analysis', 'self-play', 'lessons', 'tactics']) {
+  for (const game of ['go', 'shogi', 'renju', 'chess']) {
+    for (const category of categories) {
+      if (game !== 'go' && game !== 'shogi' && category !== 'self-play') continue;
       const directory = `${game}/${category}`;
       const entries = await readdir(path.join(root, 'docs', directory), { recursive: true });
       await Promise.all(entries.filter(name => /(?:^|[/\\])index\.html$/.test(name)).map(async name => {
@@ -109,10 +124,11 @@ export async function updateArticlePagers({ root }) {
   }
   const plans = articlePagerPlans(pages);
   const updated = [];
-  for (const game of ['go', 'shogi']) {
+  for (const game of ['go', 'shogi', 'renju', 'chess']) {
+    const tracked = game === 'go' || game === 'shogi';
     const trackingFile = path.join(root, 'content', `${game}-import-hashes.json`);
-    const originalTracking = await readFile(trackingFile, 'utf8');
-    const tracking = JSON.parse(originalTracking);
+    const originalTracking = tracked ? await readFile(trackingFile, 'utf8') : '';
+    const tracking = tracked ? JSON.parse(originalTracking) : {};
     const writes = [];
     for (const [file, plan] of plans) {
       if (!file.startsWith(`${game}/`)) continue;
@@ -123,7 +139,7 @@ export async function updateArticlePagers({ root }) {
       if (tracking[key] === hash(original)) tracking[key] = hash(content);
       writes.push({ file, original, content });
     }
-    if (await readFile(trackingFile, 'utf8') !== originalTracking) throw Error(`Import hashes changed while building ${game} pagers`);
+    if (tracked && await readFile(trackingFile, 'utf8') !== originalTracking) throw Error(`Import hashes changed while building ${game} pagers`);
     for (const { file, original, content } of writes) {
       const target = path.join(root, 'docs', file);
       if (await readFile(target, 'utf8') !== original) throw Error(`Article changed while building pager: ${file}`);
@@ -131,7 +147,7 @@ export async function updateArticlePagers({ root }) {
       updated.push(file);
     }
     const nextTracking = `${JSON.stringify(tracking, null, 2)}\n`;
-    if (nextTracking !== originalTracking) {
+    if (tracked && nextTracking !== originalTracking) {
       const temporary = `${trackingFile}.${randomUUID()}.tmp`;
       await writeFile(temporary, nextTracking);
       await rename(temporary, trackingFile);

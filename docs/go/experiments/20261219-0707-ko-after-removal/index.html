@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>石を仮に取り除くと、新しいコウ形が生まれることがある | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0707-ko-after-removal/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>石を仮に取り除くと、新しいコウ形が生まれることがある</h1><p class="lead">元の配置にコウ形がない場合でも、石を一連単位で取り除いたコピーにコウ形が現れる場合があります。この例を3路盤で見つけ、全配置と大会19路の仮除去例も調べました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　3路の合法配置12,675通りと第18回UEC杯19路14終局</p></section>
+<h2>黒B3で白二石を取る局面</h2><p>3路盤で次の配置を用意しました。白A3とC3はアタリで、どちらもB3を呼吸点に持っています。黒B3と打つと、この白二石が同時に取れます。元の配置におけるこの取り方は一石取りのコウ形ではありません。</p><div data-article-replay="go" data-kifu="root.sgf" data-commentary="root.md"><figure><figcaption>黒B3によって白A3とC3の二石が取られる。</figcaption></figure></div>
+<h2>黒A2の一石を取り除くと</h2><p>仮に黒A2だけを盤から取り除きます。これは全連一個の任意の除去であり、正式な死石判定や、きふわらべの小固定外壁の仮除去証拠ではありません。</p><div data-article-replay="go" data-kifu="removed.sgf" data-commentary="removed.md"><figure><figcaption>黒A2を仮に除くと、黒B3によって白C3だけが取られる。</figcaption></figure></div><p>白A3にはA2という新しい呼吸点が生まれ、B3だけが呼吸点だった状態が解消されます。黒B3が取るのは白C3一石だけとなり、次に白C3と打てば盤の形が元に戻るコウ形になります。通常の単純コウでは、この直後の取り返しは禁止されます。</p>
+<h2>3路盤の全配置を調べる</h2><p>3路の全19,683配列から呼吸点を持たない連のある配置を除き、局所の石の存在条件を満たす12,675配置を得ました（実際の初手からの到達可能性は別条件です）。そこから毎回一つの連全体を取り除く39,122組で、新しいコウ形が現れるか調べました。取り・自殺手禁止・一石取りから直後に元配置へ戻る形を独立した再生プログラムで確認しました。</p><table><thead><tr><th scope="col">観測内容</th><th scope="col">数</th></tr></thead><tbody><tr><td>局所条件を満たす配置</td><td>12,675</td></tr><tr><td>一連の除去の組</td><td>39,122</td></tr><tr><td>新規コウ形が生じた組</td><td>272</td></tr><tr><td>消えたコウ形の延べ数</td><td>2,752</td></tr><tr><td>コウ形の集合が変化しない組</td><td>36,306</td></tr></tbody></table><p>新規コウ形が生まれた272組のすべてで、元の捕獲点と上下左右の配置は変わっていませんでした。元の盤ではその点に打つと二石以上を取れ、除去後には一石だけ取れます。元の盤で追加に取れていた連はすべて、仮除去後に新しい呼吸点を持っていました。</p>
+<h2>大会棋譜の仮除去ではどうなったか</h2><p>以前調べた第18回UEC杯の19路14局について、元の根にあるコウ形を独立に走査し、CLIの観測と全件一致しました。仮除去を行った八つの配置では、元盤と仮除去盤のどちらもコウ形が見つかりませんでした。また仮除去により呼吸点が増えた存続連はのべ十連すべて、元から一目二眼の静的生存証拠がある連でした。</p><p>ここから、新しいコウ形が生じないための十分条件を考えられます。元の盤で捕獲可能だった別の連が除去後に捕獲できなくなるのが新しいコウ形の原因なら、仮除去で呼吸点を増す存続連がすべて元から静的に生きている場合、元盤でもその連は捕獲できません。この条件を個別の仮除去で確認する方法と、仮除去盤そのものを再走査する方法を検討できます。</p>
+<details><summary>次の診断実装に向けて</summary><p>コウ形の観測を時間切れなく完了したのか、基本探索の節点予算が尽きたのか、元盤と仮除去盤にそれぞれコウ形があるのかを、別の状態として報告する設計が考えられます。今の根コウ走査は時間切れで途中終了した際にも観測なし・部分観測の結果を返し得るため、走査完了の情報が必要です。</p><p>新しいコウ形の有無を形だけで判定しても、終局後の取り返し可否や正式な死活は決まりません。今回の小さい例は3秒上限の日本式CLIでも元盤にはコウ形なし、仮除去後にはC3/B3のコウ形観測、着手後には逆向きの形が観測され、4実行で時間切れはありませんでした。現行の採点やエンジンの判定には変更を加えていません。</p><p><a href="/go/experiments/20261219-0652-adjudication-budget-audit/">前回の死活判定の予算監査</a></p></details></main></body></html>

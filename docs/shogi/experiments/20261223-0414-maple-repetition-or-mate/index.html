@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千日手を避ける作戦と、三手で詰ます作戦を組み合わせる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261223-0414-maple-repetition-or-mate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><h1>千日手を避ける作戦と、三手で詰ます作戦を組み合わせる</h1><p class="lead">駒得の先手が12手周期の反復で引き分けた対局に、途中で終局させられる三手詰みがありました。千日手評価と詰み探索の組み合わせを比較します。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第55局、121手千日手（第58・59局も同じ着手列）<br><strong>対局者</strong>　先手メープル試験07、後手試験03</p></section>
+<h2>12手後に同じ詰みの局面へ戻った</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="actual.csa" data-commentary="actual.md"><figure><figcaption>実戦。106・118手後に同じ局面。</figcaption></figure></div><p><a href="actual.csa" download>棋譜（CSA）</a></p>
+<p>今までの千日手回避作戦は同一局面の四回目を0点として扱います。今回、106手後と118手後には、四回目を待つ必要のない勝ち筋がありました。</p>
+<h2>履歴を確かめて三手詰みを選ぶ</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="mate.csa" data-commentary="mate.md"><figure><figcaption>118手後、詰み探索と履歴検査を併用した比較。</figcaption></figure></div><p><a href="mate.csa" download>棋譜（CSA）</a></p>
+<table><thead><tr><th>後手の合法応手</th><th>次の詰みの一例</th></tr></thead><tbody><tr><td>６一玉</td><td>５三桂打</td></tr><tr><td>５三玉</td><td>５四金打</td></tr></tbody></table>
+<p>６三銀打には二つの合法応手があります。双方を独立検査し、三手詰みを確認しました。６三金打にも、唯一の応手６一玉から５三桂打の詰みがあります。</p>
+<h2>千日手評価を使っただけの比較</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="mixed.csa" data-commentary="mixed.md"><figure><figcaption>通常の千日手評価をオン、三手詰み探索をオフ。</figcaption></figure></div><p><a href="mixed.csa" download>棋譜（CSA）</a></p>
+<p>先手は四回目の反復を避ける手を選べましたが、その後も駒得を維持する移動を続け、比較上限の60手で終局しませんでした。</p>
+<table><thead><tr><th>既存オプションの組み合わせ</th><th>106・118根×先後交換</th><th>118根の2継続</th></tr></thead><tbody><tr><td>通常評価</td><td>三手詰み選択0/4</td><td>2局上限</td></tr><tr><td>三手詰み探索、履歴検査オフ</td><td>0/4</td><td>2局上限</td></tr><tr><td>千日手評価のみ</td><td>0/4</td><td>2局上限</td></tr><tr><td>三手詰み探索・履歴検査・千日手評価併用</td><td>4/4</td><td>2局とも3手詰み</td></tr></tbody></table>
+<p>一度現れた局面が再出現しても、候補の詰み手順に四回目がないことを枝ごとに確認すれば、勝ちを目指せます。千日手を避ける評価と終局へ進める探索を併用することが今回の比較で有効でした。</p>
+<details><summary>検証条件</summary><p>新着6局552手独立合法再生。8根×先後反転×5設定80合法応答、最大66.35ms、300ms期限切れ0。4設定×先後反転8継続366手合法、最大89.61ms、期限切れ0。履歴ありの二通りの王手の詰み枝を独立ルールで確認しました。既存C#の <code>CheckForcedMateInThree</code>・<code>CheckTwoReplyMateInThree</code>・<code>CheckMateInThreeWithHistory</code>・<code>ScoreNonPerpetualFourfoldRepetition</code> を比較。実棋譜に設定されたオプションと検証設定は異なり、実配備やソース変更はしていません。</p></details>
+<p>関連 <a href="/shogi/tactics/11/">作戦11 三手詰み</a>、<a href="/shogi/tactics/19/">作戦19 通常の千日手を0点にする</a>。</p></main></body></html>

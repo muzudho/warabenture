@@ -34,7 +34,7 @@ npm run check
 
 チェスのPGNの主変化は chess.js 1.4.0 で再生します。ブラウザーで読み込む配布ファイルとBSD 2-Clauseライセンスは `docs/assets/vendor/` にあります。
 
-エディター、記事内の盤図、エディターの見出しイラストは、[Kifuwarabe Studio v0.4.0](https://github.com/muzudho/kifuwarabe-studio/releases/tag/v0.4.0) の Source code (zip) を `docs/assets/vendor/kifuwarabe-studio-0.4.0/` に展開して使います。配布ファイルはこのリポジトリーにも含めています。未展開の環境で公式ZIPを取り込むには、ルートで `node scripts/import-kifuwarabe-studio.mjs <配布版ZIP>` を実行します。取り込み時に SHA-256 を検証し、配布ディレクトリー内のファイルはそのまま使います。
+エディター、記事内の盤図、エディターの見出しイラストは、[Kifuwarabe Studio v0.5.2](https://github.com/muzudho/kifuwarabe-studio/releases/tag/v0.5.2) の Source code (zip) を `docs/assets/vendor/kifuwarabe-studio-0.5.2/` に展開して使います。配布ファイルはこのリポジトリーにも含めています。未展開の環境で公式ZIPを取り込むには、ルートで `node scripts/import-kifuwarabe-studio.mjs <配布版ZIP>` を実行します。取り込み時に SHA-256 を検証し、配布ディレクトリー内のファイルはそのまま使います。
 
 「だれでも棋譜わらべ」本体の [MIT ライセンス](docs/play-ground/commentary-license/LICENSE.txt) は、[対象のソースファイル一覧](docs/play-ground/commentary-license/index.html) に記載した HTML・CSS・JavaScript に適用します。同梱ライブラリーの条件は同じページから参照できます。
 
@@ -66,6 +66,10 @@ npm run check
 canonical は `https://warabenture.com/` を使用します。
 
 ## 記事でのエンジン名
+
+「きふわらべ」はシリーズの総称・個体名の両方に使います。個体のフルネームは「きふわらべ＋ゲーム名＋モデル名」です。ゲームごとの記事では「きふわらべメープル」のようにゲーム名を省略できます。DATA板では、通し番号やバージョンは対局者名に残し、試験番号・ランダムムーブ・思考設定は付加情報として区切って表示します。棋譜の登録名は原文のまま保存し、モデルの通し番号との対応が不明な登録名も付加情報に残します。
+
+自己対局のDATA板では、同じ対局者を記述した項目を対局者画像の上の名前欄にまとめます。「対局者」「対局相手」が明示された場合は、対局側も添えて一緒に表示します。棋譜や記事に勝者が記録されているときは勝った側の名前を太字にします。引き分けや勝敗不明では、どちらの名前も普通の太さで表示します。
 
 実戦や検証に使ったエンジンは「メープル＃９」「ポリプロピレン＃１」「シリコン＃１」のように表記します。番号はエンジンごとの通し番号です。同じビルドを試験から本番へ移す場合は同じ番号を使い、別のビルドには未使用の次の番号を振ります。配布バージョン（例 `v0.1.0`）や切替ラッパーの配置先（例「２系」）は別に記録します。
 

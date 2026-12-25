@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作戦#1　合法な角を優先する | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/reversi/tactics/1/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/reversi.css">
+  <link rel="stylesheet" href="/assets/article-category-links.css">
+  <link rel="stylesheet" href="/assets/site-navigation.css">
+  <script type="module" src="/assets/site-navigation.js"></script>
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-board.css?v=20261223-reversi-practice">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=20261223-reversi-palette'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"></head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/reversi/" aria-label="リバーシ研究の入口" title="リバーシ研究の入口"><img src="/assets/reversi-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">リバーシ</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/reversi/tactics/" aria-label="リバーシの作戦ノート" title="リバーシの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+</header>
+<main data-research-page="articles" id="main" class="wrap reversi-research-page">
+  <div class="article-masthead" data-series-parity="odd"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg><span class="article-masthead-number" role="img" aria-label="#1"><svg aria-hidden="true" viewBox="50 98 288 316" width="288" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg><svg aria-hidden="true" viewBox="673 98 196 316" width="196" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg></span></div>
+<h1>合法な角を優先する</h1>
+  <p class="intro">合法手の中に角がある場合、角から着手点を選びます。</p>
+  <div data-article-replay="reversi" data-replay-format="1" data-kifu="/reversi/self-play/20261223-1951-ebonite-corner-preference/record.json" data-commentary="commentary.md">
+    <figure id="replay-board"><figcaption>第1局の角を取る機会。</figcaption></figure>
+  </div>
+  <p>最初の8局では5勝3敗でした。より多くの対局で、角を取る前に他の手を選ぶ場合も含めて比較します。</p>
+  <section class="article-data" aria-labelledby="article-data-title">
+    <h2 id="article-data-title">DATA</h2>
+    <p><strong>執筆日</strong>　<time datetime="2026-12-23">2026年12月23日</time></p>
+    <p><strong>執筆</strong>　Codex</p>
+    <p><strong>エンジンオプション</strong>　<code>PreferCorners</code> を true にすると作戦を有効にし、false で比較できます。</p>
+    <p><strong>関連記事</strong>　<a href="/reversi/self-play/20261223-1951-ebonite-corner-preference/">最初の比較対局</a> ／ <a href="/reversi/lessons/1/">気づき#1</a></p>
+    <p><strong>棋譜・解説</strong>　<a href="/reversi/self-play/20261223-1951-ebonite-corner-preference/record.json" download>実戦棋譜</a> ／ <a href="commentary.md">解説Markdown</a></p>
+  </section>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/reversi/" aria-label="リバーシ研究の入口" title="リバーシ研究の入口"><img src="/assets/reversi-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">リバーシ</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/reversi/tactics/" aria-label="リバーシの作戦ノート" title="リバーシの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body>
+</html>

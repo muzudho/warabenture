@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六つの応手を読んでも、クイーンを取られる王手 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261219-0152-blik-six-replies-queen-fork/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261219-0052-blik-bishop-clears-rook-line/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261219-0252-blik-rook-check-mate/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>六つの応手を読んでも、クイーンを取られる王手</h1>
+<p class="intro">黒のビショップが王手とクイーン取りを同時にかけます。白には六つの合法な応手がありましたが、どれを選んでもクイーンを失う手順がありました。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 01:52 JST<br><span hidden data-player-source-row><strong>対局者</strong>　白ブリキ試験04（1系・MaxDepth 3）<br></span><span hidden data-player-source-row><strong>対局相手</strong>　黒ブリキ試験09（1系・MaxDepth 8）<br></span><strong>条件</strong>　ローカルリーグ第51局、1着手1000ms<br><strong>結果</strong>　58着手で黒チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="capture.pgn" download>王手した駒を取る検討</a> ／ <a href="escape.pgn" download>白の前の手の検討</a>（PGN）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="白" data-player-source-name="ブリキ試験04（1系・MaxDepth 3）"><strong>対局者（白）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 04 ／ 1系・MaxDepth 3</span></span></p>
+<p class="article-data-player-name" data-player-side="黒" data-winner="true" data-player-source-name="ブリキ試験09（1系・MaxDepth 8）"><strong>対局相手（黒）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 09 ／ 1系・MaxDepth 8</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
+<h2>王手とクイーン取り</h2><p>23.Qc5に対して黒23...Bd4+。d4のビショップはf2の白キングとc5の白クイーンを攻撃しています。実戦は24.Be3 Bxc5 25.bxc5。白はクイーンとビショップの交換を余儀なくされました。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。23.Qc5からビショップの両取り、黒の詰みまで。</figcaption></figure></div>
+<h2>白の六つの応手</h2><p>合法手はQxd4、e3、Kf3、Kg3、Ke1、Be3です。Qxd4なら黒Qxd4+で白クイーンを取れます。その他の五つには黒Bxc5が合法で、白クイーンを取れます。白はビショップを取り返せる場合でも駒の交換で大きく損をします。</p>
+<div data-article-replay="chess" data-kifu="capture.pgn" data-commentary="capture.md"><figure><figcaption>検討。王手したビショップをクイーンで取った場合。</figcaption></figure></div>
+<h2>両取りを受ける前に</h2><p>白23手目のクイーンの合法な移動を比較しました。Qf3、Qg3、Qh3、Qxc3については、黒の次の王手、白の全合法応手、黒の再応手まででクイーン捕獲または詰みを強制する手はありませんでした。Qxc3は王手をかけるビショップ自体を取る候補です。この範囲の検査では、その先の白の勝敗や他の駒の損失までは確定しません。</p>
+<div data-article-replay="chess" data-kifu="escape.pgn" data-commentary="escape.md"><figure><figcaption>検討。白23.Qxc3。</figcaption></figure></div>
+<details><summary>検証記録</summary><p>棋譜58着手の合法性と詰み、黒Bd4+後の全6合法応手を確認しました。棋譜に記録された両者の本体SHA-256はF84D979C…6370で同じです。現研究版の深さ1ではgxf4、深さ3と8の設定ではBd4+を選択しました（深さ8設定の完了深さ6）。作戦ノート8の応手数の上限を4から6に広げた試作の深さ1でもgxf4で、手を選ぶ改善は確認できませんでした。</p><p>続く検証では、応手数の上限に加えて評価の深さを揃えました。通常の深さ1でgxf4は+1010、Bd4+後の全応手を読む４着手評価は+1184で、従来の採用閾値+1210に届きません。gxf4も４着手まで読むと+644なので、同じ深さで比較する試作では+540の差でBd4+を採用しました。450件の合法応答と従来オプションの一致を確認しました。</p><p>ただし、この第51局の局面から双方深さ1で継続すると、静止探索オフでは通常手gxf4が７着手で勝ち、試作Bd4+も勝ちましたが47着手かかりました。色反転でも同じ手数でした。静止探索オンでは双方の設定で最初からBd4+相当を選びました。クイーン取りの発見は改善しましたが、勝つまでの短さには不利な反例もあるため試作は保留しました。評価値はエンジン内部のセンチポーンです。</p><p>相手側だけ静止探索を切り替える追加比較では、どちらの攻め方でも勝敗が逆転しました。<a href="/chess/experiments/20261219-0222-blik-defender-quiescence/">守り側の探索設定を変えた自由研究</a>に8局の棋譜を掲載しています。</p><p>関連する作戦は<a href="/chess/tactics/8/">作戦ノート8</a>。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261219-0052-blik-bishop-clears-rook-line/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261219-0252-blik-rook-check-mate/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main></body></html>

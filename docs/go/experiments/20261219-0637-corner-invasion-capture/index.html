@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九つの空点があっても、どこから打ち込んでも取られる角 | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0637-corner-invasion-capture/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>九つの空点があっても、どこから打ち込んでも取られる角</h1><p class="lead">角に空点がいくつ残っていても、生き石を作る余地があるとは限りません。実戦の左上で、囲う黒石の二眼がまだ確認できていない状態から、白の全打ち込みを短い手順で取れるか調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 06:18 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>基準局面</strong>　CGOS第1718027局 53手直後と55手直後、9路、コミ7</p><p><a href="actual.sgf" download>実戦SGF</a> ／ <a href="/go/game-analysis/20261219-0618-gnugo-vs-kifuwarabe/">実戦棋譜分析</a></p></section>
+<h2>A5を黒がふさぐと、九空点の領域ができる</h2>
+<p>黒53 B6の直後、左上からA5までの空点十か所は上下左右でつながっており、A5で白B5の連にも接しています。白54 A1の後、黒55 A5と打つと、その入口が閉じます。領域はA6・A7・A8・A9・B8・B9・C9・D9・E9の九空点で、外周は黒と盤端だけになります。ただし囲う黒石はまだ四つの別々の連で、独立した二眼のある外壁かどうかは確認していません。</p>
+<div data-article-replay="go" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦。左上に打ち込んだ白A9・A8は、黒83 A7で二石とも取られた。</figcaption></figure></div>
+<h2>角の九空点、全候補を調べる</h2>
+<p>黒55 A5直後から九空点それぞれに白を一石置きます。その白石を取るまでの黒の手を最大三回として、黒はその連の呼吸点だけに打つ候補を試しました。白の応手は盤全体の合法手とパスを全て検査しました。その結果、九候補とも元の白石を捕獲する黒の手順が見つかりました。</p>
+<table><thead><tr><th>白の着手</th><th>直後の呼吸点数</th><th>捕獲を保証できた黒着手数</th><th>黒の初手の一例</th></tr></thead><tbody><tr><th scope="row">A9</th><td>2</td><td>3</td><td>B9</td></tr><tr><th scope="row">B9</th><td>3</td><td>3</td><td>C9</td></tr><tr><th scope="row">A8</th><td>3</td><td>3</td><td>B8</td></tr><tr><th scope="row">B8</th><td>2</td><td>3</td><td>A8</td></tr><tr><th scope="row">A7</th><td>2</td><td>2</td><td>A8</td></tr><tr><th scope="row">A6</th><td>1</td><td>1</td><td>A7</td></tr><tr><th scope="row">C9</th><td>2</td><td>2</td><td>B9</td></tr><tr><th scope="row">D9</th><td>2</td><td>2</td><td>C9</td></tr><tr><th scope="row">E9</th><td>1</td><td>1</td><td>D9</td></tr></tbody></table>
+<p>黒の初手はその先の白の応手によって続く捕獲手順が変わります。表の着手数は今回の読み方で保証を確認できた最短の上限であり、黒の全着手を使う場合の最短手数とは限りません。</p>
+<p>実戦の白56 A9なら黒57 B9、白58 A8、黒59 B8、白60 A7、黒61 A6という変化で、伸びた白三石を取れます。</p>
+<div data-article-replay="go" data-kifu="corner-a9.sgf" data-commentary="corner-a9.md"><figure><figcaption>白A9から辺へ伸びる変化。黒は三回の着手で白を捕獲する。</figcaption></figure></div>
+<p><a href="corner-a9.sgf" download>白A9の変化SGF</a></p>
+<p>最初から三呼吸点ある白B9を選んでも、黒C9で右側をふさぎ、白A9、黒B8、白A8、黒A7で捕らえる変化があります。この二変化だけでなく、白が途中で別の手を打った場合も全合法応手を検査して、表の捕獲保証を得ています。</p>
+<div data-article-replay="go" data-kifu="corner-b9.sgf" data-commentary="corner-b9.md"><figure><figcaption>白B9へ変えても、黒C9から三回の着手で白を取る変化。</figcaption></figure></div>
+<p><a href="corner-b9.sgf" download>白B9の変化SGF</a></p>
+<h2>入口をふさがれる前は、味方につながる手もあった</h2>
+<p>黒53 B6の直後には、まだ白A5が合法です。この手ならB5を含む白十三石につながります。黒が次にA6と応じると左上の八空点は黒だけで囲まれますが、白A5は既存の白連に属したままです。これは二眼や勝ちを保証する手ではありません。味方から離れた孤立石を新しく作る前に、すでにある連と空点領域の接続を調べるべき例です。</p>
+<div data-article-replay="go" data-kifu="gate-alternative.sgf" data-commentary="gate-alternative.md"><figure><figcaption>白54 A5を選んだ変化。黒55 A6で左上を閉じてもA5は味方につながる。</figcaption></figure></div>
+<p><a href="gate-alternative.sgf" download>入口の変化SGF</a></p>
+<h2>研究から得られた判断材料</h2>
+<p>九空点が残っていても、捕獲の短い読みで打ち込み後の石が全て取られると確認できる場合があります。外側の石が生きているか未確定でも、この程度の有限の証明を着手評価に利用する研究が考えられます。ただし、別の場所で利益を得る捨て石、外側の黒に弱点がある場合などは別途比較が必要です。</p>
+<details><summary>検証手順と限界</summary><p>独立したJavaScriptの合法再生で比較しました。単純コウ、自殺手禁止、捕獲、パスを含みます。黒の着手探索を元の白石とつながる連の現在の呼吸点に限定し、白は盤全体の合法手を全列挙しました。最深は黒三着手です。黒55手直後の九候補について八方向の対称変換と黒白交換を行い、144条件全てで同じ捕獲手数上限を再現しました。変化棋譜の勝敗は未判定。今回の証明は白の初回打ち込み一石を捕獲できることまでであり、領域内で将来どのような手順でも白が生きられないことや、全盤で最善の方針まで決定したものではありません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

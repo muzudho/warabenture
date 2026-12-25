@@ -20,9 +20,60 @@
   font-size: .78rem;
   letter-spacing: .15em;
 }
-.article-data > p { margin-block: .4rem; color: inherit; }
+.article-data > p, .article-data-players > p { margin-block: .4rem; color: inherit; }
 .article-data a { color: #254b43; text-decoration: underline; text-underline-offset: .15em; }
 .article-data a:hover, .article-data a:focus-visible { background: #d6eff2; }
+.article-data-player-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .65rem;
+  row-gap: .15rem;
+}
+.article-data-player-name > strong { flex: none; }
+.article-data-player-identity { font-weight: 400; }
+.article-data-player-name[data-winner="true"] .article-data-player-identity { font-weight: 700; }
+.article-data [data-player-source-row][hidden] { display: none; }
+.article-data-player-info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .4rem;
+  font-size: .875rem;
+  color: #674c39;
+}
+.article-data-player-info-label {
+  flex: none;
+  padding: .04rem .35rem;
+  border: 1px solid #b88862;
+  border-radius: 4px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.article-data-player-portraits {
+  display: flex;
+  gap: .75rem;
+  margin-block: .8rem .25rem;
+}
+.article-data-player-portraits > figure {
+  flex: 0 1 120px;
+  min-width: 0;
+  margin: 0;
+}
+.article-data-player-portraits img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  border-radius: 6px;
+}
+.article-data-player-portraits figcaption {
+  margin: .25rem 0 0;
+  color: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  text-align: center;
+}
 .lesson-references { margin-top: .5rem; }
 .lesson-references h3 { margin: .4rem 0; font-size: 1rem; }
 .lesson-references dl { margin-bottom: 0; }

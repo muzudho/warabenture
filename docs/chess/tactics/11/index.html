@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大駒一枚の終盤で王手をしない二手詰みを探す | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/11/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦#11　大駒一枚の終盤で王手をしない二手詰みを探す</h1>
+<p class="intro">キングとクイーン、またはキングとルークだけで相手のキングを追い詰めたとき、王手せずに逃げ道を一つだけ残すと、次の手で詰ませられることがあります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>オプション</strong>　QuietMajorEndgameMateInTwo（既定false）</p><p><a href="queen.pgn" download>クイーン終盤</a> ／ <a href="rook.pgn" download>ルーク終盤</a> ／ <a href="stale.pgn" download>逃げ道を塞いだ反例</a>（PGN）</p></section>
+<h2>王手しないキングの一歩が詰みを作る</h2><p>白キングc6・クイーンg3、黒キングa8の白番です。白Kc7では王手になりませんが、黒の合法手はKa7だけです。その次の白Qa3#で詰みになります。白Qg7やQb3も二手詰みの候補です。</p>
+<div data-article-replay="chess" data-kifu="queen.pgn" data-commentary="queen.md"><figure><figcaption>キングをc7に進め、黒Ka7を待ってQa3#。</figcaption></figure></div>
+<h2>ルークだけでも同じ考え方が使える</h2><p>白キングc6・ルークd7、黒キングa8の白番。白Kb6は黒のa7とb7を塞ぎ、黒Kb8だけを残します。白Rd8#で詰みます。</p>
+<div data-article-replay="chess" data-kifu="rook.pgn" data-commentary="rook.md"><figure><figcaption>白Kb6、黒Kb8、白Rd8#。</figcaption></figure></div>
+<h2>相手の逃げ道を全部塞いだ場合</h2><p>最初のクイーンの局面で白Qc7と指すと、黒は王手を受けていないのに合法手がなくなります。これはステイルメイトで引き分けです。二手詰みの探索では、相手の合法手が残ることも確認します。</p>
+<div data-article-replay="chess" data-kifu="stale.pgn" data-commentary="stale.md"><figure><figcaption>白Qc7でステイルメイト。</figcaption></figure></div>
+<h2>思考エンジンで使う条件</h2><p>盤上が両キングと自分のクイーンまたはルーク一枚のとき、深さ2以下の通常探索で詰みが見つからなければ、王手しない候補の全合法応手に一手詰みがあるかを確認します。相手に合法手がない場合や、手数時計・反復履歴で引き分けとなる可能性がある枝は除きます。追加探索の予算は最大30ms・4000節点です。既に通常探索が詰みを見つけていればその手を保持します。</p>
+<h2>検証結果</h2><p>黒キングを角付近に、白キングと大駒を別の位置に置いて、初手の王手からは二手詰みにならず、王手しない初手からは二手詰みになる703局面（クイーン331・ルーク372）を抽出しました。深さ1でオフ201、深さ2でオフ209局面を二手詰みの初手にできました。オンは両深さとも703局面で全応手詰みの初手を選択しました。深さ3の既存版は703局面すべてを選べています。第52〜54局の70根、深さ1/2、新旧オンオフの420応答はすべて合法で着手が一致しました。</p><p>同じ初期配置から攻撃側深さ1/2、守備側深さ3、1000msで色を入れ替えた継続比較を24組行いました。オフは詰み4局、駒不足の引分4局、参考の三回反復打切り14局、20着手打切り2局。オンは全24局が3着手で詰みました。現行ソースに作戦を既定オフで追加しました。リーグの実稼働枠への反映は保留しています。</p>
+<h2>06:07の追加検証</h2><p>相手にポーンが一枚残る局面でも、昇格先を含むすべての応手に詰みがある場合は適用できます。新しい条件で抽出した1,911局面の深さ1・2で全て二手詰み初手を選び、従来の703局面と実戦85根は変化なし。色交換24継続もオン全3着手詰みでした。作戦の既定値はfalseのままです。<a href="/chess/experiments/20261219-0607-blik-quiet-mate-promotion/">昇格先による詰みの比較</a>で詳述します。</p>
+<h2>2026年12月20日・攻撃側の駒が多いとき</h2><p>相手がキングと最大一枚のポーンの場合、自分の大駒や他の駒が多くても二手詰みを調べられるようにしました。新リーグ第1・2局の5局面を深さ1・2で比較し、オフ1/10、オン10/10で二手詰みを選択。色交換の4組もオンは全3半手で詰みました。既定値false、回帰23件成功、ソース反映済み、実配備保留です。<a href="/chess/experiments/20261220-0207-blik-quiet-mate-many-pieces/">実戦の検証と比較</a>。</p>
+<p><a href="/chess/tactics/2/">既存作戦2　王手しないポーンの二手詰み</a> ／ <a href="/chess/tactics/10/">作戦ノート10　連続王手による三手詰み</a></p></main></body></html>

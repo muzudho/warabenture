@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ルークとナイトがあっても、キングを近づけないと詰まない | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261223-0213-blik-rook-knight-endgame/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>ルークとナイトがあっても、キングを近づけないと詰まない</h1><p class="lead">ルークとナイトが残った側が、キングだけの相手を詰ませられずに五回反復となりました。ルーク終盤用の評価を、この配置へ拡張して比べました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第71局、131半手・同一局面5回で引き分け<br><strong>対局者</strong>　白ブリキ試験08、黒試験09（最大深さ7・8）</p></section>
+<h2>駒が多くても引き分けた</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>第71局の終盤。</figcaption></figure></div><p><a href="actual.pgn" download>棋譜（PGN）</a></p><p>白は110半手後からルークとナイトを持ち、黒はキングだけでした。白キングの往復が続き、詰みへ進む手が選ばれませんでした。</p>
+<h2>ルーク終盤の評価を拡張する</h2><p>既存のルーク対裸玉の評価では、敵玉の活動範囲を狭め、自玉を近づける手に点を加えます。試作の<code>PreferRookKnightEndgameConfinement</code>（既定オフ）は、自分のルーク・ナイト・キング対相手のキングの4駒にも同じ評価を使い、ナイトの駒点も残します。</p>
+<div data-article-replay="chess" data-replay-format="1" data-kifu="on.pgn" data-commentary="on.md"><figure><figcaption>114半手後から試作オン、11半手で詰み。</figcaption></figure></div><p><a href="on.pgn" download>棋譜（PGN）</a></p><div data-article-replay="chess" data-replay-format="1" data-kifu="off.pgn" data-commentary="off.md"><figure><figcaption>同じ開始局面の試作オフ、60半手で打ち切り。</figcaption></figure></div><p><a href="off.pgn" download>棋譜（PGN）</a></p>
+<p>オンでは白キングがd3からe4、f5へ向かい、黒キングの逃げ道を狭めてルークの詰みに進みました。</p>
+<h2>比較結果</h2><table><thead><tr><th>開始局面</th><th>オフ（2色）</th><th>オン（2色）</th></tr></thead><tbody><tr><td>110半手後</td><td>2局上限</td><td>2局17半手詰み</td></tr><tr><td>114半手後</td><td>2局上限</td><td>2局11半手詰み</td></tr><tr><td>116半手後</td><td>2局上限</td><td>2局13半手詰み</td></tr></tbody></table>
+<p>深さ4・180ms設定で、自分の追加オプションだけを変えました。追加の作成4局面の比較でもオンは全4局詰み、オフは即詰み1局と60半手上限3局でした。裸玉がルークを直ちに取れる対照では両設定とも取りました。</p>
+<details><summary>検証条件</summary><p>新着5局408半手を合法再生。第71局の24条件×深さ2・4×基準・試作オフ・オン144応答と、作成6局面×2色×3設定36応答を独立検証。基準とオフは着手一致。実戦由来12継続442半手・作成8継続242半手を合法再生しました。49既存回帰成功。検証DLL <code>392D5CF1EAF68774D0307A65FB12A2FB4829B354E8B6A9420672C42412F18199</code>。実戦本体は <code>f84d979cbbe412e390cbf3e9c9d69e78dd47c161c338d49e9fc356d3819b6370</code>。一般棋力と別配置への効果は追加検証が必要で、この時点では正式ソースと稼働版への反映を保留しました。</p></details><p>関連 <a href="/chess/tactics/15/">作戦15 ルークとキングで敵玉の活動範囲を狭める</a>。</p><h2>3時の追試</h2><p>追加の16作成局面・32継続1232合法半手で、オフ1詰み15上限、オン全16詰み（12〜36半手）でした。33根×深さ2/4×3設定198応答において、基準・オフの着手と節点が全66条件一致し、対象外17根はオンでも同一。10〜300msの32応答は合法、追加4回帰込み53件成功。C#ソースへ既定オフで反映し、<a href="/chess/tactics/17/">作戦17</a>にまとめました。対局用配備は保留です。</p></main></body></html>

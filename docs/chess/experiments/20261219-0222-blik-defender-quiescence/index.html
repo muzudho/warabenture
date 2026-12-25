@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>守り側だけ静止探索を使うと、二つの攻め方の勝敗が逆転した | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0222-blik-defender-quiescence/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>守り側だけ静止探索を使うと、二つの攻め方の勝敗が逆転した</h1>
+<p class="intro">黒の初手は同じでも、白の読み方を変えると結果が逆転しました。前の研究で短い手数で勝った手の強さを、相手側の設定だけ変えて調べます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>開始局面</strong>　<a href="/chess/self-play/20261219-0152-blik-six-replies-queen-fork/">第51局の黒23手目</a>、白23.Qc5の直後<br><strong>条件</strong>　同じ試作ブリキ、両者最大深さ1、1着手1000ms、黒の静止探索は常にオフ。白の静止探索と黒のクイーン取り比較オプションをそれぞれオン／オフ。計8局（色交換を含む）。</p></section>
+<h2>取られるクイーンを、取りに行ってしまう</h2><p>黒23...gxf4の後、白24.Qxf8+はルークを取りますが、黒24...Kxf8でクイーンを失います。白は静止探索をオフにした深さ1でこの手を選びました。白のキングを守るKg1は、静止探索オンの深さ1と通常の深さ2・3で選ばれました。駒を取った直後の取り返しまで考慮することが選択の違いにつながります。</p>
+<div data-article-replay="chess" data-kifu="pawn-shallow.pgn" data-commentary="pawn-shallow.md"><figure><figcaption>白の静止探索オフ。黒gxf4から7着手で黒勝ち。</figcaption></figure></div>
+<p>白側だけ静止探索をオンにすると、白24.Kg1から黒のクイーンを取り返し、黒の初手から14着手で白チェックメイトになりました。</p>
+<div data-article-replay="chess" data-kifu="pawn-review.pgn" data-commentary="pawn-review.md"><figure><figcaption>白の静止探索オン。同じ黒gxf4から白勝ち。</figcaption></figure></div>
+<h2>王手と両取りでも、同じように逆転した</h2><p>黒の王手から全応手を読む試作をオンにした条件では、黒23...Bd4+を選びました。静止探索オフの白は24.Qxd4で応じ、黒が47着手で勝ちました。静止探索オンの白は24.Ke1で応じ、クイーンを取られた後も黒クイーンを取り返し、52着手で勝ちました。</p>
+<div data-article-replay="chess" data-kifu="fork-shallow.pgn" data-commentary="fork-shallow.md"><figure><figcaption>白の静止探索オフ。黒Bd4+から黒勝ち。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="fork-review.pgn" data-commentary="fork-review.md"><figure><figcaption>白の静止探索オン。黒Bd4+から白勝ち。</figcaption></figure></div>
+<h2>八局の比較</h2><table><thead><tr><th>攻め側の初手</th><th>守り側の静止探索</th><th>結果・残り着手</th><th>棋譜</th></tr></thead><tbody><tr><th>gxf4</th><td>オフ</td><td>攻め側勝ち 7</td><td><a href="pawn-shallow.pgn" download>通常</a> ／ <a href="pawn-shallow-reverse.pgn" download>色交換</a></td></tr>
+<tr><th>gxf4</th><td>オン</td><td>守り側勝ち 14</td><td><a href="pawn-review.pgn" download>通常</a> ／ <a href="pawn-review-reverse.pgn" download>色交換</a></td></tr>
+<tr><th>Bd4+</th><td>オフ</td><td>攻め側勝ち 47</td><td><a href="fork-shallow.pgn" download>通常</a> ／ <a href="fork-shallow-reverse.pgn" download>色交換</a></td></tr>
+<tr><th>Bd4+</th><td>オン</td><td>守り側勝ち 52</td><td><a href="fork-review.pgn" download>通常</a> ／ <a href="fork-review-reverse.pgn" download>色交換</a></td></tr></tbody></table>
+<p>色交換でも勝敗と着手数の関係が再現しました。先の短い詰みは相手の浅い探索で発生したもので、強制詰みを証明したものではありません。gxf4、Bd4+の直後の相手全合法応手を調べましたが、どちらも次の黒手番での二手詰みを強制できません。この局面比較では、クイーン取りの試作をオンにしたことによる勝敗改善は得られませんでした。既存の静止探索は今回の白の着手選択に有効でした。強さを評価するときは相手の設定も揃え、複数の相手設定で比較します。</p>
+<details><summary>検証条件</summary><p>試作DLL SHA-256 B7878DB64DF02D5AA0256D3F668AED1BCC396C7219728DF15DCBE25C6A923872。共通の45着手と全継続着手は独立合法再生し、全8局で詰みと勝敗を確認。静止探索は既存CaptureQuiescence、黒のオプションは試作CheckingQueenComparableReview。後者は実配備していません。</p></details>
+</main><footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
+

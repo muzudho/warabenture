@@ -31,6 +31,27 @@ export function commentaryKeyframes(figure, notes, inherited) {
   return notes.filter(note => note.heading).flatMap(note => note.steps);
 }
 
+export function commentaryRanges(figure, notes, keyframes, input, labelFor) {
+  const headings = [...(figure.closest('main') ?? document).querySelectorAll('h2,h3,h4,h5,h6')];
+  const groups = new Map();
+  for (const {node, steps} of notes) {
+    const heading = headings.findLast(candidate => candidate.contains(node) || candidate.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const key = heading ?? node;
+    const group = groups.get(key) ?? { label: heading?.textContent.trim() ?? '', steps: [] };
+    group.steps.push(...steps.filter(step => step >= Number(input.min) && step <= Number(input.max)));
+    groups.set(key, group);
+  }
+  const ranges = [...groups.values()].filter(group => group.steps.length).map(group => {
+    const start = Math.min(...group.steps);
+    const label = group.label && group.label.toUpperCase() !== 'DATA' ? group.label : labelFor?.(start) ?? '';
+    return { start, end: Math.max(...group.steps), label };
+  });
+  for (const step of keyframes) {
+    if (!ranges.some(range => range.start <= step && step <= range.end)) ranges.push({start: step, end: step, label: labelFor?.(step) ?? ''});
+  }
+  return ranges.sort((a,b) => a.start - b.start || a.end - b.end);
+}
+
 export function positionNotes(notes) {
   const source = Symbol();
   return step => {

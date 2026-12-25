@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#58 特に狙いがなければ盤の外周に打たない | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/go/tactics/58/">
+<link rel="stylesheet" href="/go/articles.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<h1>特に狙いがなければ盤の外周に打たない</h1>
+<p class="lead">石を取る、アタリをかける、自分の石を助けるという狙いがない場合は、盤の内側への着手を優先します。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026年12月20日</p>
+<p><strong>GTPオプション</strong>　<code>AvoidUnmotivatedEdgeMoves</code>（既定 false）</p>
+<p><strong>実装状況</strong>　きふわらべ囲碁ポリプロピレンのC#ソース、練習対局用WebAssembly</p>
+</section>
+<h2>適用条件</h2>
+<p>Ａ筋、最後の筋、１段、最後の段を外周とします。内側の合法手と、相手石の捕獲、相手へのアタリ、自分のアタリの連の救出につながる外周の合法手を候補に残します。該当する着手がなくなったら外周も候補に戻します。パスは従来どおり選べます。</p>
+<h2>使っているキャラクター</h2>
+<p>囲碁のわらべもちと酢紺ぶしの練習対局で有効にします。ポリプロピレンのランダム着手設定でもオン・オフを選べます。</p>
+</main>
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

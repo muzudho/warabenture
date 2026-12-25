@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>別の実戦でも見つかった捨て石の連絡と、その反例 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0537-sacrifice-link-counterexample/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>別の実戦でも見つかった捨て石の連絡と、その反例</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>条件</strong>　9路、公開実戦棋譜61件の25〜55手後、候補手を指定した隔離対局、1手2.5秒、色とコミ符号を交換</p><p><a href="/go/game-analysis/20261219-0518-kifuwarabe-vs-gnugo/">CGOS1717994局の研究</a> ／ <a href="/go/game-analysis/20261212-0237-gnugo-vs-kifuwarabe/">別の実戦CGOS1713903局</a></p></section>
+<p>前回の実戦では、取られる黒一石を見送り、黒二連をつなぐ候補を調べました。似た形が別の実戦にもあるかを探し、実際に候補を指定した対局で比較しました。</p>
+<h2>実戦61件から九つの局面</h2><p>9路公開棋譜61件の25〜55手後を独立再生し、同じ盤・直前の盤・手番を重複に数えず、1,053局面を調べました。孤立した一石がアタリで、全合法手を調べてもその石を次の一手で取られる可能性を消せず、別の3〜6石三呼吸点の連と7石以上四呼吸点以上の連を二手でつなげ、相手に孤立した一石を取らせた場合に連絡後五呼吸点以上を得られる形を探しました。</p><p>該当したのは九局面。七局面は今回のCGOS1717994局の26〜38手後で、F5からE5へつなぐ形でした。他二局面は12月12日CGOS1713903局の51・53手後で、白E6からD6へつなぐ形です。いずれも、相手が次に孤立石を取る手と、直接連絡を防ぐ手は違う交点でした。</p>
+<h2>別の実戦でも、一石を取らせる間に大連をつなげられる</h2><p>CGOS1713903局の黒51手直後、白J1はJ2一つのアタリ、白の六石連と十石連は離れています。白52 E6を打つと黒は全30合法応手のうちD6だけで直接連絡を防げます。黒J2でJ1の一石を取れば、白54 D6で十八石九呼吸点につながります。黒53手直後では白六石と十一石がつながり十九石九呼吸点、黒全28応手中D6だけが連絡を防ぎます。</p>
+<div data-article-replay="go" data-kifu="older.sgf" data-commentary="older.md"><figure><figcaption>別の実戦。白J1がアタリで、中央には連絡の候補がある。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="old-opponent-root51-E6-J2-normal.sgf" data-commentary="old-opponent-root51-E6-J2-normal.md"><figure><figcaption>白52 E6、黒53 J2、白54 D6の対照。</figcaption></figure></div>
+<p>この局面で連絡しても、その連が生きるとは限りません。黒J2の捕獲を指定した51・53手後の検討は、両方とも参考日本式点差−66でした。白E6を指定し後の着手を通常エンジンに任せた対照では、黒がF1を選び、51手後は−2、53手後は−4でした。相手の応じ方で点差は大きく変わります。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root53-E6-normal.sgf" data-commentary="old-opponent-root53-E6-normal.md"><figure><figcaption>白E6を指定し、その後は通常生成に任せた53手後の対照。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="old-opponent-root53-E6-D6-normal.sgf" data-commentary="old-opponent-root53-E6-D6-normal.md"><figure><figcaption>相手がD6で直接連絡を防いだ場合の対照。</figcaption></figure></div>
+<h3>黒51手後</h3><table><thead><tr><th>指定着手</th><th>対象側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">通常 A8</th><td>-3</td><td>26</td><td><a href="old-opponent-root51-AUTO-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-AUTO-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E6</th><td>-2</td><td>25</td><td><a href="old-opponent-root51-E6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-E6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E6 → J2</th><td>-66</td><td>58</td><td><a href="old-opponent-root51-E6-J2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-E6-J2-reverse.sgf" download>色反転</a></td></tr></tbody></table><h3>黒53手後</h3><table><thead><tr><th>指定着手</th><th>対象側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">通常 A7</th><td>-64</td><td>58</td><td><a href="old-opponent-root53-AUTO-normal.sgf" download>通常</a> ／ <a href="old-opponent-root53-AUTO-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E6</th><td>-4</td><td>21</td><td><a href="old-opponent-root53-E6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root53-E6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E6 → J2</th><td>-66</td><td>56</td><td><a href="old-opponent-root53-E6-J2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root53-E6-J2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E6 → D6</th><td>-67</td><td>58</td><td><a href="old-opponent-root53-E6-D6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root53-E6-D6-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h2>前回の実戦でも、着手時期によって変わる</h2><p>黒26手後のF5は、黒F3を取らせても十三石十呼吸点への連絡が可能でした。それでも対照では通常E6の−21から−24へ悪化しました。38手後のF5は前回より少ない七呼吸点の十六石へ連絡しますが、点差は違います。逆順のE5を先に打つと、白F5で連絡を止められました。</p><h3>白26・38手後</h3><table><thead><tr><th>指定着手</th><th>対象側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">通常 E6</th><td>-21</td><td>46</td><td><a href="old-opponent-root26-AUTO-normal.sgf" download>通常</a> ／ <a href="old-opponent-root26-AUTO-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">F5</th><td>-24</td><td>52</td><td><a href="old-opponent-root26-F5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root26-F5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E5</th><td>-37</td><td>56</td><td><a href="old-opponent-root38-E5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-E5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">通常 G2</th><td>-33</td><td>46</td><td><a href="old-opponent-root38-AUTO-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-AUTO-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">F5</th><td>-11</td><td>44</td><td><a href="old-opponent-root38-F5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-F5-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h2>既存作戦との比較</h2><p>現行隔離本体の作戦#55を単独オン、さらに#54・#55・#56を同時にオン、すべてオフとして、九局面の両色合計54応答を比較しました。全合法で、狙ったF5/E6へ変更する例はありませんでした。#55単独は全一致、三作戦同時オンでは一条件だけ別の着手に変わりました。</p><p>局所的に連絡できる条件は別実戦にも存在しましたが、対局の勝敗改善は今回の追加比較にはありません。新しい着手順位に組み込む場合には、その後の全局評価も比較する必要があります。</p>
+<details><summary>検証条件</summary><p>現行隔離DLL SHA256 C4A55B75E5287B98BA5C7E82C30FE78A4854F6607FA05DF2D4E03C8F7897F0A4。上表の24局は独立合法・二パス終局、色交換で対応する点差と着手数一致。参考日本式点差は死石やセキの合意を反映しない地・取った石・コミの集計です。局所候補は単純コウ、自殺手禁止、パスを含む合法手を検査し、捕獲と連絡点の違いを確認。全局最善を保証する条件ではありません。通常エンジンのソース・稼働版には変更していません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

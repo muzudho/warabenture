@@ -2,7 +2,7 @@
 
 ## <span data-replay-at="game:75"><a href="#replay-board" data-replay-ply="75">検討の開始図</a></span>
 
-<span data-replay-at="game:75">実戦と同じ75手目の盤面です。</span>
+<span data-replay-at="game:75">実戦と同じ<a href="#replay-board" data-replay-ply="75">75手目</a>の盤面です。</span>
 
 ## <span data-replay-at="game:76"><a href="#replay-board" data-replay-ply="76">白F2</a></span>
 

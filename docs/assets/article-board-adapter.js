@@ -1,6 +1,6 @@
 import { ensureCommentaryBoardStyles, mountCommentaryBoard } from './commentary-board.js';
 import { shogiBoardRecord } from './commentary-records.js';
-import { createPassNotice } from './vendor/kifuwarabe-studio-0.4.0/shared/pass-notice.js';
+import { createPassNotice } from './vendor/kifuwarabe-studio-0.6.0/shared/pass-notice.js';
 
 function mountBoard(source, record, observe, update) {
   ensureCommentaryBoardStyles();

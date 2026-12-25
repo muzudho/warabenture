@@ -1,0 +1,11 @@
+[Event "Blik fivefold and mate experiment"]
+[Site "?"]
+[Date "2026.12.19"]
+[Round "?"]
+[White "Blik test"]
+[Black "Blik test"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1"]
+
+1. ... Nc6 2. Nc3 Nf6 3. Nb5 b6 4. Nf3 a6 5. Nbd4 Ne4 6. Nf5 e6 7. Ng3 f5 8. a4 Bd6 9. b4 Bxb4 10. c4 O-O 11. h4 Nxg3 12. fxg3 Bd6 13. Kf2 h5 14. d4 a5 15. Qd3 g6 16. Be3 Rb8 17. Rd1 Rb7 18. Rh3 Qe7 19. Kg1 Kg7 20. Bg5 Qf7 21. e3 Be7 22. Bxe7 Qxe7 23. Be2 d5 24. cxd5 exd5 25. Qc3 Nb8 26. Ne5 f4 27. g4 hxg4 28. Bxg4 fxe3 29. Bxc8 e2 30. Re1 Rxc8 31. Rxe2 Nd7 32. Qc6 Nxe5 33. Qxb7 Qb4 34. dxe5 Qd4+ 35. Rhe3 Re8 36. Qxc7+ Kg8 37. g3 b5 38. axb5 g5 39. hxg5 a4 40. Qd6 Rxe5 41. Qxe5 Qc5 42. Qe6+ Kf8 43. Rf2+ Kg7 44. Qf7+ Kh8 45. Rh2# 1-0

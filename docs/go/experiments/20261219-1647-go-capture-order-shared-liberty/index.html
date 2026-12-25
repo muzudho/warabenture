@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先に石を取らず、二つの連の呼吸点をそろえる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1647-go-capture-order-shared-liberty/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>先に石を取らず、二つの連の呼吸点をそろえる</h1><p class="lead">白の二つの連を取れる局面でも、先に石を取ると取り跡に相手の打ち込みを許します。黒がどちらから呼吸点を詰めるかを比較しました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　ローカルリーグ第65局・9路・中国ルール・コミ7<br><strong>対局条件</strong>　黒 試験06、白 試験09（棋譜の登録名）。実行本体のハッシュは棋譜に未記録。</p></section><h2>白は二つの連を救えるか</h2><div data-article-replay="go" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦の70手目から終局まで。</figcaption></figure></div><p>71手目の黒E9の後、白F9の四石はG9一つ、白H9の二石はG9とJ8の二つが呼吸点です。白がG9またはJ8で連絡しようとすると、黒が残る呼吸点を詰める一手で七石を取れます。白の11合法候補（パスを含む）を調べると、すべてで黒が最長二回の攻撃着手で元の六石を取る手順を確認できました。</p><h2>黒の捕獲順を変える</h2><div data-article-replay="go" data-kifu="close-first.sgf" data-commentary="close-first.md"><figure><figcaption>黒J8、白F4、黒G9の検討。</figcaption></figure></div><p>実戦の白72手F6の直後、黒J8を先に打つと白の合法応手は8通り。どの応手にも次の黒G9で元の六石を一度に取れます。先にG9で四石を取る実戦の順では、白の応手は12通りに増えます。</p><div data-article-replay="go" data-kifu="capture-first.sgf" data-commentary="capture-first.md"><figure><figcaption>黒G9、白F9、黒J8の検討。</figcaption></figure></div><p>白はF9・E8・F8・G8の取り跡に新たに打てます。黒J8で残る二石を取った直後の面積計算では、白の最も有利な応手に対する黒の暫定点差はG9から−3、J8から+1です。いずれの順でも元の六石は取れますが、取り跡へ白が戻る機会を減らす効果が見えました。</p><h2>検証条件と限界</h2><p>全79手を合法再生し、終局の面積黒44・白37とコミ7から持碁を確認。72手後の捕獲順の比較は、全合法応手と指定した黒の続き一手を調べた結果です。得点は途中局面の面積差で、最終的な勝敗を保証しません。</p><details><summary>死活判定の下調べ</summary><p>70・71・72手後に検証用ポリプロピレンの死活判定CLI（中国式、各3秒）を実行。四石・二石の両連は有限捕獲が確認され、時間切れなし。公式の死石認定は保留です。</p></details><h2>追試、終局まで打つと差は残るか（12月19日18時49分）</h2>
+<p>黒の候補を固定し、0.6秒の思考時間設定で同じ検証用エンジン同士を二パスまで打ち継ぎました。元の色でG9・J8とも持碁。色を交換した場合も、攻める側の面積差は双方+14でした。中国式の面積を独立に再計算し、着手生成にはエンジンの日本式設定を用いています。コミは色交換後も7です。</p>
+<p>さらにG9後の四つの取り跡に白が打つ場合と、両候補から白F4を打つ場合を固定して比較しました。</p>
+<table><thead><tr><th>攻めの初手</th><th>相手の固定応手</th><th>元の色の終局面積差</th><th>色交換</th></tr></thead>
+<tbody><tr><td>G9</td><td>F9</td><td>0</td><td>14</td></tr><tr><td>G9</td><td>E8</td><td>0</td><td>14</td></tr><tr><td>G9</td><td>F8</td><td>2</td><td>16</td></tr><tr><td>G9</td><td>G8</td><td>0</td><td>14</td></tr><tr><td>G9</td><td>F4</td><td>0</td><td>14</td></tr><tr><td>J8</td><td>F4</td><td>0</td><td>14</td></tr></tbody></table>
+<div data-article-replay="go" data-kifu="reentry-f8.sgf" data-commentary="reentry-f8.md"><figure><figcaption>G9の取り跡F8を白に打たせた検討。終局では黒2点勝ち。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="close-continuation.sgf" data-commentary="close-continuation.md"><figure><figcaption>J8から白F4を固定した検討。二パスで持碁。</figcaption></figure></div>
+<p>16試行すべて二パス、合計1286着手を独立に合法再生し面積得点も一致。生成のタイムアウトはありませんでした。二手先ではJ8に利点が見えましたが、今回の終局比較ではその得点差は残りませんでした。F8の再侵入は相手側の終局得点を2点悪化させました。捕獲順を一律に優先する改造は見送り、より多くの局面での比較を続けます。</p><details><summary>追試の実行条件</summary><p>検証DLL SHA-256 <code>717D84DA317EA9417BDD6CDDD13AD30348CFBDE8DE19A0B3EF1E71121BB51694</code>。各局面の候補着手を固定し、同一DLLで打ち継いだ結果であり、対局環境への配備は行っていません。</p></details>
+</main></body></html>

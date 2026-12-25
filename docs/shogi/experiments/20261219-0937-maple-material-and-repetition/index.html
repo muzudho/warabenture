@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角や金を取った後も、千日手への往復が続く | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0937-maple-material-and-repetition/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>角や金を取った後も、千日手への往復が続く</h1>
+<p class="lead">将棋のローカルリーグ第59局を途中から指し直し、持駒で角や金を取れば千日手を避けて勝ちにつなげられるかを検討しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　メープル第59局、84・120手後の検討<br><strong>条件</strong>　隔離版同士・初手固定・各120ms指定・最大45着手</p></section>
+<h2>角や金を取った後でも千日手になる</h2>
+<p><a href="/shogi/experiments/20261219-0922-maple-drops-before-repetition/">前回の検討</a>では、84手後の▲１二香打、▲２三桂打、120手後の▲６四香打が、四着手の駒点を改善しました。今回は、これらの候補と実戦手を固定初手として、双方を同じメープルの隔離版で続行しました。盤を180度回転し先後・色を入れ替えた局面も比べています。</p>
+<p>千日手回避の作戦を双方オフにすると、84手後の１二香打の続行では先手＋6290まで駒点が増えましたが、20着手で千日手となりました。２三桂打も25着手または20着手で千日手でした。</p>
+<div data-article-replay="shogi" data-kifu="lance84-off.csa" data-commentary="lance84-off.md"><figure><figcaption>84手後の１二香打。角を取った後、20着手で千日手となる。</figcaption></figure></div>
+<p>120手後の６四香打では、金を取り先手＋6010に達してから、157手目（比較開始から37着手）で千日手となりました。鏡像局面では＋4330で45着手の上限に達しました。</p>
+<div data-article-replay="shogi" data-kifu="lance120-off.csa" data-commentary="lance120-off.md"><figure><figcaption>120手後の６四香打、オフ版。先手は駒を得ても千日手。</figcaption></figure></div>
+<h2>駒得側の千日手回避をオンにする</h2>
+<p>作戦ノート9に対応する <code>ScoreQuietFourfoldRepetition</code> を、駒得側だけオンにしました。それ以外の設定や初手は同じです。84手後の１二香打では103手目が３一から４一へ動く手から、３一から２一へ動く手に変わり、千日手を構成していた局面を避けました。</p>
+<div data-article-replay="shogi" data-kifu="lance84-on.csa" data-commentary="lance84-on.md"><figure><figcaption>同じ初手・オン版。103手目で経路を変える。45着手の上限で中断。</figcaption></figure></div>
+<p>120手後の６四香打でも157手目が５一から６一への手から、５一から４一への手に変わります。45着手まで千日手になりませんでした。この二つの枝では、オフ版と駒点が一致したまま続行できました。</p>
+<div data-article-replay="shogi" data-kifu="lance120-on.csa" data-commentary="lance120-on.md"><figure><figcaption>６四香打のオン版。157手目で四回目の同一局面を避ける。</figcaption></figure></div>
+<table><thead><tr><th>根・指定初手</th><th>オフ（通常 / 鏡像）</th><th>オン（通常 / 鏡像）</th><th>駒点（通常 / 鏡像）</th></tr></thead><tbody>
+<tr><td>84・実戦の３二馬</td><td>千日手15 / 打切45</td><td>打切45 / 打切45</td><td>4440 / 6870</td></tr>
+<tr><td>84・１二香打</td><td>千日手20 / 千日手20</td><td>打切45 / 打切45</td><td>6290 / 6290</td></tr>
+<tr><td>84・２三桂打</td><td>千日手25 / 千日手20</td><td>打切45 / 打切45</td><td>5600 / 5400</td></tr>
+<tr><td>120・実戦の３二馬</td><td>千日手1 / 千日手1</td><td>千日手1 / 千日手1</td><td>4440 / 4440</td></tr>
+<tr><td>120・６四香打</td><td>千日手37 / 打切45</td><td>打切45 / 打切45</td><td>6010 / 4330</td></tr>
+</tbody></table>
+<p>数値は比較開始からの着手数です。オフで千日手になった８枝のうち、オンで６枝が回避されました。残る２枝では、すでに千日手となる120手後の実戦手を比較条件として固定したため、作戦がその手を変更できません。どの枝も詰みまでは到達せず、45着手後の勝敗は未確定です。</p>
+<details><summary>検証条件</summary><p>比較は同一の隔離版SHA-256 0512376125B3406F0A0629C1251A23F7CA7FA7165A2ADE61CD6F1D67A9907C76を使用し、CheckForcedMateInThreeはオフ。10局×2設定、全591着手を別プロセスでの合法手生成・同一局面履歴で再生し、再実行でも全着手と終端が一致しました。オフ最大59.2ms、オン109.4msで、120ms指定以内の全応答でした。正式ソースや稼働版は変更していません。</p></details>
+<p>関連記事 <a href="/shogi/tactics/9/">作戦ノート9：駒得を保つ千日手回避</a></p></main></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一眼の15石を取るまで、黒は三手で足りた | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261223-1140-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>一眼の15石を取るまで、黒は三手で足りた</h1>
+<p class="intro">囲まれた白の連は15石まで大きくなりましたが、二つ目の眼を作れませんでした。黒は捕獲を急がずに、ほかの場所でも白石を取りました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 11:40（日本時間）<br><strong>対局者</strong>　白 きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1720613局、9路、コミ7<br><strong>結果</strong>　113手、黒74点勝ち（CGOS記録）</p></section>
+<h2>石を増やしても呼吸点が増えなかった</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の左辺。67手後から捕獲まで。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>白68手目D4と70手目A6で13石から15石に増えました。しかし黒B6、A7によって五つあった呼吸点が二つになり、B4の一目眼だけが残りました。次の白の着手では二眼を完成できません。</p>
+<h2>黒が三回打てば取れる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="capture.sgf" data-commentary="capture.md"><figure><figcaption>実戦の69手後から、黒が捕獲を急ぐ検討棋譜。</figcaption></figure></div><p><a href="capture.sgf" download>棋譜（SGF）</a></p>
+<p>69手後には白の合法な着手がパスを含めて15通りあります。全15通りを初手とし、その後の白の合法応手も調べると、いずれも黒の三回以内の着手でC4の連を取れる手順がありました。71手後には黒二回、81手後には黒一回まで短くなります。</p>
+<table><thead><tr><th>白の手番</th><th>白の合法候補</th><th>黒三回以内に捕獲</th></tr></thead><tbody><tr><td>65手後</td><td>20</td><td>0</td></tr><tr><td>67手後</td><td>17</td><td>0</td></tr><tr><td>69手後</td><td>15</td><td>15</td></tr></tbody></table>
+<p>実戦の黒は73手目以降もほかの場所に打ち、101手目に白15石を取りました。捕獲を後回しにしても、白に救出手段は見つかりませんでした。</p>
+<h2>もっと早く形を変える手も調べる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="alternative.sgf" data-commentary="alternative.md"><figure><figcaption>67手後の白B6。</figcaption></figure></div><p><a href="alternative.sgf" download>棋譜（SGF）</a></p>
+<p>B6を先に占める候補とA6から伸びる候補を、実戦のD4と比較しました。67手後の各候補について黒三回以内の強制捕獲は証明できませんでした。その後を比較用エンジン同士で指すと、三候補とも色交換を含む六局で113手までに二パスとなり、白側は面積計算で74点の負けでした。今回の比較では改善手が見つかっていません。</p>
+<p>白の石数だけを見ると着手ごとに勢力を増やしたように見えます。連の呼吸点、既存の眼、新たな眼を作れる場所を合わせて評価することが次の研究課題です。</p>
+<details><summary>検証条件と限界</summary><p>CGOS棋譜113手を独立した単純コウ・自殺手禁止で合法再生し、黒捕獲40、白0、面積黒81白0、コミ7でCGOS結果と一致。実戦の実行版は特定できていません。短い全応手検査では白パスを含め、黒の探索は合法な盤上着手を網羅し、C4の対象石の捕獲までを判定しました。探索の限界は黒三回です。65・67手後に捕獲を証明できなかったケースには、それより長い読みが必要な場合があります。死活CLI（中国式、3秒）は69手後で判定保留、71・81手後では有限捕獲を確認しましたが、公式の死石認定は保留です。時間切れは0。比較用DLL SHA256 <code>CDE058951E78834192F2F1DFB48A63CB59BBA0869C8E25D3831565AE4162BB61</code>。色交換はコミも反転。全6局二パス、最大応答985ms。思考エンジンの変更・配備は行っていません。</p></details>
+<p>関連記事 <a href="/go/game-analysis/20261223-0912-kifuwarabe-vs-gnugo/">角の空点を囲う順番で、二眼が作れるかが変わった</a>。</p></main></body></html>

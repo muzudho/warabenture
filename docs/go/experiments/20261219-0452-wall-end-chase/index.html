@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>黒の横壁を先に止めても、辺の白石は追いかけられる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0452-wall-end-chase/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>黒の横壁を先に止めても、辺の白石は追いかけられる</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒plum<br><strong>条件</strong>　CGOS第1717374局、9路、2026-12-18 08:30 JST、117手、黒53点勝ち（CGOS記録）</p><p><a href="/go/game-analysis/20261218-0830-plum-vs-kifuwarabe/">実戦棋譜分析</a> ／ <a href="real.sgf" download>実戦SGF</a></p></section>
+<p>盤を横に切る黒石の列が辺まで伸びる前に、白が端を取れば通路を確保できそうです。実戦の序盤で調べると、その狙いには別の白石を助ける着手との競合がありました。</p>
+<h2>黒C6を打つ前に、白はA5を押さえられる</h2><p>黒37 G8直後、白B6の呼吸点はA6・C6です。黒はB5から横へ壁を伸ばせますが、A5はまだ空いています。白は38 A1と打ち、黒39 C6でB6がA6一つのアタリになりました。その後、白52 A4に黒53 A5と打たれ、左の辺は黒の壁につながりました。</p>
+<div data-article-replay="go" data-kifu="real.sgf" data-commentary="real.md"><figure><figcaption>実戦の白38 A1、黒39 C6、黒53 A5。</figcaption></figure></div>
+<p>黒37手目直後の白全45合法手（パス含む）を検査すると、白A5だけが「次に黒A5がB5の連へ直接連絡する」「次に黒A6で白B6が取られる」という二つの即時の可能性をともに防げました。それに対し黒39手目直後の白全43合法手には、両方を防げるものがありません。白A5には黒A6でB6を取る手があり、白A6には黒A5で横壁を塞ぐ手があるためです。黒41〜51手直後の各根でも同様でした。</p>
+<h2>先に白A5を打ってから救出すると、辺に沿って追われる</h2><p>白38 A5、黒39 C6、白40 A6と進めると、白A5・A6・B6の三石が一つになります。呼吸点はA4とA7の二つです。黒A4なら白A7と伸びても黒A8で四石を取れます。黒A7なら白A4、黒A3でも四石を取れます。</p>
+<div data-article-replay="go" data-kifu="edge-upper.sgf" data-commentary="edge-upper.md"><figure><figcaption>白の三石を上へ追う検討。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="edge-lower.sgf" data-commentary="edge-lower.md"><figure><figcaption>白の三石を下へ追う検討。</figcaption></figure></div>
+<p>黒41 A4と黒41 A7、それぞれの直後に白の全41合法応手を検査しました。いずれも全応手に対し次の黒一手で元の白B6石を取れる手がありました。白A5で黒の直接の壁延長を防いでも、この順序では白の安全な逃げ道を得られません。</p>
+<h2>エンジン同士ではどうなったか</h2><p>白38 A5を一手だけ指定し、その後を生成手に任せると、黒39 C6の後に白40 A1と打ってB6を放置し、黒41 A6で取られました。参考日本式点差は−62でした。一方、白38 A5、黒39 C6、白40 A6まで指定した対照では+2でした。ただし黒が上記のように追う反例があるので、勝てる手順の保証はありません。白38 A1とA3の対照はどちらも+13でした。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root37-A5-C6-A6-normal.sgf" data-commentary="old-opponent-root37-A5-C6-A6-normal.md"><figure><figcaption>A5の後にA6で救出する手順を指定した全局対照。</figcaption></figure></div>
+<h3>黒37手目後の単手指定</h3><table><thead><tr><th>指定着手</th><th>元の白側の参考日本式点差（通常／色反転）</th><th>継続着手数（通常／色反転）</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">A1</th><td>+13 ／ +13</td><td>46 ／ 46</td><td><a href="old-opponent-root37-A1-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A1-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A5</th><td>-62 ／ -62</td><td>76 ／ 76</td><td><a href="old-opponent-root37-A5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A6</th><td>-23 ／ -23</td><td>60 ／ 60</td><td><a href="old-opponent-root37-A6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A3</th><td>+13 ／ +13</td><td>46 ／ 46</td><td><a href="old-opponent-root37-A3-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A3-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h3>黒37手目後の三手指定</h3><table><thead><tr><th>指定着手</th><th>元の白側の参考日本式点差（通常／色反転）</th><th>継続着手数（通常／色反転）</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">A5 → C6 → A6</th><td>+2 ／ +2</td><td>49 ／ 49</td><td><a href="old-opponent-root37-A5-C6-A6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A5-C6-A6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A1 → C6 → A6</th><td>-23 ／ -23</td><td>60 ／ 60</td><td><a href="old-opponent-root37-A1-C6-A6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A1-C6-A6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A5 → A4 → A6</th><td>-25 ／ -25</td><td>44 ／ 44</td><td><a href="old-opponent-root37-A5-A4-A6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root37-A5-A4-A6-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h3>黒43・51手目後の単手指定</h3><table><thead><tr><th>指定着手</th><th>元の白側の参考日本式点差（通常／色反転）</th><th>継続着手数（通常／色反転）</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">G1</th><td>-58 ／ -58</td><td>66 ／ 66</td><td><a href="old-opponent-root43-G1-normal.sgf" download>通常</a> ／ <a href="old-opponent-root43-G1-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A5</th><td>-62 ／ -62</td><td>70 ／ 70</td><td><a href="old-opponent-root43-A5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root43-A5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A6</th><td>-23 ／ -23</td><td>54 ／ 54</td><td><a href="old-opponent-root43-A6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root43-A6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A4</th><td>0 ／ 0</td><td>43 ／ 43</td><td><a href="old-opponent-root43-A4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root43-A4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A4</th><td>-62 ／ -62</td><td>64 ／ 64</td><td><a href="old-opponent-root51-A4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-A4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A5</th><td>-62 ／ -62</td><td>64 ／ 64</td><td><a href="old-opponent-root51-A5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-A5-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>上の結果は、壁の先を取ることの局所的な利益を調べるだけでは着手の評価が決まらないという例です。先に置く石が後に助ける石とつながるか、その後に呼吸点を増やせるかを調べる必要があります。</p>
+<details><summary>検証条件</summary><p>実戦117手は公開棋譜から独立合法再生し、面積B+53と一致。対照は隔離同一本体SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B、1手2.5秒、色とコミの符号を交換した26局（合法・二パス終局）。参考日本式点差は盤上の地、取った石とコミの集計で、正式な死石やセキの合意を含みません。黒plumの実戦応手そのものを再現した強さの比較ではありません。局所検証では単純コウ・自殺手禁止・パスを含む全合法着手を列挙しました。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

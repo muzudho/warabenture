@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>割り込み石を、呼吸点の少ない味方へつなぐ試作 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0407-crosscut-option/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>割り込み石を、呼吸点の少ない味方へつなぐ試作</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>条件</strong>　9路、1手2.5秒、CGOS第1717938局17手後からの派生局面、試験オプションオン／オフ、相手二種類・色とコミの符号を交換</p><p><a href="/go/experiments/20261219-0352-crosscut-two-links/">前回の手を指定した自由研究</a> ／ <a href="/go/game-analysis/20261219-0327-gnugo-vs-kifuwarabe/">実戦棋譜分析</a></p></section>
+<p>前回の研究では、黒の上下の連絡点に白E4を置いた後、左右のどちらかの味方連へつなぐことができると確かめました。今回は着手を自動で選ぶ試験オプションをC#で作りました。</p>
+<h2>右の連は三呼吸点、左の連は五呼吸点</h2><p>白18 E4、黒19 D7の派生局面では、右の白G4連・左の白C4連はともに三石ですが、右の連の呼吸点は三つ、左は五つです。白F4とつなげば白E4を含む五石、四呼吸点になります。そこで呼吸点の少ない右側を優先する条件を置きました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root19-off-normal.sgf" data-commentary="old-opponent-root19-off-normal.md"><figure><figcaption>オフでは白20 D3を選ぶ。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="old-opponent-root19-on-normal.sgf" data-commentary="old-opponent-root19-on-normal.md"><figure><figcaption>オンでは白20 F4を選ぶ。</figcaption></figure></div>
+<h2>試作では、局面も選ぶ</h2><p>序中盤の9路8〜35手、孤立した石の向かい合う二辺が相手の異なる連、直角方向の二辺が空点で、その先に各三石以上の異なる味方連がいる場合を対象にしました。一方の味方連の呼吸点が三つ、他方が四つ以上で、連絡後の呼吸点が四つ以上ある候補が一つの場合だけを選びます。捕獲なし、直後の取り返しなし、既存の着手合法性や地・眼・反復の検査を通過する条件を加えました。既存の緊急手を優先し、追加判定は最大50ミリ秒で、間に合わなければ完了済みの通常手を使います。</p>
+<h2>対称形と既存作戦との組合せ</h2><p>斜めを含む8対称・色交換から16根を作り、旧版、試験版オフ、オンで比較しました。オンは全16根でF4に対応する方向を選び、旧版とオフは全一致しました。既存の作戦#54、#55、#56を同時にオンにしても同結果でした。また9路既存実戦の46根ではオン・オフの差がなく、全78根234応答が合法、生成手の最大は約1.603秒でした。試験版オフで既存90706回帰検査も通過しました。</p>
+<h2>相手を変えた八つの対照</h2><p>黒19手後の派生局面から、相手を実戦当時の2系相当保存版、または別の437F候補（作戦#54、#55、#56オン）にして、各四局ずつ進めました。各相手ともオンとオフで下表の結果となり、色とコミの符号を交換しても点差・着手数は同一です。</p>
+<table><thead><tr><th>相手</th><th>オフ／オンの参考日本式点差</th><th>残り着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">2系相当保存版</th><td>−15 ／ +31</td><td>66 ／ 69</td><td><a href="old-opponent-root19-off-normal.sgf" download>オフ</a> ／ <a href="old-opponent-root19-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="old-opponent-root19-on-normal.sgf" download>オン</a> ／ <a href="old-opponent-root19-on-reverse.sgf" download>オン・色反転</a></td></tr><tr><th scope="row">437F候補</th><td>−15 ／ +31</td><td>66 ／ 69</td><td><a href="alt-opponent-root19-off-normal.sgf" download>オフ</a> ／ <a href="alt-opponent-root19-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="alt-opponent-root19-on-normal.sgf" download>オン</a> ／ <a href="alt-opponent-root19-on-reverse.sgf" download>オン・色反転</a></td></tr></tbody></table>
+<p>いずれも二パスで対局手順が終了し、オフでは黒53で元のE4を含む白連が取られました。オンでは白20 F4で五石がつながり、最後は40石になりました。前回同じ終局図の死活CLIで、この40石の生存を独立一目眼から確認しています。</p>
+<p>検証は一つの派生局面で選択が改善された段階です。既存実戦では追加の発動を確認できていません。通常のエンジンへ変更を反映する前に、別の実戦局面で発動する例や例外をさらに確認する予定です。</p>
+<details><summary>検証条件</summary><p>候補DLL SHA256 ABC7A40638F8EA31AEC4869F980612957A103934ECE3F370714E3073A9449439、基盤旧版856A4E2C…0F00。試験オプションはReviewCrosscutLink、既定オフ、GTPのセッション内で切替可能。永続設定スキーマは未実装。相手は62737377…0E8Bおよび437F0F21…12E9。引用した日本式点差は地、アゲハマ、コミの暫定集計で、死石やセキについて正式な合意は未実施。候補は隔離状態で、実エンジンの設定は変更していません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

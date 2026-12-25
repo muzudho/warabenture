@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二着手で保留の小連を、三着手まで調べる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1237-go-three-attack-diagnostic/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>二着手で保留の小連を、三着手まで調べる</h1>
+<p class="lead">19路の実戦棋譜で、短時間の死活検討でも捕獲を確認できなかった連を調べました。攻撃を三着手まで許すと、単純コウの条件で追加の捕獲証拠が三連から得られました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　第18回UEC杯の19路大会棋譜8局<br><strong>条件</strong>　通常判定が保留、一〜二呼吸点、四石以下、二着手の追加診断でも未確定の連</p></section>
+<h2>相手が先に動いても、三回の攻撃で取る</h2>
+<p>防御側の全合法手とパスについて、攻撃側が対象の連の呼吸点を詰める手を調べます。四手分の探索から六手分の探索へ延ばすと、防御側の着手が先でも、三回攻撃できるようになります。二着手の診断で保留だった46連を比較した結果、三連の追加証拠を確認しました。</p>
+<div data-article-replay="go" data-kifu="C16.sgf" data-commentary="C16.md"><figure><figcaption>大会第1日1局402手後、白C16の検討。</figcaption></figure></div>
+<p>白D16とつなぐと白の連が大きくなります。検討では黒E15、白A15、黒F15、白L15、黒E14と進み、対象のC16を含む13石を取れました。白の他の合法応手についても三回以内の攻撃で取れることを独立検査しました。</p>
+<h2>別の対局でも二つ見つかった</h2>
+<div data-article-replay="go" data-kifu="C19.sgf" data-commentary="C19.md"><figure><figcaption>大会第1日2局367手後、黒C19の検討。</figcaption></figure></div>
+<p>黒B19の後、白D19、黒L19、白C17、黒M19、白A18でC19を含む5石が取れます。黒B19を選ぶと、白の二回の攻撃では確定しませんでした。</p>
+<div data-article-replay="go" data-kifu="G15.sgf" data-commentary="G15.md"><figure><figcaption>同じ対局の黒G15の検討。</figcaption></figure></div>
+<p>黒B19、白H15、黒G16、白F16、黒D19、白H16と進むとG15、G16の二石が取れます。どちらの連も攻撃側先手・防御側先手の両方で、単純コウの合法性のもとで限定捕獲を確認しました。</p>
+<h2>浅い診断の結果を維持してから読む</h2>
+<p>19路向けの <code>--deep-capture</code> を指定すると、まず従来の二着手までの診断を実行します。残った時間と20万節点の上限を使って、未確定の小連だけを三着手まで調べ、新しい結果を <code>ThreeAttackReview</code> に記録します。コウが関係する枝の条件付き捕獲証拠は <code>ConditionalSimpleKoCapture</code> に残します。通常の死活結果や公式採点まで確定させる処理は追加しませんでした。</p>
+<table><thead><tr><th>追加の捕獲証拠</th><th>対象連</th><th>旧二着手診断</th><th>新三着手診断</th></tr></thead><tbody>
+<tr><td>第1日1局</td><td>白C16</td><td>保留</td><td>単純コウ条件で有限捕獲</td></tr>
+<tr><td>第1日2局</td><td>黒C19</td><td>保留</td><td>単純コウ条件で有限捕獲</td></tr>
+<tr><td>第1日2局</td><td>黒G15</td><td>保留</td><td>単純コウ条件で有限捕獲</td></tr></tbody></table>
+<p>大会8局を日本式・中国式それぞれ6秒で検査し、全16比較で通常の連の判定、位置別の判定、一次診断が旧版と完全一致しました。最大約3.50秒、追加読みに進めた14比較は完了し、いずれの公式勝敗も未確定です。三呼吸点ある小連13件を別途調べたときは三着手の証拠が得られなかったため、今回の候補条件には加えていません。</p>
+<details><summary>検証方法と限界</summary><p>公開棋譜の末尾から、単純コウの合法手を独立した着手処理で再生して三連の攻撃先手・防御先手の全応手を検査。全コウ保留条件では証拠が残らない場合もあり、捕獲後の再捕獲、長期の死活、セキ、日本式の正式裁定は未確定です。1.5秒と2秒の短時間検査では第三段階の時間切れを保留として記録し、9路の従来の結果6比較を維持しました。自作回帰92,167件成功。検証DLL SHA-256 <code>717d84da317ea9417bdd6cddd13ad30348cfbde8de19a0b3ef1e71121bb51694</code>。改善を診断用の正式ソースへ反映済み。稼働エンジンへの配備は行っていません。</p></details>
+<p>元棋譜 <a href="/go/official-games/20261128-uec18/day1-1/">第1日1局</a>、<a href="/go/official-games/20261128-uec18/day1-2/">第1日2局</a>。関連記事 <a href="/go/experiments/20261219-1052-go-distant-ko-capture/">離れたコウと小連の捕獲証拠</a></p></main></body></html>

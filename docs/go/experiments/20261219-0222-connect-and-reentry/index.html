@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>連絡して地の条件がそろっても、再び侵入できる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0222-connect-and-reentry/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script></head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap"><a class="brand" href="/">ワラベンチャー</a></header>
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav>
+<h1>連絡して地の条件がそろっても、再び侵入できる</h1>
+<p class="lead">前回、白が黒70石を取った直後の局面は、白の孤立石のために全盤の地の条件が保留されました。そこで白の石を連絡させ、その後、広く空いた場所へ黒が入るとどうなるかを調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　13路の合成局面、コミ0、連絡と侵入の合法変化</p><p><a href="reentry.sgf" download>検討棋譜（SGF）</a></p></section>
+<h2>白の孤立石を生きた白壁につなぐ</h2>
+<p><a href="/go/experiments/20261219-0207-whole-board-one-eye/">前回の研究</a>の15手目、白M3で黒70石を取った直後から調べます。白M3は左側の生きた白壁から離れており、生死は保留されています。黒がパスし、白がL3、K3、J3へ順に打ちます。</p>
+<div data-article-replay="go" data-kifu="reentry.sgf" data-commentary="reentry.md"><figure><figcaption>白の連絡後に黒が右の空間へ入る。最後は同じ黒六石の連にL13とN13の眼ができる。</figcaption></figure></div>
+<p>白21手目J3で白85石が一つの二眼生きの連になります。左の囲いに残る黒三石を仮に除去すると、白の地の条件が盤全体でそろいました。内訳は外の67点、左の囲い15点、白の一目眼2点の合計84点です。</p>
+<p>実際の盤には左の黒三石が残っているため、白黒に接する空点領域が10点と2点あります。三石の仮除去によって、これらの空点と三石のあった場所が15点の一領域になります。この仮除去には左の囲いに限った捕獲と再侵入の証拠があります。右の67点についても侵入を防げるかは、まだ調べていません。</p>
+<h2>黒が右の空き領域で二眼を作る</h2>
+<p>白が手を休める検討として、黒はK12、L12、M12、N12、K13、M13に打ちます。32手目にL13とN13の二眼を持つ黒六石の連ができます。黒の連も生きていると確認されました。</p>
+<p>右の空き領域は両色の生き石に接する59点に変わります。白壁も黒六石の連もその領域に接するため、盤全体の眼の条件は再び保留されました。この手順では白が侵入を妨害していないので、黒が白の抵抗を破って必ず生きられるかは未検証です。</p>
+<h2>局面ごとの診断</h2>
+<table><thead><tr><th scope="col">手数・着手</th><th scope="col">主な状況</th><th scope="col">仮除去後の未確定空点</th><th scope="col">仮除去後の混色空点</th><th scope="col">全盤の眼条件</th><th scope="col">日本式仮点差</th></tr></thead><tbody>
+<tr><th scope="row">15　白M3</th><td>白一石が孤立</td><td>70</td><td>0</td><td>保留</td><td>白160目有利</td></tr>
+<tr><th scope="row">17　白L3</th><td>白二石が孤立</td><td>69</td><td>0</td><td>保留</td><td>白159目有利</td></tr>
+<tr><th scope="row">19　白K3</th><td>白三石が孤立</td><td>68</td><td>0</td><td>保留</td><td>白158目有利</td></tr>
+<tr><th scope="row">21　白J3</th><td>白85石が連絡</td><td>0</td><td>0</td><td>成立</td><td>白157目有利</td></tr>
+<tr><th scope="row">22　黒K12</th><td>黒が右へ侵入</td><td>66</td><td>0</td><td>保留</td><td>白90目有利</td></tr>
+<tr><th scope="row">32　黒M13</th><td>黒六石が二眼</td><td>0</td><td>59</td><td>保留</td><td>白88目有利</td></tr>
+</tbody></table>
+<p>黒70石を実際に取ったアゲハマと、左の黒三石を仮に除去したアゲハマを日本式の参考集計に使いました。正式な勝敗は全時点で未確定です。</p>
+<h2>次の研究課題</h2>
+<p>空点領域の境界が生き石でそろった後、相手がその領域で独立した二眼を作れる配置があるかを調べる必要があります。広い領域でも形によって二眼は作りにくくなるため、空点数だけで区別できません。左の15点の囲いには捕獲と再侵入の証拠があり、右67点には実際に二眼を作れた着手列があるという違いを記録します。</p>
+<details><summary>検証範囲</summary><p>全32着手を独立合法再生し、15手目以外の捕獲は0、白のアゲハマは70石、最終局面の黒六石に独立したL13/N13の一目眼があることを確認しました。最新の全盤診断CLIを各3秒で実行しています。現在の全盤の眼条件は仮除去盤の境界の観測です。日本囲碁規約第8条、第9条に関わる死活・地の確認や両者の合意は別に必要です。</p></details>
+<p><a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku08.html">日本棋院・日本囲碁規約第8条の解説</a> ／ <a href="https://www.nihonkiin.or.jp/match/kiyaku/kiyaku09.html">第9条の解説</a></p>
+<details><summary>領域ごとの二眼の可能性を調べる診断</summary><p>追加実装では、仮除去盤の同色の生き石で囲まれた空点領域に、相手の同一連で二つの眼領域を作ることが幾何的に可能かを記録します。21手後の67点の領域ではK13・M13が眼の候補として見つかり、15点の領域と二つの一目眼では候補がありませんでした。元の全盤眼条件と正式な得点は従来どおりです。幾何候補は着手順・真眼・セキ・コウによる生死の証明ではありません。色交換を含む4局面で旧診断の項目の一致と90,556件の回帰を確認しました。</p></details>
+<details><summary>再侵入を調べた範囲も記録する</summary><p>後続実装では、先に固定壁内の取り跡を調べた証拠が、仮除去後の空点領域と完全に一致し、境界の石にも一致するかを判定します。左15点には元の局所証拠が対応しますが、右67点には対応する証拠がありません。大会棋譜8局面では、4局面は領域が一致し、残り4局面は守備石が残って空点が複数領域に分かれました。元の証拠を分割された各領域へそのまま適用できません。計12局面で旧診断の一致と90,567件の回帰を確認しました。</p></details>
+</main></body></html>

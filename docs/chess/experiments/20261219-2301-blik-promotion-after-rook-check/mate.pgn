@@ -1,0 +1,10 @@
+[Event "第72局・検討"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "1"]
+[White "Blik 試験 09 / MaxDepth 8"]
+[Black "Blik 試験 08 / MaxDepth 7"]
+[Result "0-1"]
+[Termination "チェックメイト"]
+
+1. Nc3 c6 2. Ne4 e6 3. Nf3 Nf6 4. Nfg5 d5 5. Nc3 Bb4 6. a3 Bxc3 7. dxc3 h6 8. Nf3 O-O 9. Bf4 Nbd7 10. Bd6 Re8 11. Ne5 Ne4 12. Nxd7 Bxd7 13. Be5 Qb6 14. Qd4 Qxb2 15. Rd1 Qb6 16. Qxb6 axb6 17. f3 Nc5 18. Bd6 Rxa3 19. c4 f5 20. cxd5 cxd5 21. h4 Ra2 22. c4 dxc4 23. Bxc5 bxc5 24. Rxd7 b5 25. Rc7 c3 26. Rxc5 c2 27. g3 Ra1+ 28. Kd2 c1=Q+ 29. Kd3 Rd8+ 30. Rd5 Rxd5# 0-1

@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "game": "Reversi",
+  "rules": "classical-center-placement-v1",
+  "width": 10,
+  "height": 9,
+  "blueStock": 48,
+  "amberStock": 26,
+  "blueRemaining": 5,
+  "amberRemaining": 0,
+  "blackCount": 67,
+  "whiteCount": 2,
+  "result": "black-win",
+  "black": {
+    "name": "青（検討）"
+  },
+  "white": {
+    "name": "琥珀（検討）"
+  },
+  "moves": [
+    {
+      "number": 1,
+      "color": "black",
+      "square": "F4"
+    },
+    {
+      "number": 2,
+      "color": "white",
+      "square": "E5"
+    },
+    {
+      "number": 3,
+      "color": "black",
+      "square": "F5"
+    },
+    {
+      "number": 4,
+      "color": "white",
+      "square": "E4"
+    },
+    {
+      "number": 5,
+      "color": "black",
+      "square": "D4"
+    },
+    {
+      "number": 6,
+      "color": "white",
+      "square": "G5"
+    },
+    {
+      "number": 7,
+      "color": "black",
+      "square": "F6"
+    },
+    {
+      "number": 8,
+      "color": "white",
+      "square": "E3"
+    },
+    {
+      "number": 9,
+      "color": "black",
+      "square": "F2"
+    },
+    {
+      "number": 10,
+      "color": "white",
+      "square": "E7"
+    },
+    {
+      "number": 11,
+      "color": "black",
+      "square": "G3"
+    },
+    {
+      "number": 12,
+      "color": "white",
+      "square": "D5"
+    },
+    {
+      "number": 13,
+      "color": "black",
+      "square": "C6"
+    },
+    {
+      "number": 14,
+      "color": "white",
+      "square": "H2"
+    },
+    {
+      "number": 15,
+      "color": "black",
+      "square": "G7"
+    },
+    {
+      "number": 16,
+      "color": "white",
+      "square": "D6"
+    },
+    {
+      "number": 17,
+      "color": "black",
+      "square": "G6"
+    },
+    {
+      "number": 18,
+      "color": "white",
+      "square": "D2"
+    },
+    {
+      "number": 19,
+      "color": "black",
+      "square": "H4"
+    },
+    {
+      "number": 20,
+      "color": "white",
+      "square": "H6"
+    },
+    {
+      "number": 21,
+      "color": "black",
+      "square": "H5"
+    },
+    {
+      "number": 22,
+      "color": "white",
+      "square": "D3"
+    },
+    {
+      "number": 23,
+      "color": "black",
+      "square": "C2"
+    },
+    {
+      "number": 24,
+      "color": "white",
+      "square": "G1"
+    },
+    {
+      "number": 25,
+      "color": "black",
+      "square": "C3"
+    },
+    {
+      "number": 26,
+      "color": "white",
+      "square": "B6"
+    },
+    {
+      "number": 27,
+      "color": "black",
+      "square": "C5"
+    },
+    {
+      "number": 28,
+      "color": "white",
+      "square": "F3"
+    },
+    {
+      "number": 29,
+      "color": "black",
+      "square": "C1"
+    },
+    {
+      "number": 30,
+      "color": "white",
+      "square": "G4"
+    },
+    {
+      "number": 31,
+      "color": "black",
+      "square": "I5"
+    },
+    {
+      "number": 32,
+      "color": "white",
+      "square": "D1"
+    },
+    {
+      "number": 33,
+      "color": "black",
+      "square": "A7"
+    },
+    {
+      "number": 34,
+      "color": "white",
+      "square": "J6"
+    },
+    {
+      "number": 35,
+      "color": "black",
+      "square": "I3"
+    },
+    {
+      "number": 36,
+      "color": "white",
+      "square": "H7"
+    },
+    {
+      "number": 37,
+      "color": "black",
+      "square": "D8"
+    },
+    {
+      "number": 38,
+      "color": "white",
+      "square": "F8"
+    },
+    {
+      "number": 39,
+      "color": "black",
+      "square": "H3"
+    },
+    {
+      "number": 40,
+      "color": "white",
+      "square": "J2"
+    },
+    {
+      "number": 41,
+      "color": "black",
+      "square": "F7"
+    },
+    {
+      "number": 42,
+      "color": "white",
+      "square": "B1"
+    },
+    {
+      "number": 43,
+      "color": "black",
+      "square": "F1"
+    },
+    {
+      "number": 44,
+      "color": "white",
+      "square": "B3"
+    },
+    {
+      "number": 45,
+      "color": "black",
+      "square": "F9"
+    },
+    {
+      "number": 46,
+      "color": "white",
+      "square": "C9"
+    },
+    {
+      "number": 47,
+      "color": "black",
+      "square": "A3"
+    },
+    {
+      "number": 48,
+      "color": "white",
+      "square": "G2"
+    },
+    {
+      "number": 49,
+      "color": "black",
+      "square": "J4"
+    },
+    {
+      "number": 50,
+      "color": "white",
+      "square": "J5"
+    },
+    {
+      "number": 51,
+      "color": "black",
+      "square": "J7"
+    },
+    {
+      "number": 52,
+      "color": "white",
+      "square": "G9"
+    },
+    {
+      "number": 53,
+      "color": "black",
+      "square": "C7"
+    },
+    {
+      "number": 54,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 55,
+      "color": "black",
+      "square": "I8"
+    },
+    {
+      "number": 56,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 57,
+      "color": "black",
+      "square": "I1"
+    },
+    {
+      "number": 58,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 59,
+      "color": "black",
+      "square": "J3"
+    },
+    {
+      "number": 60,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 61,
+      "color": "black",
+      "square": "J1"
+    },
+    {
+      "number": 62,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 63,
+      "color": "black",
+      "square": "I4"
+    },
+    {
+      "number": 64,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 65,
+      "color": "black",
+      "square": "I6"
+    },
+    {
+      "number": 66,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 67,
+      "color": "black",
+      "square": "E2"
+    },
+    {
+      "number": 68,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 69,
+      "color": "black",
+      "square": "H1"
+    },
+    {
+      "number": 70,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 71,
+      "color": "black",
+      "square": "E9"
+    },
+    {
+      "number": 72,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 73,
+      "color": "black",
+      "square": "D7"
+    },
+    {
+      "number": 74,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 75,
+      "color": "black",
+      "square": "H9"
+    },
+    {
+      "number": 76,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 77,
+      "color": "black",
+      "square": "E1"
+    },
+    {
+      "number": 78,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 79,
+      "color": "black",
+      "square": "B2"
+    },
+    {
+      "number": 80,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 81,
+      "color": "black",
+      "square": "C4"
+    },
+    {
+      "number": 82,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 83,
+      "color": "black",
+      "square": "E6"
+    },
+    {
+      "number": 84,
+      "color": "white",
+      "square": "pass"
+    },
+    {
+      "number": 85,
+      "color": "black",
+      "square": "A1"
+    }
+  ]
+}

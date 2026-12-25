@@ -1,6 +1,6 @@
 ## <span data-replay-at="game:77" data-replay-keyframe="77"><a href="#replay-board" data-replay-ply="77">77手目　黒J9</a></span>
 
-<span data-replay-at="game:77">実戦の77手目までを再現します。</span>
+<span data-replay-at="game:77">実戦の<a href="#replay-board" data-replay-ply="77">77手目</a>までを再現します。</span>
 
 ## <span data-replay-at="game:78" data-replay-keyframe="78"><a href="#replay-board" data-replay-ply="78">78手目　白F9</a></span>
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一手で二眼を完成させ、中央の石が生き残った | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261223-1414-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>一手で二眼を完成させ、中央の石が生き残った</h1>
+<p class="intro">GNU Goとの9路対局で、きふわらべが中央に二眼を作りました。完成直前の二つの着手について、次の対局展開も比較します。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 14:14（日本時間）<br><strong>対局者</strong>　黒 きふわらべ<br><strong>対局相手</strong>　白 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1720683局、9路、コミ7<br><strong>結果</strong>　106手、白52点勝ち（CGOS記録）</p></section>
+<h2>二眼を作った実戦</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>52手後から終局まで。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>黒55手目E5で、左中央の11石の連にD5とE6がつながりました。C5とD4の二つの一目眼が同じ14石の連に属することになり、白がどちらの眼にも単独で打ち込めなくなります。白はD6でD7を取りますが、中央の連は生きています。</p>
+<p>52手後と54手後の合法候補をすべて比較すると、直ちにこの二眼を完成できる着手はどちらもE5とD6の2手でした。52手後は29候補、54手後は27候補です。54手後の二候補それぞれに対して白の24合法応手（パスを含む）を検査し、全てで二眼が維持されました。</p>
+<h2>D6ならD7も救える</h2><div data-article-replay="go" data-replay-format="1" data-kifu="direct.sgf" data-commentary="direct.md"><figure><figcaption>54手後の黒D6から、隔離環境で打ち継いだ棋譜。</figcaption></figure></div><p><a href="direct.sgf" download>棋譜（SGF）</a></p>
+<p>55手目にD6を選べば、左中央の四つの連が一つになり、アタリだったD7も助けられます。この比較局面では黒15石に二眼ができ、同じ生存条件を満たします。しかし、その後の右上の黒10石は90手目に白G9で取られました。</p>
+<h2>E5から打ち継ぐと、もう一つの連にも二眼ができた</h2><div data-article-replay="go" data-replay-format="1" data-kifu="actualchoice.sgf" data-commentary="actualchoice.md"><figure><figcaption>54手後の黒E5から、隔離環境で打ち継いだ棋譜。</figcaption></figure></div><p><a href="actualchoice.sgf" download>棋譜（SGF）</a></p>
+<p>この比較局で白はD6を選ばずA2に打ちました。黒は次のD6でD7もつなぎ、右上を囲って69手目H9で白J9を取り、H8とJ9の二眼を完成させました。黒の二つの連が生き残っています。</p>
+<table><thead><tr><th>比較局面</th><th>黒の初手</th><th>黒の面積差（コミ込み）</th><th>終局手数</th></tr></thead><tbody><tr><td>52手後</td><td>A4 / E5</td><td>−50 / −50</td><td>92 / 92</td></tr><tr><td>52手後</td><td>D6</td><td>−50</td><td>98</td></tr><tr><td>54手後</td><td>D6</td><td>−50</td><td>102</td></tr><tr><td>54手後</td><td>E5</td><td>−28</td><td>88</td></tr></tbody></table>
+<p>色交換を含む計10回の比較はすべて二パスで終局し、色を換えても各比較値は一致しました。54手後の比較ではE5の方が良い結果になりました。実戦では白がD6を選んでいるため、同じ右上の生存手順をそのまま再現できるとは限りません。</p>
+<h2>今回の5局を振り返る</h2>
+<table><thead><tr><th>CGOS局</th><th>きふわらべの色</th><th>結果</th><th>終局時に独立二眼のある石</th></tr></thead><tbody><tr><td>1720640</td><td>黒</td><td>白88点勝ち</td><td>0</td></tr><tr><td>1720648</td><td>白</td><td>黒74点勝ち</td><td>0</td></tr><tr><td>1720660</td><td>黒</td><td>白88点勝ち</td><td>0</td></tr><tr><td>1720673</td><td>白</td><td>黒74点勝ち</td><td>0</td></tr><tr><td>1720683</td><td>黒</td><td>白52点勝ち</td><td>16石</td></tr></tbody></table>
+<p>最後の対局も負けましたが、一つの連を生かして18交点分の面積を確保できました。生きた連を確保して次の地域に移るという方針を、別の対局でも再現できるか調べていきます。</p>
+<details><summary>検証条件と限界</summary><p>新着5局552手を単純コウ・自殺手禁止の独立実装で合法再生し、全局の面積計算がCGOS記録と一致。対象局は黒捕獲4、白27、黒面積18白63。実戦のエンジン版は未特定です。死活CLI（中国式・3秒）は52・54手後の左中央連を静的領域による生き石、55・56手後と終局を独立二眼による生き石と判定。D6比較の終局では黒の一連、E5比較の終局では黒の二連を二眼による生き石と判定しました。7検査で時間切れ0。比較用DLL SHA256 <code>CDE058951E78834192F2F1DFB48A63CB59BBA0869C8E25D3831565AE4162BB61</code>。最大応答1487.43ms、色交換時はコミも反転。今回の比較は一つの局面から打ち継いだ結果で、正式な棋力差や最善手の証明ではありません。</p></details>
+<p>関連記事 <a href="/go/game-analysis/20261223-0912-kifuwarabe-vs-gnugo/">角の空点を囲う順番で、二眼が作れるかが変わった</a>。</p></main></body></html>

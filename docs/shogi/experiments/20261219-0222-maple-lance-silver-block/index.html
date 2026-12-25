@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>８二歩と８三歩。銀が香成りを取れるのはどちら？ | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0222-maple-lance-silver-block/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>８二歩と８三歩。銀が香成りを取れるのはどちら？</h1>
+<p class="lead">反復を避ける候補として８七香打から検討を続けたところ、相手の歩を打つ位置で結果が変わりました。銀の守備範囲を確かめます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　ローカルリーグ第51局54手直後、先手メープル試験04・後手試験09。先手の持ち駒の香を８七に打つ検討局面。</p><p><a href="open.csa" download>８二歩からの検討</a> ／ <a href="capture.csa" download>８三で成って取られる検討</a> ／ <a href="draw.csa" download>８三歩からの継続</a>（CSA）</p></section>
+<h2>８二歩なら香で取って成れる</h2>
+<p>前回４着手の読みで＋800だった３候補の一つが▲８七香打です。後手が△８二歩打と受けると、▲同香成で歩を取り、駒得評価は＋1250になります。後手の７二銀は横へ動けず、成香を取り返せません。後手の全合法応手で駒点の最低値も＋1250でした。</p>
+<div data-article-replay="shogi" data-kifu="open.csa" data-commentary="open.md"><figure><figcaption>△８二歩に▲８二香成。その後、竜も桂を取る。</figcaption></figure></div>
+<h2>一升違う８三には、銀の斜めの利きが届く</h2>
+<p>△８三歩打に▲同香成で歩を取った場合も、直後の駒得は＋1250です。しかし△同銀と７二銀で取り返せるため、全応手の最低値は＋400まで下がります。８二は銀の横、８三は銀の進める斜め前です。歩を取る場所が一升違うだけで、香を安全に成れるかどうかが変わります。</p>
+<div data-article-replay="shogi" data-kifu="capture.csa" data-commentary="capture.md"><figure><figcaption>△８三歩に▲同香成と進めると、△同銀で取られる。</figcaption></figure></div>
+<h2>相手の応手も変えて続けてみる</h2>
+<p>前回の５候補を固定初手にして、作戦9の先後オン・オフ４設定で最大24着手の継続を20通り行いました。▲８七香打は全４設定で24着手上限、先手側の暫定駒得＋2740でした。ただし両者は同じ深さ２の検討用エンジンです。</p>
+<p>そこで▲８七香打に対する後手の全26合法応手を１手ずつ固定し、作戦9を両者オフにして同じ時間条件で続けました。４通りが千日手となり、そのうち△８三歩打の継続では先手が香を成らずに竜を動かし、16着手後に千日手となりました。</p>
+<div data-article-replay="shogi" data-kifu="draw.csa" data-commentary="draw.md"><figure><figcaption>８三歩の受けから往復に戻った検討棋譜。</figcaption></figure></div>
+<details><summary>検証方法と限界</summary><p>全継続をメープルの合法手生成器で検査しました。毎手200ミリ秒を上限とする同じ検証版の探索を使い、最初の20継続は450着手（探索430手・全深さ2）、応手固定の26継続は607着手（探索555手・全深さ2）でした。時間切れはありません。最初の固定候補と応手を除き、設定に従って着手を探索しています。千日手は盤面・持駒・手番を比較して検出しました。駒得は暫定の駒点、24着手上限の局は勝敗未確定です。後手の８二歩・８三歩に対する香成りは全合法応手を比較しています。</p></details>
+<p><a href="../20261219-0152-maple-repetition-depth/">前回の研究　竜の往復を変えるなら、相手の歩成りも４着手先まで読む</a> ／ <a href="/shogi/tactics/9/">作戦ノート #9</a></p>
+</main></body></html>

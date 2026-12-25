@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中央の黒石を攻めて、右下の白石に呼吸点を作る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-2302-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>中央の黒石を攻めて、右下の白石に呼吸点を作る</h1><p class="lead">右下の白連をつなぐ順序を変えて、中央の黒石に反撃する手順を調べました。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 23:02 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718531局、9路、コミ7<br><strong>結果</strong>　109手、黒74点勝ち</p><p><a href="game.sgf" download>実戦SGF</a></p></section><h2>呼吸点を減らす着手</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の65手後から捕獲まで。</figcaption></figure></div><p>65手後の白17合法候補を比較すると、F4・H4・H3の三手は白の右下連を三呼吸点に減らし、黒三回の攻撃以内で捕獲される証拠が得られました。67手後には白15合法手すべてで黒二回以内の攻撃による捕獲が成立します。</p>
+<h2>中央の黒連を攻める検討</h2><div data-article-replay="go" data-replay-format="1" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>白66手G1から中央へ反撃する一例。</figcaption></figure></div><p>白G1を先に打ち、黒H3と応じられた場合、白の合法15候補を調べるとD4・D5の二手では黒三回の攻撃による捕獲を確認できませんでした。白D4のあとに黒が右下連の呼吸点E1・F4・H4を詰める三通りを調べると、白D5で次の二回攻撃から逃れられる手順がありました。</p><p>反撃の一例では黒10石を取って白連の呼吸点を五つに増やせます。別の黒応手や長い読みでは結果が変わる余地があり、白連が確実に生きるかは未確定です。</p><details><summary>検証条件と限界</summary><p>全109手を独立に合法再生し面積黒81・白0、コミ7で黒74点勝ちと一致。攻撃側は対象連の呼吸点、防御側は全合法候補とパスを検査。死活判定CLI（中国式・上限3秒）では65・66手後は保留、67・71・73手後は有限捕獲を確認、時間切れなし。比較手順の72手後も白連は判定保留。公式の死石認定は保留。元棋譜SHA-256 <code>60034F1C682CCA891F0B35CCE287FEB7292EF427176A2C7C0838F2B08CC2851F</code>。</p></details></main></body></html>

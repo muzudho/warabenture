@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盤の再利用を増やすと、かえって検証が遅くなることもある | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0822-two-move-cache-overhead/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>盤の再利用を増やすと、かえって検証が遅くなることもある</h1><p class="lead">二着手を固定順に検証する処理でも子盤を共有できるか、二つの試作で調べました。実際の着手処理は減りましたが、時間がかえって増えて検証を完了できない例が生じました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　大会19路の二着手検証と3路のコウ対照<br><strong>条件</strong>　日本式CLI3秒、二着手の追加750ミリ秒、順序・枝数の既存上限を維持</p></section>
+<h2>同じ現在盤の前にどの盤があったか</h2><p>単純コウを適用する通常着手の読みでは、現在の盤だけが同じでも、次の着手の合法性が同じとは限りません。次の3路配置で黒B3が白C3を取ると、白は直後にC3へ取り返せません。</p><div data-article-replay="go" data-kifu="ko-capture.sgf" data-commentary="ko-capture.md"><figure><figcaption>黒B3で取った直後に白C3への取り返しは禁止。</figcaption></figure></div><p>一方、黒B3で取った直後とまったく同じ盤を、履歴のない検討開始図として用意することができます。このとき通常の単純コウにおける直前盤が存在しないので、白C3による捕獲を再生できます。</p><div data-article-replay="go" data-kifu="ko-reset.sgf" data-commentary="ko-reset.md"><figure><figcaption>同じ配置を新しく用意した検討図で、白C3を打つ。</figcaption></figure></div><p>したがって子盤の共有では現在の盤のほかに、コウ判定用の直前盤（試作ではアゲハマや着手数なども）を区別しました。この対照は終局後の日本式の取り返し許可を扱うものではありません。</p>
+<h2>二手の検証で子盤を使い回す</h2><p>以前の<a href="/go/experiments/20261219-0622-two-move-joint-evidence/">二着手の研究</a>と<a href="/go/experiments/20261219-0637-weighted-response-states/">同じ局面をまとめる研究</a>を踏まえ、同じ根の相手着手から生まれる盤、第1固定着手後の盤、その間の相手手後の盤を共有しました。第1着手後の盤と直前盤が完全一致する場合に限って、一つの状態として格納する試作も行いました。第2手後の盤は同じ順序の中だけで共有します。</p><p><a href="/go/official-games/20261128-uec18/day2-2/">2日目第2局403手後</a>の仮除去コピーでは、12順序の検証が従来版・試作版とも完了しました。</p><table><thead><tr><th scope="col">再生箇所</th><th scope="col">着手処理の要求数</th><th scope="col">実際の再生数</th></tr></thead><tbody><tr><td>根の相手手</td><td>300</td><td>25</td></tr><tr><td>第1固定着手</td><td>180</td><td>90</td></tr><tr><td>二手の間の相手手</td><td>6,306</td><td>3,344</td></tr><tr><td>第2固定着手</td><td>4,431</td><td>4,122</td></tr><tr><td>計</td><td>11,217</td><td>7,581</td></tr></tbody></table><p>相手の合法手や反例、再侵入の数え方は変えず、着手処理そのものを共有しました。検証した順序と結果は従来版と一致し、実際の再生数は約32％減りました。第1着手後の完全一致する状態が六件見つかりました。</p>
+<h2>処理時間は増え、期限内の証拠が減った</h2><p>同じPCで従来版・試作版を各局面について3回ずつ実行しました。もう一つの試作では、根の相手手の子盤だけを共有する狭い方法も別に計測しました。</p><table><thead><tr><th scope="col">対局</th><th scope="col">従来版の全体中央値</th><th scope="col">広い共有の中央値</th><th scope="col">根だけ共有の中央値</th></tr></thead><tbody><tr><td>2日目第2局403手後</td><td>615 ms</td><td>701 ms</td><td>679 ms</td></tr><tr><td>2日目第4局499手後</td><td>1,053 ms</td><td>1,181 ms</td><td>1,054 ms</td></tr></tbody></table><p>第4局では従来版と根だけを共有する版が全3試行とも六順序を完了しました。広い共有の版では追加750ミリ秒内にそれぞれ二、三、三順序しか完了しませんでした。既に完了した順序の枝数と捕獲跡への再侵入数は従来と一致していますが、時間切れにより残りの証拠を取得できません。</p><p>盤の再生回数だけでは、状態のキー作成、辞書の検索、盤の保持に伴う処理時間までは説明できません。二手の広い共有の試作は全体の計測で悪化しており、根だけを共有する試作にも明確な時間短縮を確認できなかったので、両方の採用を見送りました。</p><details><summary>検証と限界</summary><p>各履歴は従来の順に検査し、単純コウの直前盤が異なる状態を別々に保持しました。広い共有の試作は全90,825回の回帰に成功しました。44 CLI局面のうち43は計時・追加計数以外で旧出力と一致し、第4局では検証未完の差が生じました。根だけ共有の別試作は2局の各3回の比較で旧出力と一致しましたが、全回帰は広い共有の版に対して実施したものです。公式死活・採点、既存の時間上限、実配備は変更していません。</p></details></main></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飛車の前へ歩を打つと、横からもう一枚の飛車まで取られた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1849-maple-rook-behind-pawn/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>飛車の前へ歩を打つと、横からもう一枚の飛車まで取られた</h1><p class="lead">飛車の前に歩を打って桂取りを防ぐ候補には、成った竜にもう一枚の飛車を取られる手順がありました。２手と４手で駒点の順位が逆転します。</p><section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 18:22:21 JST<br><strong>対局者</strong>　メープル試験08（先手・7系）<br><strong>対局相手</strong>　メープル試験07（後手・6系）<br><strong>対象</strong>　ローカルリーグ第68局、49手後</p><p><a href="game.csa" download>実戦</a> ／ <a href="silver.csa" download>銀移動の検討</a> ／ <a href="pawn.csa" download>歩打ちの検討</a></p></section><h2>飛車が８筋に入った</h2><p>49手目に先手が▲８四飛と歩を取りました。後手の８一桂を狙う筋が開いています。実戦は△７二銀。先手は▲８二飛成から９二の香を取りました。第67局と第68局は71手の着手列が同じで、ともに千日手です。</p><div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の８筋の攻防。</figcaption></figure></div><h2>歩打ちで桂を守る検討</h2><p>後手50手目の23合法候補を２着手で比較すると、△８二歩打なら駒点下限−400で、実戦の△７二銀−840より良く見えました。桂がすぐに取られる経路が歩でふさがれます。しかし、４着手まで延ばすと次のようになりました。</p><table><thead><tr><th>後手50手目</th><th>2着手</th><th>4着手</th></tr></thead><tbody><tr><td>△７二銀</td><td>−840</td><td>−1100</td></tr><tr><td>△８二歩打</td><td>−400</td><td>−2400</td></tr></tbody></table><div data-article-replay="shogi" data-kifu="pawn.csa" data-commentary="pawn.md"><figure><figcaption>歩打ちの４着手の代表枝。</figcaption></figure></div><p>▲８二飛成と歩を取った後、△７二飛と移動した後手飛車を▲同竜で取る検討です。実戦と異なる仮想手順です。△７二銀の代表枝では、飛車の代わりに銀が取られました。</p><div data-article-replay="shogi" data-kifu="silver.csa" data-commentary="silver.md"><figure><figcaption>銀を選んだ４着手の代表枝。</figcaption></figure></div><p>歩で桂取りを防ぐ場合も、成った竜が横方向に動けることを踏まえ、周囲の駒が次にどこへ動けるかまで比べる必要があります。</p><details><summary>検証方法と限界</summary><p>第68局全71手を合法再生し、同一局面53・59・65・71手後、非王手千日手を確認。元棋譜SHA-256 <code>1A3F8754AEC2B496E8FEA403B0442CA194E9B7543A13932DF397B395976AFCDD</code>。現行Position.csと隔離コピーSHA-256 <code>F5A954CE4F7B0BAF82E54719BC2F991A64E9A65228C628B454B67C8D969B4E67</code> が一致。49手後の全合法候補を２着手、２候補を４着手で合法枝を列挙し評価しました。限定した駒点探索であり、勝敗・最善手は未確定です。実配備・正式ソース未変更。</p></details><p>関連記事 <a href="/shogi/experiments/20261219-1446-maple-pawn-block-opens-knight/">飛車を止める歩を一段前に出すと、桂を取られる道が開いた</a></p></main></body></html>

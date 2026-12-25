@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取り合いを３着手から５着手に伸ばすと、二手詰みを避けられる例があった | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0237-blik-quiescence-five/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>取り合いを３着手から５着手に伸ばすと、二手詰みを避けられる例があった</h1>
+<p class="intro">同じ深さ２の通常探索のあと、駒の取り合いを何着手読むかを変えて調べました。詰みまでの見落としを減らせた局面と、まだ判断が難しい局面がありました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　ブリキの8棋譜、180局面で深さ1・2、静止探索3・5着手を比較。1着手1000ms。継続対局は双方深さ2、相手の静止探索は3着手に固定しました。</p></section><h2>王手から逃げる場所を比べる</h2><p>第44局の黒26手目、白Qxf7+で王手を受けた局面です。黒の合法応手はKb8、Kc8、Kd8、Kc6の四つだけ。既存の3着手の静止探索はKc8を選びましたが、白Bxd6と進むと黒の13合法応手すべてに白Qd7#またはQc7#があることを確認しました。</p><div data-article-replay="chess" data-kifu="mate-proof.pgn" data-commentary="mate-proof.md"><figure><figcaption>Kc8に白Bxd6。二手詰みの一例。</figcaption></figure></div><p>静止探索を5着手に伸ばすと黒Kb8を選びます。白の全合法手と黒の全応手を調べても白の二手詰みはありませんでした。Kd8とKc6には白Qd7#がありました。Kb8の先の勝敗は確定していませんが、今回の継続対局では3着手設定が10着手で負け、5着手設定は16着手で負けました。色交換でも同じでした。</p><div data-article-replay="chess" data-kifu="g44-q5.pgn" data-commentary="g44-q5.md"><figure><figcaption>Kb8へ逃げた継続。</figcaption></figure></div><h2>昇格と取り返しの順番も変わる</h2><p>第46局の81着手後では3着手設定がRxb4+を選び、白Kxb4のあと黒d1=Qへ進みました。5着手設定は先にd1=Q+、白Rxd1に黒Rxd1と取り返します。どちらも黒勝ちでしたが、今回の継続では黒が勝つまで25着手から15着手に短縮されました。</p><div data-article-replay="chess" data-kifu="g46-q3.pgn" data-commentary="g46-q3.md"><figure><figcaption>静止探索3着手設定の継続。</figcaption></figure></div><div data-article-replay="chess" data-kifu="g46-q5.pgn" data-commentary="g46-q5.md"><figure><figcaption>静止探索5着手設定の継続。</figcaption></figure></div><h2>継続の結果と初期局面からの比較</h2><table><thead><tr><th>開始局面</th><th>3着手</th><th>5着手</th><th>棋譜</th></tr></thead><tbody><tr><th>第44局51着手後</th><td>負け10</td><td>負け16</td><td><a href="g44-q3.pgn" download>3着手</a> ／ <a href="g44-q5.pgn" download>5着手</a> ／ <a href="g44-q3-reverse.pgn" download>色交換3</a> ／ <a href="g44-q5-reverse.pgn" download>色交換5</a></td></tr><tr><th>第46局81着手後</th><td>勝ち25</td><td>勝ち15</td><td><a href="g46-q3.pgn" download>3着手</a> ／ <a href="g46-q5.pgn" download>5着手</a> ／ <a href="g46-q3-reverse.pgn" download>色交換3</a> ／ <a href="g46-q5-reverse.pgn" download>色交換5</a></td></tr><tr><th>第51局33着手後</th><td>上限80</td><td>勝ち61</td><td><a href="g51-q3.pgn" download>3着手</a> ／ <a href="g51-q5.pgn" download>5着手</a> ／ <a href="g51-q3-reverse.pgn" download>色交換3</a> ／ <a href="g51-q5-reverse.pgn" download>色交換5</a></td></tr><tr><th>初期局面・通常色</th><td>引分48</td><td>引分103</td><td><a href="initial-q3.pgn" download>3着手</a> ／ <a href="initial-q5.pgn" download>5着手</a> ／ <a href="initial-q3-reverse.pgn" download>色交換3</a> ／ <a href="initial-q5-reverse.pgn" download>色交換5</a></td></tr></tbody></table><p>第51局は5着手設定が61着手で勝ち、3着手設定は80着手上限でした。初期局面の色交換では3着手設定が48着手引分、5着手設定が105着手勝ちでした。16局を合法再生し、詰み・引分または上限を確認しました。少数の対局で一般的な勝率は判定できません。</p><details><summary>検証記録</summary><p>8棋譜180局面×通常探索2深さ×3条件（従来版、試作既定3、試作5）の1,080応答で全合法、従来と既定3の着手は全件一致。探索5では77件で変化し、通常深さ4で比較した20件では評価が悪化する例もありました。既存の一手詰み判定で静止探索を省く18件以外は完了。最大応答約79ms。5着手設定の採否は追加対局で検討します。実行オプションはCaptureQuiescenceDepth、静止探索をオンにして使います。</p></details></main><footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>
+
+

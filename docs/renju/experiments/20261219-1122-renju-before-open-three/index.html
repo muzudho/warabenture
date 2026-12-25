@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白の三ができる一手前に、黒はどこへ打てるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-1122-renju-before-open-three/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>白の三ができる一手前に、黒はどこへ打てるか</h1><p class="intro">第60局の黒27手目を振り返り、白I4の縦の三ができる前に、黒がどの位置へ打てるか調べました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19</p><p><strong>執筆</strong>　Codex</p><p><strong>対象</strong>　第60局26手目後</p><p><strong>対局者</strong>　黒シリコン＃１４・試験05、白シリコン＃１４・試験09</p><p><strong>条件</strong>　15路・黒禁手・白長連、パスを含む合法応手の比較</p></section><h2>先に受ける場所を比べる</h2><p>白I3、I5がある第60局26手目後、黒の合法着手200通りを調べました。黒が打った後に白I4で縦の三を作り、次の黒がパスしたと仮定して、白の三着手以内の強制勝ち候補を比較しました。</p><table><thead><tr><th>黒27手目</th><th>個数</th><th>白I4後の調査結果</th></tr></thead><tbody><tr><td>I4</td><td>1</td><td>白I4は占有済み</td></tr><tr><td>I2、I6</td><td>2</td><td>黒パス後も白三手勝ち未検出</td></tr><tr><td>I1、I7</td><td>2</td><td>黒パス後に白三手勝ちが1つ</td></tr><tr><td>D10、F8</td><td>2</td><td>白I4を打つと黒即勝ち</td></tr><tr><td>その他（実戦F7を含む）</td><td>193</td><td>黒パス後、白I2・I6の両候補が成立</td></tr></tbody></table><p>黒I1は外側を止めても、白I6からI2とI7の両端がある四を作られます。黒I7なら反対方向の白I2が残ります。黒I2またはI6で先回りすると今回の三手勝ち候補はなくなりました。</p><div data-article-replay="renju" data-kifu="i1.sgf" data-commentary="i1.md"><figure><figcaption>検討。黒I1で先回りしても白I6から両狙い。</figcaption></figure></div>
+<div data-article-replay="renju" data-kifu="i6.sgf" data-commentary="i6.md"><figure><figcaption>検討。黒I6なら白I4後の黒パスに対する白三手勝ちは未検出。</figcaption></figure></div>
+<h2>黒が四を作る手も二つ</h2><p>黒D10を先に打つと、白199合法応手のうち黒の即勝ちを防げるのはF8だけでした。黒F8ならD10だけです。白がI4を打つと黒が残りの勝ち点に打って勝てます。</p><div data-article-replay="renju" data-kifu="d10.sgf" data-commentary="d10.md"><figure><figcaption>検討。白I4に対して黒F8で五連。</figcaption></figure></div>
+<p>黒パスは次の白の攻めを調べるための仮定です。黒の実戦での最善応手をパスとするわけではありません。<a href="/renju/experiments/20261219-1107-renju-block-side-diagonal/">白I4後の受けの研究</a>と合わせ、どの時点で次の三に備えられるかを考える例です。</p><details><summary>検証記録と限界</summary><p>OasisRenjuのルールで200合法黒27手目を検査しました。黒F7、I1、I7の白勝ち候補4つについて各197合法黒応手を個別に再検査し、全応手に白の次手即勝ちを確認。白I4以外の攻め方や長期最善は未判定です。元棋譜SHA-256 2EF25E79F03FC234E285794A83872D331D37EE02D3115853F5A52EBF45B4D654。正式ソースと稼働版は未変更です。</p></details></main></body></html>

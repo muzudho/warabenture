@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒石を一つ増やすと、自分の受けが三々禁手になった | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261223-0003-renju-own-stone-forbids-defense/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>黒石を一つ増やすと、自分の受けが三々禁手になった</h1>
+<p class="lead">黒が石を一つ増やしたことで、白の四を防ぐ唯一の交点が三々禁手になった実戦を調べました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第71局、145手黒勝ち<br><strong>対局者</strong>　シリコン＃14、黒試験08・白試験09</p></section>
+<h2>実戦で黒I6が加わる</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦の34〜36手。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p>
+<p>35手目に黒がI6と打ちました。実戦では白がH6を選び、黒が最終的に勝ちました。ここで白G10を検討します。</p>
+<h2>I6の代わりにA15へ打った比較局面</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="control.sgf" data-commentary="control.md"><figure><figcaption>黒の35手目だけをA15へ変更した合法な検討手順。</figcaption></figure></div><p><a href="control.sgf" download>棋譜（SGF）</a></p>
+<p>白G10からG7・G9・G10・G11が並び、G8が唯一の五連点になります。I6に黒石がなければ黒G8は合法です。黒の他の182合法応手では白の次の五連が残ります。</p>
+<h2>I6があると、G8の受けが三々になる</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="short.sgf" data-commentary="short.md"><figure><figcaption>実戦の35手後からの比較対局。</figcaption></figure></div><p><a href="short.sgf" download>棋譜（SGF）</a></p>
+<p>G8に黒石を仮置きすると、横のG8・H8・J8と、斜めのF9・G8・I6の両方向に三ができます。独立ルールでG8が黒の三々禁手と判定され、黒に五連の反撃もなかったため、黒185合法応手すべてで白G8による勝ちが残ります。黒の35手目をパスに置き換えた対照でも、G8は合法でした。</p>
+<h2>一手前の局面では、さらに四を続ける</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="long.sgf" data-commentary="long.md"><figure><figcaption>33手後、長い連四探索をオンにした比較対局。</figcaption></figure></div><p><a href="long.sgf" download>棋譜（SGF）</a></p>
+<p>33手後の白G10には、黒185合法応手のうちG8だけが五連を防ぎます。そこから白E7、黒D7、白I7へ進むと、H7が黒の三々禁手となる別の勝ち筋がありました。</p>
+<table><thead><tr><th>白の手番</th><th>連四オフ</th><th>連四オン</th><th>長い連四もオン</th></tr></thead><tbody><tr><td>33手後</td><td>0/8</td><td>0/8</td><td>8/8</td></tr><tr><td>35手後</td><td>0/8</td><td>8/8</td><td>8/8</td></tr></tbody></table>
+<p>表は八対称で独立検証できた強制勝ちの初手の数です。既存の連四探索を比較しました。短い方は35手後の単発の四を見つけ、長い方は33手後にも対応しました。</p>
+<details><summary>検証条件</summary><p>新着6局692着手を独立合法再生し、結果が一致。別局面の連四探索には17件の時間切れがあり、今回の対象の全合法応手検査には時間切れ0件。比較48応答すべて合法、最大32.30ms。2対称の12継続94着手を独立再生し、33手後は通常連四オン・オフ各2敗、長い連四オン2勝。35手後はオフ2敗、通常・長い連四オン各2勝でした。検証DLL SHA-256 <code>B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43</code>。既存作戦の確認であり、エンジンソース・実配備の変更はありません。</p></details>
+<p>関連 <a href="/renju/lessons/3/">気づきメモ3 自分の石を増やしたら、受けの禁手も調べ直す</a>、<a href="/renju/tactics/5/">作戦5 四を五度まで続けて、長い強制勝ちを探す</a>、<a href="../20261219-1749-renju-change-forbidden-defense/">先に黒石を一つ置くと、三々の禁手が解ける</a>。</p></main></body></html>

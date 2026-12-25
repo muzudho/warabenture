@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六つの空点があっても、白の一手で黒が取られる形がある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261223-0514-go-six-point-eye-vital-shape/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main" class="wrap"><h1>六つの空点があっても、白の一手で黒が取られる形がある</h1><p class="lead">六つの空点の形を全35種類調べました。一つだけ、中央への白の侵入から黒が二眼を作る前に取られる形が見つかりました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検証条件</strong>　13路・白先・外側の白壁とその二眼を固定した作成局面</p></section>
+<h2>中央が急所になる六目</h2><div data-article-replay="go" data-replay-format="1" data-kifu="critical-alone.sgf" data-commentary="critical-alone.md"><figure><figcaption>E9から侵入すると外側の黒連が取れる応手例。</figcaption></figure></div><p><a href="critical-alone.sgf" download>棋譜（SGF）</a></p>
+<p>空点はE10・F10・D9・E9・F9・E8の六点。白がE9へ打つと、すべての黒の局所応手に対し、白が黒連を有限手で取る方針を得ました。他の五点への侵入なら黒は二眼を確保できました。</p>
+<h2>一目眼を残すと変わる結果</h2><div data-article-replay="go" data-replay-format="1" data-kifu="critical-pair.sgf" data-commentary="critical-pair.md"><figure><figcaption>K4を独立した一目眼に変えた比較。</figcaption></figure></div><p><a href="critical-pair.sgf" download>棋譜（SGF）</a></p>
+<p>同じ白E9に対し、黒は9交互着手以内で二眼に到達できます。六目の輪郭を変えなくても、離れた一目眼があることで、必要な守り方が変わります。</p>
+<h2>空点一つの位置を変える</h2><div data-article-replay="go" data-replay-format="1" data-kifu="long-arm.sgf" data-commentary="long-arm.md"><figure><figcaption>F10をG9へ移した六目。</figcaption></figure></div><p><a href="long-arm.sgf" download>棋譜（SGF）</a></p>
+<p>中央E9は同じですが、横の腕を一つ伸ばしたこの形では白の六通りの初着すべてに対し、黒が二眼への到達を保証できました。</p>
+<h2>生きる応手がある形でも、パスばかりすると危険</h2><div data-article-replay="go" data-replay-format="1" data-kifu="long-arm-pass.sgf" data-commentary="long-arm-pass.md"><figure><figcaption>別眼K4もあるが、黒が毎回パスを選んだ場合。</figcaption></figure></div><p><a href="long-arm-pass.sgf" download>棋譜（SGF）</a></p>
+<p>白石が中央E9を呼吸点として共有します。E9は黒連の呼吸点ではないため、白はK4を最後に詰めることができます。別眼ありの35形で黒にパスのみを許した比較では、この形と最初の急所のある六目の2形で捕獲が可能でした。ともにE9が黒連の呼吸点ではないという特徴があります。</p>
+<h2>六つの連結点の全35形</h2><table><thead><tr><th>条件</th><th>黒二眼を保証</th><th>白捕獲を保証</th></tr></thead><tbody><tr><td>六目だけ、白の初着210通り</td><td>209</td><td>1</td></tr><tr><td>別の一目眼あり、白の初着210通り</td><td>210</td><td>0</td></tr></tbody></table>
+<details><summary>検証手順・死活判定の下調べ</summary><p>平行移動・回転・反転を同型として35形を列挙しました。元の空点と追加の一目眼・パスの全合法局所手を単純コウ・自殺手禁止で調べ、黒の独立一目眼二つへの到達、元の黒連の捕獲、二パスを区別しました。70局面336,795状態・753,589遷移。急所のある六目は全盤の状態を鍵にした再検証でも結果と状態・遷移数が一致しました。黒パス固定の35形は2,205状態。局所モデルの結果です。</p><p>日本式死活判定CLIの各3秒、11局面で時間切れ0件。急所のある六目は別眼の有無を問わず初期黒と侵入直後の黒・白を保留しました。黒が二眼へ到達した状態は生きと判定され、白が黒連を捕獲する手順も合法再生できました。腕を伸ばした形の初期黒も保留で、二眼到達後は生き。検証DLL <code>F7455A4A9B02A62BD316C5E916DAF14AFD13522401366C5548D1CA81BAE58C5F</code>。公式死活と採点、思考エンジンの実配備は変更していません。</p></details>
+<p>関連 <a href="../20261223-0104-go-five-point-eye-pass-defense/">五目と一目の眼があっても、手を抜くと取られる形がある</a>。</p></main></body></html>

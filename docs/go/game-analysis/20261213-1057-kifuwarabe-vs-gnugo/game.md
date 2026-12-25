@@ -8,4 +8,6 @@
 
 ## <span data-replay-at="game:80" data-replay-keyframe="80"><a href="#replay-board" data-replay-ply="80">白80手目</a>　J9で６石を取る</span>
 
-<span data-replay-at="game:72 game:80">実戦では白が72手目にJ7、80手目にJ9と打って、F7・F8・G7・G8・H8・J8の６石を取りました。</span>
+<span data-replay-at="game:72"><a href="#replay-board" data-replay-ply="72">72手目</a>、白はJ7に打ちました。</span>
+
+<span data-replay-at="game:80"><a href="#replay-board" data-replay-ply="80">80手目</a>、白J9でF7・F8・G7・G8・H8・J8の６石を取りました。</span>

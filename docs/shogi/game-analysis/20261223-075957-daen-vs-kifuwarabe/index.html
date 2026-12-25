@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>３二銀と３二金では、守れるマスが違う | きふわらべの将棋研究</title>
+  <link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261223-075957-daen-vs-kifuwarabe/">
+  <link rel="stylesheet" href="/go/articles.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main data-shogi-article id="main"><nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav><h1>３二銀と３二金では、守れるマスが違う</h1>
+<p class="lead">Daen戦で飛車先の歩交換から角を取られました。金と銀を同じ３二へ先に移動した場合、どこまで守れるかを比較します。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 07:59（日本時間）<br><strong>対局者</strong>　きふわらべメープル（後手）<br><strong>対局相手</strong>　Daen（先手）<br><strong>結果</strong>　29手で先手勝ち（サーバー記録は投了、最終局面は詰み）<br><strong>実行版</strong>　記録上 v0.1.1 Engine Switching（切替先の本体未特定）</p></section>
+<h2>角を取る歩打ち</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>Daen戦の序盤から詰みまで。</figcaption></figure></div><p><a href="game.csa" download>棋譜（CSA）</a></p>
+<p>飛車を２四へ進められた後も金を別の場所へ動かしたため、先手は２三歩打から角と銀を取り、竜を作りました。後手は29手で詰みました。</p>
+<h2>３二に金か銀を置いて、２三を守る</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="gold-pawn.csa" data-commentary="gold-pawn.md"><figure><figcaption>２手目を３二金に変え、２三歩打から竜を取る。</figcaption></figure></div><p><a href="gold-pawn.csa" download>棋譜（CSA）</a></p>
+<p>初めに３二金を置き、同じ歩交換を続けます。後手が２三歩を打つと、▲２三飛成には△２三金で竜を取れます。３二銀の場合にも２三は斜め前なので同様に取り返せます。</p>
+<h2>２二の角まで守れるか</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="gold-bishop.csa" data-commentary="gold-bishop.md"><figure><figcaption>金がある場合、飛車が角を取った後。</figcaption></figure></div><p><a href="gold-bishop.csa" download>棋譜（CSA）</a></p><div data-article-replay="shogi" data-replay-format="1" data-kifu="silver-bishop.csa" data-commentary="silver-bishop.md"><figure><figcaption>銀を３二に移した場合、飛車が角を取った後。</figcaption></figure></div><p><a href="silver-bishop.csa" download>棋譜（CSA）</a></p>
+<p>２三に歩を打つ代わりに実戦と同じ金の移動を続け、先手が２二の角を直接取る場合を調べました。３二金を配置していれば横への一歩で竜を取れます。３二銀では横の２二へ移動できず、元の３一銀も退いているため、取った飛車を取り返せません。</p>
+<table><thead><tr><th>序盤の配置</th><th>２三歩を取った飛車への応手</th><th>２二角を直接取った飛車への応手</th></tr></thead><tbody><tr><td>実戦の配置</td><td>なし</td><td>３一銀で取る</td></tr><tr><td>３二金</td><td>３二金で取る</td><td>３一銀または３二金で取る</td></tr><tr><td>３二銀</td><td>３二銀で取る</td><td>なし</td></tr></tbody></table>
+<p>今朝のYukashitaOu戦、Mimizuku_a003b戦、Daen戦の三つの形を同じ方法で比較し、すべてで表と同じ結果になりました。３二金が守る二つのマスを考えて指すことは、<a href="/shogi/game-analysis/20261219-112957-kifuwarabe-vs-kerokero-human/">以前の飛車先の歩交換の実戦分析</a>で調べた方針をさらに具体化します。</p>
+<details><summary>検証条件と限界</summary><p>新着の終局10局を独立合法再生し、すべて最終局面は王手・合法応手0でした。重複手順を含みます。主題の3局で初めの後手着手を３二金・３二銀に差し替えた合法手順を検証し、成る場合と成らない場合の両方の取り返しを調べました。相手が同じ歩交換を続ける固定条件なので、最善の初手や実戦勝率は未確定です。切替ラッパーの記録SHA-256 <code>94e4b3c933e450334d4159342fe874bc24556ce26e95b917306b8a7709a9c300</code> から切替先の特定はできませんでした。ソース・実配備の変更はありません。</p></details>
+</main></body></html>

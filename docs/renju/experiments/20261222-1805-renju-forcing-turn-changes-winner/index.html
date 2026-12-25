@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連四を見送ると、勝ち筋が相手へ移る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261222-1805-renju-forcing-turn-changes-winner/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav><h1>連四を見送ると、勝ち筋が相手へ移る</h1><p class="lead">同じ実戦の連続する局面で、白と黒の両方に短い強制勝ちがありました。手番を渡してしまうと、勝ち筋を使う側が交代します。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第65局・42手白勝ち<br><strong>対局者</strong>　シリコン＃14、黒試験06・白試験09</p></section><h2>実戦の37〜42手</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>白の連四を見送った直後、黒にも連四の機会がありました。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p><p>白N8、黒L7の後は白L10から白が五連を完成しました。先に連四を見つけた側が勝つ可能性のある局面です。</p><h2>白が38手目に四を作る</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="white.sgf" data-commentary="white.md"><figure><figcaption>37手後から白の連四探索を有効にした比較。</figcaption></figure></div><p><a href="white.sgf" download>棋譜（SGF）</a></p><p>白C3に対する黒188合法応手のうち187手は次の白の五連を許します。残る黒C2にも白E5でF6とA1の二つの勝ち点ができ、黒186合法応手すべてに白の五連が残ります。</p><h2>白が見送った直後なら黒にも連四</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="black.sgf" data-commentary="black.md"><figure><figcaption>38手後から黒の連四探索を有効にした比較。</figcaption></figure></div><p><a href="black.sgf" download>棋譜（SGF）</a></p><p>黒F8に対する白187合法応手のうち186手は黒の即勝ち、残る白G7にも黒I8でE8・J8の勝ち点ができます。そこから白185合法応手すべてで黒の五連が残ります。</p><h2>連四探索の比較</h2><table><thead><tr><th>根</th><th>オフ・2対称形</th><th>オン・2対称形</th></tr></thead><tbody><tr><td>37手後・白</td><td>2局黒勝ち</td><td>2局白勝ち、各5手</td></tr><tr><td>38手後・黒</td><td>2局白勝ち</td><td>2局黒勝ち、各5手</td></tr></tbody></table><p>即勝ちは両方有効。既存作戦5を有効にすると、この2局面で8対称すべて同じ強制手を選びました。次に手番が来ても同じ勝ち筋が残るとは限りません。</p><details><summary>検証条件</summary><p>新着4局171着手合法再生、結果一致。3根×8対称×2設定48合法応答、最大33.95ms。8継続40着手合法。比較本体 SHA-256 <code>B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43</code>。記録本体 <code>6A0D6205524D1DFC68D57B5E4896EA809D6C17AAB3A03B236287F1E1561718DC</code>。白C3、黒F8、および39手後の白J12の強制枝を独立検査し時間切れ0。既存機能の比較につきソースと配備の変更はありません。</p></details><p>関連 <a href="/renju/tactics/5/">作戦5 四を五度まで続けて、長い強制勝ちを探す</a>、<a href="../20261222-1404-renju-four-needs-final-five/">四を続けても、最後の五連を選ばないと勝てない</a>。</p></main></body></html>

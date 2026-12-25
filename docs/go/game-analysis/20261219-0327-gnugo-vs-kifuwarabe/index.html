@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アタリにしても、相手の連絡先が残っている | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-0327-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>アタリにしても、相手の連絡先が残っている</h1><p class="lead">黒石をアタリにしても、その石が遠くの味方へ連絡できれば、取ることも自分の眼を作ることもできません。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 03:27 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1717938局、9路、コミ7<br><strong>結果</strong>　103手、黒50点勝ち（CGOS記録）</p>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="h6.sgf" download>白64 H6の検討</a> ／ <a href="early-h6.sgf" download>白60 H6の検討</a> ／ <a href="h5-cut.sgf" download>白58 H5、黒59 J6の検討</a>（SGF）</p></section>
+<h2>黒H5は三石をつなぎ、白の眼を作りにくくする</h2><p>黒57 A4のあと、右側の白15石はF6の一目眼を持ちます。白58 J6のあと黒59 H5と打つと、黒J4・J5・H5の三石が一つにつながります。白H6には黒石H5が隣接し、そのままでは白の眼になりません。白は60 A9、62 J1、64 A5と別の場所に打ちました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒59 H5から黒85 F6による白18石の捕獲まで。</figcaption></figure></div>
+<p>白68 F4では新しい呼吸点が増えず、黒69 F8のあと右側の白18石にはF6・H6の二点だけが残ります。黒79 H6、黒85 F6で取られました。左下の白6石も黒81 D4で取られています。</p>
+<h2>アタリの先には、相手の逃げ道もある</h2><p>黒59 H5のあと、白H6を打てば黒の三石はJ3一つのアタリになります。しかし、黒J3は合法で、黒H3へつながり、下辺の黒連に連絡します。このため、白H6を打つだけで三石を取れるという判断はできません。白自身もH6を埋めるので、一つの眼候補を失います。</p>
+<div data-article-replay="go" data-kifu="early-h6.sgf" data-commentary="early-h6.md"><figure><figcaption>検討。白60 H6、黒61 J3と逃げ、白の連は79手目に取られた。</figcaption></figure></div>
+<h2>同じH6でも、打つ時期によって結果が変わった</h2><p>実際に対局した2系と同じSHAの本体を、双方2.5秒の隔離設定で使い、実戦の根から指定の一手を打って続きを進めました。各行は色とコミの符号を交換した対照2局で同一の結果です。全20局が合法に二パスで終わっています。</p>
+<table><thead><tr><th>根（直後の手数）</th><th>指定手</th><th>白側の暫定日本式点差</th><th>継続手数</th></tr></thead><tbody><tr><td>59</td><td>実戦 A9</td><td>−33</td><td>35</td></tr><tr><td>59</td><td>H6</td><td>−43</td><td>44</td></tr><tr><td>59</td><td>J3</td><td>−29</td><td>35</td></tr><tr><td>63</td><td>実戦 A5</td><td>−42</td><td>44</td></tr><tr><td>63</td><td>H6</td><td>+8</td><td>13</td></tr><tr><td>67</td><td>実戦 F4</td><td>−40</td><td>42</td></tr><tr><td>67</td><td>H6</td><td>−41</td><td>38</td></tr></tbody></table>
+<div data-article-replay="go" data-kifu="h6.sgf" data-commentary="h6.md"><figure><figcaption>検討。白64 H6、黒65 J3。白68 J8、70 J9まで進んで右側の白19石が盤上に残る。</figcaption></figure></div>
+<p>白64 H6の検討は暫定点差ではプラスでしたが、76手の終局で死活判定CLIは右側の白19石を判定保留としました。正式な日本式の勝利は確認できていません。早い白60 H6や遅い白68 H6の点差は悪化したので、同じアタリを一律に優先する作戦にはできません。</p>
+<h2>眼を作るための二つの着手点を、相手にも見ておく</h2><p>黒57 A4のあと、白58 J6と白58 H5をそれぞれ指定すると、隔離相手はいずれも黒59 J8と応じ、白60にもう一方を打てました。両継続で右側の白連は盤上に残り、点差−7、24着手で終わりました。しかし、相手が先に残りの点を占める応手も合法です。実戦と同じ白58 J6、黒59 H5を指定した場合は−33、白58 H5、黒59 J6を指定した場合は−43。いずれも右側の白連が取られました。</p>
+<div data-article-replay="go" data-kifu="h5-cut.sgf" data-commentary="h5-cut.md"><figure><figcaption>検討。白58 H5、黒59 J6。相手がもう一つの点を先に占める例。</figcaption></figure></div>
+<p>眼の候補を作る着手と、相手がその候補の間を断つ着手を比較し、アタリをかける場合には相手が逃げて連絡できるかも確かめる必要があります。</p>
+<details><summary>検証条件</summary><p>実戦棋譜は終局済みCGOSの着手・結果ログから復元し、103手を独立合法再生。黒49石・白10石、黒地20・白地2、黒が取った白石28・白が取った黒石2。面積差は黒50、死石除去前の日本式暫定差は黒37でした。実子停止記録は2系、同系統に現在保存されるDLLのSHA256は62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B。同SHAの隔離本体による20局の一手指定対照と8局の二手指定対照を実施。対照相手はGNU Goではありません。日本式CLI（現在の検証版、76手後と実戦63手後、3秒指定）では時間切れなし、76手後の右側白19石は探索範囲でセキ・生存・死を区別できず保留。点差は盤上とアゲハマの暫定集計で、死石やセキを含む正式判定は未完です。</p></details>
+<p><a href="/go/tactics/50/">隣の相手石を先にアタリにする作戦</a> ／ <a href="/go/tactics/54/">閉じた連の呼吸点を埋めない作戦</a></p></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

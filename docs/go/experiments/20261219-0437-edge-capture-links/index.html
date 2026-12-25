@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同じ黒三石を取っても、白の連絡点の数が変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0437-edge-capture-links/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>同じ黒三石を取っても、白の連絡点の数が変わる</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>条件</strong>　CGOS第1717938局49・51手後、9路、隔離本体同士、1手2.5秒、色とコミの符号を交換</p><p><a href="/go/game-analysis/20261219-0327-gnugo-vs-kifuwarabe/">実戦棋譜分析</a> ／ <a href="real.sgf" download>実戦SGF</a></p></section>
+<p>左上の黒A8とB7を狙う実戦では、自分の逃げ道を作ってからアタリをかけました。それより後の手順を変えると、同じ三石を取る場合でも、自分の二つの連をつなぐ点の数が異なることが分かりました。</p>
+<h2>両アタリの前に白A6を置いた</h2><p>黒49 E9の直後、黒A8の呼吸点はA9・A7、黒B7はA7・B6です。すぐ白A7に打つと両方がアタリになりますが、その白石もA6一つのアタリです。白B6もそのままなら自分がA6一つのアタリです。</p>
+<p>実戦は白50 A6で三呼吸点を作り、黒51 J5の後に白52 B6、白54 A7と進んで黒B7を取りました。白60 A9で黒A8も取れました。</p>
+<div data-article-replay="go" data-kifu="real.sgf" data-commentary="real.md"><figure><figcaption>実戦の攻めの準備と左上の捕獲。</figcaption></figure></div>
+<p>白50 A6後の黒全31合法応手（パス含む）に、白A6が直後に取られるものはありません。黒27応手には白A7の両アタリで自分の連も二呼吸点以上になります。黒A9には白A7で黒A8・A9を取れます。黒A7、B6、A5は別の対応が必要です。</p>
+<h2>相手が伸びる先で、三石を取る場所が変わる</h2><p>実戦の白52 B6から、相手の黒53手目を変えました。黒A7なら、黒A8・A7・B7の三石が一つになりますが、残る呼吸点はA9です。白54 A9で三石を取れます。黒A9なら、黒A8・A9の二石と黒B7の一石の最後の呼吸点がともにA7になり、白54 A7で三石を取れます。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root51-B6-A7-A9-normal.sgf" data-commentary="old-opponent-root51-B6-A7-A9-normal.md"><figure><figcaption>黒53 A7、白54 A9の検討。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="old-opponent-root51-B6-A9-A7-normal.sgf" data-commentary="old-opponent-root51-B6-A9-A7-normal.md"><figure><figcaption>黒53 A9、白54 A7の検討。</figcaption></figure></div>
+<p>前者はA6を含む白二石とB9を含む白五石が別の連で、次の直接連絡点はB7だけです。黒の全30合法応手中、黒B7を先に打たれると白は次の一手でつなげません。後者は白三石と白四石の直接連絡点がA8とB7の二つになり、黒全29合法応手にどちらか一方で連絡できます。同じ三石を取る結果でも、連絡のしやすさは違います。</p>
+<p>比較エンジンは、どちらの派生局面でも黒55 A4を打ちました。A9で捕獲した方は白56 A5と進み、参考点差は−62。A7で捕獲した方は白56 A8で八石を一つにでき、参考点差は+21になりました。これは選んだ対照の結果で、捕獲地点だけが全局の差を生んだとまでは断定できません。</p>
+<h2>取った直後に、自分が取られる例もある</h2><p>黒51 J5の後、白52 B6を打ってから黒53 A5と呼吸点を詰められると、白54 A7で黒B7を取っても白三石はB7一つのアタリです。黒55 B7で三石を取られます。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root51-B6-A5-A7-normal.sgf" data-commentary="old-opponent-root51-B6-A5-A7-normal.md"><figure><figcaption>一石を取った白三石が、直後に取り返される。</figcaption></figure></div>
+<p>白52 A7の両アタリなら、黒53 A5には白54 A9で黒A8を取り、元の白A6・A7を含む連に二呼吸点を確保できます。次の黒一手でこの連が取られることはありません。ただしその先も守れることを保証しません。実際この検討では黒57 A8で取られました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root51-A7-A5-A9-normal.sgf" data-commentary="old-opponent-root51-A7-A5-A9-normal.md"><figure><figcaption>白52 A7なら、黒53 A5に対する取り口をA9にできる。</figcaption></figure></div>
+<p>黒51 J5後の白A7では黒の全28合法応手に対し、次の白手で最低一石を取り、さらに黒一手でも元白A6/A7を失わない応手がありました。白B6では29応手中28で、黒A5が例外です。それぞれ黒の次手1,462枝・763枝を独立検査しました。</p>
+<h2>同じエンジンで22局を比較</h2><h3>黒49手目後</h3><table><thead><tr><th>指定着手</th><th>元の白側の参考日本式点差（通常／色反転）</th><th>継続着手数（通常／色反転）</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">A6</th><td>-4 ／ -4</td><td>30 ／ 30</td><td><a href="old-opponent-root49-A6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root49-A6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A7</th><td>-4 ／ -4</td><td>31 ／ 31</td><td><a href="old-opponent-root49-A7-normal.sgf" download>通常</a> ／ <a href="old-opponent-root49-A7-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">B6</th><td>-4 ／ -4</td><td>31 ／ 31</td><td><a href="old-opponent-root49-B6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root49-B6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A9</th><td>-25 ／ -21</td><td>42 ／ 33</td><td><a href="old-opponent-root49-A9-normal.sgf" download>通常</a> ／ <a href="old-opponent-root49-A9-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h3>黒51手目後</h3><table><thead><tr><th>指定着手</th><th>元の白側の参考日本式点差（通常／色反転）</th><th>継続着手数（通常／色反転）</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">B6</th><td>-5 ／ -5</td><td>36 ／ 36</td><td><a href="old-opponent-root51-B6-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-B6-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A7</th><td>-5 ／ -5</td><td>36 ／ 36</td><td><a href="old-opponent-root51-A7-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-A7-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">J7</th><td>-39 ／ -39</td><td>62 ／ 62</td><td><a href="old-opponent-root51-J7-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-J7-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h3>黒51手目から三手の指定</h3><table><thead><tr><th>指定着手</th><th>元の白側の参考日本式点差（通常／色反転）</th><th>継続着手数（通常／色反転）</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">B6 → A5 → A7</th><td>-61 ／ -61</td><td>66 ／ 66</td><td><a href="old-opponent-root51-B6-A5-A7-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-B6-A5-A7-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">A7 → A5 → A9</th><td>-35 ／ -35</td><td>60 ／ 60</td><td><a href="old-opponent-root51-A7-A5-A9-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-A7-A5-A9-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">B6 → A7 → A9</th><td>-62 ／ -62</td><td>68 ／ 68</td><td><a href="old-opponent-root51-B6-A7-A9-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-B6-A7-A9-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">B6 → A9 → A7</th><td>+21 ／ +21</td><td>28 ／ 28</td><td><a href="old-opponent-root51-B6-A9-A7-normal.sgf" download>通常</a> ／ <a href="old-opponent-root51-B6-A9-A7-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>白50 A6/A7/B6の点差は同じでした。白52 A7/B6の点差も同じでした。白50 A9のみ色反転して点差と手数に違いがあり、どちらも参考点差はマイナスです。局所で安全に取る手を選ぶことと、全盤で勝つことには他の判断も関わります。</p>
+<details><summary>検証条件</summary><p>隔離比較本体SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B。全22対照は合法・二パス終局、独立再生と参考日本式点差一致。点差は盤上の地・取った石・コミの集計で、正式な死石やセキの合意は含みません。独立局所探索は単純コウ・パス・自殺手禁止で全合法応手を列挙。実戦相手GNU Goで同じ着手が選ばれるとは限りません。候補をエンジンへ反映する前の研究です。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

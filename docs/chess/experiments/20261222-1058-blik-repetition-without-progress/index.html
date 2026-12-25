@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一局面を避けても、ポーンが進まない終盤 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261222-1058-blik-repetition-without-progress/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>同一局面を避けても、ポーンが進まない終盤</h1>
+<p class="lead">引き分けの評価を改善して、同じ局面に戻る手を避けた場合でも、終盤の戦いが進むとは限りません。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第56局<br><strong>対局者</strong>　ブリキ試験05（白・深さ4）、試験07（黒・深さ6）<br><strong>対局条件</strong>　1手1000ms</p></section>
+<h2>同一局面5回の引き分け</h2>
+<div data-article-replay="chess" data-replay-format="1" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>第56局の終盤。</figcaption></figure></div>
+<p><a href="game.pgn" download>対局棋譜（PGN）</a></p>
+<p>両者にビショップ一枚とポーン三つが残ります。白のビショップは明るいマス、黒のビショップは暗いマスを進みます。黒のa3のポーンは白のビショップに進路を抑えられ、黒キングと白ビショップの往復が続きました。</p>
+<h2>反復の評価を変えてみる</h2>
+<p>99半手後、黒には13の合法手があります。実戦と試験版のオフではKh6を選択。白のBb3で101半手目に同一局面が5回となります。作戦#6のScoreFivefoldRepetitionをオンにすると黒の評価は+3cpのままでKf6へ変わりました。白がBb3を打つ直前の評価はオフの−19cpに対し、オンでは引き分けの0cpです。</p>
+<div data-article-replay="chess" data-replay-format="1" data-kifu="on.pgn" data-commentary="on.md"><figure><figcaption>同じ99半手後から、黒だけオンで30半手継続。</figcaption></figure></div>
+<p><a href="on.pgn" download>比較棋譜（PGN）</a></p>
+<h2>反復回避後の進展を調べる</h2>
+<table><thead><tr><th>設定</th><th>元の色</th><th>色交換</th><th>ポーンの着手・捕獲</th></tr></thead><tbody><tr><td>オフ</td><td>2半手で5回反復</td><td>2半手で5回反復</td><td>両局とも0</td></tr><tr><td>オン</td><td>30半手の上限</td><td>30半手の上限</td><td>両局とも0</td></tr></tbody></table>
+<p>オンでは黒キングが別の場所へ向かいましたが、両方の比較でポーンの前進も捕獲も起きませんでした。30半手後の勝敗は未確定です。反復の回避で長くなった対局が、実際の得点や勝率の改善につながるかも検証する必要があります。</p>
+<details><summary>検証条件</summary><p>第55〜59局の448半手を独立合法再生し、第58・59局の着手列は同一。第56局の同一局面5回を棋譜の盤面・手番・キャスリング権・アンパッサンで再計数しました。記録DLL SHA-256 <code>F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370</code>、試験DLL <code>1453F2206057622CB428ADE4B8255C09BAE8827645AA3C2DB0E7299DA12573B3</code>。15局面の記録版・試験オフ・オン45応答は全合法、オフは記録版と全一致。オンの着手変更は99半手後の一局面です。4継続64半手は合法。1000ms設定、応答実測最大1043.75ms。新機能の実装や対局用エンジンへの配備は行っていません。</p></details>
+<p>関連作戦 <a href="/chess/tactics/6/">作戦#6　同一局面5回を引き分けとして評価する</a>。</p></main></body></html>

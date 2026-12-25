@@ -4,8 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join, relative, isAbsolute, sep } from 'node:path';
 
-const version = '0.4.0';
-const expectedSha256 = '28d138b7a1a29cfbdff201f6a33215d44d05833497b5307e9afd85eb47c3f723';
+const version = '0.6.0';
+const expectedSha256 = '6dd2455bd63346eb82cc0e881b794044bcd3caf7e3c6bd95ec020477ec68af34';
 const folder = fileURLToPath(new URL('../docs/assets/vendor/', import.meta.url));
 const target = join(folder, 'kifuwarabe-studio-' + version);
 const archive = process.argv[2];

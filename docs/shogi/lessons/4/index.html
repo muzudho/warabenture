@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/research-world.css"><script src="/assets/lesson-references.js" type="module"></script>
 <link rel="stylesheet" href="/assets/article-data.css">
 <link rel="stylesheet" href="/assets/article-pager.css">
+<link rel="stylesheet" href="/assets/game-index-trail.css">
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
@@ -26,7 +27,7 @@
 </nav>
 </header>
 
-<main data-shogi-article>
+<main data-research-page="articles" data-shogi-article>
 <nav class="article-pager article-pager--top" aria-label="冒頭の記事ナビゲーション">
   <a class="article-pager__previous" href="/shogi/lessons/3/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前の記事</span></a>
   <a class="article-pager__index" href="/shogi/lessons/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
@@ -49,7 +50,7 @@
 <p>２六歩のあと、後手が６六角と進める手も合法だ。このとき先手は６七に歩を残しているので、６六へ一つ進めて角を取れる。３手目を６八金に替えた形でも、６六角には６六同歩、７七角成には７七同角が合法だった。</p>
 <p>６六へ歩を出した直後と、６七に歩が残っているときでは、同じ６六角でも取る側が変わる。この比較は直後の取り合いを示す。</p>
 <details class="article-note"><summary>検証条件</summary><p>保存済みの２局を研究用にコピーした２系の合法手生成で再生した。２六歩、７七角成、同角の比較手順も合法性を確認した。実戦当時の稼働DLLは未確認。記事はこの序盤の駒の取り合いを扱う。</p></details>
-<p><a href="/shogi/tactics/3/">作戦#3　相手の取り返しまで、一手ずつ比較する</a> ／ <a href="/shogi/lessons/">気づきメモ一覧</a></p>
+<p><a href="/shogi/tactics/3/">作戦#3　相手の取り返しまで、一手ずつ比較する</a></p>
 <script type="application/json" id="lesson-4-game">{"frames":[{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","b","","p","p","p","p","p","p","p","p","p","","","","","","","","","","","","","","","","","","","","","","","","","","","","P","P","P","P","P","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{}],"label":"開始局面"},{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","b","","p","p","p","p","p","p","p","p","p","","","","","","","","","","","","","","","","","","","P","","","","","","","","","","P","P","P","P","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{}],"label":"１手目：先手９六歩"},{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","b","","p","p","p","p","p","p","","p","p","","","","","","","p","","","","","","","","","","","","P","","","","","","","","","","P","P","P","P","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{}],"label":"２手目：後手３四歩で角道を開ける"},{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","b","","p","p","p","p","p","p","","p","p","","","","","","","p","","","","","","","","","","","","P","","","P","","","","","","","P","P","","P","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{}],"label":"３手目：先手６六歩"},{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","","","p","p","p","p","p","p","","p","p","","","","","","","p","","","","","","","","","","","","P","","","b","","","","","","","P","P","","P","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{"P":1}],"label":"４手目：後手２二角→６六で歩を取る"},{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","","","p","p","p","p","p","p","","p","p","","","","","","","p","","","P","","","","","","","","","","","","b","","","","","","","P","P","","P","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{"P":1}],"label":"５手目：先手９五歩"},{"board":["l","n","s","g","k","g","s","n","l","","r","","","","","","","","p","p","p","p","p","p","","p","p","","","","","","","p","","","P","","","","","","","","","","","","","","","","","","","P","P","","+b","P","P","P","P","","B","","","","","","R","","L","N","S","G","K","G","S","N","L"],"hands":[{},{"P":2}],"label":"６手目：後手６六角→５七成で歩を取る"}]}</script>
 
 
@@ -70,6 +71,7 @@
   <a class="article-pager__next" href="/shogi/lessons/5/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次の記事</span></a>
 </nav>
 </main>
+
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>

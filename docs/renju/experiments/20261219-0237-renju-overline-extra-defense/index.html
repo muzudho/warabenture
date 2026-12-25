@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒の離れた一石が長連を生むと、白の先回りが一つ増える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-0237-renju-overline-extra-defense/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav>
+<h1>黒の離れた一石が長連を生むと、白の先回りが一つ増える</h1><p class="intro">盤端に近い三連の両端へ伸びる手を考えます。少し離れた所に黒石を一つ置くと、一方の五連完成点が長連の禁手に変わり、先回りの白には三つ目の受けができました。白石で同じ配置を作った場合も比べます。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　15路・中央初手、連珠ローカルリーグ第52局と、中央H8から合法着手した4作成配置の検討。</p><p><a href="game52.sgf" download>実戦第52局</a> ／ <a href="black-near.sgf" download>黒M8の検討</a> ／ <a href="black-far.sgf" download>黒M9の検討</a> ／ <a href="white-near.sgf" download>白M8の検討</a>（SGF）</p></section>
+<h2>実戦の黒M3〜M5は両端に伸びられた</h2>
+<p>第52局で黒43手目M3によって縦の三連ができました。白44手目H2の後に黒M6ならM2・M7、黒M2ならM1・M6が勝ち点になり、いずれも白の全181合法応手で黒の次の五連が残ることを確認しました。実戦では黒45手目M6、47手目M7で黒が勝ちました。</p>
+<p>白44手目の全183合法候補を調べると、黒の即勝ちと次の両狙いを防げる手はM2・M6の二つでした。この対局では白の先回り防御はオフです。</p>
+<div data-article-replay="renju" data-kifu="game52.sgf" data-commentary="game52.md"><figure><figcaption>第52局。黒シリコン＃１４（全機能オン）、白シリコン＃１４（即勝ち・受けオン）。47手で黒勝ち。</figcaption></figure></div>
+<h2>少し離れたM8に黒石を置く</h2>
+<p>作成局面ではM3〜M5とM8に黒石を置きました。黒M6に伸びてもM7はM3からM8まで六連となり、黒の長連禁手です。一方で黒M2からはM1とM6が勝ち点になります。白はM2・M6のほか、M1へ先着しても直後の両狙いを防げるようになりました。</p>
+<div data-article-replay="renju" data-kifu="black-near.sgf" data-commentary="black-near.md"><figure><figcaption>黒M8の配置。白M1から黒M2、白M6の検討。</figcaption></figure></div>
+<h2>M8をM9へ移すと、再び受けは二つ</h2>
+<p>黒の離れた石をM9へ移すと、黒M6からM7はちょうど五連です。白M1に先着しても黒M6で両狙いが残り、白はM2またはM6を先に押さえる必要があります。</p>
+<div data-article-replay="renju" data-kifu="black-far.sgf" data-commentary="black-far.md"><figure><figcaption>黒M9の配置。白M1には黒M6が間に合う。</figcaption></figure></div>
+<h2>白の三連ではM7の六連も勝ち</h2>
+<p>白M3〜M5とM8に石を置いた場合、黒M1から白M6へ進むと、M2の五連とM7の六連がどちらも白の勝ち点です。黒の先回りはM2・M6の二つで、離れた白石をM9に移しても結果は変わりませんでした。</p>
+<div data-article-replay="renju" data-kifu="white-near.sgf" data-commentary="white-near.md"><figure><figcaption>白M8の配置。白M7は六連で勝つ。</figcaption></figure></div>
+<h2>全合法手を調べた結果</h2>
+<table><thead><tr><th>三連の色</th><th>離れた自石</th><th>相手の合法候補</th><th>次の即勝ち・両狙いを防ぐ手</th></tr></thead><tbody><tr><td>黒</td><td>M8</td><td>217</td><td>M1・M2・M6</td></tr><tr><td>黒</td><td>M9</td><td>217</td><td>M2・M6</td></tr><tr><td>白</td><td>M8</td><td>218</td><td>M2・M6</td></tr><tr><td>白</td><td>M9</td><td>218</td><td>M2・M6</td></tr></tbody></table>
+<p>共通連珠ルールで4配置計870合法守備候補を調べ、強制する攻めがある場合の185,551合法応手を照合しました。実戦の白44手目の検査でも32,762応手を確認しました。表は直後の即勝ちと、二つ以上の勝ち点を作って次の手で必勝となる攻めの有無を扱います。その後の最善対局まで調べたものではありません。</p>
+<p><a href="/renju/self-play/20261219-0137-silicone-edge-three-defense/">盤端で先回りの受けが増えた実戦</a> ／ <a href="../20261219-0207-renju-zero-winning-endpoints/">横の四の両端が長連になる研究</a></p></main></body></html>

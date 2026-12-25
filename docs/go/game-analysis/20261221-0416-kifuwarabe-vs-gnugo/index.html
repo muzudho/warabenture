@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捕まる角の一石と、空いている上辺の候補を比べる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261221-0416-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>捕まる角の一石と、空いている上辺の候補を比べる</h1><p class="intro">まだ上辺が広く空いているのに、きふわらべは角のA1を選びました。同じ局面から、二眼の完成と上辺への着手を比較します。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-21<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-21 04:16（日本時間）<br><strong>対局者</strong>　黒 きふわらべ<br><strong>対局相手</strong>　白 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1719264局、9路、コミ7<br><strong>結果</strong>　94手、白54点勝ち（CGOS記録）</p></section>
+<h2>実戦のA1から</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の94手。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p><p>白がB5に打った26手後、黒には中央の11石の連がありました。実戦ではA1、続いて右下のH1へ着手し、両方の連が終局までに取られました。中央の連は37手F4でつながり、15石に増えた後も二眼を維持しました。</p>
+<h2>角のA1を読む</h2><div data-article-replay="go" data-replay-format="1" data-kifu="capture.sgf" data-commentary="capture.md"><figure><figcaption>検討。白A2からの5手捕獲。</figcaption></figure></div><p><a href="capture.sgf" download>棋譜（SGF）</a></p><p>独立した探索では、A1の直後に白A2から対象連を五手以内に取れることを確認しました。黒が相手の石を取る応手も含め、白が一石も失わずに捕獲できる有限読みです。実戦のH1も着手直後に五手以内の捕獲を確認しましたが、こちらは無損失まで調べていません。</p>
+<h2>中央に早く二眼を作る</h2><div data-article-replay="go" data-replay-format="1" data-kifu="f4.sgf" data-commentary="f4.md"><figure><figcaption>検討。27手目F4。</figcaption></figure></div><p><a href="f4.sgf" download>棋譜（SGF）</a></p><p>黒F4ならD4・E5の二眼ができ、14石が一つの連になります。死活CLI中国式3秒では、着手前から黒11石とE4の一石が静的生存と判定されていました。F4の後は14石が一目二眼生きとなります。早く二眼を完成させる価値を全盤で比較します。</p>
+<h2>上辺の空いている場所へ</h2><div data-article-replay="go" data-replay-format="1" data-kifu="upper.sgf" data-commentary="upper.md"><figure><figcaption>比較自己対局。27手目H8から73手。</figcaption></figure></div><p><a href="upper.sgf" download>棋譜（SGF）</a></p><p>26手後のB8とH8は、打った石に四呼吸点があり、七手の限定捕獲は証明できませんでした。隔離した現行の順位評価では、A1・B8・H8は最後の交点番号の項目以外すべて同順位です。</p>
+<p>26手後からA1、F4、B8、H8を最初の一手として指定し、双方同じ隔離エンジン、0.5秒の思考時間で継続対局を行いました。色交換とコミの反転を含む計8局はすべて合法、二パスで終了しました。</p>
+<table><thead><tr><th>黒の候補</th><th>総手数（両色）</th><th>対象側の追加着手</th><th>面積点差</th><th>日本式参考点差</th></tr></thead><tbody><tr><td>A1</td><td>84</td><td>23</td><td>−28</td><td>−23</td></tr><tr><td>F4</td><td>78</td><td>23</td><td>−30</td><td>−28</td></tr><tr><td>B8</td><td>68</td><td>19</td><td>−26</td><td>−25</td></tr><tr><td>H8</td><td>73</td><td>23</td><td>−18</td><td>−19</td></tr></tbody></table>
+<p>H8は今回の比較で面積点差を10点、日本式参考点差を4目改善し、11手短縮しました。一手で生存が確かになるF4は点差が悪化しました。比較したのは特定局面の候補で、今後は同順位の孤立石が捕獲される場合に空いた場所を選ぶ条件を調べます。</p><h2>追試　角と辺を避ける試作</h2>
+<p>26手目直後から、孤立石の捕獲を五手まで読む作戦を試作しました。角に限定すると黒A1の代わりにB1を選びましたが、白B2から五手以内に黒B1を取る手順がありました。辺まで対象を広げると黒A2を選びました。A2の強制捕獲は七手までの検証では確認できませんでした。</p>
+<p>同じ相手と色を入れ替えた継続対局ではいずれも二連続パスに至りました。元の作戦は84手、面積点差−28、日本式参考点差−23。角限定の試作は80手、−32点・−30目、辺まで広げた試作は84手、−32点・−28目でした。各試作とも2局ずつで、死石を厳密に判定した日本式得点ではありません。辺まで読む試作は10局面の着手比較でも、26手目直後に約509msを要しました。今回は改善を確認できず、両試作とも採用を見送りました。</p>
+<details><summary>検証条件と限界</summary><p>公式保存SGFとCGOSログの全94着手一致、独立合法再生、白22石捕獲、黒0、面積黒17白64。SGF SHA-256 <code>2FCAC9E44939CF4E597C281F1A933F3295B74B60F1AC4344A012B60AB973EBB4</code>、復元区間 SHA-256 <code>c61a5983ae4b4b95c6813167fcd7afeb60621d749b5b695b340ed6bebe969b51</code>。独立読みは単純コウ、自殺禁止、攻撃は対象連の呼吸点、防御は全合法手とパス。死活CLI中国式3秒、すべて時間切れなし。隔離比較には同一DLL <code>2444867CBCD4B20F3E0278527CB8969CD0DB48CA56791EC53FD1A19D422A7E39</code> を用い、通常の着手生成は双方同じ設定で一手0.5秒、最初の一手だけを指定しました。日本式参考点は空点領域の地、捕獲、コミで計算し公式判定と区別しました。CGOS実戦の使用本体は未特定です。</p></details></main></body></html>

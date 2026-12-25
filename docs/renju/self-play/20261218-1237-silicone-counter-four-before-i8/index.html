@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先に黒C9で四を作れば、白I8の両狙いに先勝ちできる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261218-1237-silicone-counter-four-before-i8/">
-<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
-<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
@@ -16,13 +17,31 @@
 </nav>
 </header>
 
-<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自己対局分析</a></nav>
+<main id="main" class="wrap renju-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/renju/self-play/20261218-1137-silicone-nine-wins-before-draw/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/renju/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/renju/self-play/20261218-1337-silicone-five-becomes-six/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自己対局分析</a></nav>
 <h1>先に黒C9で四を作れば、白I8の両狙いに先勝ちできる</h1>
 <p class="intro">白がI8へ打つと斜めに二つの勝ち点ができます。黒はその一手前に自分の四を作り、白が両狙いを作る前に反撃を準備できます。ただし五連を完成させる機能も必要です。</p>
-<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-18<br><strong>執筆</strong>　Codex<br>
 <strong>対局日時</strong>　<time datetime="2026-12-18T12:37:40.5359066+09:00">2026年12月18日 12:37</time>（日本時間）<br>
 <strong>対局条件</strong>　15路・中央初手、ローカルリーグ第38局。黒白ともシリコン＃１４。黒は即受けのみオン、白は即勝ち・即受け・先回りの受けオン。<br><strong>結果</strong>　白88手目E12で勝ち。</p>
-<p><a href="game.sgf" download>実戦</a> ／ <a href="counter-c9.sgf" download>黒C9で反撃</a> ／ <a href="block-e12.sgf" download>黒E12で片端をふさぐ検討</a>（SGF）</p></section>
+<p><a href="game.sgf" download>実戦</a> ／ <a href="counter-c9.sgf" download>黒C9で反撃</a> ／ <a href="block-e12.sgf" download>黒E12で片端をふさぐ検討</a>（SGF）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="黒" data-player-source-name="シリコン＃１４"><strong>黒</strong><span class="article-data-player-identity">きふわらべシリコン＃１４</span></p>
+<p class="article-data-player-name" data-player-side="白" data-winner="true" data-player-source-name="シリコン＃１４"><strong>白</strong><span class="article-data-player-identity">きふわらべシリコン＃１４</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span><a data-player-tactic="2" href="/renju/tactics/2/">作戦#2 オン</a></span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
 <h2>白I8でE12とJ7の二つが勝ち点になる</h2>
 <p>黒85手目はI14でした。白86手目I8でF11・G10・H9・I8の斜め四連になります。黒の合法応手はパスを含め137手でしたが、そのすべてで白に即勝ち点が残りました。実戦は黒A5、白E12で五連です。</p>
 <div data-article-replay="renju" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白I8に黒は両方の勝ち点を止められない。</figcaption></figure></div>
@@ -38,6 +57,11 @@
 <p>黒C9、白I8の局面では即勝ちをオンにすると20回すべてD9で勝ちました。即勝ちオフでも偶然D9を選んだ１回は勝ちましたが、残り19回は別の手でした。</p>
 <details><summary>検証範囲</summary><p>実戦88手を対局と同じルールDLLで合法再生し、全手番の即勝ち点を検査しました。黒85手目の候補、白の複数勝ち点の候補、黒の即勝ち、実戦とE12変化に対する全合法応手を確認しました。設定比較80応答はすべて合法です。黒C9以降の白の他の守り方や長期の勝率は未検証です。新規オプション・対局設定の変更は行っていません。</p></details>
 <p><a href="/renju/self-play/20261218-1137-silicone-nine-wins-before-draw/">関連記事。即勝ちオフで九回の勝ち点を見送った対局</a></p>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/renju/self-play/20261218-1137-silicone-nine-wins-before-draw/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/renju/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/renju/self-play/20261218-1337-silicone-five-becomes-six/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

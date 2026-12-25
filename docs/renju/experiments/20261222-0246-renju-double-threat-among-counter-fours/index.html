@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六回の反撃の四に、黒が勝てる四が残っていた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261222-0246-renju-double-threat-among-counter-fours/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav><h1>六回の反撃の四に、黒が勝てる四が残っていた</h1><p class="lead">白の長い連四に対し、黒が六度も四を作って反撃した実戦です。途中で黒には両端を勝ち点にできる手がありました。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>対局日時</strong>　2026-12-21 23:09（日本時間）<br><strong>検討元</strong>　ローカルリーグ第48局（146手白勝ち）<br><strong>対局者</strong>　黒シリコン＃１４・試験07、白シリコン＃１４・試験04</p></section><h2>実戦で使った六度の四</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>第48局、112〜124手後の攻防。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p><p>112手後には黒111合法手のうち104手に白の五度以内の強制連四があります。残る七手は黒が五連を迫る手でした。黒はJ13、A6、F6、F5、B4、M4と順に四を作り、白はそれぞれの勝ち点を受けました。</p><p>124手後には黒の全101合法手に白の強制勝ちを確認しました。反撃を使い切った実戦です。</p><h2>黒C6で両端を勝ち点にする</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="double.sgf" data-commentary="double.md"><figure><figcaption>112手後から両狙いを有効にした比較対局。</figcaption></figure></div><p><a href="double.sgf" download>棋譜（SGF）</a></p><p>112手後と114手後の黒C6には、A6とF6の二つの勝ち点があります。白の全合法応手113手と111手をそれぞれ調べ、どれにも黒の合法な五連が残ることを確認しました。114手後に黒がA6を選ぶと白はC6に打てるため、この勝ち筋が消えます。</p><h2>両狙いの設定を比較</h2><p>実戦の黒は即勝ち・即防御・先受けがオン、両狙いはオフ。既存のDoubleThreatだけを切り替えると、112・114手後の八対称でオフはC6を1/16、オンは16/16選びました。32継続382着手を合法再生し、オフは黒2勝・白5勝・9手数上限、オンは全16黒勝ちで各3着手でした。</p><p>黒の反撃は相手の連四を一時中断させます。両狙いまで作れるかを見つけると、反撃の機会を勝利に結び付けられます。<a href="/renju/tactics/1/">二つの勝ち手を作る作戦ノート</a>の追加例です。</p><details><summary>検証条件</summary><p>実戦本体SHA-256 <code>6A0D6205524D1DFC68D57B5E4896EA809D6C17AAB3A03B236287F1E1561718DC</code>、既存候補DLL <code>B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43</code>。新着4局370手を独立合法再生。連四防御240応答、および両狙いの連四オン・オフ比較224応答を合法確認。白応手224手、時間切れなし。別途、連四防御延長を新15局面・八対称で比較すると、五度以内の相手の強制勝ちが残った応答はオフ39/120、オン24/120でした。オンで残った24応答は第48局124・130・138手後に集中し、各局面で全合法手に白の強制勝ちがあると確認しました。実戦で選択を無効にした設定を比較しており、通常の棋力全体や他局面の勝敗の改善は今後の検証が必要です。既存の両狙いは既定オンで、ソース・配備の変更はありません。</p></details><p><a href="/renju/experiments/20261221-2250-renju-counter-four-exhaustion/">前回の反撃を使い切る研究</a></p></main></body></html>

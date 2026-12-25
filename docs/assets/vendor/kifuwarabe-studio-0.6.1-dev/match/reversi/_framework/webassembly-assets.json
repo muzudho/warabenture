@@ -1,0 +1,166 @@
+[
+  {
+    "sha256": "B7D6C8334990677AA4FBB834E4B6BDE0F07E930AAA0563E8099FE87F9A48E6AF",
+    "name": "dotnet.js"
+  },
+  {
+    "sha256": "1319C8D0DEBB4CDEEADCE5F4AD7FC705110C1B4A29B3A4064D0EC6687044486B",
+    "name": "dotnet.js.br"
+  },
+  {
+    "sha256": "F52FD6B36A396B0619A58A77CB40CE047ED3CE974F9D962738B50AAE40884611",
+    "name": "dotnet.js.gz"
+  },
+  {
+    "sha256": "F8DE4BEC21DCA77D94AA38AB6317628855E8D5C90AC43B73B009A0D8CD67B896",
+    "name": "dotnet.native.cj11zsjddl.js"
+  },
+  {
+    "sha256": "F99280FCF9E82D2B2659CE48FBD1450CA808B8B6494985DDBAA804160148D29B",
+    "name": "dotnet.native.cj11zsjddl.js.br"
+  },
+  {
+    "sha256": "57159C0E8F0421328BE00B0C995998E34C5BE7CC4C7BCD358B5174AEF6A0BAA8",
+    "name": "dotnet.native.cj11zsjddl.js.gz"
+  },
+  {
+    "sha256": "4C61835E4F0B7EA5A8EF15974C246198A83D0152ECEAF78F9DFF47FCD921B912",
+    "name": "dotnet.native.wxvg9kqido.wasm"
+  },
+  {
+    "sha256": "4CDC6ACB01F7DF604665FF9B2723923CE40A6B704ED8EC32584876C6E0067266",
+    "name": "dotnet.native.wxvg9kqido.wasm.br"
+  },
+  {
+    "sha256": "E0E3540F413B9582E66FEC952D6EBEE1C04F8E4194A269795D77E01C8778E01C",
+    "name": "dotnet.native.wxvg9kqido.wasm.gz"
+  },
+  {
+    "sha256": "F60876941BD7D863BCD187098E2AA592F4EA7FB81E48BB29201742DDDE37768D",
+    "name": "dotnet.runtime.er77secmon.js"
+  },
+  {
+    "sha256": "D6FF16A8228B313A9B513783262466C7BFCAC2C1799F7F08C6959A5B43D0F5DE",
+    "name": "dotnet.runtime.er77secmon.js.br"
+  },
+  {
+    "sha256": "411DC4DBFF80361FB58AB86D1DEC4578FBBD4CB48ED590555636F2E8F7CFF2BA",
+    "name": "dotnet.runtime.er77secmon.js.gz"
+  },
+  {
+    "sha256": "6423DA37DA94D9C6BDE45F31674F7C921433632E0866FAD44A6C0354F8E83A47",
+    "name": "KifuwarabeReversiPractice.odrow3beb2.wasm"
+  },
+  {
+    "sha256": "6CE21C48F74CDB9C49C7078C9B2647210CF45C8707CF6F5C28E2E2AC27FCD59D",
+    "name": "KifuwarabeReversiPractice.odrow3beb2.wasm.br"
+  },
+  {
+    "sha256": "7A9628FD740F6B795924CE705DBED93B8D5BF0907974D596CD897DD71B15A5EE",
+    "name": "KifuwarabeReversiPractice.odrow3beb2.wasm.gz"
+  },
+  {
+    "sha256": "CFC21F5E8BD655AE997EEC916138B707B1D290B83272C02A95C9F821B8C87310",
+    "name": "LICENSE.TXT"
+  },
+  {
+    "sha256": "F904BA8AFF466544CE85CA3038BB04F34B9F838971C29B5D8752F35637B5901E",
+    "name": "System.IO.Pipelines.b3ldvk867i.wasm"
+  },
+  {
+    "sha256": "6FC13049D34EA486C88ED8974137327389416936CF1DDB59EEB0360B49521AAC",
+    "name": "System.IO.Pipelines.b3ldvk867i.wasm.br"
+  },
+  {
+    "sha256": "EC214BA7F38B56AC98E7157DA1380A3498981A7D71DB46F192CEE2A971586D9A",
+    "name": "System.IO.Pipelines.b3ldvk867i.wasm.gz"
+  },
+  {
+    "sha256": "368B9B6CFA3F93349D337D29F50966D986F97B4D14E78D2827A4CEAAFEB613AA",
+    "name": "System.Linq.a08llhcabe.wasm"
+  },
+  {
+    "sha256": "652AAA110B0318A462B79AB6B7AB1D89F58F0C92027F272D4CF1469AF88CDD49",
+    "name": "System.Linq.a08llhcabe.wasm.br"
+  },
+  {
+    "sha256": "6872C31CFDAA852489B5EEE8BC484156CACB49BA2FA19D5043E68193454EA870",
+    "name": "System.Linq.a08llhcabe.wasm.gz"
+  },
+  {
+    "sha256": "CE3E60918CF34C5FFADB9EB492124DBEE1424AA5D4F69E060C58C1C960377460",
+    "name": "System.Memory.edxxiedan3.wasm"
+  },
+  {
+    "sha256": "3528D164CD4E9A66E1BA8BF10103B3DF78549BF8647CFB3B02E42F490F3C29DD",
+    "name": "System.Memory.edxxiedan3.wasm.br"
+  },
+  {
+    "sha256": "4776D4F7FF0E1ED184E3EB9C54EC79A8235F45661D6D2E3A6685E2169DB89828",
+    "name": "System.Memory.edxxiedan3.wasm.gz"
+  },
+  {
+    "sha256": "56676C819DC5C0B761CA53F5CA25CEC9DB706CE72CA3C8E3E242CDD87D2F179F",
+    "name": "System.Private.CoreLib.y9rpl7msza.wasm"
+  },
+  {
+    "sha256": "1113D015B55E24248A18342C3596275CC2F1D658F00D74541A29DD42FFBA8EFE",
+    "name": "System.Private.CoreLib.y9rpl7msza.wasm.br"
+  },
+  {
+    "sha256": "338A01B11864C2ECB023D179021DC9E68A0417A9A1A8F86CB1821A8B8171FAAC",
+    "name": "System.Private.CoreLib.y9rpl7msza.wasm.gz"
+  },
+  {
+    "sha256": "5CEC04E4C342DF78EDCB0D476C3AE75DB33D72E9D5F12BA6B8A17F61B62488C4",
+    "name": "System.Runtime.InteropServices.JavaScript.syckhhwkt6.wasm"
+  },
+  {
+    "sha256": "58C48A27FD3A77390D8235363D6C2532CBBB9383FC273EF37AB6E8B894B424A6",
+    "name": "System.Runtime.InteropServices.JavaScript.syckhhwkt6.wasm.br"
+  },
+  {
+    "sha256": "5AD66E945707B192CA1B58DCAA90F96C78E2328C591F10A5AB13B69E09D518C7",
+    "name": "System.Runtime.InteropServices.JavaScript.syckhhwkt6.wasm.gz"
+  },
+  {
+    "sha256": "E43B1DBDB6A3C2476B5C7660CAE951A428E5972C8FD1505117468127558A7E67",
+    "name": "System.Runtime.Numerics.sa212y3hkz.wasm"
+  },
+  {
+    "sha256": "D680E4895F4D4BCC86965568EEF0735B16838CF6F3A43FEF7FFC797D0565651E",
+    "name": "System.Runtime.Numerics.sa212y3hkz.wasm.br"
+  },
+  {
+    "sha256": "4BBEA8979F4BC6B69C152F7B09913460C57D3551920F44DD18125F0478F4CF3D",
+    "name": "System.Runtime.Numerics.sa212y3hkz.wasm.gz"
+  },
+  {
+    "sha256": "90E240D4F703365EF0DFC2C9858091C26AE4D9F851568F2FBEF8FA4B2B490FCC",
+    "name": "System.Text.Encodings.Web.g0eyaa7a0h.wasm"
+  },
+  {
+    "sha256": "3C597BFDF149C3FE9ECAF851A624AA1061D1299151E3B79879FE4EA4834780CC",
+    "name": "System.Text.Encodings.Web.g0eyaa7a0h.wasm.br"
+  },
+  {
+    "sha256": "5250563ADFB0245ED1B1ECC49F29AB85ACE395FC13BC693604D7DF7C16CCD47F",
+    "name": "System.Text.Encodings.Web.g0eyaa7a0h.wasm.gz"
+  },
+  {
+    "sha256": "D6D835B13961D5B8B83C8CDD19B770C3132F1D20B9933253B6D33D9B11021305",
+    "name": "System.Text.Json.a0240har79.wasm"
+  },
+  {
+    "sha256": "5136A2E7864FCF5C5D6E3A3A10504CF71A9EABE68A83CA4ABA96344103630C0A",
+    "name": "System.Text.Json.a0240har79.wasm.br"
+  },
+  {
+    "sha256": "2FE33BD60F05CF26C6084317A9F41849B37DA85F56A8688157E7547F510A3B96",
+    "name": "System.Text.Json.a0240har79.wasm.gz"
+  },
+  {
+    "sha256": "63602F4E12A4521C80C921FAF58BD2ABAABB376A5895DFE87857D4547C1C1179",
+    "name": "THIRD-PARTY-NOTICES.TXT"
+  }
+]

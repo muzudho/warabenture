@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白J8を先に防ぐ三つの場所と、黒の四で間に合わせる二つの場所 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-1152-renju-diagonal-three-five-responses/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>白J8を先に防ぐ三つの場所と、黒の四で間に合わせる二つの場所</h1><p class="intro">連珠の第61局で、白の斜めの飛び三を完成させるJ8を調べました。黒の受けだけでなく、黒が四を作る手も比較します。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19</p><p><strong>執筆</strong>　Codex</p><p><strong>対象</strong>　第61局22～27手目</p><p><strong>対局者</strong>　黒シリコン＃１４・試験06、白シリコン＃１４・試験07</p><p><strong>条件</strong>　15路・黒禁手・白長連、パスを含む合法手の列挙</p></section>
+<h2>白J8で斜めの四を作る</h2><p>白のH10、I9、K7は斜めの飛び三です。黒23手C5の後で白J8に打つと、G11とL6に白の五連ができます。黒の202合法応手すべてに白の即勝ちが残りました。</p><div data-article-replay="renju" data-kifu="white-win.sgf" data-commentary="white-win.md"><figure><figcaption>検討。黒G11に対して白L6が五連。</figcaption></figure></div>
+
+<h2>飛び三を防ぐ場所は三つ、四で先手を取る場所は二つ</h2><p>黒23手目の合法候補203通りを比較しました。</p><table><thead><tr><th>黒23手目の候補</th><th>個数</th><th>白J8に対する結果</th></tr></thead><tbody><tr><td>J8</td><td>1</td><td>白J8を占有</td></tr><tr><td>G11、L6</td><td>2</td><td>白の勝ち点が一点になる</td></tr><tr><td>L10、M10</td><td>2</td><td>白J8後に黒が即勝ち</td></tr><tr><td>その他（実戦C5を含む）</td><td>198</td><td>白J8後に黒即勝ちなし、白の勝ち点二点</td></tr></tbody></table>
+<div data-article-replay="renju" data-kifu="block.sgf" data-commentary="block.md"><figure><figcaption>検討。黒G11と黒L6で白の斜めの四の両端を止める。</figcaption></figure></div>
+
+<p>黒L10で先に四を作ると、白203合法応手の中で黒の即勝ちを止められるのはM10だけでした。黒M10の場合はL10だけです。白がJ8を選べば黒が先に勝ちます。</p><div data-article-replay="renju" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>検討。白J8を打つと黒M10が五連。</figcaption></figure></div>
+
+<h2>実戦の25手目で四の候補が増えた</h2><p>実戦の白24手目はH9、黒25手目はG14でした。白26手目もJ8を選ばずL15へ打ちました。25手目後も白J8による三手勝ちは残り、黒200合法応手を全検査しました。黒27手目には従来の五つに加えH14とJ14で四を作れるようになっています。白J8なら黒が反対側の一点から五連にします。実戦では黒がJ8そのものを占有しました。</p><div data-article-replay="renju" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦の22手目から28手目。</figcaption></figure></div>
+
+<p>相手の四を先に防ぐときは、空点の中央、両端、先に自分の四を作る場所を比べると選択肢が増えます。<a href="/renju/self-play/20261219-1137-silicone-forbidden-defense-becomes-threat/">同じ対局の65手目以降の研究</a>では禁手の変化も確認しました。</p>
+<details><summary>検証記録と限界</summary><p>OasisRenjuのルールを使用し、黒23・25・27手目の203・201・199合法候補を比較。白J8に対する即勝ちと勝ち点数を検査しました。白の別着手やさらに長い勝ち筋、実戦の最善手、エンジンの設定変更の効果は未判定です。元棋譜SHA-256 D0385F3C3507F3DF643F3E889EC97385BCDE61B4C830F37B7092610846AB0435。正式ソース・稼働エンジンは未変更です。</p></details></main></body></html>

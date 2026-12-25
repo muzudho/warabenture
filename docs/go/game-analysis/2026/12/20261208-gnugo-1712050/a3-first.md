@@ -2,7 +2,7 @@
 
 ## <span data-replay-at="game:71"><a href="#replay-board" data-replay-ply="71">比較の開始図</a></span>
 
-<span data-replay-at="game:71">実戦の71手目直後です。</span>
+<span data-replay-at="game:71">実戦の<a href="#replay-board" data-replay-ply="71">71手目</a>直後です。</span>
 
 ## <span data-replay-at="game:72"><a href="#replay-board" data-replay-ply="72">白A3</a></span>
 

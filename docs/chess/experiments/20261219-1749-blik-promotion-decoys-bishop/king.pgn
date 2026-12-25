@@ -1,0 +1,10 @@
+[Event "第66局・検討"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "1"]
+[White "Blik 試験 09 / MaxDepth 8"]
+[Black "Blik 試験 06 / Blik 5"]
+[Result "*"]
+[Termination "チェックメイト"]
+
+1. Nc3 c6 2. Ne4 d5 3. Nc3 Qa5 4. a3 d4 5. b4 Qe5 6. Nf3 Qf4 7. d3 Qf6 8. Ne4 Qf5 9. Nxd4 Qe5 10. c3 Nd7 11. Nc2 f5 12. f4 Qc7 13. Ng3 e5 14. fxe5 Qxe5 15. d4 Qe6 16. e3 f4 17. Ne2 fxe3 18. Qd3 Ngf6 19. Qxe3 Qe4 20. Bd2 Kd8 21. O-O-O Qxe3 22. Nxe3 Kc7 23. Nf4 Nb6 24. g4 Nxg4 25. Nd3 Nxe3 26. Bxe3 Nd5 27. Bf4+ Nxf4 28. Nxf4 g5 29. Ne2 a5 30. h4 Bg4 31. hxg5 Be7 32. g6 hxg6 33. Rxh8 Rxh8 34. bxa5 Bxa3+ 35. Kc2 Bf5+ 36. Kb3 Bd6 37. d5 c5 38. Kb2 Rh2 39. Kc1 c4 40. Rd4 Kb8 41. Rxc4 Ba3+ 42. Kd1 Bd3 43. Rd4 Bxe2+ 44. Bxe2 Rh1+ 45. Kd2 Rh2 46. d6 Bc5 47. d7 Rxe2+ 48. Kxe2 Be7 49. d8=Q+ Ka7 50. Qxe7 *

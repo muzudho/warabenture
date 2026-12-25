@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { formatSiteNavigation } from './site-navigation.mjs';
 const root = fileURLToPath(new URL('../docs/', import.meta.url));
 const port = Number(process.env.PORT || 8000);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');

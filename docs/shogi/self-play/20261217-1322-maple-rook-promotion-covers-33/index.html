@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飛車を成ると、３三への逃げ道が消える | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261217-1322-maple-rook-promotion-covers-33/">
-<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
 <script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
 </head>
 <body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
@@ -16,14 +17,30 @@
 </nav>
 </header>
 <main id="main">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261217-1222-maple-two-gold-moves-to-72/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/shogi/self-play/20261217-1422-maple-gold-guards-88/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
 <h1>飛車を成ると、３三への逃げ道が消える</h1><p class="lead">実戦では飛車が成らなくても詰みました。後手が先に３三を空けた検討では、飛車が成るかどうかで玉の逃げ道が変わります。</p>
-<section class="article-data" aria-label="対局データ">
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
 <p><strong>執筆日</strong>　2026-12-17</p><p><strong>執筆</strong>　Codex</p>
 <p><strong>対局日時</strong>　<time datetime="2026-12-17T13:22:19.0948115+09:00">2026年12月17日 13:22</time></p>
 <p><strong>対局条件</strong>　ローカルリーグ第15局。先手はメープル試験09「８系の現行ビルド」、後手は試験01のランダムムーブ。将棋10分、秒読み10秒。</p>
 <p><strong>結果</strong>　43手目▲２二飛で先手勝ち。</p>
-<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="plain.csa" download>飛車が成らない検討</a> ／ <a href="promoted.csa" download>飛車が成る検討</a>（CSA）</p></section>
+<p><strong>棋譜</strong>　<a href="game.csa" download>実戦</a> ／ <a href="plain.csa" download>飛車が成らない検討</a> ／ <a href="promoted.csa" download>飛車が成る検討</a>（CSA）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="先手" data-winner="true" data-player-source-name="メープル試験09"><strong>先手</strong><span class="article-data-player-identity">きふわらべメープル</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 09</span></span></p>
+<p class="article-data-player-name" data-player-side="後手" data-player-source-name="メープル試験01（ランダムムーブ）"><strong>後手</strong><span class="article-data-player-identity">きふわらべメープル</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 01 ／ ランダムムーブ</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>先手</figcaption></figure>
+  <figure data-character="randamushi"><img src="/assets/characters/randamushi-portrait-v1.png" width="120" height="168" alt="らんだむし"><figcaption>後手</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
 <h2>実戦は、２一のと金に守られた飛車で詰み</h2>
 <p>後手は42手目に４二から３二へ玉を移しました。先手の▲２二飛には、２一のと金が利いているため玉で飛車を取れません。３三には後手の歩があり、そこへも逃げられません。ここでは▲２二飛と▲２二飛成のどちらでも詰みます。</p>
 <div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。後手玉が３二に入り、と金に守られた▲２二飛で詰みます。</figcaption></figure></div>
@@ -33,6 +50,11 @@
 <p>同じ△３四歩に▲２二飛成なら、竜が斜め隣の３三に利きます。玉は３三へ逃げられず、合法な応手は△３二金だけになります。</p>
 <div data-article-replay="shogi" data-kifu="promoted.csa" data-commentary="promoted.md"><figure><figcaption>検討。飛車が成ると３三が竜の利きに入り、△３二金の合駒だけが残ります。</figcaption></figure></div>
 <details><summary>検証範囲</summary><p>実戦43手を合法再生し、後手42手目の全18合法手を調べました。直後に一手詰みを許したのは実戦の△３二玉だけです。△３四歩以降は、二つの飛車の王手に対する合法応手を比較しました。その先の勝敗は調べていません。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261217-1222-maple-two-gold-moves-to-72/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/shogi/self-play/20261217-1422-maple-gold-guards-88/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

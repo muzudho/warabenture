@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>石がなくなると、13枚のリードも守れない | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/reversi/self-play/20261224-0208-ebonite-stock-exhaustion/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/reversi.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/site-navigation.css"><script type="module" src="/assets/site-navigation.js"></script><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script></head>
+<body><header class="site-header wrap site-navigation-frame" data-site-navigation><a href="/">ワラベンチャー</a></header><main id="main" class="wrap reversi-research-page">
+<h1>石がなくなると、13枚のリードも守れない</h1>
+<p>13×8盤のローカルリーグ第4局。青は最後の持ち石を置いて三枚差のリードを得ましたが、琥珀はその後13枚も置くことができました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 02:08 JST<br><strong>対局者</strong>　きふわらべリバーシエボナイト #01（青）<br><strong>対局相手</strong>　同 #03（琥珀）<br><strong>対局条件</strong>　13×8盤、青37枚、琥珀63枚。双方v0.2.0、角優先・角を渡さない作戦ともにオフ<br><strong>実戦結果</strong>　青10対琥珀76</p></section>
+<h2>青の最後の着手から終局まで</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="record.json" data-commentary="actual.md"><figure id="actual-board"><figcaption>リーグ第4局の実戦。</figcaption></figure></div>
+<p><a href="record.ggf" download>実戦棋譜（GGF）</a>　<a href="record.json" download>全着手（JSON）</a></p>
+<p>青は73手目で持ち石を使い切り、残り12回の青手番ではすべてパスしました。置ける場所が盤上にあっても、持ち石が0枚なら着手できません。</p>
+<h2>もっと多く裏返すB8でも負ける</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="comparison.json" data-commentary="comparison.md"><figure id="comparison-board"><figcaption>72手目直後から、青の最後の一枚をB8に変更。</figcaption></figure></div>
+<p><a href="comparison.ggf" download>比較棋譜（GGF）</a>　<a href="comparison.json" download>比較手順（JSON）</a></p>
+<p>72手目直後から青の全10合法候補について、琥珀が直後に最も多く裏返せる手を調べました。</p>
+<table><thead><tr><th>73手目の青</th><th>直後の石数（青対琥珀）</th><th>琥珀の応手</th><th>応手直後の石数</th></tr></thead><tbody><tr><td>A2</td><td>42 対 31</td><td>D2</td><td>33 対 41</td></tr>
+<tr><td>B2</td><td>38 対 35</td><td>D2</td><td>29 対 45</td></tr>
+<tr><td>K2（実戦）</td><td>38 対 35</td><td>B8</td><td>32 対 42</td></tr>
+<tr><td>C3</td><td>40 対 33</td><td>D2</td><td>30 対 44</td></tr>
+<tr><td>J3</td><td>39 対 34</td><td>D2</td><td>30 対 44</td></tr>
+<tr><td>J4</td><td>40 対 33</td><td>K5</td><td>31 対 43</td></tr>
+<tr><td>A7</td><td>39 対 34</td><td>D2</td><td>30 対 44</td></tr>
+<tr><td>I7</td><td>40 対 33</td><td>D2</td><td>34 対 40</td></tr>
+<tr><td>K7</td><td>40 対 33</td><td>D2</td><td>31 対 43</td></tr>
+<tr><td>B8</td><td>43 対 30</td><td>D2</td><td>34 対 40</td></tr></tbody></table>
+<p>すべての候補で琥珀が直後にリードできます。以降、青は着手できず、青の盤上の石は増えません。琥珀の石は減りません。したがって、琥珀にはこの局面から勝ちを確保する応手が必ずあります。終局の点差まで最適化する必要はありません。</p>
+<p>このペアの第3局も同じ持ち石設定で青11対琥珀71でした。エンジンを入れ替えても琥珀が勝っています。第4局の証拠は、持ち石に大きな差があるルールでは、最後の一枚を置くよりも前の段階で相手の次の着手や合法手を減らす方法を探す必要があることを示します。具体的な改善手と勝率は今後の比較課題です。</p>
+<details><summary>検証条件</summary><p>第2〜7局の419手を独立した8方向の反転判定で再生し、着手、パス、持ち石、終局盤上枚数と勝敗を照合しました。第4局の72手目直後の全青候補10個について合法な琥珀応手を列挙しました。比較棋譜は、応手の反転枚数が最大になる手を優先し、同数なら上から左の順を選ぶ一例です。実戦エンジンの設定は変更していません。</p></details>
+<p>関連記事 <a href="/reversi/lessons/3/">気づき#3・持ち石が少なくなったら終局までの手数を数える</a> ／ <a href="/reversi/tactics/3/">作戦#3</a></p></main><footer class="site-footer wrap site-navigation-frame" data-site-navigation><a href="/reversi/">リバーシ研究の入口</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白の四連を止める一手が、黒の三々禁手になる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-0322-renju-forbidden-defense/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav>
+<h1>白の四連を止める一手が、黒の三々禁手になる</h1>
+<p class="intro">白の四連は片端しか空いていません。その一手を黒が打てれば防げますが、黒には三々の禁手があります。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　15路、中央H8から合法着手した比較3配置、盤の8対称。</p><p><a href="forbidden.sgf" download>禁手のため受けられない例</a> ／ <a href="shifted.sgf" download>一石を移した例</a> ／ <a href="white-defense.sgf" download>白の受けの例</a>（SGF）</p></section><h2>白H6で、黒の受けがなくなる</h2><p>白E6・F6・G6に白H6とつなげると、D6は黒石なので白の五連完成点はI6だけです。黒I6を仮に置くと縦のI5・I6・I7と斜めのH5・I6・J7の二つの三ができ、黒の三々禁手になります。</p><p>黒11手直後の白の全215合法候補を検査すると、H6だけが黒の全合法応手に対して次の白の勝ちを保証しました。白I6も四連を作りますが、黒H6で防げました。白H6後の黒212合法手（パスも含む）には黒の即勝ちもなく、すべて白I6の五連が残ります。</p><div data-article-replay="renju" data-kifu="forbidden.sgf" data-commentary="forbidden.md"><figure><figcaption>黒I6が三々禁手なので、黒A2のあと白I6で五連。</figcaption></figure></div><h2>黒石を一升ずらせば受けが合法になる</h2><p>同じ局面で黒J7をK7に移すと、斜めの三がなくなります。白H6のあと黒I6は合法で、即時に白の五連を防げます。黒石一つの位置で白H6の強制勝ちの有無が変わりました。</p><div data-article-replay="renju" data-kifu="shifted.sgf" data-commentary="shifted.md"><figure><figcaption>黒の一石を移した比較。I6が合法な受けになる。</figcaption></figure></div><h2>白が受ける場合</h2><p>黒がE6からH6に四連を作り、白D6で片端を塞いだ合法配置でも、白I6を置くと縦と斜めに白の三ができます。白には黒の三々制約がないのでI6で防げます。</p><div data-article-replay="renju" data-kifu="white-defense.sgf" data-commentary="white-defense.md"><figure><figcaption>白の受けには三々の禁手が適用されない。</figcaption></figure></div><h2>検証結果</h2><p>盤の8対称に変換した全24条件では、黒三々の形1,696合法応手すべてで白に即勝ちが残りました。一石を移した形では1,696応手中、各対称につきI6の一手だけが防御になりました。白の受けも1,720合法応手中、各対称につきI6の一手だけです。</p><p>現行シリコンソースの隔離ビルドでも、既存の連四オプションContinuousFourをオンにすると、三々で受けられない形の8対称すべてでH6相当を選択しました。オフの今回8試行では0件でした（通常候補に乱数があるため比率は参考）。一石を移した形ではオン・オフともH6相当を選びませんでした。32応答の合法性を確認し、最大約39msでした。新しい作戦を追加する必要は見つかっていません。</p><details><summary>エンジンの識別と限界</summary><p>隔離DLL SHA-256 19ECF4C2BC44F518CC86BBBEA31DF9DB97E6DEA7E9081119B07365D53B5E48F5。現実行シリコン＃14の本体はこのオプションに未対応です。今回の合法手検査は既存の連珠ルール実装で行い、実環境のエンジンや設定は変更していません。</p></details><p><a href="/renju/tactics/3/">作戦ノート3　四を続けて、二つの勝ち点を作る</a> ／ <a href="../20261219-0207-renju-zero-winning-endpoints/">黒の禁手によって四の勝ち点が減る例</a></p></main></body></html>

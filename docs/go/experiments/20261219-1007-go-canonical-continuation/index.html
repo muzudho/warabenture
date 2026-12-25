@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比較用の盤を同じ向きに揃えてから読む | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1007-go-canonical-continuation/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>比較用の盤を同じ向きに揃えてから読む</h1>
+<p class="lead">盤を回転させただけで、固定続行の得点が変わっていた。候補を打った後の盤を試しに一つの向きに統一すると、二つの局面で八つの向きすべての比較結果が一致した。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路ローカルリーグ第59局42・46手後<br><strong>条件</strong>　8対称形、固定続行、最大120着手、1.5秒、日本式参考点・コミ7</p></section>
+<h2>二つの局面を同じ条件で比べる</h2>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>白42手目と46手目の直後。黒の候補を比較する。</figcaption></figure></div>
+<p>候補を打った直後に、盤を左右反転や回転した八つの形から一つを選ぶ。盤面と直前の盤面を一定の順で並べて比較し、同じ形が残る場合には捕獲跡や保持している局面履歴なども比較する。その向きで模擬対局を進め、候補の座標を元の盤へ戻して結果を比較した。実戦側の盤はそのまま使う。</p>
+<h2>固定続行の結果</h2>
+<table><thead><tr><th>手数</th><th>候補</th><th>統一後の参考点</th><th>続行着手数</th></tr></thead><tbody><tr><td>42</td><td>C8</td><td>−10</td><td>35</td></tr><tr><td>42</td><td>E8</td><td>+17</td><td>49</td></tr><tr><td>42</td><td>H4</td><td>−10</td><td>35</td></tr><tr><td>46</td><td>D8</td><td>+28</td><td>54</td></tr><tr><td>46</td><td>G8</td><td>+32</td><td>64</td></tr></tbody></table>
+<p>統一前は42手後にC8が3回、E8が3回、H4が2回選ばれ、46手後はD8とG8が各4回選ばれた。統一後は42手後のE8と46手後のG8がともに八つの向きすべてで選ばれた。各候補の参考点と続行手数も全方向で一致した。オン・オフ全80枝が二パスで終了し、比較前後で元の盤面、手数、アゲハマの数に変化がないことを確認した。</p>
+<h2>次に確かめること</h2>
+<p>統一の方式によって今回の候補が選ばれたので、より強い選択になるかはまだ分からない。候補抽出自体の方向による差や、同点候補の選び方、コウと局面履歴を含む反例、実戦GTP経由の比較も必要になる。試作の固定続行は検証用で、実戦エンジンへは採用していない。</p>
+<details><summary>検証版と限界</summary><p>隔離試作DLLの SHA-256 <code>b0f704848cada41246ae6fd44dbbb36963c12b95acc42243daa84f0905189ee0</code>。32回の内部API比較、計80枝。死石未除去の日本式参考点を使っている。勝率や正式な勝敗への効果は未確定。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0952-go-continuation-symmetry/">同じ盤面を上下反転すると、継続比較の点まで変わった</a></p></main></body></html>

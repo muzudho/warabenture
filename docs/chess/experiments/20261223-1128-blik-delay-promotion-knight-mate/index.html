@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昇格できるポーンを残すと、二手詰みになる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261223-1128-blik-delay-promotion-knight-mate/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>昇格できるポーンを残すと、二手詰みになる</h1><p class="lead">ポーンをクイーンへ昇格させる手に王手が付きます。しかし、この局面の二手詰みは昇格を待つ手だけでした。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　ローカルリーグ第11局、33半手・白勝ち<br><strong>対局者</strong>　ブリキ試験07（白）、ランダムムーブ試験01（黒）</p></section>
+<h2>ポーンを残した実戦</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>第11局の30半手後から詰みまで。</figcaption></figure></div><p><a href="actual.pgn" download>棋譜（PGN）</a></p>
+<p>白のe7ポーンは黒キングの隣のd8とf8を攻撃しています。白Qe6はポーンを残したまま、e7・f7・d7付近をクイーンで制限します。黒が何を指しても白の次の一手で詰みます。</p>
+<h2>先に昇格するとどうなるか</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="promotion.pgn" data-commentary="promotion.md"><figure><figcaption>白exf8=Q+に黒Kxf8と応じる。</figcaption></figure></div><p><a href="promotion.pgn" download>棋譜（PGN）</a></p>
+<p>46の合法初手のうち、二手詰みを保証できたのはQe6だけでした。昇格する四候補はどれも王手ですが、黒Kxf8で昇格した駒を取られる応手があり、その後に一手詰みはありません。</p>
+<h2>二つのナイトが攻撃を分担する</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="bishop.pgn" data-commentary="bishop.md"><figure><figcaption>黒ビショップがe7ポーンを取った場合。</figcaption></figure></div><p><a href="bishop.pgn" download>棋譜（PGN）</a></p>
+<p>Qe6の後の黒12合法応手すべてで白の一手詰みを確認しました。黒Bxe7にはQxe7#、黒cxd5にはc8のナイトによるNxd6#、黒Nf7にはNc7#かNf6#があります。</p>
+<div data-article-replay="chess" data-replay-format="1" data-kifu="without-c8.pgn" data-commentary="without-c8.md"><figure><figcaption>c8の白ナイト一枚を除いた作成局面。</figcaption></figure></div><p><a href="without-c8.pgn" download>棋譜（PGN）</a></p><div data-article-replay="chess" data-replay-format="1" data-kifu="without-d5.pgn" data-commentary="without-d5.md"><figure><figcaption>d5の白ナイト一枚を除いた作成局面。</figcaption></figure></div><p><a href="without-d5.pgn" download>棋譜（PGN）</a></p>
+<p>c8のナイトを除くと黒cxd5、d5のナイトを除くと黒Nf7またはNf5が残ります。元の配置では、二つのナイトが違うマスに利いていることで、黒が一方の脅威を防いでも詰みが残ります。どちらを除いた局面にも二手詰みの初手はありませんでした。</p>
+<h2>思考エンジンの既存オプションを比較</h2>
+<table><thead><tr><th>深さ2・300ms</th><th>初手</th><th>比較対局の決着</th></tr></thead><tbody><tr><td>両オフ</td><td>exf8=Q+</td><td>5半手で詰み</td></tr><tr><td>静かな二手詰みのみ</td><td>Qe6</td><td>3半手で詰み</td></tr><tr><td>昇格の追加読みのみ</td><td>exf8=Q+</td><td>5半手で詰み</td></tr><tr><td>両オン</td><td>Qe6</td><td>3半手で詰み</td></tr></tbody></table>
+<p>静かな二手詰み（ReviewQuietEdgeMateInTwo）と昇格の追加読み（ReviewPromotionAtDepthThree）をオン・オフしました。黒白を入れ替えた比較でも同じ手数です。深さ4なら4設定すべてQe6相当を選びました。別の昇格可能局面である第8局を同様に比較すると、4設定いずれも15半手で詰みました。</p>
+<details><summary>検証条件</summary><p>新着8局302半手をPGNとJSONで照合、すべて合法・結果一致。第11局の実行本体SHA-256 <code>F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370</code>（白）。独立した合法手生成による二手詰み全46初手と12応手の確認、5根×先後交換×深さ2/4×4設定80合法応答、2根×先後交換×4設定16継続。比較DLL SHA-256 <code>2BA3B2706084B0BD747ADA86F252E3D52FB401FF10276BED6A22801729E5A2C3</code>。既存作戦の組合せ比較で、ソース・実配備の変更はありません。</p></details>
+<p>関連 <a href="/chess/experiments/20261222-0553-blik-quiet-edge-mate/">王手をせず、キャスリングやポーンの前進で二手詰み</a>、<a href="/chess/experiments/20261222-0046-blik-promotion-four-mate/">昇格を先にしても、ルークを先に動かしても四手詰み</a>。</p></main></body></html>

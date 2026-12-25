@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逃げられない連の呼吸点を埋めると、相手の手数が減る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261222-0452-go-doomed-chain-liberty-cost/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>逃げられない連の呼吸点を埋めると、相手の手数が減る</h1><p class="lead">囲まれた15石の連を守るつもりで下辺に一石を足すと、相手が取るために必要な手が一つ減りました。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　9路ローカルリーグ第54局<br><strong>対局者</strong>　ポリプロピレン試験06（黒）・試験05（白）<br><strong>対局条件</strong>　中国式、コミ7、110手、白50目勝ち</p></section><h2>逃げ場のない連を伸ばしてしまう</h2><div data-article-replay="go" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>54〜60手目の攻防。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p><h2>全合法手で比べる</h2><p>54手後、黒の15石にはD5、E1、F1、G1の四つの呼吸点があります。黒の合法手とパス28通りを調べ、白は対象連の呼吸点に打つ手だけを試し、黒の応手は全合法手を調べました。</p><table><thead><tr><th>黒の候補</th><th>白の最短保証捕獲手数（この読み）</th></tr></thead><tbody><tr><td>E1（実戦）、F1、G1、D5</td><td>3手</td></tr><tr><td>その他の23着手とパス</td><td>4手</td></tr></tbody></table><p>対象連を取られることが避けられない場合、自分から呼吸点を減らすと相手にかけさせる手間も減ります。J4など、他の場所で使える手を探す価値があります。これは局所捕獲の比較であり、対局全体での勝率や最善手は未検証です。</p><details><summary>検証条件と終局採点</summary><p>単純コウ・自殺手禁止で110手を独立合法再生。56手後は黒の全26合法手（パス込み）が白の2手以内に捕獲され、58手後は全23手で直後に捕獲されます。終局の面積は黒19・白62、コミ7で記録と一致。日本式CLIは3秒設定で時間切れなし、両連は一目二眼、囲み空点17点の局所再侵入条件を確認。日本式の仮集計は白45目ですが、正式な合意は別途必要です。思考エンジンへの着手変更は今回行っていません。</p></details><p>関連記事　<a href="../20261222-0352-go-shared-eyes-connection-score/">二つの連が眼を共有すると、つながなくても生きている</a></p></main></body></html>

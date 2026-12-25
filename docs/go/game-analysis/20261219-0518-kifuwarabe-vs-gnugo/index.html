@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取られる一石を利用して、二つの黒連をつなぐ | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-0518-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>取られる一石を利用して、二つの黒連をつなぐ</h1><p class="lead">すぐ取られる一石を伸ばしても逃げられないなら、相手がその一石を取る間に、別の連をつなげられる手を探してみました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 05:18 JST<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1717994局、9路、コミ7<br><strong>結果</strong>　118手、白88点勝ち（CGOS記録）</p><p><a href="game.sgf" download>実戦SGF</a></p></section>
+<h2>黒F3はどの手を打っても取られ得る</h2><p>白38 C2の直後、孤立した黒F3はE3一つのアタリです。実戦は黒39 G2と打ち、白40 E3でF3が取られました。白のD3を含む連とE4を含む連は六石につながります。その後、白76 D6で中央の黒十五石も取られ、終局図には黒石が残りませんでした。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒39 G2、白40 E3で黒一石を取る。</figcaption></figure></div>
+<p>この根の黒全44合法手（パス含む）を検査しました。いずれも次の白合法着手にF3を取る手がありました。黒E3だけは白の取り口をE2へ移せますが、その場合は黒E3・F3の二石が取られます。白はD3とF2の連を五石につなぎ、E4の白二石を別の連として残す形です。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root38-E3-E2-normal.sgf" data-commentary="old-opponent-root38-E3-E2-normal.md"><figure><figcaption>黒E3でF3を伸ばしても、白E2で二石が取られる。</figcaption></figure></div>
+<p>この二石取りの後、黒全44合法応手に対して白は次の一手でD3とE4の二連をつなげられます。捕獲地点を変えても白の連絡を一手で防ぎ続けることはできません。そこで別の利益を得られる候補を調べました。</p>
+<h2>黒F5を先に打つと、E5が二連の連絡点になる</h2><p>同じ白38手直後、黒C4の連は十石六呼吸点、黒G4の連は四石三呼吸点です。黒F5と打てば右の連が五石になり、E5で左の連にもつなげられます。白が実戦と同じE3で黒F3を取れば、黒E5で十六石七呼吸点の一連を作れます。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root38-F5-normal.sgf" data-commentary="old-opponent-root38-F5-normal.md"><figure><figcaption>黒39 F5、白40 E3、黒41 E5の検討。</figcaption></figure></div>
+<p>黒F5の後、白の全42合法応手（パス含む）を調べると、41応手後に黒は次の一手で両連をつなげました。白E5だけが直接の連絡を防ぐ手です。この手では黒F3は取られません。白はF3一石の捕獲とE5の連絡阻止を同時には実行できない形です。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root38-F5-E5-normal.sgf" data-commentary="old-opponent-root38-F5-E5-normal.md"><figure><figcaption>反例。白はF3を取らず、E5へ打って連絡を防ぐ。</figcaption></figure></div>
+<h2>全局対照では、F5も相手の応じ方次第</h2><p>38手後から隔離した同一エンジンで指定手の続きを打ちました。黒F5では比較相手が白E3を選び、黒E5が続いた場合の参考日本式点差は−11でした。黒G2が−33だった対照より改善しましたが、白40 E5を指定すると−35でした。黒E3を伸ばす対照は−40、白E2を即座に指定しても−40でした。</p>
+<h3>一手指定の比較</h3><table><thead><tr><th>指定着手</th><th>元の黒側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">G2</th><td>-33</td><td>46</td><td><a href="old-opponent-root38-G2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-G2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E3</th><td>-40</td><td>54</td><td><a href="old-opponent-root38-E3-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-E3-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">D4</th><td>-32</td><td>50</td><td><a href="old-opponent-root38-D4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-D4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E2</th><td>-38</td><td>62</td><td><a href="old-opponent-root38-E2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-E2-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">F5</th><td>-11</td><td>44</td><td><a href="old-opponent-root38-F5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-F5-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h3>白の応手も指定した比較</h3><table><thead><tr><th>指定着手</th><th>元の黒側の参考日本式点差</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">F5 → E5</th><td>-35</td><td>60</td><td><a href="old-opponent-root38-F5-E5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-F5-E5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E3 → E2</th><td>-40</td><td>54</td><td><a href="old-opponent-root38-E3-E2-normal.sgf" download>通常</a> ／ <a href="old-opponent-root38-E3-E2-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>全14局で色・コミの符号を交換しても対応する点差と着手数は同じでした。今回の比較に勝った黒はありません。取られる石を放っておくときも、その一手で何を得られるかを候補ごとに調べられる例として記録します。</p>
+<details><summary>検証条件</summary><p>実戦はCGOS第1717994局の終局ログから復元、独立合法118手。終局は黒0石・白58石、白地23、白が取った黒42石・黒が取った白0石。面積差W+88とCGOS記録が一致し、地と取った石・コミでの死石除去前日本式暫定差はW+72です。停止ステータスは2系、現在の同系DLL SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8Bとの一致を確認しました。同SHAの隔離本体、双方1手2.5秒で14局を比較し、全合法・二パス終局・独立得点一致を確認。対照は実戦相手GNU Goとの再試合ではありません。局所検証は単純コウ、自殺手禁止、パスを含みます。参考日本式点差は死石やセキの合意を反映しません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四石を救って二眼ができても、全盤では損をした | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261220-0616-go-rescue-versus-whole-board/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>四石を救って二眼ができても、全盤では損をした</h1><p class="lead">囲まれかけた四石を救う手を思考エンジンの候補に増やしました。石は生きましたが、終局まで打つと全盤の点差が悪化する例が見つかりました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　CGOS第1718623局29手後の局面を左右反転<br><strong>条件</strong>　9路、コミ7、暫定日本式得点、各手2秒上限</p><p><a href="/go/game-analysis/20261220-0228-gnugo-vs-kifuwarabe/">元の実戦棋譜分析</a> ／ <a href="off.sgf" download>オフSGF</a> ／ <a href="on.sgf" download>オンSGF</a></p></section><h2>救出の候補を増やす</h2><p>元の実戦では白C4を中心とする四石に、相手の短い捕獲が迫っていました。救出の候補B4・B5は空き三角、C3は団子石の順位で通常の比較から外れていました。隔離試作は、短い読みで捕獲の脅威を避ける四石連の候補にだけ、空き三角・団子石・線の順位の例外を設けます。地や眼を埋める手、直後に取られる手、反復、緊急手の既存検査は維持しました。</p><h2>従来の着手から対局を続ける</h2><div data-article-replay="go" data-replay-format="1" data-kifu="off.sgf" data-commentary="off.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><h2>救出候補を含めて対局を続ける</h2><div data-article-replay="go" data-replay-format="1" data-kifu="on.sgf" data-commentary="on.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><p>オンの対局では対象の石が黒に取られず、終局に右下10石の二眼が確認できました。しかし盤上のほかの石と地を失い、点差は悪化しました。</p><h2>読み方による比較</h2><table><thead><tr><th>同一局面の継続方式</th><th>オフ</th><th>オン</th></tr></thead><tbody><tr><td>最初の着手だけ比較、以後は通常の固定方針（白）</td><td>−35</td><td>+11</td></tr><tr><td>最初の着手だけ比較、色交換（黒）</td><td>−49</td><td>−3</td></tr><tr><td>各手で通常の継続探索（白）</td><td>−10</td><td>−43</td></tr><tr><td>各手で通常の継続探索、色交換（黒）</td><td>−24</td><td>−57</td></tr></tbody></table><p>固定の継続方針では候補を増やす効果が見えた一方、毎手の着手比較を使う対局では両色とも33目悪化しました。したがって、四石を救う手を増やすだけの試作は採用を見送りました。対象連の生存と、盤全体の得点を両方調べる必要があります。</p><details><summary>検証条件と限界</summary><p>元局面の8対称×色交換16組、60着手の固定継続比較では8組の暫定点差改善、8組同点。120着手では6組改善、10組同点、全候補の継続終了を確認。別の17局面の比較では同じ元対局の2局面だけ着手が変わりました。初手だけ比較した通常生成の6組は4改善・2同点。左右反転の毎手比較4局はすべて二パス終局、生成時間切れ0で、全着手を独立合法再生。暫定日本式得点も独立に一致しました。死活CLI日本式・上限3秒でオンの対象10石は二眼生き、時間切れなし。終局の死石を確定・除去していない暫定点差です。正式ソースと実稼働版への反映は保留しています。</p></details></main></body></html>

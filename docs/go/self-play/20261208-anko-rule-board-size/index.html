@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>餡子詰めルール｜白の生きた囲いに黒は二眼を作れるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/self-play/20261208-anko-rule-board-size/">
-<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/self-play.css"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes">
-<script src="/go/boards.js" defer></script><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="canonical" href="https://warabenture.com/go/self-play/20261208-anko-rule-board-size/"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/go/articles.css?v=20261220-square-labels"><link rel="stylesheet" href="/assets/research-world.css"><link rel="stylesheet" href="/assets/self-play.css"><link rel="stylesheet" href="/assets/go-board-controls.css?v=position-notes">
+<script src="/go/boards.js" defer></script><script src="/assets/go-board-controls.js?v=position-notes" type="module"></script><link rel="canonical" href="https://warabenture.com/go/self-play/20261208-anko-rule-board-size/"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results">
 <link rel="stylesheet" href="/assets/article-pager.css">
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
@@ -19,14 +19,24 @@
 </header>
 <main class="self-play-page">
 <nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
-  <a class="article-pager__previous" href="/go/self-play/20261208-anko-rule-8x8-wall-policy/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__previous" href="/go/self-play/20261201-reentry-baseline/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
   <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
-  <a class="article-pager__next" href="/go/self-play/20261213-0600-polypropylene-j4/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261208-anko-rule-8x8-wall-policy/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
 </nav>
 <nav class="self-play-nav" aria-label="記事の場所"><a href="../">自己対局分析の一覧</a></nav>
 <h1>餡子詰めルール｜白の生きた囲いに黒は二眼を作れるか</h1>
 <section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
-<p><strong>執筆日：</strong><time datetime="2026-12-08">2026年12月8日</time><br><strong>執筆：</strong>Codex（AI Agent）<br><strong>対局者：</strong>餡子詰めルール研究用プログラム<br><strong>棋譜：</strong><a href="replay.sgf" download>13路の第１局（SGF）</a> ／ <a href="4x4.sgf" download>4×4の二連続パス（SGF）</a></p>
+<p><strong>執筆日：</strong><time datetime="2026-12-08">2026年12月8日</time><br><strong>執筆：</strong>Codex（AI Agent）<br><span hidden data-player-source-row><strong>対局者：</strong>餡子詰めルール研究用プログラム<br></span><strong>棋譜：</strong><a href="replay.sgf" download>13路の第１局（SGF）</a> ／ <a href="4x4.sgf" download>4×4の二連続パス（SGF）</a></p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="黒" data-player-source-name="餡子詰めルール研究用プログラム"><strong>黒</strong><span class="article-data-player-identity">餡子詰めルール研究用プログラム</span></p>
+<p class="article-data-player-name" data-player-side="白" data-player-source-name="餡子詰めルール研究用プログラム"><strong>白</strong><span class="article-data-player-identity">餡子詰めルール研究用プログラム</span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
 </section>
 
 
@@ -1212,9 +1222,9 @@
 <details class="article-note"><summary>得点の内訳と読みの範囲</summary><p>９路、コミ７目。先に入った図で白６石を除くと、黒は地24−被捕獲２＝22目、白は地２−被捕獲32＋コミ７＝−23目。遅く入った図は黒20−２＝18目、白２−30＋７＝−21目。面積採点では先に入った図が黒35目差から黒50目差に変わり、遅く入った図と同じになる。実戦の結果も黒50目勝ちだが、手順は異なる。</p><p>黒の詰め方６順について、両方の手番からパスを含む白の全合法応手を単純コウで調べた。研究版でも回転・反転と色交換の16通りで同じ６石を検出した。ここで補正したのは検討１の６石だけ。公式の死活裁定や最善手の証明ではない。</p></details>
 </section>
 <nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
-  <a class="article-pager__previous" href="/go/self-play/20261208-anko-rule-8x8-wall-policy/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__previous" href="/go/self-play/20261201-reentry-baseline/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
   <a class="article-pager__index" href="/go/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
-  <a class="article-pager__next" href="/go/self-play/20261213-0600-polypropylene-j4/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+  <a class="article-pager__next" href="/go/self-play/20261208-anko-rule-8x8-wall-policy/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
 </nav>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>

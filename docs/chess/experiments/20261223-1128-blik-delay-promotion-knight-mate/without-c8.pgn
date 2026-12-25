@@ -1,0 +1,11 @@
+[Event "Blik constructed comparison"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4kb1r/4P2p/2pp2pn/pp1N4/8/8/PPPPQPPP/R1B1K2R w KQk - 0 16"]
+
+16. Qe6 cxd5 *

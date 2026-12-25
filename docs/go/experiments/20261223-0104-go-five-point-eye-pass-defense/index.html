@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五目と一目の眼があっても、手を抜くと取られる形がある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261223-0104-go-five-point-eye-pass-defense/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main" class="wrap"><h1>五目と一目の眼があっても、手を抜くと取られる形がある</h1>
+<p class="lead">五つの空点からなる眼を12形に分け、離れた一目眼を追加した場合と比較しました。十字形には黒が手を抜き続けると取られる興味深い例がありました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検証条件</strong>　9路、白先、外側の白の二眼を固定した作成局面</p></section>
+<h2>五目だけのP字では中心が急所</h2><div data-article-replay="go" data-replay-format="1" data-kifu="p-alone.sgf" data-commentary="p-alone.md"><figure><figcaption>白D5からの捕獲手順の一例。</figcaption></figure></div><p><a href="p-alone.sgf" download>棋譜（SGF）</a></p>
+<p>白D5に対して黒の全局所応手を調べると、白が有限手で外側の黒連を取る方針が見つかりました。</p>
+<h2>別の一目眼を追加する</h2><div data-article-replay="go" data-replay-format="1" data-kifu="p-pair.sgf" data-commentary="p-pair.md"><figure><figcaption>P字の五目と独立した一目眼G3を持つ場合。</figcaption></figure></div><p><a href="p-pair.sgf" download>棋譜（SGF）</a></p>
+<p>同じ白D5に対し、黒が7交互着手以内に二眼を作れる方針へ変わりました。十字形の中央への侵入でも同じ結果です。</p>
+<h2>十字では、手を抜き続けると捕まる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="x-pair.sgf" data-commentary="x-pair.md"><figure><figcaption>黒が応じると、十字の中央から入った白を取れます。</figcaption></figure></div><p><a href="x-pair.sgf" download>棋譜（SGF）</a></p><div data-article-replay="go" data-replay-format="1" data-kifu="x-pass.sgf" data-commentary="x-pass.md"><figure><figcaption>黒が毎回パスする条件で、白が腕の四点から入る反例。</figcaption></figure></div><p><a href="x-pass.sgf" download>棋譜（SGF）</a></p>
+<p>白が四方向の腕を占めると、その白石の呼吸点である十字中央D5は空いています。しかしD5は黒石に直接接していないので、黒連の呼吸点ではありません。白が離れたG3へ入ることで黒連を取れます。P字では全五点が黒連の呼吸点で、同じ黒パスの条件で捕獲する手順は見つかりませんでした。31状態ずつをすべて調べた結果です。</p>
+<h2>五つの連結点をすべて比較</h2>
+<table><thead><tr><th>五目の形</th><th>別眼なし</th><th>一目眼あり</th></tr></thead><tbody><tr><td>P字・十字</td><td>各4/5黒二眼、1/5白捕獲</td><td>各5/5黒二眼</td></tr><tr><td>残り10形</td><td>各5/5黒二眼</td><td>各5/5黒二眼</td></tr></tbody></table>
+<p>平行移動・回転・反転で同型を除いた12種類を対象に、白の合法な初着5点ずつを比較しました。別眼なしでは58初着で黒二眼、2初着で白捕獲。別眼ありは60初着すべて黒二眼となり、別の探索で白侵入石の捕獲も全60初着で保証できました。最長7交互着手です。</p>
+<details><summary>検証手順と死活の下調べ</summary><p>単純コウ・自殺手禁止。元の空点と追加の一目眼・パスを合法手として列挙し、独立した真の一目眼二つ、元の黒連の捕獲、二パスを区別しました。24局面35,904状態・69,915遷移を逆向き伝播。白侵入石の捕獲は別に20,299状態・37,695遷移。黒のパスのみの比較では五目の領域とG3に白が置く全合法枝を探索しました。局所モデルの結果です。</p><p>死活判定CLIを日本式・各3秒で14局面、追加探索を各10秒で2局面に実行しました。時間切れはありません。P字と一目眼の初期黒は静的な生き、十字と一目眼の初期黒は保留。白D5侵入後の黒・侵入白は、通常と追加探索でも両形とも保留でした。白捕獲後の黒二眼は両形とも生きと判定されました。パスの比較では黒連が盤上から消える手まで合法再生しました。この結果から、応手で二眼を確保できる形と、応手せずとも守れる形を区別する意義が分かります。検証DLL <code>F7455A4A9B02A62BD316C5E916DAF14AFD13522401366C5548D1CA81BAE58C5F</code>。エンジンの静的生存条件、採点、実配備は変更していません。</p></details>
+<p>関連 <a href="../20261222-1906-go-four-point-eye-and-second-eye/">四目眼は、形ともう一つの眼で結果が変わる</a>、<a href="../20261218-1207-five-point-cross-or-tee/">五つの空点、十字形とT字形の比較</a>。</p></main></body></html>

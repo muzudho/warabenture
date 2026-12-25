@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呼吸点の増えない連絡を、パスと比較する | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0822-short-connection-pass/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>呼吸点の増えない連絡を、パスと比較する</h1>
+<p class="lead">石をつなげても呼吸点が増えず、取られることを防げない場合があります。元の連絡手を残したままパスを比較する方法を試作しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　GNU Goとの実戦六局、9路<br><strong>関連研究</strong>　<a href="/go/game-analysis/20261219-0754-kifuwarabe-vs-gnugo/">一石を取って呼吸点が増えても、連絡すれば生きられるとは限らない</a></p></section>
+<h2>限定した連絡の形を調べる</h2><p>つなぐ味方の連が二つ以上あり、各二呼吸点以下、連絡後も呼吸点が最大の事前呼吸点数を超えず、十二石以下となる手を候補にしました。捕獲・アタリ・一目眼の形成などは除いて、相手は対象連の呼吸点、守る側は全合法手とパスを検査し、相手二回の着手で取り切れるか調べました。</p>
+<p>実戦六局の重複を除いた二十八件の連絡手のうち、条件に合った四件すべてで短期捕獲を保証できました。盤上の別候補も含めた三十三件すべてで保証でき、八方向と黒白反転の計528条件でも同じ結果です。既存の短延長をパスと比較する処理は、四件とも連絡手を対象にしておらず、パスは候補にありませんでした。</p>
+<h2>連絡手を残し、パスも固定継続で比較</h2><p>四つの実戦根で、元の連絡とパスを同じ継続方針で二パス終局まで比較しました。いずれも最大120続行着手、二候補合計1.5秒以内です。</p><table><thead><tr><th>対局・黒着手数</th><th>元の連絡と参考点差</th><th>パスの参考点差</th></tr></thead><tbody><tr><th scope="row">1717994 63</th><td>J8 -79<br><a href="1717994-63-J8-normal.sgf" download>通常</a> ／ <a href="1717994-63-J8-reverse.sgf" download>色反転</a></td><td>PASS -77<br><a href="1717994-63-PASS-normal.sgf" download>通常</a> ／ <a href="1717994-63-PASS-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1718040 65</th><td>J5 -77<br><a href="1718040-65-J5-normal.sgf" download>通常</a> ／ <a href="1718040-65-J5-reverse.sgf" download>色反転</a></td><td>PASS -76<br><a href="1718040-65-PASS-normal.sgf" download>通常</a> ／ <a href="1718040-65-PASS-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1718075 55</th><td>J8 -32<br><a href="1718075-55-J8-normal.sgf" download>通常</a> ／ <a href="1718075-55-J8-reverse.sgf" download>色反転</a></td><td>PASS -32<br><a href="1718075-55-PASS-normal.sgf" download>通常</a> ／ <a href="1718075-55-PASS-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">1718075 79</th><td>J1 -35<br><a href="1718075-79-J1-normal.sgf" download>通常</a> ／ <a href="1718075-79-J1-reverse.sgf" download>色反転</a></td><td>PASS -32<br><a href="1718075-79-PASS-normal.sgf" download>通常</a> ／ <a href="1718075-79-PASS-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>パスで三根の参考点差が改善し、一根では同点でした。四根はいずれの候補でも負けており、勝率改善は未確認です。黒79 J1の場合は次の二つの変化になります。</p>
+<div data-article-replay="go" data-kifu="1718075-79-J1-normal.sgf" data-commentary="1718075-79-J1-normal.md"><figure><figcaption>実戦と同じJ1から固定継続。黒の参考日本式差−35。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="1718075-79-PASS-normal.sgf" data-commentary="1718075-79-PASS-normal.md"><figure><figcaption>同じ根でパスする比較。参考日本式差−32。</figcaption></figure></div>
+<h2>作戦を切り替える隔離試作</h2><p>新しい候補を <code>CompareShortFailedConnections</code> オプションで切り替える隔離版を作りました。既定はオフです。既存の候補を取り除かず、上の条件と短期捕獲の読みを満たす場合だけパスを比較候補に加えます。GTPで旧版、新版オフ、新版オンの計27合法着手を確認しました。新版オフは旧版と九根すべて一致、新版オンは点差改善の三根でパス、同点の一根で従来着手を維持しました。終局まで生きた左の連へつなぐ五負例にも変更はありませんでした。</p>
+<details><summary>検証条件と限界</summary><p>隔離版の固定比較は16枝すべてを独立合法再生し、二パス終局と死石除去前日本式暫定差、色交換後の点差・手数一致を確認しました。候補試作の構造条件には既知の生き石や前のパスなどを追加し、512節点・35ms以内の捕獲読みと既存の親期限を使用しています。GTP最大応答936ms。候補版の全回帰検査と異なる実戦相手との勝率比較は未実施なので採用・実配備は保留しました。</p></details><h2>追加検証（08:37）</h2>
+<p>実戦に出た連絡と、着手候補になり得る短期捕獲の形から重複する根を除いて50局面へ広げました。通常版・現行ソースの直前版・隔離版オフ／オンの計200着手を独立に合法再生しました。隔離版オフは両旧版と50局面すべて一致し、オンで変わったのは前述の三根だけでした。残り47局面はそのままです。2.5秒の思考設定でオンの最大応答は1514ms、中央値65.5ms、オフは最大1460ms、中央値68.5msでした。実測値は一回の比較であり、速度の向上を保証するものではありません。</p>
+<p>GNU Go戦1718075の黒79 J1について回転・反転8方向と黒白交換で捕獲根拠を確認し、黒17の健全な連絡、局面の保存、未完の試行での通常候補への復帰、設定の保持も回帰に加えました。隔離版は全92,145検査に成功し、CLI設定のオン／オフが再起動後も反映されました。既定オフとして正式ソースへ反映しましたが、継続比較の四根はすべて負けています。実配備と勝率の向上についてはさらに確認が要ります。</p>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

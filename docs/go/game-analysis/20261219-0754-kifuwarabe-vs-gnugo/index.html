@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一石を取って呼吸点が増えても、連絡すれば生きられるとは限らない | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-0754-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>一石を取って呼吸点が増えても、連絡すれば生きられるとは限らない</h1>
+<p class="lead">今回の対局では左の黒石に二眼ができ、終局まで二十一石が残りました。一方、右下では相手の石を取って呼吸点を増やしたのに、最後は連絡した石まで取られました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 07:54 JST<br><strong>対局者</strong>　黒きふわらべ<br><strong>対局相手</strong>　白GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718075局、9路、コミ7<br><strong>結果</strong>　88手、白42点勝ち（CGOS記録）</p><p><a href="game.sgf" download>実戦SGF</a></p></section>
+<h2>黒41 A4で二眼ができた</h2>
+<p>白40 D8の直後、D6には黒の眼ができていますが、B4の隣のA4はまだ空点です。黒41 A4によって、十八石の同じ連に属する黒石がB4とD6の上下左右をすべて囲みました。どちらへ白が一手打っても、もう一方の呼吸点が残るため白石は自殺手です。</p>
+<p>黒49 A5、51 A6、57 D4でその黒連は二十一石に増えましたが、二眼の位置は同じです。これら三手の全局での価値は比較していません。白58 B6の後にはB4とD6の二呼吸点だけになり、終局まで二眼を保っています。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。左のB4・D6の二眼と、右下の黒六石の攻防。</figcaption></figure></div>
+<h2>右下の六石を、その場で伸ばすとすぐ取られる</h2>
+<p>白72 G3の直後、右下のF4を含む黒六石の呼吸点はF3・G5です。黒73 F3と伸びれば七石になりますが、増えた石は新しい呼吸点を持たず、白74 G5で七石が取られます。黒73 G5から打っても、白F3で取られます。</p>
+<div data-article-replay="go" data-kifu="direct-extension.sgf" data-commentary="direct-extension.md"><figure><figcaption>黒F3へ伸びた変化。白G5で七石を取る。</figcaption></figure></div>
+<h2>離れたところで一石を取ると、呼吸点が増えた</h2>
+<p>実戦では黒73 H1と打ち、孤立していた白J1を取りました。ここではH1の黒石とF4の黒連はまだ別々ですが、白J1が消えたため、右下の黒六石にはF3・G5・J1の三呼吸点ができます。72手直後の黒十二合法手（パスを含む）の中で、この六石の呼吸点を増やせた手はH1だけでした。</p>
+<p>ただし、白74 G5の後にはまたF3・J1の二つになります。白72手直後の黒全十二候補について、白が最大三回打つと対象の六石を強制捕獲できる手順を確認しました。H1で石を取る場合も含まれます。白74 G5直後に絞ると、黒全十一合法手のどれに対しても白二着以内の捕獲を保証できました。</p>
+<h2>つないで八石になっても、呼吸点は二つのまま</h2>
+<p>実戦の黒79 J1では、H1を含む右下の黒八石がつながりました。しかし新しい呼吸点はF3・G1の二つで、着手前のF3・J1から個数は増えていません。白82 G1によってアタリとなり、白86 F3で八石が取られました。</p>
+<p>同じ白74 G5の直後に黒75 J1と打つ変化でも、白G1、黒パス、白F3で八石を取れます。</p>
+<div data-article-replay="go" data-kifu="capture-connect.sgf" data-commentary="capture-connect.md"><figure><figcaption>変化。間接救出からつなぐと八石になるが、白F3ですべて取られる。</figcaption></figure></div>
+<p>黒75でパスする変化では白F3、黒パス、白J1で元の六石が取られますが、H1の黒一石は取り残されます。取られる石を増やすつなぎを評価する際は、それによって増える呼吸点や別の利益も確認したいところです。</p>
+<div data-article-replay="go" data-kifu="capture-pass.sgf" data-commentary="capture-pass.md"><figure><figcaption>変化。連絡しなければ、最初は白J1で六石が取られる。</figcaption></figure></div>
+<p><a href="direct-extension.sgf" download>直接伸びる変化SGF</a> ／ <a href="capture-connect.sgf" download>連絡する変化SGF</a> ／ <a href="capture-pass.sgf" download>パスする変化SGF</a></p>
+<h2>現在の四作戦でも着手は同じだった</h2>
+<p>実戦開始時と同じ対局版に八つの局面を入力して調べると、黒41 A4、57 D4、59パス、71 J2、73 H1、75パス、79 J1、83パスの着手をすべて再現しました。隔離した新しい版でも、追加四作戦をオン・オフした両条件で同じ着手を選びました。呼吸点の増加が一時的な場合に、さらにどのくらいの捕獲損を生むかを読む余地があります。</p>
+<details><summary>検証条件</summary><p>終局ログから88手を復元して独立合法再生しました。終局の黒21石・白42石、黒地2・白地16、黒が取った白1石・白が取った黒17石から面積差W+42、参考日本式差W+37です。死活CLIの隔離版9FC6FEA601E28A3BA81D8AF9005E1D0EA29A7348360903FD84AD94CDE5154CE9で、88手後、日本式、timeout 3秒を検査。黒21石・白38石は同じ連に独立一目眼が二つある生き石、白4石も静的領域条件で生き石と判定されました。探索時間90.9ms、節点0、時間切れ・予算切れなし、正式勝敗は未確定・合意要求あり。短期捕獲は守る側の全合法手を列挙し、攻める側は対象連の呼吸点を候補にしています。GTP比較は対局版62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8B（日本式7.5秒）と隔離版（日本式2.5秒、餡子詰め回避オン、追加四作戦オン/オフ）で各八根、計24合法手、最大応答336msでした。変化棋譜の短期捕獲から全盤の勝敗や着手の最善性までは断定しません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

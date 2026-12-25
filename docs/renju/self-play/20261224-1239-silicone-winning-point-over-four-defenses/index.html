@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四度受けた黒に、ずっと五連の勝ち点があった | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/self-play/20261224-1239-silicone-winning-point-over-four-defenses/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.4.0'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/self-play/" aria-label="連珠の自己対局分析" title="連珠の自己対局分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><h1>四度受けた黒に、ずっと五連の勝ち点があった</h1>
+<p class="intro">連珠リーグ第34局。黒は白の五連を四度止めました。その間、黒はK1を埋めれば一手で勝てる状態でした。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 12:39（日本時間）<br><strong>対局者</strong>　黒 シリコン＃14 試験03（即勝ちオフ、受けオン）<br><strong>対局相手</strong>　白 シリコン＃14 試験05（即勝ちオン、受けオフ）<br><strong>結果</strong>　87手、黒勝ち</p></section>
+<h2>一つずつなら止められる</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の四つの受けと、最後の黒五連。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>黒のK1は、31手目の時点から終局まで、黒が打てば連続する五石を作れる合法手でした。その29回の黒手番の途中で、黒はE5、E12、L8、D5に打ち、その時点に白が持っていた一つの勝ち点をそれぞれ消しました。</p>
+<h2>最初に受けた場面で、先に勝つ</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="early.sgf" data-commentary="early.md"><figure><figcaption>38手直後から黒K1へ打つ検討。</figcaption></figure></div><p><a href="early.sgf" download>棋譜（SGF）</a></p>
+<p>39手目の黒には、白E5をふさぐ手と、K1で対局を終える手がありました。実戦の最後では状況が変わり、白にはF7とJ7の二つが残りました。黒の合法手140手を調べると、黒F11かK1ならその場で勝ち、ほかの138手では白の勝ち点が少なくとも一つ残ります。</p>
+<h2>「即勝ち」を切り替えて再現する</h2><p>実戦と同じ本体の隔離コピーで、「即勝ち」（ImmediateWin）だけを切り替えました。「受け」（ImmediateDefense）はオンのままです。黒の6局面を使い、うち5局面は回転と反転を含む四つの向きで比較しました。21応答ずつを調べると、即勝ちオンでは全件で五連を選び、オフでは五連を選んだ応答がなく、そのうち16件は相手の勝ち点をふさぎました。</p>
+<details><summary>検証条件</summary><p>終局4局202手を独立再生して記録と照合。15路で黒の三々・四々・長連を禁手として判定しました。同一本体の試験42応答はすべて合法。オンの外部応答時間は最大3.2msでした。実際のリーグ設定は維持しています。</p></details>
+<p>関連 <a href="/renju/lessons/1/">相手の四を止める前に、自分の五連を探す</a> ／ <a href="/renju/tactics/7/">相手の四の五連完成点をふさぐ</a></p></main></body></html>

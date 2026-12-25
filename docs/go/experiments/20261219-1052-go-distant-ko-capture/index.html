@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>離れたところでコウが始まると、小連の捕獲まで保留になった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1052-go-distant-ko-capture/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>離れたところでコウが始まると、小連の捕獲まで保留になった</h1>
+<p class="lead">ポリプロピレンが19路で短い捕獲の証拠を見送った五つの連を再調査した。対象の石を取り返せるコウだけでなく、離れた場所のコウによって探索が中断する場合が見つかった。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　UEC杯第1日第1局402手後、第1日第2局367手後、第2日第7局424手後<br><strong>条件</strong>　19路、単純コウ、自殺手禁止、攻撃側は対象連の呼吸点、守備側は全合法手、攻撃は二着手まで</p></section>
+<h2>対象石そのものがコウの場合</h2>
+<div data-article-replay="go" data-kifu="local-ko.sgf" data-commentary="local-ko.md"><figure><figcaption>白O11を取っても、白が別の場所へ一手打ってから取り返せる検討。</figcaption></figure></div>
+<p>第1日第1局の白O11は黒O10に取られる。黒O10の呼吸点はO11だけで、コウが成立する。白O11へ直ちに打つと非合法だが、検討の白D16、黒パスの後なら白O11で黒O10を取り返せた。ここで白石が一時盤上から消えたという証拠があっても、その局所のコウを解決したことにはならない。</p>
+<h2>対象連と離れたコウが成立した場合</h2>
+<div data-article-replay="go" data-kifu="far-ko.sgf" data-commentary="far-ko.md"><figure><figcaption>第1日第2局の黒L14。白の検討パスを挟み、守備側先着を再現する。</figcaption></figure></div>
+<p>黒L14を守る側が黒A18に打ち、白L15と呼吸点を埋めたとする。続いて黒A16で白A17を取ると、A16とA17にコウが生じた。ここで従来の追加探索は保守的に保留へ進むが、単純コウの合法手を調べると白M15で黒L14、M14、M13の三石を取れる。コウの二交点と対象連との最短距離は上下左右の歩数で12だった。</p>
+<div data-article-replay="go" data-kifu="far-ko-27.sgf" data-commentary="far-ko-27.md"><figure><figcaption>第2日第7局の白N1を守る側が先着する検討。</figcaption></figure></div>
+<p>同様に白N1の三石を対象としたとき、白B19、黒M1、白D19という進行でC19とD19にコウが生じる。対象連から最短27交点離れているが、追加探索ではこの枝も保留される。実際の検討上は黒Q1に打って三石を取れた。</p>
+<h2>コウの扱いを変えて比較する</h2>
+<p>同じ五連を独立の合法手検査で調べ、コウが生じる枝をすべて保留する場合と、対象連に触れる距離1以内のコウだけを保留する場合を比較した。後者も単純コウの打ち直し禁止を維持する。</p>
+<table><thead><tr><th>対象連</th><th>全コウを保留</th><th>近接するコウを保留</th><th>最初の保留理由の距離</th></tr></thead><tbody>
+<tr><td>白O11</td><td>保留</td><td>保留</td><td>0</td></tr><tr><td>黒L14</td><td>保留</td><td>有限捕獲</td><td>12</td></tr><tr><td>黒S14</td><td>保留</td><td>有限捕獲</td><td>19</td></tr><tr><td>黒A13</td><td>保留</td><td>有限捕獲</td><td>3</td></tr><tr><td>白N1</td><td>保留</td><td>有限捕獲</td><td>27</td></tr></tbody></table>
+<p>黒S14ではさらに黒T12、白T14、黒S11でS11とS12に生じる距離1のコウも確認した。この枝を保留しても、白T13で先に黒T12を取る別の攻撃を調べることで捕獲の証拠を得た。</p>
+<p>この四連については、近接するコウを保留する試験で、攻撃先と防御先の両方から二着手以内の捕獲の証拠が得られた。どのコウを遠いと扱うかはさらに検証が必要だ。離れていてもコウ材、逃げ道、連絡への影響があり得るので、距離だけで死石を認定しない。</p>
+<h2>11:07の追検証　単純コウ条件の証拠を別項目にする</h2>
+<p>ポリプロピレンの19路追加診断に、保守的な一次検討でコウまたは反復のため保留になった連だけ、単純コウの合法性を適用して改めて有限捕獲を調べる処理を加えた。盤全体での死活判断には引き続き一次検討の結果を使う。</p>
+<p><code>--deep-capture</code> の <code>Review.DeepCapture.Candidates</code> に、該当する連だけ <code>ConditionalSimpleKoCapture</code> が付く。<code>Status</code> の <code>FiniteCapture</code> は、攻撃先・防御先の両方から二着手までに元の連を捕獲できるという条件付きの証拠。捕獲直後の再捕獲やコウ材の勝負は結論に含まれない。</p>
+<table><thead><tr><th>大会棋譜</th><th>条件付き追加検索</th><th>有限捕獲が確認できた連</th></tr></thead><tbody><tr><td>第1日第1局</td><td>6連</td><td>O11</td></tr><tr><td>第1日第2局</td><td>8連</td><td>L14・S14・A13</td></tr><tr><td>第1日第7局</td><td>2連</td><td>なし</td></tr><tr><td>第2日第7局</td><td>2連</td><td>N1</td></tr></tbody></table>
+<p>大会八局を日本式・中国式各3秒で検討し、両方式で18連のうち5連にこの条件付き証拠を得た。独立検証の五つの連と一致した。元の通常判定と一次検討の全候補は16試行すべて一致し、O11も引き続き保留のまま。最大実測1.56秒で、0秒の指定では追加証拠が出ないことも確認した。自己テスト92,165件を通過して正式ソースに反映した。配布版への組み込みはまだ行っていない。</p>
+<details><summary>検証の条件と限界</summary><p>前回のCLIの追加診断でコウ関係として保留された5連について、独立のJavaScript検査で各3条件×攻撃先・防御先を比較した（計30探索、上限50万節点・2.5秒、打切り0）。単純コウのみでは全5連、全コウ保留では全5連保留、近接コウ保留では4連の有限捕獲証拠。コウの距離はコウを生じた着手の直前の対象連の石とコウの2交点の最短マンハッタン距離。検討のパスは守備側を先着にするためのもので、実戦の着手ではない。独立検証を行った時点では正式ソース・実配備への変更はない。この証拠は日本式のコウ解消や最終死活判定ではない。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-1022-go-small-chain-capture/">19路の保留連を、小さな連から二手だけ調べる</a></p></main></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#13 序盤に２筋から８筋の歩を二つ突く | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/shogi/tactics/13/">
+<link rel="stylesheet" href="/go/articles.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<h1>序盤に２筋から８筋の歩を二つ突く</h1>
+<p class="lead">序盤は、盤の中央寄りの歩を突いて、ほかの駒が動けるようにします。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026年12月20日</p>
+<p><strong>USIオプション</strong>　<code>AdvanceCentralPawns</code>（既定 false）</p>
+<p><strong>実装状況</strong>　きふわらべ将棋メープルのC#ソース、練習対局用WebAssembly</p>
+</section>
+<h2>適用条件</h2><p>最初の８手以内、２筋〜８筋の初期位置から動いた歩が二つに満たないとき、まだ動かしていない歩を一歩進める候補を優先します。王手を受けている場合や、駒を取れる候補がある場合はこの優先を行いません。候補がなければほかの合法手を選びます。</p>
+<h2>今後の研究</h2><p>わらべもちの練習対局ではこの作戦を有効にします。作戦だけをオン・オフして対局を比較し、どんな局面で役立つか調べていきます。</p>
+</main>
+
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note">きふわらべと、その作者の冒険。</div>
+</footer>
+</body></html>

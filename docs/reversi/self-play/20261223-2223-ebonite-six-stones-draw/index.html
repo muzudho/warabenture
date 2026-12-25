@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>残り3枚ずつ、引き分けを残す一手 | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/reversi/self-play/20261223-2223-ebonite-six-stones-draw/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/reversi.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+</head>
+<body><header class="site-header wrap site-navigation-frame" data-site-navigation><a href="/">ワラベンチャー</a></header>
+<main id="main" class="wrap reversi-research-page">
+<h1>残り3枚ずつ、引き分けを残す一手</h1>
+<p>9×7盤の中央配置から始まったローカルリーグ第1局。青と琥珀の持ち石が残り3枚ずつになったところで、青には引き分けに持ち込める手が一つありました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 22:23 JST<br><strong>対局者</strong>　きふわらべリバーシエボナイト #01（青）<br><strong>対局相手</strong>　同 #02（琥珀）<br><strong>対局条件</strong>　9×7、持ち石各25、角優先・角を渡さない作戦ともにオフ<br><strong>実戦結果</strong>　青21、琥珀29</p></section>
+<h2>45手目、青はD7を選んだ</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="record.json" data-commentary="actual.md"><figure id="actual-board"><figcaption>リーグ第1局の44手目から終局まで。</figcaption></figure></div>
+<p><a href="record.ggf" download>実戦棋譜（GGF）</a>　<a href="record.json" download>全着手（JSON）</a></p>
+<h2>G1と打てば25対25の引き分けにできる</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="comparison.json" data-commentary="comparison.md"><figure id="comparison-board"><figcaption>44手後から青G1を選ぶ比較手順。</figcaption></figure></div>
+<p><a href="comparison.ggf" download>比較棋譜（GGF）</a>　<a href="comparison.json" download>比較手順（JSON）</a></p>
+<h2>残りの全合法手を調べる</h2>
+<p>44手後の青の合法手12個を独立検証しました。どちらも相手に最善の応手を選ばれても自分の得点差が最も良くなる手を選ぶ条件で、終局までの合法な応手とパスを読み切りました。</p>
+<table><thead><tr><th>青の着手候補</th><th>最善応手どうしの終局の石数差（青−琥珀）</th></tr></thead><tbody><tr><td>G1</td><td>0</td></tr><tr><td>H1</td><td>-4</td></tr><tr><td>I1</td><td>-8</td></tr><tr><td>I2</td><td>-6</td></tr><tr><td>A3</td><td>-8</td></tr><tr><td>I3</td><td>-8</td></tr><tr><td>B5</td><td>-8</td></tr><tr><td>I5</td><td>-8</td></tr><tr><td>B6</td><td>-12</td></tr><tr><td>B7</td><td>-8</td></tr><tr><td>C7</td><td>-6</td></tr><tr><td>D7（実戦）</td><td>-10</td></tr></tbody></table>
+<p>G1だけが引き分けを確保します。D7は琥珀がG7と応じると、最善の継続でも20対30になる手です。実際の対局では応手が異なり、21対29で終わりました。</p>
+<p>有限の持ち石が尽きると、空点が残っていてもパスまたは終局になります。残り手数が少ないとき、終局まで読む作戦は研究する価値がありそうです。今回は完全探索した局面の結果で、思考エンジンへの実装や時間・棋力の比較はこれからです。</p>
+<details><summary>検証条件</summary><p>実戦JSON50手とGGFの中央配置後46手を独立再生。終局石数・持ち石残数・GGF結果は一致。44手後の探索は盤面、手番、双方の残り持ち石をキーに505,427局面を評価しました。上表の石数差は有限持ち石ルールでの厳密値です。</p></details>
+<p><a href="/reversi/lessons/3/">気づき#3</a>　<a href="/reversi/tactics/3/">作戦#3</a></p>
+</main><footer class="site-footer wrap site-navigation-frame" data-site-navigation><a href="/reversi/">リバーシ研究の入口</a></footer></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パスを比較するかどうかも、盤の向きで変わっていた | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1037-go-canonical-root-candidates/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>パスを比較するかどうかも、盤の向きで変わっていた</h1>
+<p class="lead">模擬対局の向きを統一しても、模擬対局を始める前に候補が異なる問題が残る。今回は候補抽出そのものを基準の向きに揃え、パスの比較条件と副作用を調べた。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路ローカルリーグ第59・60局<br><strong>条件</strong>　各20～84手後、八対称形、既存候補の抽出比較。続行の検査は8局面、1.2秒、120着手上限、日本式参考点・コミ7。</p></section>
+<h2>パスの比較を始める条件</h2>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>第59局79手後。白の候補D9、E9、H8、J9を比較する。</figcaption></figure></div>
+<p>この局面では白の４候補が同じ通常順位に並んだ。ただし、H8にだけ、白の石が相手の三手以内の攻めで取られるという限定的な読みの証拠がある。パスも比較するかどうかを通常順位の基準候補だけで判定すると、H8を選ぶ向きではパスを追加し、D9やJ9を選ぶ向きでは追加しない。八つの対称形にしたとき、パスが追加されたのは二方向だけだった。</p>
+<p>元の根を変更せず、複製した盤を一定の方向へ揃えて候補抽出と比較を行った。向きを揃えた根ではH8が全八方向で基準候補となり、四つの着手とパスを全方向で比較することができた。</p>
+<table><thead><tr><th>候補</th><th>限定的な短期捕獲証拠</th><th>続行の参考点</th></tr></thead><tbody><tr><td>D9</td><td>なし</td><td>+43</td></tr><tr><td>E9</td><td>なし</td><td>+45</td></tr><tr><td>H8</td><td>あり</td><td>+44</td></tr><tr><td>J9</td><td>なし</td><td>+44</td></tr><tr><td>パス</td><td>―</td><td>+44</td></tr></tbody></table>
+<p>いずれも両者の連続パスまで続行し、参考点と着手数は八方向で一致した。この比較ではE9が選ばれた。</p>
+<h2>候補そのものが変わる場合</h2>
+<div data-article-replay="go" data-kifu="game60.sgf" data-commentary="game60.md"><figure><figcaption>第60局22手後。G1が一部の向きで比較候補に追加された。</figcaption></figure></div>
+<p>第59・60局の20～84手後の計130局面、八方向ずつ計1,040回を調べた。方向を揃えた盤では候補集合が全130局面で一致した。一方、第60局22手後では元の盤の候補集合が14個と15個に分かれ、G1の有無が方向によって異なった。初回の抽出では、正規化した盤の八方向で15候補にG1が含まれた。</p>
+<p>この局面だけを再検証すると、正規化した八方向ともG1を含まない14候補となった。基準候補をもとに35ミリ秒上限で先回り救出を探索する処理があり、その機能を外すと八方向ともG1は含まれなかった。有効時にG1が加わった三方向ではB5、C8、B3がそれぞれ基準で、G1とH2が救出候補として得られた。正規化した抽出時間は初回7～12ミリ秒、再検証42～44ミリ秒であり、探索時間の影響も残っている。</p>
+<p>この局面では候補が8個を超えている。通常の固定続行はそのまま比較を始めないため、実際の着手を変更したという証拠ではない。今後、元の盤での候補採用条件の照合が必要になる。</p>
+<p>パスを追加する条件にも変更があった。第59局50・52手後では元の方向で2回ずつパス追加条件が成立したが、基準の向きに揃えると8方向とも成立しなかった。これらも通常候補が18個あり、固定続行の通常比較の範囲を超えている。</p>
+<h2>試作を実戦に入れる前に</h2>
+<p>別の8局面について64回、方向を揃えた複製盤で続行の比較を行った。選択手は全64回で実盤の合法手かつ元の候補集合に含まれ、盤・捕獲数・履歴・手数が変更されていないことを確認した。63回は全候補の比較を完了した。第59局26手後の一方向では時間切れとなり、複製盤の基準候補F8へ戻った。実盤の元の基準候補への復帰を実装していないため、そのまま実戦に用いることはできない。</p>
+<details><summary>検証版と限界</summary><p>前回の隔離試作DLL（SHA-256 <code>1a26d563c8cd00ef8191ce9f621c4a8a73fbe8fb50218d1cffd63ea91d161287</code>）を調査用プログラムから呼び出した。初回候補抽出1,040回と22手後の八方向再検証で元盤不変、抽出時間最大151ミリ秒。続行は独立した調査用の呼び出しで、GTPの実着手生成に必要な後段の順位・時間・合法性の検査と一体にした試作ではない。参考点は死石未除去。エンジンの正式ソース・稼働版は変更していない。</p></details>
+<p>関連研究 <a href="/go/experiments/20261219-1022-go-canonical-tie-order/">同点の候補も、盤の向きで選び方が変わる</a></p></main></body></html>

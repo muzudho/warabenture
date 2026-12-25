@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderSiteTrail } from '../docs/assets/site-navigation.js';
+import { articleListBadges } from './article-mastheads.mjs';
+import { formatSelfPlayEntries } from './self-play-indexes.mjs';
 
 const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
 const tagline = 'きふわらべと、その作者の冒険。';
@@ -13,7 +15,7 @@ const links = [
 ];
 
 export function isNavigationPage(file, html) {
-  return /^(?:index\.html|(?:go|shogi|renju|chess|dev-journal|about|news|play-ground)\/[\w./-]+\.html)$/.test(file)
+  return /^(?:index\.html|(?:go|shogi|renju|chess|reversi|dev-journal|about|news|play-ground)\/[\w./-]+\.html)$/.test(file)
     && !file.split('/').some(part => part === '.' || part === '..')
     && /<main\b/i.test(html) && html.includes('</main>')
     && !/http-equiv\s*=\s*["']?refresh|data-legacy-redirect/i.test(html);
@@ -21,6 +23,44 @@ export function isNavigationPage(file, html) {
 
 function removeTrail(content) {
   return content.replace(/<nav\b[^>]*class="game-index-trail[^"<>]*"[^>]*>[\s\S]*?<\/nav>/g, '').trim();
+}
+
+export function removeTakeawayReturnLinks(html, file) {
+  const page = /^(go|shogi|renju|chess|reversi)\/(lessons|tactics)\/(?:\d+\/)?index\.html$/.exec(file);
+  if (!page) return html;
+  const [, game, category] = page;
+  const origin = 'https://warabenture.com';
+  const pageUrl = origin + '/' + file;
+  const parents = [origin + '/' + game + '/', origin + '/' + game + '/' + category + '/'];
+  const label = /^(?:(?:記事|気づきメモ|作戦ノート)?一覧(?:へ|に)?(?:戻る)?|(?:囲碁|将棋|連珠|チェス|リバーシ)(?:研究の入口)?へ(?:戻る)?)$/;
+  const isReturnLink = anchor => {
+    const match = /^<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>$/.exec(anchor);
+    return match && label.test(match[2].trim()) && parents.includes(URL.parse(match[1], pageUrl)?.href);
+  };
+  return html.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/, (_, opening, body, closing) => {
+    body = body.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/g, (paragraph, content) => {
+      const last = content.match(/<a\b[^>]*>[^<]+<\/a>\s*$/);
+      if (!last || !isReturnLink(last[0].trim())) return paragraph;
+      const prefix = content.slice(0, last.index);
+      if (!prefix.trim()) return '';
+      if (/\s*／\s*$/.test(prefix)) return paragraph.replace(/\s*／\s*<a\b[^>]*>[^<]+<\/a>\s*<\/p>$/, '</p>');
+      return paragraph;
+    });
+    body = body.replace(/<a\b[^>]*>[^<]+<\/a>\s*$/, anchor => isReturnLink(anchor.trim()) ? '' : anchor);
+    return opening + body + closing;
+  });
+}
+
+export function versionArticleStyles(html, file) {
+  if (file.startsWith('go/') && html.includes('go-candidate')) {
+    html = html.replace(/(<link\b[^>]*\bhref="[^"]*\/articles\.css)(?:\?[^"]*)?(")/g,
+      '$1?v=20261220-square-labels$2');
+  }
+  if (file.startsWith('shogi/game-analysis/') && html.includes('shogi-game-layout')) {
+    html = html.replace(/(<link\b[^>]*\bhref="\/assets\/shogi-game-list\.css)(?:\?[^"]*)?(")/g,
+      '$1?v=20261220-layout$2');
+  }
+  return html;
 }
 
 function moveStudioDisclaimer(html, file) {
@@ -39,9 +79,19 @@ function moveStudioDisclaimer(html, file) {
 
 export function formatSiteNavigation(html, file) {
   if (!isNavigationPage(file, html)) return html;
+  html = removeTakeawayReturnLinks(html, file);
+  html = versionArticleStyles(html, file);
+  const takeaway = /^(?:go|shogi|renju|chess|reversi)\/(lessons|tactics)\/index\.html$/.exec(file);
+  if (takeaway) {
+    if (file.startsWith('reversi/')) html = html.replace(/<ul>(?=\s*<li>\s*<a href="\/reversi\/(?:lessons|tactics)\/\d+\/)/, '<ul class="card-list" role="list">');
+    html = articleListBadges(html, takeaway[1]);
+  }
+  if (/^(?:go|shogi|renju|chess)\/self-play\/(?:\d{4}\/\d{2}\/)?index\.html$/.test(file)) {
+    html = formatSelfPlayEntries(html);
+  }
   const eol = html.includes('\r\n') ? '\r\n' : '\n';
   const pathname = '/' + file.replace(/index\.html$/, '');
-  if (html.includes('/assets/site-navigation.js') && (html.match(/\bdata-site-navigation\b/g) ?? []).length === 2) {
+  if (html.includes('/assets/site-navigation.js') && (html.match(/\bdata-site-navigation\b/g) ?? []).length === 2 && (!file.startsWith('reversi/') || (html.match(/<nav\b[^>]*class="game-index-trail[^"<>]*"/g) ?? []).length === 2)) {
     return moveStudioDisclaimer(html.replace(/<nav\b[^>]*class="game-index-trail[^"<>]*"[^>]*aria-label="(ページ(?:上部|下部)の階層ナビゲーション)"[^>]*>[\s\S]*?<\/nav>/g,
       (_, label) => renderSiteTrail(pathname, label).replaceAll('\n', eol)), file);
   }
@@ -72,7 +122,8 @@ export function formatSiteNavigation(html, file) {
 
   const footerPattern = /<footer\b[^>]*>([\s\S]*?)<\/footer>/i;
   const oldFooter = suffix.match(footerPattern);
-  const notes = oldFooter ? removeTrail(oldFooter[1]).replace(/<a\b[^>]*class="footer-brand"[^>]*>[\s\S]*?<\/a>/g, '').trim() : '';
+  let notes = oldFooter ? removeTrail(oldFooter[1]).replace(/<a\b[^>]*class="footer-brand"[^>]*>[\s\S]*?<\/a>/g, '').trim() : '';
+  if (file.startsWith('reversi/') && /^<a href="\/reversi\/">リバーシ研究の入口<\/a>$/.test(notes)) notes = '';
   const footer = `\n<footer class="site-footer wrap site-navigation-frame" data-site-navigation>\n${renderSiteTrail(pathname, 'ページ下部の階層ナビゲーション')}\n<div class="site-navigation-note">${notes || `<p>${tagline}</p>`}</div>\n</footer>\n`;
 
   const navigation = oldHeader ?? oldStudioNav;
@@ -93,7 +144,7 @@ export async function updateSiteNavigation({ root = defaultRoot } = {}) {
   let count = 0;
   for (const name of await readdir(docs, { recursive: true })) {
     const file = name.replaceAll('\\', '/');
-    if (!/^(?:index\.html|(?:go|shogi|renju|chess|dev-journal|about|news|play-ground)\/[\w./-]+\.html)$/.test(file)) continue;
+    if (!/^(?:index\.html|(?:go|shogi|renju|chess|reversi|dev-journal|about|news|play-ground)\/[\w./-]+\.html)$/.test(file)) continue;
     const filename = path.join(docs, file);
     const old = await readFile(filename, 'utf8');
     const next = formatSiteNavigation(old, file);

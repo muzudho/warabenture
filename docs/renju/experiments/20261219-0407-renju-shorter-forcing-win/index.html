@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ勝ち筋でも、三手で勝つ方を選びたい | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-0407-renju-shorter-forcing-win/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page"><nav aria-label="パンくず"><a href="/renju/">連珠</a> / <a href="../">自由研究</a></nav>
+<h1>同じ勝ち筋でも、三手で勝つ方を選びたい</h1><p class="intro">黒が受けられない四をすぐ打てるとき、別の四を先に迫っても勝てることがあります。実戦の配置を少し変えて、勝つまでの手数を調べました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>条件</strong>　15路、中央H8初手、ローカルリーグ第53局からの合法な検討手順と、黒3石を移した比較。パスを含む全合法応手を検査。</p><p><strong>棋譜</strong>　<a href="baseline.sgf" download>基準</a> ／ <a href="direct.sgf" download>最短勝ち</a> ／ <a href="longer.sgf" download>二手長い勝ち</a> ／ <a href="counter.sgf" download>黒の反撃</a>（SGF）</p></section>
+<h2>基準図は黒I10で受けられる</h2><p>第53局の黒19手目J13直後から、白K12・黒N15・白M14と検討します。白の五連完成点はI10だけなので、元の石の配置なら黒I10で受けられます。</p><div data-article-replay="renju" data-kifu="baseline.sgf" data-commentary="baseline.md"><figure><figcaption>基準図の黒23手目I10は合法。</figcaption></figure></div>
+<h2>黒3石の位置を変えて、直接の勝ち筋を作る</h2><p>黒3手目G9をH10、7手目L8をI11、9手目L11をI12に移します。白M14の後に黒I10を置こうとすると、横のF10・H10・I10と縦のI10・I11・I12の三が重なり、黒の三々禁手になります。黒の全203合法応手で次の白I10の五連が残ります。黒N15の直後に白が打つ候補をすべて調べ、白M14だけが3手以内の強制勝ちでした。</p>
+<div data-article-replay="renju" data-kifu="direct.sgf" data-commentary="direct.md"><figure><figcaption>変更図。白M14から白I10で勝ち。</figcaption></figure></div>
+<h2>長い連四も勝てる</h2><p>変更図の白M12は黒O12、白O12は黒M12でしか五連を防げません。どちらも受けが合法ですが、その後に白M14と打てます。いずれの順序でも黒の全201合法応手に白I10の五連が残ることを確認しました。白M14を先に打つなら3手、別の四から始めるなら5手で勝ちます。</p>
+<div data-article-replay="renju" data-kifu="longer.sgf" data-commentary="longer.md"><figure><figcaption>白M12から四を続ける例。</figcaption></figure></div>
+<h2>白の四を優先できない反例もある</h2><p>白K12の後、基準図では黒206合法手中203手に対して白M14から3手で勝てました。例外はI10・M14・N15です。変更図では黒205合法手中200手に減少しました。I10は禁手になりましたが、M14の先着に加えて黒L14・K13・G9・F8には白M14の後で黒の即勝ちが生じます。例えば黒L14、白M14、黒K13で黒が五連を完成させます。</p>
+<div data-article-replay="renju" data-kifu="counter.sgf" data-commentary="counter.md"><figure><figcaption>黒の即勝ちを残したまま白が四を打つと負ける。</figcaption></figure></div>
+<h2>思考エンジンの選択</h2><p>現行ソースの隔離ビルドで連四オプションContinuousFourを切り替え、黒N15直後の白番を各配置8対称で比較しました。即勝ち・即防御・両狙いはオン、先回りはオフです。基準図ではオン・オフともM14を0回選択。変更図ではオフは0回、オンは最短M14を3回、長いM12を2回、O12を3回選択しました。32応答はすべて合法で、応答時間の最大は46msでした。</p><p>連四オンでは8対称すべてで強制勝ちを選べました。選択順によって2手余計に使うことがあるため、勝ち手数も比較する作戦の候補になります。エンジン本体や設定は変更していません。最善の中盤全体の評価や比較対局の勝率は未検証です。</p>
+<p><a href="/renju/self-play/20261219-0337-silicone-middle-defense-counter/">第53局の反撃の検討</a> ／ <a href="/renju/tactics/3/">作戦ノート3　四を続けて、二つの勝ち点を作る</a></p><p><a href="/renju/tactics/4/">作戦#4　三手で勝てる四を、二度の四より先に選ぶ</a>（思考エンジン試作と対局比較）</p></main></body></html>

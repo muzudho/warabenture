@@ -1,4 +1,4 @@
-import {commentaryKeyframes, linkedPositionNotes, positionNotes} from "./position-notes.js";
+import {commentaryKeyframes, commentaryRanges, linkedPositionNotes, positionNotes} from "./position-notes.js";
 import {addReplayNavigation, articleReplayStart, referencedReplayKeyframes, replayKeyframes, replayRecord} from "./replay-navigation.js";
 import {connectReplayReader} from "./replay-reader.js?v=20261219-toolbar";
 import {replayBoardCopy, replayBoardHelp, shogiBoardDiagram} from "./replay-board-tools.js";
@@ -62,8 +62,9 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
     ...referencedReplayKeyframes(view),
     ...linkedPositionNotes(article, view.dataset.replayKey || view.dataset.replay || id).flatMap(note => note.mark ? note.steps : [])]);
   const keyframes = replayKeyframes(commentaryKeyframes(figure, notes, marks), slider);
+  const segments = commentaryRanges(figure, notes, keyframes, slider, step => frames[step].label);
   const syncNav = addReplayNavigation(slider, previous, next, keyframes, {
-    labelFor: step => frames[step].label,
+    segments, labelFor: step => frames[step].label,
   });
   let selected = initial;
 
@@ -105,7 +106,7 @@ export function setupLessonReplay(board, {updateHands, repaint, formatLabel}) {
   previous.addEventListener("click", () => show(selected - 1));
   next.addEventListener("click", () => show(selected + 1));
   slider.addEventListener("input", () => show(Number(slider.value)));
-  const first = articleReplayStart(slider, keyframes[0] ?? (figure.dataset.replayFormat === '1' ? 0 : initial));
+  const first = articleReplayStart(slider, segments[0]?.start ?? (figure.dataset.replayFormat === '1' ? 0 : initial));
   show(first, Boolean(sourceId) || first !== initial);
   return updateLabel;
 }

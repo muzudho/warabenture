@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ルークの往復をやめて駒を取ると、四手目で得点が変わる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-2055-blik-rook-loop-capture-horizon/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>ルークの往復をやめて駒を取ると、四手目で得点が変わる</h1><p class="intro">ルークが往復する局面で、ビショップを取る手を候補にしました。三半手先の駒点では得でも、もう一手読むと取り返されます。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　ローカルリーグ第68局、42...Kb8直後（84半手）<br><strong>条件</strong>　白試験08、黒試験07、同一局面五回で引き分け</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="capture.pgn" download>ビショップを取る検討</a> ／ <a href="retreat.pgn" download>退避する検討</a>（PGN）</p></section><h2>実戦はルークとキングの往復</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>43.Ra6からルークの往復へ。</figcaption></figure></div><p>白43.Ra6、黒Kb7、白Ra3、黒Kc7、白Ra7+と進み、54.Ra7+で同一局面の五回目になりました。</p><h2>もう一手先では取り返される</h2><div data-article-replay="chess" data-kifu="capture.pgn" data-commentary="capture.md"><figure><figcaption>白Rd7からRxe7、黒Rxe7。</figcaption></figure></div><p>白43.Rd7なら黒ビショップを狙えます。43...Kc8に44.Rxe7と取れますが、黒ルークがRxe7で取り返せます。白が黒のビショップ3点を得た直後に、白のルーク5点を失います。</p><div data-article-replay="chess" data-kifu="retreat.pgn" data-commentary="retreat.md"><figure><figcaption>白が取らずにRd3へ退避しても、黒はBxc5が可能。</figcaption></figure></div><p>44.Rd3でルークを逃がすなら、黒ビショップはBxc5でポーンを取れます。</p><table><thead><tr><th>白43手目</th><th>三半手の白駒点下限</th><th>四半手の白駒点下限</th></tr></thead><tbody><tr><td>Ra6（実戦）</td><td>+1</td><td>0</td></tr><tr><td>Ra3</td><td>+1</td><td>0</td></tr><tr><td>Rd7</td><td>+3</td><td>−1</td></tr></tbody></table><p>根の26合法候補を三半手まで列挙し、白が駒点を最大、黒が最小にする比較を行いました。さらに表の3候補だけを四半手まで調べるとRd7の相対順位が逆転しました。この候補の比較では、反復から離れて駒を取る手が得になるとは確認できませんでした。</p><details><summary>検証条件と限界</summary><p>第67〜70局のPGNとJSONの着手を照合して全合法再生、各局の最終局面五回を独立確認。67・69・70局は同一着手列です。第68局107半手。三半手10,065節点、四半手22,476節点（3候補のみ）。駒点はポーン1、ナイトとビショップ3、ルーク5、クイーン9。元PGN SHA-256 233EB2C3A39BF5484032CED28C88EE008441EC0EE20874A9CCEC67756101CCFD。長い手順の勝敗は未確定です。正式ソースや配備変更なし。</p></details></main></body></html>

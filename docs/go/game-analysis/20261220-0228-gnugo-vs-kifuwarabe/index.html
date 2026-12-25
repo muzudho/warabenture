@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連絡できるうちに、四呼吸点へ伸びる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261220-0228-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav><h1>連絡できるうちに、四呼吸点へ伸びる</h1><p class="lead">左下の白石が四呼吸点を得られる機会を過ぎると、同じ場所に打っても捕獲を防ぎにくくなりました。</p><section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-20 02:28 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go（Gnugo-3.7.10-a1）<br><strong>対局条件</strong>　CGOS第1718623局、9路、コミ7<br><strong>結果</strong>　113手、黒74点勝ち</p><p><a href="game.sgf" download>実戦SGF</a></p></section><h2>実戦で白が打った場所</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><p>29手後、左下の白四石は三呼吸点でした。白が右上のH7に打つと、黒には左下を攻める機会が残ります。43手後には二呼吸点に減り、白44手B5では短い捕獲の脅威が残りました。</p><h2>早くB4に伸びた場合</h2><div data-article-replay="go" data-replay-format="1" data-kifu="early.sgf" data-commentary="early.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><p>29手後の白53合法候補を比較すると、A6・A5・B5・A4・B4・B3・C3の七手は黒三回の呼吸点攻撃による捕獲を回避できました。黒の攻撃を四回に延ばすと、A6だけは捕獲を確認しました。B4は黒A4のあともB3へ連絡できる一例があります。</p><h2>43手後に同じB4に打つ場合</h2><div data-article-replay="go" data-replay-format="1" data-kifu="late.sgf" data-commentary="late.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><p>白39合法候補のうち、黒三回の呼吸点攻撃で捕獲されると確認できなかった手はB4のみでした。しかし黒の攻撃を四回にするとB4も捕獲を確認できました。白石を救うなら、もっと早い段階で逃げ道や連絡を見つけたいところです。</p><details><summary>検証条件と限界</summary><p>全113手を独立合法再生し面積黒81・白0、コミ7で黒74点勝ちと一致。攻撃側は対象連の呼吸点、防御側は全合法候補とパスを調べ、単純コウを適用。死活判定CLI中国式・上限3秒では29・43・45手後は保留、79手後は有限捕獲を確認、時間切れなし（一部は節点上限理由）。手元の検証用ビルドに実戦手順を入力すると白30手H7、44手B5を再現できました。実対局の実行本体は未特定です。短い読みでの捕獲の回避は無条件の生存証明ではありません。元棋譜SHA-256 <code>64F1D4BD9C6DC43F37ADA2AEA55464E5594CA23079488B77D6AC4246C8628F42</code>。</p></details></main></body></html>

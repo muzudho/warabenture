@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二着手で駒得しても、三手詰めを見送ることがある | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0807-maple-restore-short-mate/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>二着手で駒得しても、三手詰めを見送ることがある</h1>
+<p class="lead">以前のリモート３系と現在の研究ソースで、同じ実戦由来の164局面に着手させました。現在の版は二着手の駒点で高い手を選ぶものの、旧版が見つけていた三手詰めを見送る場合がありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　公開実戦22棋譜由来の164局面、旧３系の読み取り専用コピーと現在の隔離ソース<br><strong>検討棋譜</strong>　<a href="mate.csa" download>旧版の詰み</a> ／ <a href="ordinary.csa" download>現行の通常候補</a>（CSA）</p></section>
+<h2>評価の深さを変えて比較すると順位が変わる</h2>
+<p>全328着手は合法でした。着手が違った52局面の二着手駒点は現行版が47改善・5同点・悪化0。ところが同じ52局面を四着手まで読んだ場合は14改善・15同点・23悪化となりました。旧３系には詰み探索などの既存処理があり、通常二着手の駒点だけを尺度に比較できません。</p>
+<h2>金を打てば三手詰みの局面</h2>
+<p>Mimizuku-book戦の41手目直後は、旧版の△７八金打に先手の合法応手は▲６七玉の一つ。続く△６六金打で詰みます。現行の通常候補は４九から３九へ移動し、王手がかかりません。</p>
+<div data-article-replay="shogi" data-kifu="mate.csa" data-commentary="mate.md"><figure><figcaption>旧版の三手詰み。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="ordinary.csa" data-commentary="ordinary.md"><figure><figcaption>通常の選択。</figcaption></figure></div>
+<h2>既にあった一応手三手詰めを現行に取り込む試作</h2>
+<p>CheckForcedMateInThree（既定オフ）を隔離実装しました。通常二着手探索で相手の唯一応手がある王手を集め、その応手後に一手詰みがある場合だけ採用します。旧研究版の処理を現在の時間制約と両立する形で使います。</p>
+<p>同じ164根のオン／オフ比較は328合法、オフの現行通常着手と全一致、オンでは4根のみ変更。Kozeni戦89手後、fbtv2戦41手後、Mimizuku戦55手後、Mimizuku-book戦41手後で唯一応手後の一手詰みを独立に確認しました。色反転4根でも深さ3の詰み評価を返しました。合法性・予算・千日手・角交換の回帰は成功しました。</p>
+<details><summary>判定の範囲</summary><p>通常版・試作とも同一の200ms上限（USI movetime 250指定）。試作の初手比較最大約92ms。旧版と新しい試作は使用中のリモート系から別に隔離しています。局所的な三手詰みの復元を確認しました。全局の勝敗比較・正式配備は未実施です。</p></details>
+<p><a href="/shogi/game-analysis/20261216-090011-kifuwarabe-vs-mimizuku-book/">関連する実戦記事</a></p>
+<h2>四つの実戦由来局面から対局を続ける</h2>
+<p>同じ隔離DLLを使い、対象側だけCheckForcedMateInThreeをオン・オフにし、相手側はオフに固定しました。他の作戦はすべて既定オフ。USI movetime 250で内部上限200ms、各局40着手まで、四つの局面をさらに先後反転して16局を比較しました。手数は検証開始後です。</p>
+<table><thead><tr><th scope="col">実戦由来の局面</th><th scope="col">オフ（通常／先後反転）</th><th scope="col">オン（通常／先後反転）</th></tr></thead><tbody><tr><td>Kozeni 89手後</td><td>11／15着手詰み</td><td>3／3着手詰み</td></tr><tr><td>fbtv2 41手後</td><td>3／3着手詰み</td><td>3／3着手詰み</td></tr><tr><td>Mimizuku 55手後</td><td>40着手打切／27着手詰み</td><td>3／3着手詰み</td></tr><tr><td>Mimizuku-book 41手後</td><td>7／19着手詰み</td><td>3／3着手詰み</td></tr></tbody></table>
+<p>オン8局はすべて期待した初手、唯一の合法応手、詰みの順に進み、3着手で勝ちました。オフのfbtv2二局も、別の初手で同様の強制三手詰みでした。他の六局はオフで王手でない初手を選びました。オフ7局は対象側の詰み勝ち、1局は未終局の打切です。千日手・連続王手の千日手による敗北は発生しませんでした。</p>
+<p>同じ16局を再実行し、全着手と結果が一致しました。先後反転を含む八つの開始局面についても王手と合法応手を全て調べ、唯一応手のあと一手詰みを確認しています。棋譜は合法再生を行い、盤・手番・持駒同一の四回反復と連続王手の千日手を区別して検証しました。詰みが既にある局面を選んだ比較で、初期局面からの棋力差は未確定です。</p>
+<p><a href="/shogi/tactics/11/">作戦11 王手への唯一応手を調べ、三手詰めを見つける</a>で、今回の継続比較の棋譜と実装条件をご覧いただけます。</p>
+</main></body></html>

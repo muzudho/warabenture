@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キングを前へ逃がすと、三手詰みを防げるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1022-blik-king-escape-forward/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>キングを前へ逃がすと、三手詰みを防げるか</h1><p class="intro">白のルークがc7から王手をかけたとき、黒キングの後退には短い詰みがあります。前進する逃げ方と、駒で王手を遮る逃げ方を比較しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　ローカルリーグ第59局51着手後（白MaxDepth 8・黒4、白勝ち57着手）<br><strong>検証条件</strong>　独立の合法手生成、白の王手4回以内の詰み探索、隔離エンジンによる固定初手の比較</p></section>
+<h2>五つの受け方</h2><div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦の黒26...Kf8から、白29.Qxg8#。</figcaption></figure></div>
+<p>白26.Rc7+の直後、黒は王手から逃れるための合法手が五つありました。キングを後退させると、白のルークが7段目を抑え、クイーンで8段目から詰められる形になります。</p>
+<table><thead><tr><th>黒26手目</th><th>白の王手限定探査</th><th>固定初手からの続行（両色）</th></tr></thead><tbody><tr><td>Ke8</td><td>二手詰み</td><td>4半手で敗局</td></tr><tr><td>Kf8（実戦）</td><td>三手詰み</td><td>6半手で敗局</td></tr><tr><td>Ke6</td><td>四手以内の詰み未検出</td><td>14半手で敗局</td></tr><tr><td>Nd7</td><td>四手以内の詰み未検出</td><td>24半手打切、受け側−20</td></tr><tr><td>Qe7</td><td>四手以内の詰み未検出</td><td>24半手打切、受け側−15</td></tr></tbody></table>
+<p>白の手を王手に限定し、黒は全合法応手で検査しました。Ke8には白Qh8+があり、黒Ng8が唯一の応手で白Qxg8#。Kf8に対する二種類の王手順は<a href="/chess/self-play/20261219-0552-blik-check-order-mate/">第55局の記事</a>で解説しています。第59局は第55局と全57着手が一致していました。</p>
+<div data-article-replay="chess" data-kifu="ke8.pgn" data-commentary="ke8.md"><figure><figcaption>Ke8に逃げると、白の二手詰み。</figcaption></figure></div>
+<h2>前進するキングと、二種類の合駒</h2><div data-article-replay="chess" data-kifu="ke6.pgn" data-commentary="ke6.md"><figure><figcaption>Ke6の試行。白の初手はQxg7で、王手を続ける形が変化する。</figcaption></figure></div>
+<p>Ke6では白の王手限定四手詰みを見つけられませんでした。白がクイーンでg7のポーンを取り、さらに対局を続けると、この条件では黒キングは14半手で詰みました。</p>
+<div data-article-replay="chess" data-kifu="nd7.pgn" data-commentary="nd7.md"><figure><figcaption>ナイトをd7に置くと、白はRxd7+で取った。</figcaption></figure></div><div data-article-replay="chess" data-kifu="qe7.pgn" data-commentary="qe7.md"><figure><figcaption>クイーンで遮ると、白Rxe7+、黒Kxe7。</figcaption></figure></div>
+<p>Nd7やQe7は駒を犠牲にする受けです。比較した続行では24半手で詰みませんでしたが、大きな駒損が残りました。短い詰みを避けるだけでは勝率の改善を確認できません。</p>
+<h2>探索の深さを比べる</h2><p>隔離版で深さ1〜6、20,000節点・1000msを指定し、通常・詰み回避作戦2種・既存作戦群すべてをオンにした各条件で、色を入れ替えて36応答を調べました。通常は深さ3だけKe6、他はKf8。全作戦オンは深さ2・3でKe6、他でKf8でした。深さ5・6を指定した場合でも、20,000節点の予算で完了した通常探索は深さ4まででした。現行の回避条件では三手詰みへの貢献は限定的です。</p>
+<details><summary>検証条件と限界</summary><p>続行は上記の黒五候補を初手に固定し、受け側深さ4・攻め側深さ8、1手1000ms・20,000節点、最大24半手。色交換を含む10分岐144着手がすべて合法、再実行の着手列および終端が一致。白四手以内の王手限定検査は49・51着手後の合計65,404節点。49着手後は黒37合法候補すべてで白の四手詰みを未検出。静かな手を含む詰み・最善の勝敗・大きな駒損を防ぐ長期方針は未確定。原PGN SHA-256 522EC6175D4061D5ED746383963E624C541825038209DE7FA367C929140274FF、検証用DLL E5FDE068C76C7B5FD48E58DE85BC49B01111DCF7D99945839CCEA56AEA27A743。正式ソースや配備への変更なし。</p><p><a href="game.pgn" download>実戦棋譜</a> ／ <a href="ke8.pgn" download>Ke8</a> ／ <a href="ke6.pgn" download>Ke6</a> ／ <a href="nd7.pgn" download>Nd7</a> ／ <a href="qe7.pgn" download>Qe7</a></p></details></main></body></html>

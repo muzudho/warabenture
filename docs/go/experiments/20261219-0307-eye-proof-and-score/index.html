@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>五手以内の二眼を保証しても、全盤の点差はどう変わるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0307-eye-proof-and-score/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>五手以内の二眼を保証しても、全盤の点差はどう変わるか</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>条件</strong>　9路、同一の試験用DLL、1手2.5秒、色とコミの反転、相手は追加作戦オフ</p><p><a href="/go/experiments/20261219-0237-short-capture-eye-proof/">前回の短い二眼証明</a> ／ <a href="/go/game-analysis/20261218-0040-kifuwarabe-vs-gnugo/">別の実戦根の出典</a></p></section>
+<p>大連の元石を保ち、相手の全合法応手に対して五着手以内に独立二眼を作れる候補を優先する試験オプションを実装しました。通常候補にも同じ証明がある場合は選択を維持します（既定オフ）。</p>
+<h2>別の実戦ではC6よりD6の二眼証明が成立</h2><p>2026年12月18日00時40分の実戦、55手後の白11石の連は六呼吸点です。白C6なら17石へ連絡しますが、五着手以内の二眼成立を全黒合法応手に保証することはできませんでした。白D6では15石に連絡し、同じ上限の二眼証明が成立しました。独立探索は両者2567／1593展開で上限に達しませんでした。</p><div data-article-replay="go" data-kifu="broad-root55-off-normal.sgf" data-commentary="c6.md"><figure><figcaption>従来選択C6からの自己対局。</figcaption></figure></div><div data-article-replay="go" data-kifu="broad-root55-on-normal.sgf" data-commentary="d6.md"><figure><figcaption>二眼証明の試験オプションでD6から進めた自己対局。</figcaption></figure></div>
+<p>この比較ではどちらも勝ちました。D6を選んだ方が29手早く二パスで停止しましたが、参考日本式点差は＋79目から＋42目へ減りました。点差だけで強さを測ることはできません。</p>
+<h2>三つの根で全局を比較</h2><p>表の59手後と61手後は前回のCGOS第1717877局の派生局面、55手後は上記別対局です。点差は元の白側の参考日本式点差です。</p><table><thead><tr><th scope="col">根</th><th scope="col">選択（オフ→オン）</th><th scope="col">参考点差（オフ→オン）</th><th scope="col">残り着手数</th><th scope="col">勝敗</th><th scope="col">比較棋譜</th></tr></thead><tbody><tr><th scope="row">59手後</th><td>J6 → J5</td><td>-17 → -27</td><td>38 → 32</td><td>負け → 負け</td><td><a href="root59-off-normal.sgf" download>オフ</a> ／ <a href="root59-on-normal.sgf" download>オン</a> ／ <a href="root59-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="root59-on-reverse.sgf" download>オン・色反転</a></td></tr>
+<tr><th scope="row">61手後</th><td>F1 → J6</td><td>-20 → -17</td><td>28 → 38</td><td>負け → 負け</td><td><a href="root61-off-normal.sgf" download>オフ</a> ／ <a href="root61-on-normal.sgf" download>オン</a> ／ <a href="root61-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="root61-on-reverse.sgf" download>オン・色反転</a></td></tr>
+<tr><th scope="row">55手後</th><td>C6 → D6</td><td>79 → 42</td><td>63 → 34</td><td>勝ち → 勝ち</td><td><a href="broad-root55-off-normal.sgf" download>オフ</a> ／ <a href="broad-root55-on-normal.sgf" download>オン</a> ／ <a href="broad-root55-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="broad-root55-on-reverse.sgf" download>オン・色反転</a></td></tr></tbody></table><p>全12条件が合法で二パス終局し、色とコミの反転でも同じ点差・着手数になりました。勝敗が変わった例はありません。59手後では点差悪化・手数短縮、61手後では点差改善・手数増加となりました。</p>
+<h2>検証と次の研究</h2><p>9路実戦12局の24根で旧版・試験版オフ・オンの72応答を比較しました。すべて合法で、オフでは旧版と全一致、オンの変更は上記D6の一件でした。既存90634回帰検査は成功し、証明器の時間切れ・節点切れでも未証明と扱う検査を追加しました。</p><p>本試作は二眼の局所的保証に成功していますが、全局の成績は混合です。今後は証明手だけを強制優先する方針と、候補の一つとして既存の継続比較に含める方針を比較します。現在は隔離試験の段階で、実対局のエンジンには反映していません。</p><details><summary>検証用実行版と得点の注意</summary><p>候補DLL SHA-256 437F0F212B3B61213C86BE669D054C0E8B4C2BA5B135EB64F97EBDDAED4512E9。日本式の参考点差は二パス直後の地・アゲハマの集計で、死石除去・セキ・対局者間の合意は未反映です。中国式面積差は盤上の石と空点の合計です。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

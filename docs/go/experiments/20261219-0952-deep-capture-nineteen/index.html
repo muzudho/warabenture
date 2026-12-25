@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19路でも、小さな連の捕獲証拠が漏れていた | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0952-deep-capture-nineteen/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>19路でも、小さな連の捕獲証拠が漏れていた</h1>
+<p class="lead">九路の追加捕獲検討で用いた枝の削減を、19路の大会棋譜にも試しました。深い検討で新しく確認できた連の中には、実は攻撃二着手で取れる小さな連がありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　UEC杯19路大会棋譜8局<br><strong>条件</strong>　日本式の通常検討1.5秒、内部API深さ8・20万節点・別途1.5秒</p></section>
+<h2>八局の終局図を検討</h2>
+<p>現在のCLI追加捕獲オプションは九路用です。19路への適用の可能性を調べるため、検証用ビルドの内部APIで同じ深さと節点上限を設定し、通常の検討で保留だった連の捕獲結果を照合しました。</p>
+<table><thead><tr><th>大会棋譜</th><th>通常検討の保留連</th><th>追加で有限捕獲を確認</th><th>追加節点</th></tr></thead><tbody>
+<tr><td><a href="/go/official-games/20261128-uec18/day1-1/">1日目第1局</a></td><td>35</td><td>0（時間上限）</td><td>149,627</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day1-2/">1日目第2局</a></td><td>26</td><td>0</td><td>27,214</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day1-7/">1日目第7局</a></td><td>25</td><td>0</td><td>6,603</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-2/">2日目第2局</a></td><td>2</td><td>0</td><td>1,488</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-3/">2日目第3局</a></td><td>16</td><td>7</td><td>60,562</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-4/">2日目第4局</a></td><td>1</td><td>0</td><td>2,735</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-6/">2日目第6局</a></td><td>2</td><td>0</td><td>36,258</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-7/">2日目第7局</a></td><td>30</td><td>0</td><td>4,832</td></tr>
+</tbody></table>
+<p>2日目第3局のEngawa戦では、白の七つの連が有限捕獲の条件を満たしました。そのうちS18の10石、A15の8石、M13の9石は従来の短い補助捕獲検査で既に証拠がありました。残り四連にはその証拠もありませんでした。</p>
+<h2>二着手の捕獲を独立検証</h2>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>Engawa戦402手後。ここから白N16・Q13・C3・A2を含む四連を、それぞれ別の検討の対象としました。</figcaption></figure></div>
+<p>別に書いた合法着手検証で、各連について黒先・白先の双方から調べました。白先の場合は59の全合法応手（パス含む）を一つずつ再生し、黒が対象連の呼吸点へ打って最大二着手で取り切れるかを検証しました。</p>
+<table><thead><tr><th>白の連</th><th>石数</th><th>呼吸点</th><th>黒先で捕獲が成立する初手</th></tr></thead><tbody><tr><td>N16</td><td>1</td><td>M16・O16</td><td>両方</td></tr><tr><td>Q13</td><td>2</td><td>P12・R12</td><td>両方</td></tr><tr><td>C3</td><td>1</td><td>D3・C4</td><td>両方</td></tr><tr><td>A2</td><td>3</td><td>A3・B1</td><td>A3</td></tr></tbody></table>
+<p>四連とも白先の全応手に黒の二着手以内の捕獲が成立しました。A2では黒B1からの限定読みが不成立なので、同じ二呼吸点でも攻撃の順番が関係します。四連は各々の盤から別に証明したもので、全てを続けて取れるという主張ではありません。単純コウでの有限の捕獲証拠であり、日本式の正式な死石判定は別です。</p>
+<h2>九路の方法をそのまま広げる前に</h2>
+<p>今回の新しい証拠は、読む深さを増やすだけでなく、小さな連にも短い探索を配る価値を示しています。19路で既存の浅い検討をより広く配分する方法と、追加の深い検討を比較する余地があります。今回の19路版は既存の九路向けCLIを変更しておらず、正式源・実配備への変更はありません。</p>
+<details><summary>検証の限界</summary><p>8局の追加検討は内部APIによる一回の試行です。1日目第1局は1.5秒の時間上限に達しました。保留が残る連は未確定とします。公式の対局結果と判定は各大会棋譜を参照してください。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0922-capture-search-depth/">読む手数を増やしたのに、捕獲証明が進まない理由</a></p></main></body></html>

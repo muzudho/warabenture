@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ局面から、ルークがポーンを取るか寄るかで勝敗が分かれた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0952-blik-rook-first-capture/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>同じ局面から、ルークがポーンを取るか寄るかで勝敗が分かれた</h1><p class="intro">第59局と第58局は46着手目まで同じ棋譜でした。白24.Rxc6と白24.Rg6の違いが、その後の勝ちと引き分けにつながりました。二局だけで手の価値を決め付けず、同条件の検討と駒点計算を行いました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　ローカルリーグ第59局（09:52:30開始、白勝ち57着手）・第58局（08:52:30開始、68着手で同一局面5回）<br><strong>設定</strong>　第59局は白MaxDepth 8、黒4。第58局は白7、黒4。両局の両者とも同じDLL SHA-256 F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370。</p></section>
+<p>第59局は既刊の<a href="/chess/self-play/20261219-0552-blik-check-order-mate/">第55局</a>と全57着手が同じでした。今回は、第54・58局の引き分け手順と分岐した時点を比較する自由研究です。</p>
+<h2>白はc6のポーンを先に取る</h2><div data-article-replay="chess" data-kifu="game59.pgn" data-commentary="game59.md"><figure><figcaption>第59局。24.Rxc6から29.Qxg8#で白が勝つ。</figcaption></figure></div>
+<p>黒23...Kf7の直後の白には31合法手があります。白は単純駒点で3点先行していました。白24.Rxc6はポーンを取り、白の次の手までの三着手の単純駒点比較で唯一の+5でした。Qg6+とRd6は+4、Rg6は+3でした。</p>
+<table><thead><tr><th>白の候補</th><th>直後の点差</th><th>黒の全合法応手と白の最良次手による最小値</th></tr></thead><tbody><tr><td>Rxc6</td><td>+4</td><td>+5</td></tr><tr><td>Qg6+</td><td>+3</td><td>+4</td></tr><tr><td>Rd6</td><td>+3</td><td>+4</td></tr><tr><td>Rg6</td><td>+3</td><td>+3</td></tr></tbody></table>
+<h2>先にg6へ移った場合</h2><div data-article-replay="chess" data-kifu="game58.pgn" data-commentary="game58.md"><figure><figcaption>第58局でRg6を指すと、黒Qxd4、Rxc6、Qg1+から王手が続いた。</figcaption></figure></div>
+<p>黒のクイーンはe4にあり、d4の白ポーンを取れます。Rg6に対して黒はQxd4を選び、白が次にc6を取っても連続王手が始まりました。第58局の白は26.Be1を選び、引き分けとなりました。</p>
+<h2>開始手を固定した同条件の続行</h2><div data-article-replay="chess" data-kifu="trial.pgn" data-commentary="trial.md"><figure><figcaption>深さ8対4でRxc6を固定した別の続行。クイーンを交換し、28着手で打ち切り。</figcaption></figure></div>
+<p>隔離版を用い、両候補から駒得側深さ8、相手深さ4、1手1000ms・20,000節点、続行最大28半手で比較しました。色交換を含めた4枝はすべて合法でした。Rxc6は両色とも+6で打ち切り、実戦の白勝ちを再現していません。Rg6は両色とも22半手で同一局面5回、+3の引き分けでした。駒得が残ったことは勝ちの証明ではありません。</p>
+<details><summary>検証条件と限界</summary><p>元の57・68着手をJSONとPGNで照合。三着手の駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9、白初手31候補と黒全合法応手に白の最大駒点となる最後の一手を適用しました。比較続行DLL E5FDE068…A743。第59局原PGN SHA-256 522EC6175D4061D5ED746383963E624C541825038209DE7FA367C929140274FF、原JSON SHA-256 9721F8615D0F8F3D40D59994203F12A152EA6BE6A792B4F922FBEDDBEF91E700。新しい作戦や正式ソースの変更はありません。</p><p><a href="game59.pgn" download>第59局</a> ／ <a href="game58.pgn" download>第58局</a> ／ <a href="trial.pgn" download>比較続行</a></p></details></main></body></html>

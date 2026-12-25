@@ -1,0 +1,9 @@
+[Event "Blik capture extension experiment"]
+[Site "?"]
+[Date "2026.12.19"]
+[Round "?"]
+[White "Blik test"]
+[Black "Blik test"]
+[Result "0-1"]
+
+1. Nc3 c6 2. Ne4 e6 3. Nf3 Nf6 4. Neg5 h6 5. Nh3 Bd6 6. Nd4 Bc5 7. c3 O-O 8. Nf4 g5 9. b4 Bxd4 10. Nh3 Bb6 11. f3 g4 12. Nf4 Qc7 13. d4 a5 14. fxg4 axb4 15. cxb4 Qd6 16. a3 Bxd4 17. Qd2 e5 18. e3 Ne4 19. Qd3 Bc3+ 20. Ke2 Qxd3+ 21. Kxd3 d5 22. Nxd5 cxd5 23. Rb1 Nf2+ 24. Kxc3 Nxh1 25. h3 Ng3 26. Bd3 f5 27. gxf5 e4 28. Bb5 b6 29. Kc2 h5 30. f6 Rxf6 31. Be8 Rf2+ 32. Bd2 Rxa3 33. Kc1 Rd3 34. Be1 Ne2+ 35. Kc2 Rxg2 36. Bd2 Nc3 37. Rg1 Rxg1 38. Bxc3 Rg2+ 39. Kb3 h4 40. b5 Rxe3 41. Bh5 d4 42. Bf7+ Kxf7 43. Ka4 dxc3 44. Kb4 c2 45. Ka4 c1=Q 46. Kb4 Kg7 47. Ka4 Qc4# 0-1

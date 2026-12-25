@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#17 ルークとナイト対裸玉でも敵玉を囲う | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/chess/tactics/17/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/chess.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2';
+  void mountArticleCommentaries(document);
+</script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">チェス</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+</header>
+<main id="main" class="wrap"><h1>ルークとナイト対裸玉でも敵玉を囲う</h1>
+<p class="lead">ルークとナイトが残る終盤でも、敵玉に近づいて逃げ道を減らします。駒得のまま五回反復になった第71局を参考にした評価です。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>UCIオプション</strong>　<code>PreferRookKnightEndgameConfinement</code>（既定 false）<br><strong>実装状況</strong>　C#正式ソースへ反映。対局用の実配備は保留。</p></section>
+<h2>自玉を近づける</h2>
+<div data-article-replay="chess" data-replay-format="1" data-kifu="/chess/experiments/20261223-0213-blik-rook-knight-endgame/on.pgn" data-commentary="/chess/experiments/20261223-0213-blik-rook-knight-endgame/on.md"><figure><figcaption>第71局114半手後、白キングを接近させて11半手で詰み。</figcaption></figure></div>
+<p>白は実戦でキングをc1とd1の間で往復させました。比較ではキングをd3、e4、f5へ進め、ルークが逃げ道を遮断して詰ませました。</p>
+<h2>適用条件</h2><ul><li>盤上は両キング、片側のルークとナイトの4駒。</li><li>敵玉の盤端までの距離、自玉と敵玉の距離、ルークによって区切られる敵玉の活動範囲を評価する。</li><li>ナイトの駒点320を維持する。ルークが取られた局面は通常評価に戻る。合法手・詰み・ステイルメイト・引分の評価は既存処理を使う。</li></ul>
+<p>ナイトが取られた後の新しいルートでは既存のルーク終盤作戦を併用できます。比較では <code>PreferRookEndgameConfinement</code>、<code>ScoreFivefoldRepetition</code>、<code>QuietMajorEndgameMateInTwo</code> を両設定とも有効にしました。</p>
+<h2>検証した結果</h2><table><thead><tr><th>開始局面</th><th>オフ</th><th>オン</th></tr></thead><tbody><tr><td>実戦3根×2色</td><td>6局60半手上限</td><td>6局詰み、11〜17半手</td></tr><tr><td>追加作成16局面</td><td>1局詰み、15局上限</td><td>16局詰み、12〜36半手</td></tr></tbody></table>
+<p>追加の33根×深さ2/4×基準・オフ・オン198応答が合法。基準・オフの着手と節点は全66条件一致し、対象外17根のオン・オフも同一でした。追加の10〜300ms検査32応答も合法。オンでは全16応答が敵玉に近づく手を選びました。既存・追加回帰53件成功。局面を限定した比較であり、一般棋力は未確定です。</p>
+<p>比較棋譜と詳細は<a href="/chess/experiments/20261223-0213-blik-rook-knight-endgame/">自由研究</a>、ルーク単独の評価は<a href="../15/">作戦15</a>を参照してください。</p>
+</main></body></html>

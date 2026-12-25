@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王手への唯一応手を調べ、三手詰めを見つける | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/tactics/11/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">作戦ノート</a></nav>
+<h1>王手への唯一応手を調べ、三手詰めを見つける</h1><p class="lead">駒を取れる手があっても、三手で相手玉を詰ませられるなら対局を終えられます。通常の二着手読みで、応手が一つに限られる王手を見つけたとき、その次の一手詰めを調べます。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19</p><p><strong>執筆</strong>　Codex</p><p><strong>USIオプション</strong>　<code>CheckForcedMateInThree</code>（既定false）</p><p><strong>実装状況</strong>　ソースへ反映、正式配備保留</p></section>
+<h2>適用条件と例外</h2><p>通常の二着手探索を完了したとき、まだ一手詰みが選ばれておらず、同一局面の反復に関する条件に抵触しない場合に調べます。二着手探索で得た王手のうち、相手の合法応手が一つの候補に限り、その応手後の合法手が王手で相手の応手がないことを確認します。証明できた場合だけ着手を置き換えます。複数の応手に分岐する三手詰めや、それより長い詰みは対象外です。時間切れや履歴上の局面の反復がある場合は通常の探索結果を保持します。</p>
+<h2>実戦由来の四つの局面</h2>
+<p><a href="/shogi/experiments/20261219-0807-maple-restore-short-mate/">旧版と現在の二着手探索の比較</a>で、同じ164局面を調べ、オプションオンで着手が変化した四つの局面を確認しました。オンオフ計328応答は合法でした。四つの局面と先後反転の四つの局面では、王手・唯一合法応手・一手詰みを独立に確認しました。</p>
+<p>Mimizuku戦55手後では、△５五金打に先手の合法応手は▲６七玉だけです。続く後手の７八への移動で詰みます。</p>
+<div data-article-replay="shogi" data-kifu="mimizuku-on.csa" data-commentary="mimizuku-on.md"><figure><figcaption>オン。三手詰みを選んだ検討。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="mimizuku-off.csa" data-commentary="mimizuku-off.md"><figure><figcaption>オフ。継続40着手で未終局。</figcaption></figure></div>
+<p><a href="mimizuku-on.csa" download>オンの棋譜</a> ／ <a href="mimizuku-off.csa" download>オフの棋譜</a>（CSA）</p>
+<h2>継続比較</h2>
+<p>隔離DLLは同一で、対象側のみオン又はオフ、相手側はオフとし、他の作戦も既定オフに固定しました。内部思考時間200ms（USI movetime 250）、最大40着手、四つの局面と先後反転の計16局を比べました。</p>
+<table><thead><tr><th scope="col">局面</th><th scope="col">オフ（通常／先後反転）</th><th scope="col">オン（通常／先後反転）</th></tr></thead><tbody><tr><td>Kozeni 89手後</td><td>11／15着手詰み</td><td>3／3着手詰み</td></tr><tr><td>fbtv2 41手後</td><td>3／3着手詰み</td><td>3／3着手詰み</td></tr><tr><td>Mimizuku 55手後</td><td>40着手打切／27着手詰み</td><td>3／3着手詰み</td></tr><tr><td>Mimizuku-book 41手後</td><td>7／19着手詰み</td><td>3／3着手詰み</td></tr></tbody></table>
+<p>オン8局は全て三手詰み。オフ7局は対象側が詰み勝ち、1局は未終局打切。fbtv2ではオフ側も別の初手で三手詰みでした。千日手や連続王手の千日手による敗北はありません。同条件で16局を再実行し、全着手と結果が一致しました。</p>
+<h2>実装と検証の範囲</h2>
+<p>継続比較の隔離DLL SHA-256 05123761…07C76。専用回帰を追加した最終候補DLL SHA-256 E1226C4578EA49D788774CAD4BEAE8F412C0E329DA98D0654F3A1A847B436E4D。通常ソースには反映済みで、実配備は保留しています。今回の継続は既に詰みの存在する四つの局面を対象としたため、初期局面からの棋力全体は別途検証が必要です。</p>
+<h2>2026年12月20日・二応手の三手詰め</h2><p>追加オプション <code>CheckTwoReplyMateInThree</code>（既定false）を、<code>CheckForcedMateInThree</code> が有効な場合の拡張として通常ソースに反映しました。二つの合法応手の両方に次の一手詰めがある場合だけ採用します。第12局105・111手後と第13局165手後の比較は<a href="/shogi/experiments/20261220-1319-maple-two-reply-mate-in-three/">自由研究</a>に掲載しています。</p><p>旧版と追加オフの比較では42局面すべて着手一致。追加オンで変化した4局面の全合法応手に詰みを確認し、126応答はすべて合法でした。対照例の第13局165手後・９四角打は、二応手のうち一つに一手詰めがなく、二応手の三手詰めとして採用しません。既存の回帰と、追加の4局面・ゼロ予算と反例の回帰を通過。検証DLL SHA-256 <code>BDC2246CB7DD54EDF90F8473C42EE46B2CB628BDAD2994A4426E10303FDDEA97</code>。実配備は保留しています。</p>
+</main></body></html>

@@ -1,6 +1,6 @@
 const list = /(<(ol|ul) class="(?:card-list(?: takeaway-list)?|news-headlines)"[^>]*>)([\s\S]*?)(<\/\2>)/;
 const card = /<li\b[^>]*>[\s\S]*?<\/li>/g;
-const articleNumber = /<a\b[^>]*\bhref="(?:\.\/|\/(?:go|shogi|renju|chess)\/(?:lessons|tactics)\/)?(\d+)\/(?:index\.html)?"/;
+const articleNumber = /<a\b[^>]*\bhref="(?:\.\/|\/(?:go|shogi|renju|chess|reversi)\/(?:lessons|tactics)\/)?(\d+)\/(?:index\.html)?"/;
 
 export function newestTakeawaysFirst(html) {
   return html.replace(list, (match, opening, _tag, body, closing) => {

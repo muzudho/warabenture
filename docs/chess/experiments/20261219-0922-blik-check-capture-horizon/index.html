@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>駒を取る王手でも、四着手目に取り返される | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0922-blik-check-capture-horizon/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+<h1>駒を取る王手でも、四着手目に取り返される</h1><p class="intro">同一局面の往復で引き分けた第58局の少し前に戻り、白のg7への王手を調べました。三着手の駒点ではルークの王手が良く見えましたが、四着手目に黒が取り返す手がありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　08:52開始のローカルリーグ第58局、48着手後<br><strong>条件</strong>　全29合法手の三着手駒点比較、3候補の四着手比較、隔離版続行の色交換</p></section>
+<p><a href="/chess/experiments/20261219-0852-blik-bishop-repetition/">前の検討</a>では、黒クイーンの連続王手への白の応手を調べました。今回は黒24...Qxd4の直後で白の次の手を比べます。この時点で白は駒点で2点優勢です。</p>
+<h2>実戦はc6でポーンを取った</h2><p>白25.Rxc6に黒Qg1+があり、白Be1に黒Qd4+から連続王手となりました。実戦では48手目から20着手で同一局面5回の引き分けとなっています。下図は隔離版の続行でも同じ手順が再現されたものです。</p><div data-article-replay="chess" data-kifu="rook-c6.pgn" data-commentary="rook-c6.md"><figure><figcaption>実戦と同じ続行。黒クイーンの往復王手。</figcaption></figure></div>
+<h2>g7をルークで取る王手</h2><p>白25.Rxg7+には黒の合法応手がKe8、Kf8、Kf6、Ke6、Qxg7の5つだけです。Kf8にはRg8#、Qg8#、Qh8#の3種、Kf6にはRg6#、Qh6#、Qg6#の3種で詰みます。</p><div data-article-replay="chess" data-kifu="mate.pgn" data-commentary="mate.md"><figure><figcaption>黒Kf8なら白Rg8#。ただし別の合法応手もあります。</figcaption></figure></div><p>黒25...Qxg7と取ると、白26.Qxg7+には黒Kxg7が合法です。白は黒クイーンを取れるように見えても、白クイーンまで取られます。白26.Qxf5+を選ぶ手もあります。</p><div data-article-replay="chess" data-kifu="rook-g7.pgn" data-commentary="rook-g7.md"><figure><figcaption>隔離版の続行。白Qxf5+からも黒クイーンは残り、黒が詰ませました。</figcaption></figure></div>
+<h2>クイーンで取ってもルークを失う</h2><p>白25.Qxg7+には黒Ke8またはQxg7しかありません。Ke8には白Qxd4で黒クイーンを取れますが、黒Qxg7、白Rxg7+、黒Kxg7なら、クイーン交換に加えて白ルークが失われます。連続王手のクイーンは消えますが、駒点差は白−2になります。</p><div data-article-replay="chess" data-kifu="queen-g7.pgn" data-commentary="queen-g7.md"><figure><figcaption>クイーン交換後にルークまで取られる続行。</figcaption></figure></div>
+<h2>一着手読みを延ばすと比較が逆転</h2><p>ポーン1、ナイト・ビショップ3、ルーク5、クイーン9の単純駒点差を用い、黒は白の駒点を最小、白は最大にする応手を選ぶ計算を行いました。四着手はこの3候補に限ります。四着手計算では末端の詰みを駒点より優先し、行き詰まりは0としました。</p>
+<table><thead><tr><th>白初手</th><th>三着手後</th><th>四着手後</th><th>四着手の最も不利な黒応手</th></tr></thead><tbody><tr><td>Rxc6</td><td>+3</td><td>0</td><td>Qg1+</td></tr><tr><td>Rxg7+</td><td>+6</td><td>−1</td><td>Qxg7</td></tr><tr><td>Qxg7+</td><td>+3</td><td>−2</td><td>Qxg7</td></tr></tbody></table>
+<p>四着手側で白Rxc6の点数を0にする黒Qxe1+は、その次に白Kxe1でクイーンを取られます。短い計算が途中の交換で打ち切られるため、点差は最終結果と一致しないことがあります。</p>
+<h2>隔離版の続行比較</h2><p>隔離DLLで1000ms・20,000節点、両者深さ4とし、初手だけ候補を固定しました。色交換も同じ手順と結果になりました。</p><table><thead><tr><th>初手</th><th>各色の続行</th><th>最終駒点（初手側）</th></tr></thead><tbody><tr><td>Rxc6</td><td>20半手で同一局面5回</td><td>+3</td></tr><tr><td>Rxg7+</td><td>38半手で初手側が詰まされる</td><td>−11</td></tr><tr><td>Qxg7+</td><td>40半手で打ち切り</td><td>−3</td></tr></tbody></table>
+<p>同じ隔離版の探索深さ設定1・2・4・5・7ではRxc6、3ではRxg7+が選ばれました。設定5・7でも節点制限で完了深さは4でした。CaptureQuiescence単独および既存作戦11個の全オンでも同じ選択です。色交換も一致し、全36応答は合法でした。この比較では実戦の手が引き分けを保てており、g7への王手を優先する変更は見送りました。</p>
+<details><summary>検証記録と限界</summary><p>48着手から白29候補、黒778応手、白次手22,610枝の三着手比較。3候補の四着手計29,986枝。限定した王手による二手詰み探索1,556節点。隔離DLL SHA-256 E5FDE068C76C7B5FD48E58DE85BC49B01111DCF7D99945839CCEA56AEA27A743。続行は一方針の対局であり、最善手や勝率を証明していません。正式ソース・実配備の変更はありません。</p><p><a href="rook-c6.pgn" download>Rxc6</a> ／ <a href="rook-g7.pgn" download>Rxg7+</a> ／ <a href="queen-g7.pgn" download>Qxg7+</a> ／ <a href="mate.pgn" download>詰みの変化</a></p></details></main></body></html>

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "game": "Reversi",
+  "rules": "classical-center-placement-v1",
+  "startedAt": "2026-12-23T10:51:38.8381596+00:00",
+  "finishedAt": "2026-12-23T10:51:39.3733549+00:00",
+  "black": {
+    "name": "Ebonite \u57FA\u6E96",
+    "entryId": "io.github.muzudho.ebonite-baseline",
+    "version": "0.1.0",
+    "binarySha256": "97E66DF379D0BF2F5D13967954746620FE3EE0D57769E2DD2B07560C4769B12C",
+    "options": {
+      "PreferCorners": "false",
+      "Seed": "2026"
+    }
+  },
+  "white": {
+    "name": "Ebonite \u89D2\u512A\u5148",
+    "entryId": "io.github.muzudho.ebonite-corner",
+    "version": "0.1.0",
+    "binarySha256": "97E66DF379D0BF2F5D13967954746620FE3EE0D57769E2DD2B07560C4769B12C",
+    "options": {
+      "PreferCorners": "true",
+      "Seed": "2026"
+    }
+  },
+  "moves": [
+    {
+      "number": 1,
+      "color": "black",
+      "square": "D4",
+      "elapsedMilliseconds": 9.2194
+    },
+    {
+      "number": 2,
+      "color": "white",
+      "square": "E4",
+      "elapsedMilliseconds": 2.1104
+    },
+    {
+      "number": 3,
+      "color": "black",
+      "square": "D5",
+      "elapsedMilliseconds": 0.3706
+    },
+    {
+      "number": 4,
+      "color": "white",
+      "square": "E5",
+      "elapsedMilliseconds": 0.1974
+    },
+    {
+      "number": 5,
+      "color": "black",
+      "square": "F6",
+      "elapsedMilliseconds": 0.5648
+    },
+    {
+      "number": 6,
+      "color": "white",
+      "square": "E6",
+      "elapsedMilliseconds": 0.4223
+    },
+    {
+      "number": 7,
+      "color": "black",
+      "square": "F7",
+      "elapsedMilliseconds": 0.3225
+    },
+    {
+      "number": 8,
+      "color": "white",
+      "square": "G7",
+      "elapsedMilliseconds": 0.328
+    },
+    {
+      "number": 9,
+      "color": "black",
+      "square": "H8",
+      "elapsedMilliseconds": 0.3064
+    },
+    {
+      "number": 10,
+      "color": "white",
+      "square": "E7",
+      "elapsedMilliseconds": 0.2805
+    },
+    {
+      "number": 11,
+      "color": "black",
+      "square": "F3",
+      "elapsedMilliseconds": 0.2383
+    },
+    {
+      "number": 12,
+      "color": "white",
+      "square": "C3",
+      "elapsedMilliseconds": 0.1858
+    },
+    {
+      "number": 13,
+      "color": "black",
+      "square": "D7",
+      "elapsedMilliseconds": 0.2224
+    },
+    {
+      "number": 14,
+      "color": "white",
+      "square": "C8",
+      "elapsedMilliseconds": 0.2805
+    },
+    {
+      "number": 15,
+      "color": "black",
+      "square": "C7",
+      "elapsedMilliseconds": 0.2645
+    },
+    {
+      "number": 16,
+      "color": "white",
+      "square": "E8",
+      "elapsedMilliseconds": 0.2523
+    },
+    {
+      "number": 17,
+      "color": "black",
+      "square": "F5",
+      "elapsedMilliseconds": 0.2736
+    },
+    {
+      "number": 18,
+      "color": "white",
+      "square": "D6",
+      "elapsedMilliseconds": 0.3392
+    },
+    {
+      "number": 19,
+      "color": "black",
+      "square": "C4",
+      "elapsedMilliseconds": 0.6914
+    },
+    {
+      "number": 20,
+      "color": "white",
+      "square": "C5",
+      "elapsedMilliseconds": 0.3271
+    },
+    {
+      "number": 21,
+      "color": "black",
+      "square": "D8",
+      "elapsedMilliseconds": 0.264
+    },
+    {
+      "number": 22,
+      "color": "white",
+      "square": "G8",
+      "elapsedMilliseconds": 0.301
+    },
+    {
+      "number": 23,
+      "color": "black",
+      "square": "B4",
+      "elapsedMilliseconds": 0.2786
+    },
+    {
+      "number": 24,
+      "color": "white",
+      "square": "D3",
+      "elapsedMilliseconds": 0.3335
+    },
+    {
+      "number": 25,
+      "color": "black",
+      "square": "E2",
+      "elapsedMilliseconds": 0.2147
+    },
+    {
+      "number": 26,
+      "color": "white",
+      "square": "G4",
+      "elapsedMilliseconds": 0.289
+    },
+    {
+      "number": 27,
+      "color": "black",
+      "square": "F4",
+      "elapsedMilliseconds": 0.2826
+    },
+    {
+      "number": 28,
+      "color": "white",
+      "square": "A5",
+      "elapsedMilliseconds": 0.6245
+    },
+    {
+      "number": 29,
+      "color": "black",
+      "square": "C2",
+      "elapsedMilliseconds": 0.3034
+    },
+    {
+      "number": 30,
+      "color": "white",
+      "square": "B2",
+      "elapsedMilliseconds": 0.2957
+    },
+    {
+      "number": 31,
+      "color": "black",
+      "square": "B3",
+      "elapsedMilliseconds": 0.3024
+    },
+    {
+      "number": 32,
+      "color": "white",
+      "square": "G2",
+      "elapsedMilliseconds": 0.2111
+    },
+    {
+      "number": 33,
+      "color": "black",
+      "square": "H3",
+      "elapsedMilliseconds": 0.255
+    },
+    {
+      "number": 34,
+      "color": "white",
+      "square": "H5",
+      "elapsedMilliseconds": 0.2844
+    },
+    {
+      "number": 35,
+      "color": "black",
+      "square": "B1",
+      "elapsedMilliseconds": 0.2312
+    },
+    {
+      "number": 36,
+      "color": "white",
+      "square": "A1",
+      "elapsedMilliseconds": 1.7861
+    },
+    {
+      "number": 37,
+      "color": "black",
+      "square": "A4",
+      "elapsedMilliseconds": 0.296
+    },
+    {
+      "number": 38,
+      "color": "white",
+      "square": "B5",
+      "elapsedMilliseconds": 0.4878
+    },
+    {
+      "number": 39,
+      "color": "black",
+      "square": "C6",
+      "elapsedMilliseconds": 0.45
+    },
+    {
+      "number": 40,
+      "color": "white",
+      "square": "B7",
+      "elapsedMilliseconds": 0.3044
+    },
+    {
+      "number": 41,
+      "color": "black",
+      "square": "F1",
+      "elapsedMilliseconds": 0.2145
+    },
+    {
+      "number": 42,
+      "color": "white",
+      "square": "H1",
+      "elapsedMilliseconds": 0.2932
+    },
+    {
+      "number": 43,
+      "color": "black",
+      "square": "F8",
+      "elapsedMilliseconds": 0.2531
+    },
+    {
+      "number": 44,
+      "color": "white",
+      "square": "H7",
+      "elapsedMilliseconds": 0.2577
+    },
+    {
+      "number": 45,
+      "color": "black",
+      "square": "E3",
+      "elapsedMilliseconds": 0.2517
+    },
+    {
+      "number": 46,
+      "color": "white",
+      "square": "D2",
+      "elapsedMilliseconds": 0.4192
+    },
+    {
+      "number": 47,
+      "color": "black",
+      "square": "H6",
+      "elapsedMilliseconds": 0.5277
+    },
+    {
+      "number": 48,
+      "color": "white",
+      "square": "B6",
+      "elapsedMilliseconds": 0.2961
+    },
+    {
+      "number": 49,
+      "color": "black",
+      "square": "F2",
+      "elapsedMilliseconds": 0.2382
+    },
+    {
+      "number": 50,
+      "color": "white",
+      "square": "E1",
+      "elapsedMilliseconds": 0.2823
+    },
+    {
+      "number": 51,
+      "color": "black",
+      "square": "A6",
+      "elapsedMilliseconds": 0.2441
+    },
+    {
+      "number": 52,
+      "color": "white",
+      "square": "G5",
+      "elapsedMilliseconds": 0.2798
+    },
+    {
+      "number": 53,
+      "color": "black",
+      "square": "A7",
+      "elapsedMilliseconds": 0.2194
+    },
+    {
+      "number": 54,
+      "color": "white",
+      "square": "A8",
+      "elapsedMilliseconds": 0.2868
+    },
+    {
+      "number": 55,
+      "color": "black",
+      "square": "C1",
+      "elapsedMilliseconds": 0.6203
+    },
+    {
+      "number": 56,
+      "color": "white",
+      "square": "D1",
+      "elapsedMilliseconds": 0.2563
+    },
+    {
+      "number": 57,
+      "color": "black",
+      "square": "H2",
+      "elapsedMilliseconds": 0.2621
+    },
+    {
+      "number": 58,
+      "color": "white",
+      "square": "G1",
+      "elapsedMilliseconds": 0.2274
+    },
+    {
+      "number": 59,
+      "color": "black",
+      "square": "G6",
+      "elapsedMilliseconds": 0.1651
+    },
+    {
+      "number": 60,
+      "color": "white",
+      "square": "H4",
+      "elapsedMilliseconds": 0.1648
+    },
+    {
+      "number": 61,
+      "color": "black",
+      "square": "A2",
+      "elapsedMilliseconds": 0.1711
+    },
+    {
+      "number": 62,
+      "color": "white",
+      "square": "A3",
+      "elapsedMilliseconds": 0.1739
+    },
+    {
+      "number": 63,
+      "color": "black",
+      "square": "G3",
+      "elapsedMilliseconds": 0.2183
+    },
+    {
+      "number": 64,
+      "color": "white",
+      "square": "B8",
+      "elapsedMilliseconds": 0.2246
+    }
+  ],
+  "blackCount": 27,
+  "whiteCount": 37,
+  "result": "white-win"
+}

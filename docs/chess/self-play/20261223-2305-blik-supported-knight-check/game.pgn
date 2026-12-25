@@ -1,0 +1,10 @@
+[Event "OasisChess Local Match"]
+[Site "Local"]
+[Date "2026.12.23"]
+[Round "1"]
+[White "Blik 試験 06 / Blik 5"]
+[Black "Blik 試験 02 / Blik 1"]
+[Result "1-0"]
+[Termination "チェックメイト"]
+
+1. Nc3 Nc6 2. d4 Nxd4 3. Qxd4 Nf6 4. Be3 a5 5. O-O-O b5 6. Nxb5 c5 7. Qxc5 d5 8. Nc7+ Qxc7 9. Qxc7 e5 10. Qc6+ Bd7 11. Qxa8+ Ke7 12. Bc5+ Ke6 13. Bxf8 Rxf8 14. Qxf8 g5 15. Qc5 h5 16. Qxa5 Ne4 17. Qxd5+ Kf6 18. Qxe4 Kg7 19. Qxe5+ f6 20. Rxd7+ Kg8 21. Qe8# 1-0

@@ -2,154 +2,154 @@
   "version": 1,
   "entries": [
     {
-      "url": "/chess/self-play/20261219-0052-blik-bishop-clears-rook-line/",
-      "title": "ビショップの王手でルークの道を空け、相手のルークを取る",
-      "recordedAt": "2026-12-18T16:56:00.482Z"
+      "url": "/shogi/game-analysis/20261216-200009-kozeni-vs-kifuwarabe/",
+      "title": "８二には角でも銀でも。６二の飛車が詰みを支える",
+      "recordedAt": "2026-12-16T11:24:24.576Z"
     },
     {
-      "url": "/chess/tactics/9/",
-      "title": "作戦#9　相手の次の一手で五回目の同一局面を作らせない",
-      "recordedAt": "2026-12-18T16:56:00.482Z"
+      "url": "/chess/self-play/20261216-1945-blik-c5-before-rook/",
+      "title": "c5を先に打つと、d4のクイーンを取り返せる",
+      "recordedAt": "2026-12-16T10:56:30.603Z"
     },
     {
-      "url": "/go/experiments/20261219-0107-dame-and-wall/",
-      "title": "死に石を取れることと、地になること",
-      "recordedAt": "2026-12-18T16:56:00.482Z"
+      "url": "/renju/self-play/20261216-1930-silicone-h7-counter/",
+      "title": "白J13を待たず、黒H7の四で先に受けを迫る",
+      "recordedAt": "2026-12-16T10:56:30.603Z"
     },
     {
-      "url": "/go/experiments/20261219-0137-fill-dame/",
-      "title": "最後の一つのダメを詰めると、地の条件はどう変わるか",
-      "recordedAt": "2026-12-18T16:56:00.482Z"
+      "url": "/shogi/game-analysis/20261216-193013-kifuwarabe-vs-yukashitaou/",
+      "title": "３八玉には４七馬。５九玉は金打ちで６九へ",
+      "recordedAt": "2026-12-16T10:56:30.603Z"
     },
     {
-      "url": "/renju/self-play/20261219-0137-silicone-edge-three-defense/",
-      "title": "盤端の三連は、先回りの受けが一つ増える",
-      "recordedAt": "2026-12-18T16:56:00.482Z"
+      "url": "/chess/self-play/20261216-1845-blik-knight-fork/",
+      "title": "c7のナイトが、キングとクイーンを同時に狙う",
+      "recordedAt": "2026-12-16T10:10:42.331Z"
     },
     {
-      "url": "/chess/self-play/20261218-2352-blik-rook-shields-promotion/",
-      "title": "ルークを先に置いて、ポーンの昇格を守る",
-      "recordedAt": "2026-12-18T15:55:44.196Z"
+      "url": "/renju/self-play/20261216-1830-silicone-h10-three-threats/",
+      "title": "白H10を通る三つの四。先に打てば黒に受けを迫れる",
+      "recordedAt": "2026-12-16T10:10:42.331Z"
     },
     {
-      "url": "/go/experiments/20261219-0007-wall-reentry/",
-      "title": "死に石候補を除いた跡にも、打ち直せるか調べる",
-      "recordedAt": "2026-12-18T15:55:44.196Z"
+      "url": "/shogi/game-analysis/20261216-190009-kifuwarabe-vs-knext-afd2/",
+      "title": "四八の合駒。銀を動かすと、竜を取り返せない",
+      "recordedAt": "2026-12-16T10:10:42.331Z"
     },
     {
-      "url": "/go/experiments/20261219-0037-actual-terminal-reentry/",
-      "title": "実際に取り切った盤面から、再侵入を調べる",
-      "recordedAt": "2026-12-18T15:55:44.196Z"
+      "url": "/go/game-analysis/20261216-1840-kifuwarabe-vs-gnugo/",
+      "title": "白一石を取ると、黒十石が取り返される",
+      "recordedAt": "2026-12-16T09:58:31.704Z"
     },
     {
-      "url": "/renju/experiments/20261219-0007-renju-long-three-both-ends/",
-      "title": "遠くの二つの黒石が、横の三を偽の三に変える",
-      "recordedAt": "2026-12-18T15:55:44.196Z"
+      "url": "/chess/self-play/20261216-1745-blik-bishop-f6/",
+      "title": "ビショップをf6へ引くと、クイーンの王手が通る",
+      "recordedAt": "2026-12-16T09:10:24.360Z"
     },
     {
-      "url": "/renju/self-play/20261219-0037-silicone-two-ends-of-three/",
-      "title": "白の三連はどちらの端からも伸びる。黒は12手目の後に先回りできた",
-      "recordedAt": "2026-12-18T15:55:44.196Z"
+      "url": "/shogi/game-analysis/20261216-180003-kifuwarabe-vs-shogimorsev8/",
+      "title": "金で玉を追い、七九の竜が最後に横へ走る",
+      "recordedAt": "2026-12-16T09:10:24.360Z"
     },
     {
-      "url": "/chess/self-play/20261218-2252-blik-knight-fork-rooks/",
-      "title": "ナイトの両取りから、王手でもう一つのルークを取る",
-      "recordedAt": "2026-12-18T14:55:29.218Z"
+      "url": "/go/game-analysis/20261216-1724-kifuwarabe-vs-gnugo/",
+      "title": "六石を取った跡へ、黒がもう一度入る",
+      "recordedAt": "2026-12-16T08:43:33.948Z"
     },
     {
-      "url": "/go/experiments/20261218-2252-uec19-closed-spaces/",
-      "title": "十九路の大会棋譜で、二眼を囲えない空間を調べる",
-      "recordedAt": "2026-12-18T14:55:29.218Z"
+      "url": "/chess/self-play/20261216-1645-blik-knight-queen-mate/",
+      "title": "クイーンを取ったナイトが、最後の詰みを支える",
+      "recordedAt": "2026-12-16T08:40:04.403Z"
     },
     {
-      "url": "/go/experiments/20261218-2337-wall-expansion/",
-      "title": "生きた外壁を伸ばす手だけで、侵入石を取れるか読む",
-      "recordedAt": "2026-12-18T14:55:29.218Z"
+      "url": "/go/development/20261216-reducing-eye-layouts/",
+      "title": "二眼の候補を、26万通りから８通りに絞る",
+      "recordedAt": "2026-12-16T08:40:04.403Z"
     },
     {
-      "url": "/go/tactics/57/",
-      "title": "作戦ノート #57　十九路でも、手抜きして取れる囲いへの打ち込みを見送る",
-      "recordedAt": "2026-12-18T14:55:29.218Z"
+      "url": "/renju/self-play/20261216-1630-silicone-d3-counter/",
+      "title": "白D3で五連を止め、三つの勝ち点を残す",
+      "recordedAt": "2026-12-16T08:40:04.403Z"
     },
     {
-      "url": "/renju/self-play/20261218-2337-silicone-overline-lost-win/",
-      "title": "黒M15が、自分の五連完成点L14を長連に変えた",
-      "recordedAt": "2026-12-18T14:55:29.218Z"
+      "url": "/shogi/game-analysis/20261216-173010-kifuwarabe-vs-kerokero-human/",
+      "title": "４五の竜、３二の金。玉を２四へ追って三つの詰み",
+      "recordedAt": "2026-12-16T08:40:04.403Z"
     },
     {
-      "url": "/shogi/experiments/20261218-2307-pinned-defender/",
-      "title": "角を一升移すと、守りの金が王手駒を取れなくなる",
-      "recordedAt": "2026-12-18T14:55:29.218Z"
+      "url": "/go/game-analysis/20261216-1600-kifuwarabe-vs-gnugo/",
+      "title": "同じH1を先に打つ。黒16石から取り返しを消した白",
+      "recordedAt": "2026-12-16T07:09:32.492Z"
     },
     {
-      "url": "/chess/self-play/20261218-2152-blik-knight-mate-before-capture/",
-      "title": "クイーンを取る前に、ナイトの王手で詰ませる",
-      "recordedAt": "2026-12-18T13:55:12.577Z"
+      "url": "/chess/self-play/20261216-1545-blik-kg8-kh7/",
+      "title": "Kg8なら詰み、Kh7ならクイーンを取れる",
+      "recordedAt": "2026-12-16T06:54:06.278Z"
     },
     {
-      "url": "/go/experiments/20261218-2237-two-eye-pairs/",
-      "title": "二つの候補点を空け、残りがつながるか調べる",
-      "recordedAt": "2026-12-18T13:55:12.577Z"
+      "url": "/renju/self-play/20261216-1530-silicone-n11-o12/",
+      "title": "黒N11を先に打てば両端。O12からだと一か所で受かる",
+      "recordedAt": "2026-12-16T06:40:08.957Z"
     },
     {
-      "url": "/go/tactics/56/",
-      "title": "作戦ノート #56　相手が手抜きしても得のない再侵入を見送る",
-      "recordedAt": "2026-12-18T13:55:12.577Z"
+      "url": "/go/game-analysis/20261216-1449-gnugo-vs-kifuwarabe/",
+      "title": "空点18の囲いで、二眼を支える白連を探す",
+      "recordedAt": "2026-12-16T06:09:59.618Z"
     },
     {
-      "url": "/renju/self-play/20261218-2237-silicone-j11-five-priority/",
-      "title": "黒は先回りを重ねても四々で負けた。J11が先なら？",
-      "recordedAt": "2026-12-18T13:55:12.577Z"
+      "url": "/chess/self-play/20261216-1445-blik-qg3-quiet-mate/",
+      "title": "クイーンの静かなQg3。白の12応手すべてに一手詰め",
+      "recordedAt": "2026-12-16T05:54:57.114Z"
     },
     {
-      "url": "/chess/self-play/20261218-2052-blik-rook-backed-promotion/",
-      "title": "ポーンが昇格して取られても、後ろのルークが駒得できる",
-      "recordedAt": "2026-12-18T12:54:29.497Z"
+      "url": "/chess/self-play/20261216-0645-blik-ng3-quiet-mate/",
+      "title": "チェックをかけないNg3で、次に詰ませる",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/go/experiments/20261218-2052-closed-eye-pocket/",
-      "title": "二眼のある壁で小さい侵入領域を閉じる",
-      "recordedAt": "2026-12-18T12:54:29.497Z"
+      "url": "/chess/self-play/20261216-1045-blik-ra1-castle/",
+      "title": "長いキャスリングのあと、a列からルークが来る",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/go/experiments/20261218-2122-invasion-eye-capacity/",
-      "title": "取られた後に打ち直しても、二つの眼領域を作れるとは限らない",
-      "recordedAt": "2026-12-18T12:54:29.497Z"
+      "url": "/chess/self-play/20261216-1245-blik-rh7-rh6/",
+      "title": "黒ルークはh7とh6のどちらへ。白クイーンの詰みが変わる",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/go/lessons/13/",
-      "title": "取られた場所へ打ち直す前に、外壁を確かめる",
-      "recordedAt": "2026-12-18T12:54:29.497Z"
+      "url": "/chess/self-play/20261216-1345-blik-h3-h4/",
+      "title": "h4では詰み、h3なら取れる。１マスで変わるBg4",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/renju/self-play/20261218-2137-silicone-five-preemptions/",
-      "title": "白は先回りを5回続け、最後は黒の四々で勝った",
-      "recordedAt": "2026-12-18T12:54:29.497Z"
+      "url": "/go/development/20261216-g5-final-removal-review/",
+      "title": "黒５石を取り上げると、G5とパスの差が逆転した",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/chess/self-play/20261218-1952-blik-break-loop/",
-      "title": "15点優勢の白が、最後の往復をやめたら詰みに届いた",
-      "recordedAt": "2026-12-18T11:53:59.764Z"
+      "url": "/go/game-analysis/20261216-0800-kifuwarabe-vs-gnugo/",
+      "title": "黒４石が残って９点差が縮んだ。白D8まで打つとどうなる？",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/go/experiments/20261218-1952-nine-point-corner/",
-      "title": "九空点の正方形でも、隅では二眼を保証できない場合がある",
-      "recordedAt": "2026-12-18T11:53:59.764Z"
+      "url": "/go/game-analysis/20261216-0904-gnugo-vs-kifuwarabe/",
+      "title": "白C9・D8の反撃を、黒C8の一手が消す",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/go/experiments/20261218-2022-retrograde-eye-search/",
-      "title": "死活を確定した局面から逆向きに伝えると、読み直しが速くなる",
-      "recordedAt": "2026-12-18T11:53:59.764Z"
+      "url": "/renju/self-play/20261216-0630-silicone-e5-l14/",
+      "title": "黒はE5、白はL14。先に五連を完成させる",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/renju/self-play/20261218-2037-silicone-missed-win/",
-      "title": "黒K13の勝ち筋を3回見送ると、白が先に両狙いを作った",
-      "recordedAt": "2026-12-18T11:53:59.764Z"
+      "url": "/renju/self-play/20261216-0830-silicone-i8-i7/",
+      "title": "I8で止めても、I7で別の斜めに四連ができる",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     },
     {
-      "url": "/chess/self-play/20261218-1852-blik-knight-forces-queen/",
-      "title": "ナイトの王手にクイーンを渡すか、詰まされるか",
-      "recordedAt": "2026-12-18T10:53:22.467Z"
+      "url": "/renju/self-play/20261216-0930-silicone-e3-counter/",
+      "title": "白E3は受けと攻めを一手で。黒の五連を止めて白に勝ち点が二つ",
+      "recordedAt": "2026-12-16T05:43:26.242Z"
     }
   ]
 }

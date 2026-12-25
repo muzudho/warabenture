@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角交換の歩は、相手の取り返しまで四着手読む | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/tactics/10/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/tactics/" aria-label="将棋の作戦ノート" title="将棋の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">作戦ノート</a></nav>
+<h1>角交換の歩は、相手の取り返しまで四着手読む</h1><p class="lead">角道を開く歩は、相手の角に自分の角を取られても、こちらが取り返せることがあります。通常の二着手評価で損と見える候補を、限定して再検討します。</p>
+<section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19</p><p><strong>執筆</strong>　Codex</p><p><strong>USIオプション</strong>　<code>ReviewBishopExchange</code>（既定オフ）</p></section>
+<h2>適用する局面</h2><p>通常の二着手探索が完了し、評価が現在の駒点より100点以上低い場合、角と角の交換を可能にする盤上の歩の着手を探します。相手の角が自分の角を取ったあと、同じ升で合法に取り返せる候補だけ比較します。通常の候補とそれらの候補を、相手の応手を含む四着手まで駒点で読み、比較が完了して高い候補だけを採用します。王手を受けている局面、学習減点や差し迫った千日手がある局面ではこの追加比較を避けます。</p>
+<h2>第54局で開いた二つの角道</h2><p><a href="/shogi/self-play/20261219-0422-maple-bishop-exchange/">第54局</a>の9手直後から、通常候補△４四歩は二着手−200、四着手−600でした。△３四歩は二着手では−1800ですが、四着手では0になります。２二角を取られても３一銀が取り返せるからです。</p>
+<div data-article-replay="shogi" data-kifu="normal-off.csa" data-commentary="normal-off.md"><figure><figcaption>通常探索で4四歩を選択した続行。</figcaption></figure></div>
+<div data-article-replay="shogi" data-kifu="normal-on.csa" data-commentary="normal-on.md"><figure><figcaption>限定四着手比較で3四歩を選択した続行。</figcaption></figure></div>
+<h2>検証結果</h2><p>10対局の81根（同型を除く24局面）で旧・新オフ・オン243応答を合法確認。オフの着手、評価、節点数は全一致。オンで変更20応答、独立局面は5。各局面の四着手評価を別の探索で比較し、すべて−600から0になりました。最大応答時間は約33msでした（初回単発は約68ms）。</p>
+<table><thead><tr><th>条件</th><th>初手</th><th>結果</th><th>最終駒点（攻め手側）</th><th>継続棋譜</th></tr></thead><tbody><tr><td>通常・オフ</td><td>4c4d</td><td>千日手</td><td>-1240</td><td><a href="normal-off.csa" download>CSA</a></td></tr><tr><td>通常・オン</td><td>3c3d</td><td>千日手</td><td>0</td><td><a href="normal-on.csa" download>CSA</a></td></tr><tr><td>先後反転・オフ</td><td>6g6f</td><td>60着手打切り</td><td>-2420</td><td><a href="reverse-off.csa" download>CSA</a></td></tr><tr><td>先後反転・オン</td><td>7g7f</td><td>千日手</td><td>0</td><td><a href="reverse-on.csa" download>CSA</a></td></tr></tbody></table>
+<h2>過去の実戦でも確認する</h2><p>公開済み実戦22棋譜から、同型を除いた164局面を追加で検査し、オン・オフ328応答すべてが合法でした。着手が変わった10局面は、別の四着手探索でもすべて評価が改善しました。双方の手番の局面を検証しています。</p>
+<table><thead><tr><th>参照した実戦・直後手数</th><th>オフの候補・四着手評価</th><th>オンの候補・四着手評価</th></tr></thead><tbody><tr><td><a href="/shogi/game-analysis/20261217-023006-mimizuku-a002b-vs-kifuwarabe/">Mimizuku戦</a> 9手</td><td>2三歩打 −2000</td><td>3四歩 −1100</td></tr><tr><td><a href="/shogi/game-analysis/20261216-233007-kifuwarabe-vs-kerokero-human/">Kerokero戦</a> 31手</td><td>4四歩 +600</td><td>3四歩 +1000</td></tr><tr><td><a href="/shogi/game-analysis/20261216-123012-kifuwarabe-vs-daen/">Daen戦</a> 9手</td><td>9二香 −200</td><td>4五歩 0</td></tr></tbody></table><p>これらも短い駒点の比較です。Mimizuku戦9手後から同じ隔離相手と続けると、オフは14着手の千日手（駒点−400）、オンは40着手の打切り（−4240）でした。Daen戦9手後は双方40着手打切りで、オフ＋200、オン−600でした。四着手の点が改善しても、その後の全盤で悪化する反例が得られました。この試作を実戦に配備する根拠はまだ得られていません。</p>
+<details><summary>制限と例外</summary><p>四着手の候補比較は限定的で、全合法手の深さ4探索ではありません。時間切れ時は二着手の合法候補を保持します。六着手では角打ちの反例も確認されており、4着手0点で安全と確定できません。今回の継続は160着手以上の検証ですが勝率の改善は未確定で、実際のリーグへの配備は保留です。</p></details><p><a href="/shogi/experiments/20261219-0352-maple-bishop-center-pawn/">角道の比較</a> ／ <a href="/shogi/self-play/20261219-0422-maple-bishop-exchange/">第54局</a></p><h2>６着手の反例から、比較する局面を絞る（12月19日06時07分）</h2>
+<p>前回の実戦比較で、４着手では改善した二つの候補が、短い継続では悪化しました。第54局と変更された実戦10局面の通常候補・交換候補を６着手まで調べると、Mimizuku戦9手後は通常−1300・交換−2000、Daen戦9手後は通常−200・交換−800となり、４着手時点の優劣が逆転しました。残る8実戦局面と第54局では交換候補の６着手評価が高くなりました。</p>
+<p>この二つの反例の通常候補はそれぞれ歩打ちと香の移動でした。そこで試作では、通常の候補が盤上の未成歩を動かし、その歩を次の手で相手の角が合法的に取れる場合に限り、従来の角交換比較を行うようにしました。元の第54局のように角道に歩を差し出す問題に用途を絞ります。</p>
+<p>公開実戦の同じ164局面を250ミリ秒条件でオン・オフ比較し、328応答すべてが合法、通常設定の着手は従来と全一致、オンの変更は元の8改善例を維持し、上記の悪化2例だけを除外しました。最長約163ミリ秒、全応答が深さ2以上でした。専用の反例2局面、合法性、時間、千日手、色反転の回帰も通過しました。</p>
+<p>第54局の比較も再実施しました。通常条件では20着手千日手・暫定駒点−1240から、オンでは40着手千日手・０に改善し、色反転では通常60着手上限・−2420からオン43着手千日手・０になりました。4継続163着手すべて合法で、従来の検証結果を維持しました。</p>
+<p>二つの反例を同じ条件で再び継続すると、Mimizuku戦は両設定とも14着手で千日手・暫定駒点−400、Daen戦は両設定とも40着手上限・暫定駒点＋200でした。これらの比較では反例の悪化を回避しました。別の棋譜での再検証と、実際の対局での強さの評価は引き続き必要です。検証用候補のDLLはSHA-256 <code>CAAC5ED3125C85355EE27F2A0D79C0304AAA026115455BCCC11B72B7EAC0D00C</code>、ソースへ反映し、実配備は保留しています。</p>
+
+</main></body></html>

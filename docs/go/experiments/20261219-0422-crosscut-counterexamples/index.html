@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>相手の手を変えて、割り込み後の連絡を確かめる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0422-crosscut-counterexamples/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>相手の手を変えて、割り込み後の連絡を確かめる</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>条件</strong>　9路、CGOS第1717938局17手後から白E4、黒の19手目を変える、同一相手、1手2.5秒、色交換とコミ符号反転</p><p><a href="/go/experiments/20261219-0407-crosscut-option/">割込み連絡オプションの前回研究</a></p></section>
+<p>前回は白18 E4、黒19 D7の後、右側の連へつなぐオプションで参考点差が改善しました。今度は黒19手目を変え、いつも同じ効果が得られるのかを調べました。</p>
+<h2>支えの石が十分ある候補は59根</h2><p>白18 E4まで同じ局面から黒の合法応手64種類（パス含む）を列挙しました。試作の幾何条件・呼吸点条件を満たす候補は59根で、全てF4でした。黒F5、G5、D4、F4、H4の五応手では条件から外れます。既存公開棋譜の類似11局面と合わせ、75根で旧版・新オフ・新オンを比較しました。全225応答合法、旧版とオフは全一致、オンは条件内59根のみF4を選び、残り16根は不変でした。</p>
+<h2>黒D3で大きく改善し、黒A9では点差が減る</h2><p>黒D3の変形で、オフは白D4へつなぎ、元E4を含む連が黒75で取られます。オンは白F4へつなぎ、元E4は終局まで残りました。参考日本式点差が−48から+34に変わりました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-verified-root19-D3-off-normal.sgf" data-commentary="old-opponent-verified-root19-D3-off-normal.md"><figure><figcaption>黒19 D3から、オフで白20 D4。</figcaption></figure></div><div data-article-replay="go" data-kifu="old-opponent-verified-root19-D3-on-normal.sgf" data-commentary="old-opponent-verified-root19-D3-on-normal.md"><figure><figcaption>黒19 D3から、オンで白20 F4。</figcaption></figure></div>
+<p>黒A9の変形ではオフ+2、オン+1で、どちらも参考点差ではプラスですが差は減りました。連絡が合法でも、他の領域の得失まで一意に決まるわけではありません。</p>
+<table><thead><tr><th>黒19手目</th><th>オフ／オン（参考日本式点差）</th><th>継続着手数</th><th>棋譜</th></tr></thead><tbody><tr><th scope="row">A9</th><td>+2 ／ +1</td><td>66 ／ 68</td><td><a href="old-opponent-verified-root19-A9-off-normal.sgf" download>オフ</a> ／ <a href="old-opponent-verified-root19-A9-on-normal.sgf" download>オン</a> ／ <a href="old-opponent-verified-root19-A9-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="old-opponent-verified-root19-A9-on-reverse.sgf" download>オン・色反転</a></td></tr><tr><th scope="row">D3</th><td>-48 ／ +34</td><td>88 ／ 75</td><td><a href="old-opponent-verified-root19-D3-off-normal.sgf" download>オフ</a> ／ <a href="old-opponent-verified-root19-D3-on-normal.sgf" download>オン</a> ／ <a href="old-opponent-verified-root19-D3-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="old-opponent-verified-root19-D3-on-reverse.sgf" download>オン・色反転</a></td></tr><tr><th scope="row">E6</th><td>-15 ／ +31</td><td>66 ／ 69</td><td><a href="old-opponent-verified-root19-E6-off-normal.sgf" download>オフ</a> ／ <a href="old-opponent-verified-root19-E6-on-normal.sgf" download>オン</a> ／ <a href="old-opponent-verified-root19-E6-off-reverse.sgf" download>オフ・色反転</a> ／ <a href="old-opponent-verified-root19-E6-on-reverse.sgf" download>オン・色反転</a></td></tr></tbody></table>
+<p>比較12局は全合法、二パスで終局、色交換でも対応する点差・手数は全一致でした。</p>
+<h2>実戦で条件に合う例はまだ見つからない</h2><p>9路の公開棋譜396件の8〜35手から、盤面・直前盤・手番が同じ根を除いた1,983根を調べました。厳密な条件に当たる根はありませんでした。似た形は11根あり、味方の支持連が一、二石でした。実戦の一例では白F4からF3へつなぐ通常手は4石5呼吸点、F5は他の味方にもつながって7石7呼吸点となりました。さらに黒全54合法応手後の最小呼吸点も4／6と異なりました。現在の三石以上という条件の外にあるため、別の対照が必要です。</p>
+<p>設定を保存できる試作に更新し、既存の回帰と対称形、旧設定との互換性を含む90,794件の検査を通過しました。一般の実戦での効果をさらに調べるため、既定オフの隔離版を保持します。</p>
+<details><summary>検証条件</summary><p>試作DLL SHA256 195841F0B28DF119DB234C0289B520F6051DDD69AF42EC3102A2C9FBFD39CE58。基盤B8FA873B…7127。オプション ReviewCrosscutLink、保存キー reviewCrosscutLink、既定false。相手2系相当保存本体62737377…0E8B。点差は地とアゲハマ・コミからの参考日本式評価で、正式な死石やセキの合意を含みません。実戦の相手GNU Goを再現した比較ではありません。別の独立した実戦根での発動や棋力改善は未確認です。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

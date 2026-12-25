@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>両端のある四を選ぶと、練習対局を早く終えられる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261223-0617-renju-shorter-practice-open-four/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>両端のある四を選ぶと、練習対局を早く終えられる</h1>
+<p class="lead">乱数で打つ練習相手との対局で、五連を作るまでの手数を短縮できる場面を調べました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　連珠ローカルリーグの新着6局<br><strong>対局者</strong>　シリコン＃14（試験設定）とランダムムーブの練習相手</p></section>
+<h2>実戦は96手まで続いた</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>第1局の棋譜。11手後の白番に注目。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p>
+<p>白は即勝ちを調べる設定で打っています。12手目はL11でした。最終的には白が勝ちましたが、11手後の盤面にはもっと早く決着させる手がありました。</p>
+<h2>二つの五連点を作る</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="upper.sgf" data-commentary="upper.md"><figure><figcaption>黒がI10を受けた場合。</figcaption></figure></div><p><a href="upper.sgf" download>棋譜（SGF）</a></p><div data-article-replay="renju" data-replay-format="1" data-kifu="lower.sgf" data-commentary="lower.md"><figure><figcaption>黒がD5を受けた場合。</figcaption></figure></div><p><a href="lower.sgf" download>棋譜（SGF）</a></p>
+<p>白H9でE6・F7・G8・H9の斜めの四が完成します。黒が一方を受ければ白はもう一方を打ちます。黒の五連による反撃もなく、パスを含む214の合法な応手すべてに白の次の五連が残ることを独立のルール実装で確認しました。</p>
+<h2>4局で短縮できる手数を比較</h2>
+<table><thead><tr><th>局</th><th>実戦の着手</th><th>検証した手</th><th>勝ち点</th><th>実戦の終局</th><th>検討手順の終局</th><th>合法応手数</th></tr></thead><tbody>
+<tr><td>1・白</td><td>12手目 L11</td><td>H9</td><td>I10・D5</td><td>96手</td><td>14手</td><td>214</td></tr>
+<tr><td>3・黒</td><td>7手目 K7</td><td>G8</td><td>F8・K8</td><td>173手</td><td>9手</td><td>219</td></tr>
+<tr><td>4・白</td><td>14手目 J13</td><td>I4</td><td>F7・K2</td><td>156手</td><td>16手</td><td>212</td></tr>
+<tr><td>6・黒</td><td>23手目 F9</td><td>D5</td><td>A8・F3</td><td>53手</td><td>25手</td><td>203</td></tr>
+</tbody></table>
+<p>4局の検討局面を八対称に変換し、即勝ちの探索を有効にした同じ検証用DLLで、二重脅威（DoubleThreat）をオン・オフしました。オフでは32候補中0手、オンでは32候補中32手が、相手の全合法応手に対して次の五連が残る着手でした。両端の有効性は黒の禁手も含めて検査しています。</p>
+<p>短い対局を繰り返せれば別の局面を練習する機会が増えます。今回の手数の差は4つの既知の局面における短縮可能性です。実際の平均対局時間や強い相手との勝率は別途測る必要があります。</p>
+<details><summary>検証条件</summary><p>新着6局599着手を合法再生し結果一致。4局の代表手に対する合法応手848件、およびオン設定で選ばれた32手に対する合法応手6,784件を独立検査。比較応答64件、最大27.33ms（外部呼出しを含む）、期限超過なし。検証DLL SHA-256 <code>B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43</code>。既存の作戦オプションの比較で、実配備は変更していません。</p></details>
+<p>関連 <a href="../20261222-0246-renju-double-threat-among-counter-fours/">二重脅威と相手の反撃</a>。</p></main></body></html>

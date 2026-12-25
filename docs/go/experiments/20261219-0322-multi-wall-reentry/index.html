@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>二つの生きた壁の間にある空点を調べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0322-multi-wall-reentry/"><link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script></head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap"><a class="brand" href="/">ワラベンチャー</a></header><main id="main" class="wrap"><nav aria-label="パンくず"><a href="/go/">囲碁</a> / <a href="../">自由研究</a></nav><h1>二つの生きた壁の間にある空点を調べる</h1><p class="lead">同じ色の生き石が別々の連であっても、二つの壁の間にある狭い領域への侵入を調べられることが分かりました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　5×7長方形盤と9路盤の合成局面</p></section>
+<h2>前回の9路の未確認領域</h2><p><a href="/go/experiments/20261219-0307-local-reentry-coverage/">前回の研究</a>では、白の上下の二眼壁に囲まれた5段の9点は局所捕獲読みの対象外でした。今回の追加検証では9点の合法初手すべてについて、白即応と一手手抜き後に限定捕獲の証拠が揃いました。</p><div data-article-replay="go" data-kifu="same-color-walls-normal.sgf" data-commentary="same-color-walls-normal.md"><figure><figcaption>別々の白連に囲まれる5段の9点。</figcaption></figure></div>
+<h2>壁の間の幅を変えて比較</h2><p>5×7の長方形盤で上下の白連をそれぞれ二眼の生き石とし、間の空き帯を1、2、3段に変えました。各壁は対象領域外に二眼を持ちます。</p>
+<p>1段（5点）</p><pre>  +-----------+
+7 | . o . o o |
+6 | o o o o o |
+5 | o o o o o |
+4 | . . . . . |
+3 | o o o o o |
+2 | o o o o o |
+1 | . o . o o |
+  +-----------+
+    A B C D E</pre>
+<p>2段（10点）</p><pre>  +-----------+
+7 | . o . o o |
+6 | o o o o o |
+5 | . . . . . |
+4 | . . . . . |
+3 | o o o o o |
+2 | o o o o o |
+1 | . o . o o |
+  +-----------+
+    A B C D E</pre>
+<p>3段（15点）</p><pre>  +-----------+
+7 | . o . o o |
+6 | o o o o o |
+5 | . . . . . |
+4 | . . . . . |
+3 | . . . . . |
+2 | o o o o o |
+1 | . o . o o |
+  +-----------+
+    A B C D E</pre>
+<table><thead><tr><th scope="col">空点数</th><th scope="col">合法初手</th><th scope="col">即応捕獲</th><th scope="col">手抜き後捕獲</th><th scope="col">棋譜</th></tr></thead><tbody><tr><td>5</td><td>5</td><td>5</td><td>5</td><td><a href="gap1-W.sgf" download>SGF</a></td></tr><tr><td>10</td><td>10</td><td>10</td><td>10</td><td><a href="gap2-W.sgf" download>SGF</a></td></tr><tr><td>15</td><td>15</td><td>未試行</td><td>未試行</td><td><a href="gap3-W.sgf" download>SGF</a></td></tr></tbody></table><p>白黒交換も行い、5点と10点の30初手、即応・手抜き後の計60件で捕獲の証拠が揃いました。15点では幾何的に二眼を作れるため保留です。</p>
+<h2>15点では二眼を作れる形がある</h2><p>白がパスする検討では、13石の黒連がB4とD4の二眼を作れる25手の合法変化があります。</p><pre>  +-----------+
+7 | . o . o o |
+6 | o o o o o |
+5 | x x x x x |
+4 | x . x . x |
+3 | x x x x x |
+2 | o o o o o |
+1 | . o . o o |
+  +-----------+
+    A B C D E</pre><p><a href="gap3-cooperative-life.sgf" download>二眼ができる検討棋譜（SGF）</a>。長方形盤の棋譜は研究CLIで検証しました。現在の公開盤図プレイヤーは正方形向けのため、ここでは静的盤図と棋譜ファイルを掲載しています。</p>
+<h2>別々の壁を一つの永久外点にまとめる条件</h2><p>元盤の領域が空点のみであること、境界の石がすべて同色の生き石であること、各境界連が領域外で独立二眼を保持することを確認します。局所の守備石はどちらかの永久壁につながれば永久に取れません。この性質を使って、読みのグラフで外壁の接触を一つの永久外点として扱います。</p><p>実盤と縮約したグラフの着手を独立比較しました。5点の243配置すべてと10点の10000配置を調べ、合法初期配置は148と7387でした。そこから計55844着手を比較し、合法性、取った石、局所の着手後の状態が一致しました。コウ履歴なしの一着手比較です。</p><details><summary>検証範囲</summary><p>固定壁を失わず、盤外着手をパス相当とする限定読みです。15点で白が最善防御した場合は未検証です。壁が別々の連であることや正式な地・勝敗を変更しません。</p></details></main></body></html>

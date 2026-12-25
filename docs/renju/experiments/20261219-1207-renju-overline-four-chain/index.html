@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>片端が長連になる四でも、斜めの五手勝ちへつなげられる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-1207-renju-overline-four-chain/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>片端が長連になる四でも、斜めの五手勝ちへつなげられる</h1><p class="intro">連珠第61局の中盤では、黒は片端が長連禁手になる横の四を使い、斜めの四へ切り替えて勝てる局面に出合っていました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 11:37 JST<br><strong>対象</strong>　第61局48～59手目<br><strong>対局者</strong>　黒シリコン＃１４・試験06、白シリコン＃１４・試験07<br><strong>条件</strong>　15路・黒禁手・白長連、パスを含む合法応手の列挙</p></section>
+<h2>黒K8では横の四の勝ち点が一つ</h2><p>白48手目D6の後、黒K8でJ8・K8・L8・M8の横四ができます。左端I8は空いていますが、H8に既に黒石があるためI8を打つとH8からM8までの六連になります。黒の長連禁手を確認しました。N8なら横の五連で黒勝ちです。従って白が即勝ちを防ぐ場所はN8だけです。</p><div data-article-replay="renju" data-kifu="first.sgf" data-commentary="first.md"><figure><figcaption>検討。横の四で白N8を促し、斜めの四へつなぐ。</figcaption></figure></div>
+
+<p>白N8の後は、黒がL7に打つとI10・J9・K8・L7の斜め四が両端に勝ち点を持ちます。黒K8の石が横の四と斜めの四の両方で働いています。黒K8の後に白の合法応手177通りを調べ、N8が唯一の受けでした。黒L7の後では白の175合法応手すべてに黒の次の合法な即勝ちが残りました。</p>
+<h2>後続の局面では別の連四も加わった</h2><p>48手後の盤で、合法な即勝ちを二点作るなどして三手以内で勝つ手は見つかりませんでした。最初に勝ち点が一つの四を作り、唯一の受けの後で三手勝ちに続けることを条件に探すとK8が一候補でした。実戦ではE14、B11、H12と打つ間にもK8の連四は残り、さらに次の候補が現れました。</p>
+<div data-article-replay="renju" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦。検討の連四が残っている局面。</figcaption></figure></div>
+
+<table><thead><tr><th>手番直前</th><th>五手勝ちの候補</th><th>新しく現れた手順</th></tr></thead><tbody><tr><td>48手後</td><td>K8</td><td>K8―N8―L7</td></tr><tr><td>54手後</td><td>I13、K8</td><td>I13―I11―F10</td></tr><tr><td>58手後</td><td>I13、I8、K8</td><td>I8―F8―L11</td></tr></tbody></table>
+<div data-article-replay="renju" data-kifu="second.sgf" data-commentary="second.md"><figure><figcaption>検討。黒I13、白I11、黒F10から五連。</figcaption></figure></div>
+
+<p>54手後の新しい黒I13では白171合法応手中I11だけが即勝ちを防ぎます。続くF10では169合法応手すべてにE9またはJ14の即勝ちが残ります。</p><div data-article-replay="renju" data-kifu="third.sgf" data-commentary="third.md"><figure><figcaption>検討。黒I8、白F8、黒L11から五連。</figcaption></figure></div>
+
+<p>58手後には黒I8からも連四が成立します。最初の167合法応手ではF8だけが受け、黒L11の後は165合法応手すべてにH7またはM12の即勝ちが残りました。最初の検討でK8を置いた後のI8は長連禁手でしたが、58手後の実戦局面にはK8の黒石がないため、I8を合法に打てます。</p>
+<p>連珠で両端の空いた四を探す場合でも、端を埋めた結果の禁手や、続く別方向の四まで比べると攻めの候補が増えます。</p>
+<details><summary>検証記録と限界</summary><p>OasisRenjuのルールを使用して各局面を再生しました。勝ち点を一つだけ作る四、相手の即勝ちなし、唯一の合法な受けの後に合法な三手以内勝ちがあるという範囲で候補を列挙し、選んだ三つの連四では白の全合法応手を独立検査しました。五手での別の勝ち方や更に長い手順、実戦エンジンの設定変更の効果は未判定です。元棋譜SHA-256 D0385F3C3507F3DF643F3E889EC97385BCDE61B4C830F37B7092610846AB0435。正式ソース・稼働エンジンは未変更です。</p></details>
+<p>関連記事 <a href="/renju/experiments/20261218-0122-overline-at-an-open-end/">両端が空いた四連でも、黒の勝ち点が一つになる</a> ／ <a href="/renju/experiments/20261219-1152-renju-diagonal-three-five-responses/">同じ対局の前半の攻防</a></p></main></body></html>

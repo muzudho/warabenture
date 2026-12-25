@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三つの白連を抱えたまま、四つ目の侵入石を作る | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261223-0622-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>三つの白連を抱えたまま、四つ目の侵入石を作る</h1>
+<p class="intro">白は三つの大きな連を持っていました。右辺にさらに新しい石を置いた手を、取られるまでの手順とともに調べます。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 06:22（日本時間）<br><strong>対局者</strong>　白 きふわらべ<br><strong>対局相手</strong>　黒 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1720471局、9路、コミ7<br><strong>結果</strong>　99手、黒74点勝ち（CGOS記録）</p></section>
+<h2>生きる場所が足りないまま、別の場所へ打つ</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦の59手目以降。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>59手後の白には左の11石、右下の9石、右上の8石の連があります。どれにも同じ連に囲まれた一目の眼はなく、互いに離れています。白60手目J6は新たな孤立石となり、62手目H6で伸びました。黒J5の直後にはG6だけが呼吸点です。</p>
+<h2>相手がすぐに取った場合</h2><div data-article-replay="go" data-replay-format="1" data-kifu="capture.sgf" data-commentary="capture.md"><figure><figcaption>白J6から黒が65手目に捕獲する検討手順。</figcaption></figure></div><p><a href="capture.sgf" download>棋譜（SGF）</a></p>
+<p>白J6の直後の3呼吸点はH6・J7・J5です。黒J7が先着すると、白の18合法着手すべてに対し黒が次の二回の着手以内にJ6の石を取る手順を確認しました。黒J5の直後には白の15合法着手すべてで黒G6の即捕獲が残ります。実戦では黒は他の場所へ打ち、75手目に取っています。</p>
+<h2>19の着手候補を読み比べる</h2>
+<p>59手後に白がパス以外の合法な19点へ打つ場合を調べました。14点では、黒が三回以内の着手で新しい石を含む連を取れる方針がありました。白B5・D5・B4・D4・A3の5点は既存の左の連につながり、この範囲で強制捕獲を証明できませんでした。生きるかどうかはさらに読む必要があります。</p>
+<h2>左の連を守る手と比較する</h2><div data-article-replay="go" data-replay-format="1" data-kifu="save.sgf" data-commentary="save.md"><figure><figcaption>白B5を初手に固定した比較対局。</figcaption></figure></div><p><a href="save.sgf" download>棋譜（SGF）</a></p><table><thead><tr><th>白60手目</th><th>実戦色</th><th>色交換</th></tr></thead><tbody><tr><td>J6</td><td>-65（105手、打切り）</td><td>-65（105手、打切り）</td></tr><tr><td>B5</td><td>-40（91手、二パス）</td><td>-40（91手、二パス）</td></tr><tr><td>D4</td><td>-66（105手、打切り）</td><td>-66（105手、打切り）</td></tr><tr><td>パス</td><td>-74（101手、二パス）</td><td>-74（101手、二パス）</td></tr></tbody></table><p>同じ検証用エンジンを両者に使い、初手と色を変えた8回の比較です。点差は対象側の中国式面積点差です。打切りの結果は終局の勝敗として扱いません。B5では91手の二パスで左の白16石が盤上に残りました。死活CLIの中国式3秒探索でも、この白連はUnknown（判定保留）でした。D4も左の連につながりますが、今回の継続では105手で3石しか残りませんでした。最大応答1002.00ms。相手の強さや全局での勝率は検証範囲外です。</p>
+<h2>パスを始めた時点で、すでに遅かった連</h2>
+<p>67手目の直後には右下の10石がJ1だけのアタリでした。白の10合法着手すべてに黒J1による即捕獲が残り、右上の9石も黒が二回以内に取る方針がありました。左の11石には四交互着手の範囲で強制捕獲を証明できませんでしたが、実戦は白D4を経て12石が取られました。パスが増える前に、既存の連を生かせる候補を調べたい局面です。</p>
+<details><summary>検証条件と限界</summary><p>CGOSの終局までの99着手を独立ルール（自殺手禁止・単純コウ・二パス）で再生。黒捕獲36、白捕獲0、面積黒81白0・コミ7でCGOS結果一致。使用実行版は未特定。短い捕獲探索は石を置く黒側の手と白側の全合法手（パスを含む）を調べ、対象石が盤上からなくなることを確認しました。コウ等のさらに長い手順による死活の判定ではありません。死活CLIは中国式・各3秒、59・67・77・89・93手後と終局で時間切れなし。67手後の対象連はいずれもUnknown（判定保留）で、終局の黒連は生き石でした。比較用DLL SHA-256 <code>10D0264046BB60D82045743C2F90353CE0A992980E843845E019EC1E627C56E6</code>。思考エンジンへの変更はありません。</p></details>
+<p>関連 <a href="/go/game-analysis/20261221-1812-gnugo-vs-kifuwarabe/">辺の三つの空点、真ん中を埋めると二眼を作りにくい</a>。</p></main></body></html>

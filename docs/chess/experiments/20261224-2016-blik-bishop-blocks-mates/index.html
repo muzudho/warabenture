@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒のビショップを一枚外すと、一手詰みが四通りから九通りに増えた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261224-2016-blik-bishop-blocks-mates/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>黒のビショップを一枚外すと、一手詰みが四通りから九通りに増えた</h1>
+<p class="lead">黒がルークで詰めた局面から、白キングの逃げ先を一マス変えました。そこで黒のビショップを一枚外すと、同じルークの王手はかわされます。ところが、黒には別の詰ませ方が九通りも現れました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　2026-12-24 16:35（日本時間）のローカルリーグ第37局、108半手で黒勝ち<br><strong>対局者</strong>　白 ブリキ試験07（深さ6）、黒 ブリキ試験03（深さ2）<br><strong>対局条件</strong>　両者 v0.1.0、設定は一手1秒</p></section>
+<h2>実戦の最後の王手を振り返る</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>第37局の実戦。白54.Kd8に黒54...Rb8#。</figcaption></figure></div><p><a href="actual.pgn" download>棋譜（PGN）</a></p>
+<p>黒53...Qff5+の後、白に許されているのはKd8とKe8だけです。実戦のKd8には、黒はQa8、Qg8、Rb8のどれでも詰ませられました。もう一つのKe8を検討の出発点にします。</p>
+<h2>白がe8に逃げると、四つの詰み</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="none.pgn" data-commentary="none.md"><figure><figcaption>白54.Ke8とした場合。黒のルークは実戦と同じ手を選べます。</figcaption></figure></div><p><a href="none.pgn" download>棋譜（PGN）</a></p>
+<p>黒は最上段から横に王手をかけます。白キングが下に逃げるとき、d7はf5のクイーン、e7はd6のビショップ、f7はf5のクイーンの利きに入っています。</p>
+<h2>ビショップがいないと、同じ王手に逃げ道ができる</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="d6.pgn" data-commentary="d6.md"><figure><figcaption>比較図。白54.Ke8の直後から黒d6のビショップだけを取り除きました。</figcaption></figure></div><p><a href="d6.pgn" download>棋譜（PGN）</a></p>
+<p>白キングの逃げ先が一つ増えました。最上段から詰ませていた四手は、どれも白Ke7で王手を逃れられます。</p>
+<h2>黒が空いた道を使うとどうなるか</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="rook.pgn" data-commentary="rook.md"><figure><figcaption>ビショップを外した局面から、黒ルークを横に動かす検討。</figcaption></figure></div><p><a href="rook.pgn" download>棋譜（PGN）</a></p>
+<p>d6が空くと、a6のルークはe6まで通れます。さらにd5のクイーンもd7やd8に利くようになります。e7への逃げ道を王手と同時にふさげるので、黒は別の方向から詰められます。</p>
+<h2>昇格したクイーンを外すと、一手詰みはゼロ</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="f5.pgn" data-commentary="f5.md"><figure><figcaption>比較図。今度は黒ビショップを残し、f5のクイーンを一枚だけ外しました。</figcaption></figure></div><p><a href="f5.pgn" download>棋譜（PGN）</a></p>
+<p>黒のどの駒が、どの逃げ道をふさいでいたのでしょうか。実戦で最後に動いたルークだけを追っていると、昇格したクイーンがd7を押さえていることを見落としがちです。</p>
+<h2>黒の合法手をすべて比較する</h2><table><thead><tr><th>白キングがe8の局面</th><th>黒の合法手数</th><th>一手詰みの数</th><th>詰みの手</th></tr></thead><tbody><tr><td>白54.Ke8の直後</td><td>79</td><td>4</td><td>Qa8#、Qg8#、Qc8#、Rb8#</td></tr>
+<tr><td>黒ビショップd6を外す</td><td>76</td><td>9</td><td>Re6#、Qdd7#、Qfe6#、Qfd7#、Qff7#、Qf8#、Qfe4#、Qfe5#、Re2#</td></tr>
+<tr><td>黒クイーンf5を外す</td><td>62</td><td>0</td><td>なし</td></tr></tbody></table>
+<p>ビショップを外すと元の四手がすべて消え、九つの新しい詰みが現れました。駒の数を減らすと、ほかの駒の利きが変わります。この結果は一手詰みの数を比べたもので、局面全体の優劣や勝つまでの最短手数は調べていません。</p>
+<details><summary>検証手順と試験版の応答</summary><p>第36〜39局のPGNとJSONの全268半手を照合し、全局で黒の詰みを確認しました。第38・39局は同一の着手列でした。第37局の白54.Ke8後のFENは <code>4K3/p5k1/r2b4/P2q1q2/3n4/8/1r6/8 b - - 3 54</code>。手番とほかの駒を固定し、指定の一枚だけを外しました。各局面で全合法手を再生して、白が王手を受け、かつ合法な応手がないものを数えました。</p><p>隔離したブリキ試験版で三局面を先後反転も含めて深さ1、2、3、指定300ミリ秒で調べました。全18応答が合法で、元の図はRb8#、ビショップを外した図はRe6#を全深さで選びました。先後反転でも対応する詰みを選択。初回は起動を含んで約2.41秒を要しました。実戦版の棋力向上を測る試験は行っていません。</p></details>
+<p>関連 <a href="/chess/self-play/20261219-0752-blik-blocking-bishop-mate/">合駒にしたビショップが、最後の詰みを支える</a> ／ <a href="/chess/experiments/">チェスの自由研究一覧</a></p></main></body></html>

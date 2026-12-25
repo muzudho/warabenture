@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>縦・斜め・横へと四をつなぎ、五連を作る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261223-1327-renju-three-directions-forcing-four/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>縦・斜め・横へと四をつなぎ、五連を作る</h1>
+<p class="lead">同じ方向に四を伸ばせなくなっても、その四を作った石を利用して別の方向に四を続けることができます。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　連珠ローカルリーグ第8局（12月23日）<br><strong>対局者</strong>　白 シリコン＃14（試験設定）<br><strong>対局相手</strong>　黒 シリコン＃15（ランダムムーブの練習相手）<br><strong>結果</strong>　60手、白勝ち</p></section>
+<h2>白の三つの着手候補</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>実戦の45手後。</figcaption></figure></div><p><a href="actual.sgf" download>棋譜（SGF）</a></p>
+<p>白にはG4、H5、J5という候補があります。H5やJ5から打っても、すぐに五連を作れる点はありません。G4だけはG3を勝ち点にできます。</p>
+<h2>縦の四から斜めの四へ</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="left.sgf" data-commentary="left.md"><figure><figcaption>黒が右端を止める手順。</figcaption></figure></div><p><a href="left.sgf" download>棋譜（SGF）</a></p>
+<p>G4はG列の四を作ります。黒G3で縦は止まりますが、打ったG4が今度は斜めの四に使えます。白H5の後、黒がI6を受けるとH5が横の四にも加わっています。</p>
+<h2>最後は二つの五連点</h2><div data-article-replay="renju" data-replay-format="1" data-kifu="right.sgf" data-commentary="right.md"><figure><figcaption>黒が左端を止める手順。</figcaption></figure></div><p><a href="right.sgf" download>棋譜（SGF）</a></p>
+<p>白J5の着手で横に二つの五連点ができ、黒がどちらかを止めても残った一方で白が勝ちます。黒の禁手も含めた全合法応手の検査結果をまとめました。</p>
+<table><thead><tr><th>白の着手</th><th>黒の合法応手数</th><th>直後の白五連を全て防ぐ黒の手</th></tr></thead><tbody><tr><td>G4</td><td>180</td><td>G3のみ</td></tr><tr><td>H5</td><td>178</td><td>I6のみ</td></tr><tr><td>J5</td><td>176</td><td>0</td></tr></tbody></table>
+<p>それぞれの局面で黒の即勝ちはありません。白G4から始めれば黒の応手に合わせて最長7手で勝てます。別の四を作るK14、K11、G3からは、同じ探索範囲でこの勝ち筋を確認できませんでした。</p>
+<h2>連四を読む範囲を広げた場合</h2>
+<table><thead><tr><th>検証設定</th><th>三局面×八対称で勝ち筋を選んだ回数</th><th>45手後からの継続2回</th></tr></thead><tbody><tr><td>連四オフ</td><td>0 / 24</td><td>黒勝ち1、手数上限1</td></tr><tr><td>通常の連四オン</td><td>0 / 24</td><td>黒勝ち1、手数上限1</td></tr><tr><td>延長連四オン</td><td>24 / 24</td><td>白7手勝ち2</td></tr></tbody></table>
+<p>試験設定の実戦では45手後にこの手順を選ばず、60手で白勝ちとなりました。隔離環境で既存の連四オプションを切り替え、45・47・49手後の白番を比較すると、延長連四を有効にした設定ではすべてG4相当の着手を選びました。縦、斜め、横の順に切り替わる勝ち筋でも、深い連四の探索を利用できます。</p>
+<details><summary>検証条件</summary><p>新着7局373着手を独立ルールで合法再生、全結果一致。時間切れ0。第8局白実戦本体SHA256 6A0D6205524D1DFC68D57B5E4896EA809D6C17AAB3A03B236287F1E1561718DC、黒ランダムムーブ本体655E027A271472A7F820E1E431AC4CCE87210B065DA8AC83C32AF0A4FFD325BF。検証DLL SHA256 B353DFB8C4866C231D13260AE477299298503D325DD83DFC194986445D418B43。72合法応答、外部呼出しを含む最大32.5ms。継続6回は同じ検証本体でランダムムーブを外し、双方の即勝ち・即防御を有効にした条件（白の通常連四・延長連四のみ比較）、16手上限。黒は延長連四を有効。継続結果は応答の終了表示に依存せず、棋譜の独立合法再生で判断しました。実配備や公開ソフトは変更していません。</p></details>
+<p>関連記事 <a href="/renju/experiments/20261219-1222-renju-continuous-four-game61/">四を二度続ける設定で、五手勝ちを取りこぼさなくなるか</a>。</p></main></body></html>

@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { parseSgf } from '../docs/assets/commentary-records.js';
-import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.4.0/shared/commentary-markdown.js';
+import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-markdown.js';
 const root = fileURLToPath(new URL('../docs/go/', import.meta.url));
 let cards = 0, timelines = 0, comparisons = 0, staticBoards = 0, moves = 0;
 for (const kind of ['lessons', 'tactics']) {

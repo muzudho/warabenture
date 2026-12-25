@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>６四銀を逃がすか、６三玉で守るか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-0522-maple-king-protects-silver/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+<h1>６四銀を逃がすか、６三玉で守るか</h1>
+<p class="lead">馬に狙われた銀を動かした実戦から、玉で銀を守る候補を比較しました。駒を取った直後と玉で取り返した直後では、評価が大きく変わります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>初期局面</strong>　メープル第55局75手直後（先手6系、後手4系作戦9オフ、121手千日手）。同じ棋譜が第37・40・41局にも現れています。</p><p><a href="game.csa" download>実戦</a> ／ <a href="protect.csa" download>玉で守る検討</a> ／ <a href="counter.csa" download>桂打ちの検討</a>（CSA）</p></section>
+<h2>実戦では銀を動かしても馬の斜線に入った</h2>
+<p>75手直後、先手４二馬が後手の６四銀を狙っています。実戦は△６五銀、▲３二馬、△７六銀で歩を取る展開となりました。しかし３二馬の斜めの利きは４三、５四、６五、７六と続いており、▲同馬で銀を取られました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>第55局の実戦。銀が馬の長い斜線上に残っていた。</figcaption></figure></div>
+<h2>銀を動かさず、玉で支える方法もある</h2>
+<p>75手直後の候補を変えて△６三玉と動かすと、後手玉から６四銀に利きが届きます。先手の▲６四馬は銀を取って王手になりますが、△同玉でその馬を取ることが合法です。後手側の駒得は、馬に銀を取られた時点で−4440、玉が取り返した時点で−2640になります。</p>
+<div data-article-replay="shogi" data-kifu="protect.csa" data-commentary="protect.md"><figure><figcaption>検討。銀を取った馬を玉で取り返す。</figcaption></figure></div>
+<h2>相手は馬で取るとは限らない</h2>
+<p>後手の全19合法候補について４着手の駒点評価を調べると、△６三玉が最も高くなりました。２着手では銀を取る手までしか見えないので、実戦の△６五銀より低く評価されます。</p>
+<table><thead><tr><th>後手76手目</th><th>２着手</th><th>４着手</th></tr></thead><tbody><tr><th>△６五銀（実戦）</th><td>-3540</td><td>-5190</td></tr><tr><th>△６三玉</th><td>-4440</td><td>-3970</td></tr></tbody></table>
+<p>ただし△６三玉に対しては、▲３四桂打という別の応手もあります。４着手での評価を小さくできる応手でした。△４二飛で馬を取ると、▲同桂成で飛車を取られ、駒得は−3970になります。玉で銀を守ることの利益と、盤上の別の攻めをともに考える必要があります。</p>
+<div data-article-replay="shogi" data-kifu="counter.csa" data-commentary="counter.md"><figure><figcaption>検討。桂打ちから飛車を取る別の応手。</figcaption></figure></div>
+<details><summary>検証方法と限界</summary><p>第55局の121手をメープルの合法手生成器で再生し、85・97・109・121手目直後の同一局面を確認しました。75手直後の後手合法19候補を２・４着手まで調べ、△６三玉には先手178合法応手、△６五銀には182合法応手を列挙しました。駒点と詰み判定を用いた限定探索で、千日手点数や勝敗評価は含みません。玉の移動先の６四が安全であることは実際の合法手検査で確認しました。この局面での比較であり、一般に玉で駒を守れば安全とは限りません。実使用6系・4系は終了時のラッパーと配備四ファイルのハッシュを照合。棋譜３本を共通パーサーで再生確認しました。</p></details>
+<p><a href="/shogi/tactics/9/">関連する作戦ノート #9（同じ121手の棋譜）</a></p>
+</main></body></html>

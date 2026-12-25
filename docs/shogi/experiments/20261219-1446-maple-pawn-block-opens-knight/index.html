@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飛車を止める歩を一段前に出すと、桂を取られる道が開いた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1446-maple-pawn-block-opens-knight/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>飛車を止める歩を一段前に出すと、桂を取られる道が開いた</h1><p class="lead">飛車の目前へ歩を打つと、すぐには飛車を成らせません。しかし、その後角を逃がした先に桂を取られる筋が残っていました。</p><section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 14:22:21 JST<br><strong>対局者</strong>　メープル試験06（先手・5系）<br><strong>対局相手</strong>　メープル試験08（後手・7系）<br><strong>対象</strong>　ローカルリーグ第64局、37・41手後</p><p><a href="game.csa" download>実戦</a> ／ <a href="third.csa" download>２三歩打検討</a> ／ <a href="fourth.csa" download>２四歩打検討</a> ／ <a href="advance.csa" download>歩を進める検討</a></p></section><h2>歩を打つ高さを選ぶ</h2><p>37手目に先手の飛車が２五に戻りました。実戦の後手は△２三歩打とし、先手は▲１五飛。最後は84手で千日手となりました。△２四歩打も合法で、先手がこれを取っても２四はまだ成れない段です。24候補を２着手で検査すると、△２四歩打の駒点下限−200は実戦の△２三歩打の−400より高い結果でした。</p><div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の歩打ちと飛車の横移動。</figcaption></figure></div><h2>歩を取った飛車はもう一歩先へ進める</h2><p>４着手までの駒点ミニマックスでは順位が逆転します。</p><table><thead><tr><th>後手38手目</th><th>2着手</th><th>4着手</th></tr></thead><tbody><tr><td>△２三歩打</td><td>−400</td><td>−200</td></tr><tr><td>△２四歩打</td><td>−200</td><td>−1040</td></tr></tbody></table><div data-article-replay="shogi" data-kifu="fourth.csa" data-commentary="fourth.md"><figure><figcaption>２四歩打に対する４着手の検討。</figcaption></figure></div><p>後者の代表枝は▲同飛、△３一角、▲２一飛成となり、先手が桂を取ります。２三歩打の４着手では、９筋の歩交換を挟む代表枝が選ばれました。どちらも実戦の採用手順ではありません。</p><div data-article-replay="shogi" data-kifu="third.csa" data-commentary="third.md"><figure><figcaption>２三歩打の４着手の検討。</figcaption></figure></div><h2>後から歩を押し出しても同じ筋</h2><p>41手後、後手の２三歩を２四へ進める手も19合法候補の一つです。これにも同じ桂取りの順があり、駒点下限は２着手−200、４着手−1040でした。飛車にすぐ成られないことと、その後に取られる駒を比べる必要があります。</p><div data-article-replay="shogi" data-kifu="advance.csa" data-commentary="advance.md"><figure><figcaption>後で２四へ歩を進めた検討。</figcaption></figure></div><details><summary>検証方法と限界</summary><p>第64局全84手を合法再生、現行ソースPosition.csと隔離コピーSHA-256 <code>F5A954CE4F7B0BAF82E54719BC2F991A64E9A65228C628B454B67C8D969B4E67</code> が一致。元棋譜SHA-256 <code>6C225D4149852E6F71B94C3CAD05D9061262E84E5014A589A5950E3181EF495C</code>。37・41手後は全合法手に対し２着手の駒点を、指定候補は４着手の全合法枝の駒点を比較しました。駒点による限定探索であり、最善手や勝敗は未確定です。実配備・正式ソースの変更はしていません。</p></details><p>関連記事 <a href="/shogi/experiments/20261219-1207-maple-rook-leaves-pawn-rank/">飛車を横に動かす前に、歩が利く段から一段引く</a></p></main></body></html>

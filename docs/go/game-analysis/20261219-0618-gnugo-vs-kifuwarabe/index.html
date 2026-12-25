@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>攻める石をつないでから、相手の呼吸点を詰める | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261219-0618-gnugo-vs-kifuwarabe/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜分析</a></nav>
+<h1>攻める石をつないでから、相手の呼吸点を詰める</h1><p class="lead">相手の石が二呼吸点でも、攻める側の石の呼吸点まで少なくなると、逆に取られることがあります。GNU Goが白十一石を取った実戦から、攻める前の連絡の意味を調べました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 06:18 JST<br><strong>対局者</strong>　白きふわらべ<br><strong>対局相手</strong>　黒GNU Go (Gnugo-3.7.10-a1)<br><strong>対局条件</strong>　CGOS第1718027局、9路、コミ7<br><strong>結果</strong>　101手、黒74点勝ち（CGOS記録）</p><p><a href="game.sgf" download>実戦SGF</a></p></section>
+<h2>相手の呼吸点を詰めると、自分もアタリになる</h2>
+<p>黒51 F4の直後、G4を含む右下の白十一石には、G2とJ1の二呼吸点しかありません。白は右辺にJ6・J5を打ちます。黒63 J4でJ2・J3とH4・H5の黒連がつながりましたが、その黒五石の呼吸点はJ1とH6です。黒と白の両方に共通する呼吸点J1で攻めると、どうなるでしょうか。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。黒51 F4、黒63 J4、黒71 E9の形を確認する。</figcaption></figure></div>
+<p>実戦の白72パスの後、仮に黒73 J1と打ちます。右下の白十一石はG2だけのアタリになりますが、黒六石もH6だけのアタリです。白74 H6なら黒H4・H5・J1・J2・J3・J4を取れるため、白十一石の呼吸点は六つに回復します。</p>
+<div data-article-replay="go" data-kifu="premature-attack.sgf" data-commentary="premature-attack.md"><figure><figcaption>変化。黒J1を急いだ場合、白H6が六石を取る。</figcaption></figure></div>
+<p><a href="premature-attack.sgf" download>変化SGF</a></p>
+<h2>先にH6を打つと、攻める側の連が強くなる</h2>
+<p>実戦の黒73 H6は右辺の白J5・J6の二石を取る手でした。同時に右辺の黒五石をG6などの大きな黒連につなぎます。すると黒J1を打った後でも、攻める黒連に八呼吸点が残ります。白はH6で取り返せません。</p>
+<p>黒73手直後の盤から、白がパスする変化を作りました。黒J1、白パス、黒G2で白十一石を取れます。白が別の場所へ打つ場合でも、黒は同じ狙いを続けられるか検査しました。</p>
+<div data-article-replay="go" data-kifu="after-reinforcement.sgf" data-commentary="after-reinforcement.md"><figure><figcaption>変化。黒H6で連絡してから、黒J1・G2と詰める。</figcaption></figure></div>
+<p><a href="after-reinforcement.sgf" download>変化SGF</a></p>
+<h2>白の全合法手を調べる</h2>
+<p>黒73 H6直後に白が打てる全十一手を独立に再生しました。白G2・J1は、黒が残り一方を打つと即座に白十二石を取れます。他の八着手とパスの九候補では黒J1がアタリを掛け、次の白合法応手を全六十五通り調べても、黒G2で元の白十一石を取れました。</p>
+<table><thead><tr><th>白の着手</th><th>黒の捕獲手順</th></tr></thead><tbody><tr><td>G2</td><td>J1で即捕獲</td></tr><tr><td>J1</td><td>G2で即捕獲</td></tr><tr><td>G9、J9、A7、A6、J6、J5、A3、C2、パス</td><td>J1、白の合法応手、G2で捕獲</td></tr></tbody></table>
+<p>一方、H6を打つ前の黒71手直後では白九合法手のうち、この短い読みで捕獲できるのは二候補に限られました。他の候補が生きることまで確認したわけではありません。実戦では黒95 J1、黒97 G2で右下の十一石が取られました。</p>
+<p>こうした攻め合いを調べるときは、取る対象の呼吸点だけでなく、自分の攻める連と残る呼吸点、そこで相手に取り返される石も数える必要があります。候補着手の後に両方の連を調べ、連絡や先に取れる別の石を比較する研究の材料にします。</p>
+<details><summary>検証条件</summary><p>CGOS終局ログから101手を復元し、捕獲、自殺手禁止、単純コウ、パスを含め独立再生しました。終局の黒50石・白0石、地の黒31・白0、黒が取った白36石・白が取った黒0石から面積差B+74、死石除去前の参考日本式差B+60となります。CGOSの記録結果はB+74です。対局開始時のGTPオプションは日本式、着手時間設定7.5秒、作戦#51オン。停止記録は2系、当該系の読取時DLL SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8Bです。変化は指定した局面からの有限の合法応手確認で、全盤の勝敗や生死すべての完全解は未検証です。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

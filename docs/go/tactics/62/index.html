@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角で二眼を作れる手を、他の攻防と比べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/tactics/62/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/tactics/" aria-label="囲碁の作戦ノート" title="囲碁の作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">作戦ノート</a></nav>
+<h1>作戦ノート #62　角で二眼を作れる手を、他の攻防と比べる</h1><p class="lead">短い読みで二眼を保証できる手を見つけました。その手をすぐ打つと全盤で得かどうか、試作エンジンを使って比較します。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>エンジンオプション</strong>　PreferCornerSecondEyePreparation（試作・既定false）<br><strong>対象</strong>　9路盤<br><strong>状態</strong>　隔離試作で比較、正式ソース・実配備は保留</p></section>
+<h2>角に二眼を作る短い読み</h2>
+<p>一目眼を一つ持つ7石以上の連に対し、角と隣接する二つの辺の交点が空いているとき、角を囲う候補を調べます。相手がもう一方の空点に入ったら外から詰め、最後に角へ打って侵入石を取る手順です。全合法応手で同じ連の二眼が確認できた候補だけを優先します。局面に緊急の救出や捕獲、直ちに二眼を完成する手があるときは従来の順位を維持します。追加の読みは最大25msか残り予算の四分の一です。</p>
+<h2>二眼を作る順番が効果を出した例</h2><div data-article-replay="go" data-replay-format="1" data-kifu="off32.sgf" data-commentary="off32.md"><figure><figcaption>32手後・オフ</figcaption></figure></div><p><a href="off32.sgf" download>棋譜（SGF）</a></p><div data-article-replay="go" data-replay-format="1" data-kifu="on32.sgf" data-commentary="on32.md"><figure><figcaption>同局面・オン</figcaption></figure></div><p><a href="on32.sgf" download>棋譜（SGF）</a></p>
+<p>CGOS第1720548局と同じ32手後の盤面からの比較では、B1を先に選ぶと従来のB6に比べ対象側の面積点差が8点改善しました。実戦で白がB1に先着して黒の角の眼を妨害した例は<a href="/go/game-analysis/20261223-0912-kifuwarabe-vs-gnugo/">実戦棋譜分析</a>にあります。</p>
+<h2>二眼を早く作っても、全盤では不利になった例</h2><div data-article-replay="go" data-replay-format="1" data-kifu="off55.sgf" data-commentary="off55.md"><figure><figcaption>別の棋譜55手後・オフ</figcaption></figure></div><p><a href="off55.sgf" download>棋譜（SGF）</a></p><div data-article-replay="go" data-replay-format="1" data-kifu="on55.sgf" data-commentary="on55.md"><figure><figcaption>同局面・オン</figcaption></figure></div><p><a href="on55.sgf" download>棋譜（SGF）</a></p>
+<p>白のB9も二眼を保証できる手でした。ところが、A2を選んだオフの継続よりオンの面積点差が4点悪くなりました。どちらの継続でも元の連は二眼を持って終局しています。生きる手の確実性と今打つべきかは、別々に評価する必要があります。</p>
+<table><thead><tr><th>開始局面</th><th>オフ</th><th>オン</th></tr></thead><tbody><tr><td>32手後</td><td>B6、-28点、72手</td><td>B1、-20点、68手</td></tr><tr><td>53手後</td><td>F1、-12点、87手</td><td>B9、-14点、91手</td></tr><tr><td>55手後</td><td>A2、-28点、95手</td><td>B9、-32点、87手</td></tr><tr><td>57手後</td><td>J2、-34点、91手</td><td>B9、-34点、97手</td></tr></tbody></table>
+<p>4局面を色・コミ交換した16継続すべてが二パス終局、表は対象側の中国式面積点差です。別の棋譜の53・55・57手後はいずれも同じ連の形が残る局面です。二眼を作ることで毎回得をするという結論には至りませんでした。</p>
+<h2>短い思考時間での比較</h2><table><thead><tr><th>設定予算</th><th>オフで証明手を選択</th><th>オンで証明手を選択</th></tr></thead><tbody><tr><td>10ms</td><td>0/8</td><td>3/8</td></tr><tr><td>30ms</td><td>0/8</td><td>7/8</td></tr><tr><td>100ms</td><td>0/8</td><td>8/8</td></tr><tr><td>300ms</td><td>0/8</td><td>8/8</td></tr></tbody></table>
+<p>4局面×色交換×4予算×オンオフの64手は全合法です。短い予算では追加探索を完了できない場合もあり、証明済みの候補だけを採用します。</p>
+<details><summary>検証条件・結果</summary><p>サイト内の9路実戦棋譜32局3413着手を独立再生、同一盤面と直前盤面・手番を照合した2649局面から角条件適合4局面を抽出。すべて短い二眼を確認。試作DLL SHA256 <code>8787AE575FF1667995C2DBA4248F4F06B90066784E8AAF5244A5E64221300D34</code>。新規回帰を含む100,592チェック成功。最大継続応答1197.87ms。32手後と55手後のオン・オフ4終局を死活CLI（中国式・3秒）で照合し、対象連すべて二眼による生き石、時間切れ0。局所の証明は成立しますが全盤成績が混在したため、本採用を保留しました。</p></details>
+<p>関連 <a href="/go/tactics/60/">作戦ノート60・辺の三空点は両端から囲い、二眼を準備する</a>。</p></main></body></html>

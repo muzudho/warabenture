@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三手で取れる第一線の石は、実戦でもすぐ取られるのか | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0707-edge-capture-threshold/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>三手で取れる第一線の石は、実戦でもすぐ取られるのか</h1><p class="lead">盤端への着手を減らす研究のため、最近四局の第一線着手を短い捕獲読みで点検しました。捕獲を保証できても、相手が別の手を選ぶ実戦では取られない場合もありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ<br><strong>対局相手</strong>　GNU Go (Gnugo-3.7.10-a1)<br><strong>対象</strong>　CGOS第1717938・1717994・1718027・1718040局、9路、コミ7</p></section>
+<h2>四局、五十三着を調べる</h2>
+<p>盤端の第一線へのきふわらべの着手は四局で計五十三件ありました。着手した石の連が四石以下、呼吸点が四つ以下の場合を検査対象とします。相手の捕獲する石の候補はその連の呼吸点に限り、守る側は盤全体の全合法手とパスを調べました。最大三回の相手着手で元の着手石を取ることを証明できたかを記録します。</p>
+<table><thead><tr><th>対局番号</th><th>第一線着手</th><th>対象外</th><th>捕獲保証</th><th>実戦捕獲</th><th>実戦三手以内捕獲</th></tr></thead><tbody><tr><th scope="row"><a href="/go/game-analysis/20261219-0327-gnugo-vs-kifuwarabe/">1717938</a></th><td>12</td><td>5</td><td>4</td><td>3</td><td>0</td></tr><tr><th scope="row"><a href="/go/game-analysis/20261219-0518-kifuwarabe-vs-gnugo/">1717994</a></th><td>15</td><td>3</td><td>10</td><td>10</td><td>1</td></tr><tr><th scope="row"><a href="/go/game-analysis/20261219-0618-gnugo-vs-kifuwarabe/">1718027</a></th><td>11</td><td>5</td><td>6</td><td>6</td><td>0</td></tr><tr><th scope="row"><a href="/go/game-analysis/20261219-0640-kifuwarabe-vs-gnugo/">1718040</a></th><td>15</td><td>3</td><td>12</td><td>12</td><td>1</td></tr><tr><th scope="row">合計</th><td>53</td><td>16</td><td>32</td><td>31</td><td>2</td></tr></tbody></table>
+<p>対象外の十六件はすべて着手後の連が五石以上に成長したケースです。検査対象三十七件中、三十二件は相手が正しく応じれば三回以内に元の石を取れると確認しました。この三十二件のうち、実戦でも取られたのは三十一件です。ただし実戦で相手三手以内に取られたのは二件で、残る二十九件は相手四手以降まで盤上に残りました。三手で取れるという事実だけでは相手がすぐ取ると予測できません。</p>
+<p>短い読みで捕獲を保証できなかった五件にも、その後の実戦で取られた二件が含まれます。捕獲を証明できなかったという理由だけで安全とは決められません。</p>
+<h2>一件の反例。白A6は実戦で取られなかった</h2>
+<p>第1717938局の白50 A6は三呼吸点の孤立石です。<a href="/go/experiments/20261219-0437-edge-capture-links/">以前の左辺捕獲と連絡の研究</a>では、実戦で黒51 J5が置かれた後、白52 B6、白54 A7で黒B7を取り、さらに白60 A9で黒A8を取ったことを調べました。白A6は終局まで盤に残りました。</p>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>実戦。白A6を足場にして、左上の黒二石を取る。</figcaption></figure></div>
+<p>今回、黒51の候補を変更して全合法応手を読みました。黒B6・A7・A5のどれを初手にしても、黒は最大三回の着手で元の白A6を取れます。黒51 B6、白52 A7、黒53 A5なら、白A6・A7を二回の黒着手で取る変化もあります。</p>
+<div data-article-replay="go" data-kifu="a6-variant.sgf" data-commentary="a6-variant.md"><figure><figcaption>黒B6とすぐ応じた変化。白A6は黒A5で捕獲される。</figcaption></figure></div>
+<p><a href="a6-variant.sgf" download>捕獲の変化SGF</a></p>
+<p>白A6を「短い読みで取れる石」と評価することには根拠があります。同じ評価を使って即座に着手を禁止すると、相手が別の場所に応じた場合に得られた攻めの機会も捨てる可能性があります。攻める相手が本当にその石に時間を費やすか、着手した側に捕獲以外の狙いがあるか、さらに検証する必要があります。</p>
+<h2>思考エンジンへの利用を検討する</h2>
+<p>四局のうち検査対象となった実戦の第一線着手で、直後に相手石を取った手は一件で、三手以内の捕獲保証は見つかりませんでした。もう一件の第一線の捕獲手は自連が五石のため今回の検査対象外です。短い捕獲読みは損な打ち込みを探すのに役立ちますが、候補の範囲や捕獲による利益も判断に含める方針で研究します。</p>
+<details><summary>検証手順と限界</summary><p>実戦四局を独立に合法再生し、盤端だけでなく自殺手禁止・単純コウ・捕獲・パスを含めました。各対象は着手直後から三回まで読み、相手は対象連の呼吸点を選択し、守る側は全合法手を検証します。全対象で三着手の判定を完了し、時間切れはありません。元の着手石が実戦で初めて消えた手を捕獲時点としました。同一対局の連を繰り返し調べた着手も件数に含むため、統計的に独立した三十二局の結果ではありません。有限の捕獲可能性の評価材料であり、恒久的な死活、捨て石の損得や全盤の最善手は未確定です。今回の検証でエンジン設定は変更していません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

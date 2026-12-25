@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>４四歩で角を呼ぶ手、３四歩で角を交換する手 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261219-0422-maple-bishop-exchange/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261219-0322-maple-pawn-exchange/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/shogi/self-play/20261220-0410-maple-rook-mate-missed-twice/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>４四歩で角を呼ぶ手、３四歩で角を交換する手</h1>
+<p class="lead">先手が７六歩と角道を開いたあと、後手は４四歩を突きました。先手角は出て歩を取り、馬になって桂も取りました。同じ歩を進めるなら３四歩ではどうなるでしょうか。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 04:22 JST<br><span hidden data-player-source-row><strong>対局者</strong>　先手メープル試験06（5系）<br></span><span hidden data-player-source-row><strong>対局相手</strong>　後手メープル試験05（4系、作戦9オフ）<br></span><strong>結果</strong>　ローカルリーグ第54局、29手千日手</p><p><a href="game.csa" download>実戦</a> ／ <a href="trade.csa" download>角交換の検討</a> ／ <a href="deeper.csa" download>角打ちまで読む検討</a>（CSA）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="先手" data-player-source-name="メープル試験06（5系）"><strong>対局者（先手）</strong><span class="article-data-player-identity">きふわらべメープル</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 06 ／ 5系</span></span></p>
+<p class="article-data-player-name" data-player-side="後手" data-player-source-name="メープル試験05（4系、作戦9オフ）"><strong>対局相手（後手）</strong><span class="article-data-player-identity">きふわらべメープル</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 05 ／ 4系 ／ <a data-player-tactic="9" href="/shogi/tactics/9/">作戦#9 オフ</a></span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>先手</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>後手</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
+<h2>４四歩に８八角が届く</h2>
+<p>９手目▲７六歩で先手８八角の斜線が空きます。実戦の△４四歩はこの斜線上に歩を出す手なので、▲同角で取られました。先手角はさらに５三歩を取って馬となり、４三から２一へ進んで桂も取りました。</p>
+<p>先手は17手目に駒得評価＋1240となりますが、馬は４三と２一、後手金は６一と７一の間を往復しました。17・21・25・29手目直後が同一局面になり、千日手です。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>第54局の実戦。斜線上の４四歩から馬が進出する。</figcaption></figure></div>
+<h2>３四歩なら後手角も動ける</h2>
+<p>９手目直後に△３四歩と突くと、後手の２二角から先手８八角まで一つの斜線が通ります。先手が▲２二角成と相手の角を取ると、後手は３一銀で馬を取り返せます。双方が角１枚ずつを持ち、駒得評価は０になります。</p>
+<div data-article-replay="shogi" data-kifu="trade.csa" data-commentary="trade.md"><figure><figcaption>検討。３四歩で角交換が可能になる。</figcaption></figure></div>
+<p>９手直後の後手21合法候補を４着手まで比較すると、△３四歩だけが後手の駒点０でした。実戦△４四歩は−600でした。</p>
+<table><thead><tr><th>後手10手目</th><th>２着手</th><th>４着手</th><th>６着手</th></tr></thead><tbody><tr><th>△４四歩（実戦）</th><td>-200</td><td>-600</td><td>-600</td></tr><tr><th>△３四歩</th><td>-1800</td><td>0</td><td>-400</td></tr></tbody></table>
+<p>２着手だと、３四歩は角を取られて−1800に見えます。４着手では銀の取り返しまで評価できます。</p>
+<h2>角交換をさらに続けると、持ち駒の角打ちがある</h2>
+<p>６着手の読みでは、△３四歩に▲２二角不成、△同銀、▲７五角打、△７一金、▲９三角成という合法な手順が現れました。先手の持ち角が再び盤上に登場し、９三の歩を取って成ります。後手の駒得評価は−400なので、角交換だけで先手の攻めを完全に止められるとは限りません。</p>
+<div data-article-replay="shogi" data-kifu="deeper.csa" data-commentary="deeper.md"><figure><figcaption>検討。角交換から持ち駒の角打ち。</figcaption></figure></div>
+<details><summary>検証方法と限界</summary><p>メープルの合法手生成器で実戦29手を再生し、全手が合法、王手なしで四回目の同一局面になったことを確認。９手直後の後手全21候補を２・４着手まで調べ、△４四歩と△３四歩に対する先手全39・43応手を２・４・６着手まで比較しました。駒点と詰み判定の限定探索で、千日手点数・勝敗は含みません。実戦で使用した５系と４系は終了状況と配備済み四ファイルのハッシュを照合。検討は別の隔離検証コードによるものです。公開用棋譜３本と解説を共通ビューアーで確認済みです。</p></details>
+<p><a href="../20261219-0322-maple-pawn-exchange/">前回の自己対局分析　歩を取られても、飛車で取り返せる２四歩</a> ／ <a href="/shogi/tactics/9/">作戦ノート #9</a></p>
+<p><a href="/shogi/tactics/10/">作戦ノート #10　角交換の歩は、相手の取り返しまで四着手読む</a></p>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261219-0322-maple-pawn-exchange/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/shogi/self-play/20261220-0410-maple-rook-mate-missed-twice/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main></body></html>

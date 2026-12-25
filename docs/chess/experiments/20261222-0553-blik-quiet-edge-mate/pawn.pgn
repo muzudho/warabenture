@@ -1,0 +1,10 @@
+[Event "OasisChess Local Match"]
+[Site "Local"]
+[Date "2026.12.22"]
+[Round "1"]
+[White "Blik 試験 05 / Blik 4"]
+[Black "Blik 試験 06 / Blik 5"]
+[Result "1-0"]
+[Termination "チェックメイト"]
+
+1. Nc3 c6 2. Ne4 d5 3. Ng5 e5 4. f4 Bc5 5. e3 exf4 6. exf4 Bxg1 7. Rxg1 Qe7+ 8. Qe2 f6 9. Nf3 Qxe2+ 10. Bxe2 Nd7 11. c4 Nb6 12. Nd4 dxc4 13. b3 c5 14. Nb5 Nd5 15. bxc4 Nxf4 16. Nc7+ Kf8 17. Nxa8 b5 18. d4 Nxe2 19. Kxe2 Bb7 20. Nc7 bxc4 21. dxc5 Ne7 22. Rb1 Bc8 23. Kd2 a5 24. a4 Kg8 25. Re1 Kf8 26. Rb5 Bd7 27. Rxa5 Kf7 28. Nb5 Bxb5 29. axb5 g5 30. Ra4 Rb8 31. Ra7 Re8 32. Kc3 h5 33. Kxc4 g4 34. Kc3 f5 35. h4 Kf8 36. Kc2 Kf7 37. Bg5 Kg8 38. Rexe7 Rc8 39. c6 g3 40. Rh7 Re8 41. Rag7+ Kf8 42. Be7+ Rxe7 43. Rxe7 f4 44. c7 Kg8 45. c8=Q# 1-0

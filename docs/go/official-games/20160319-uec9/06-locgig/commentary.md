@@ -6,9 +6,9 @@
 
 ## <span data-replay-at="game:42"><a href="#replay-board" data-replay-ply="42">42手目</a>　離れた場所でも１子ずつ取る</span>
 
-<span data-replay-at="game:42">40手目の白F12は中央寄りの黒G12を、42手目の白S6は右端の黒T6を取った。いずれも先ほどのQ3から離れた、別々の捕獲だった。</span>
+<span data-replay-at="game:42">40手目の白F12は中央寄りの黒G12を、<a href="#replay-board" data-replay-ply="42">42手目</a>の白S6は右端の黒T6を取った。いずれも先ほどのQ3から離れた、別々の捕獲だった。</span>
 
 ## <span data-replay-at="game:136"><a href="#replay-board" data-replay-ply="136">136手目</a>　棋譜の末尾は白P9</span>
 
-<span data-replay-at="game:136">135手目に黒がパスし、136手目の白P9で棋譜の着手列が終わる。SGFの結果は操作者の投了による白勝ち。棋譜の盤面だけから投了の理由までは読み取れない。</span>
+<span data-replay-at="game:136">135手目に黒がパスし、<a href="#replay-board" data-replay-ply="136">136手目</a>の白P9で棋譜の着手列が終わる。SGFの結果は操作者の投了による白勝ち。棋譜の盤面だけから投了の理由までは読み取れない。</span>
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>５八の金を動かすと、玉に逃げ道が一つできる | きふわらべの将棋研究</title>
+  <link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261219-063009-kifuwarabe-vs-daen/">
+  <link rel="stylesheet" href="/go/articles.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main data-shogi-article id="main">
+  <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+  <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-shogi-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
+<h1>５八の金を動かすと、玉に逃げ道が一つできる</h1>
+<p class="lead">王手を受けたとき、合駒をする手が五つあります。うち一つだけ、次の一手詰みを避けられます。自分の金がふさいでいた玉の逃げ道に注目します。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時（初手確認）</strong>　<time datetime="2026-12-19T06:29:58.0021269+09:00">2026年12月19日 06:29</time><br><strong>先手</strong>　きふわらべ（将棋メープル、v0.1.1 切替ラッパーの記録）<br><strong>後手</strong>　Daen<br><strong>対局サーバー</strong>　Floodgate<br><strong>結果</strong>　44手、後手勝ち。<br><strong>棋譜</strong>　<a href="game.csa" download>実戦CSA</a> ／ <a href="variation.csa" download>検討CSA</a></p></section>
+<h2>７七馬の王手に、５八金を６八へ動かす</h2>
+<p>後手40手目△７七馬は５九の先手玉への王手。先手は41手目に５八金を６八へ動かして馬の斜めの利きを遮りました。５八が空くため、次に飛車を４九へ打たれても玉を５八へ逃がせます。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。金が動いてできた逃げ道。</figcaption></figure></div>
+<h2>合駒の種類が違っても、４九飛打が詰みになる</h2>
+<p>40手目直後に先手が選べる全五手を調べました。５八から金を移す手以外はいずれも５八に先手の金が残り、後手の４九飛打で詰みます。</p>
+<table><thead><tr><th>先手41手目</th><th>直後の後手一手詰み</th></tr></thead><tbody><tr><td>▲６八金（５八から、実戦）</td><td>なし</td></tr><tr><td>▲６八金（６九から）</td><td>△４九飛打</td></tr><tr><td>▲６八銀（７九から）</td><td>△４九飛打</td></tr><tr><td>▲６八歩打</td><td>△４九飛打</td></tr><tr><td>▲６八角打</td><td>△４九飛打</td></tr></tbody></table>
+<div data-article-replay="shogi" data-kifu="variation.csa" data-commentary="variation.md"><figure><figcaption>検討。歩を打って合駒をした場合。</figcaption></figure></div>
+<h2>一手だけ延びた後にも詰みがある</h2>
+<p>実戦の△４九飛打に対する合法手は▲５八玉の一つでした。その後△４七飛成で詰み。５八金を移す選択によって一手詰みを避けても、後手に二回の着手を与えると詰む局面でした。序盤や中盤では、ここまで追い詰められる前に玉の逃げ道と相手の持ち駒を確認することが大切です。</p>
+<h2>その一手前に金を３八へ動かしたらどうなるか</h2><p>38手目直後へ戻り、先手39手目の全84合法候補を比較しました。例えば▲３八金、▲４七歩打、▲４八歩打、▲４八銀も合法でした。後手の攻撃手を王手に限り、先手の合法な応手をすべて調べる五着手（後手三着手）の詰み探索です。実戦の▲５八金だけに△７七馬から始まる詰みが見つかりました。残り83候補ではこの範囲の詰みは検出されませんでした。より長い詰みや、王手以外を挟む攻め、駒損を含めた勝敗は未確認です。</p>
+<details><summary>調査の条件</summary><p>同じ棋譜の44手を合法再生し、40手目直後の先手全5合法手、各手に対する後手全合法手を検査しました。後手応手の直後、王手かつ先手の合法手がゼロのものを一手詰みと数えました。実戦42手後の唯一の合法応手、44手後の合法手ゼロも確認済み。38手目直後の全84候補の王手限定探索は127,505節点、約5.95秒で完了しました。より長い読みでの最善防御、使用された切替先バイナリーは未確認です。</p></details>
+<p><a href="/shogi/game-analysis/20261216-123012-kifuwarabe-vs-daen/">関連記事　竜を取ると、取られた金が８八から戻る</a></p>
+</main></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>２三への歩打ち、攻める側と守る側のどちらが先か | きふわらべの将棋研究</title>
+  <link rel="canonical" href="https://warabenture.com/shogi/game-analysis/20261219-073002-yukashitaou-vs-kifuwarabe/">
+  <link rel="stylesheet" href="/go/articles.css">
+  <link rel="stylesheet" href="/assets/article-data.css">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors"><script src="/assets/shogi-boards.js?v=20261205-side-colors" defer></script><link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"><link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body data-research-world="shogi">
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/game-analysis/" aria-label="将棋の実戦棋譜分析" title="将棋の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main data-shogi-article id="main">
+  <nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="/shogi/game-analysis/">実戦棋譜分析</a></nav>
+  <div class="article-masthead"><img class="article-masthead-logo" src="/assets/article-mastheads/jissen-kifu-shogi-corrected.png" alt="実戦棋譜" width="2172" height="724"></div>
+<h1>２三への歩打ち、攻める側と守る側のどちらが先か</h1>
+<p class="lead">序盤、２筋の歩を交換したあとに、先手も後手も持駒から２三へ歩を打てます。後手のきふわらべがその一手を見送ると、先手が歩を打ち、角と銀を取って竜を作りました。</p>
+<section class="article-data" aria-label="対局データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時（初手確認）</strong>　<time datetime="2026-12-19T07:30:19.1911516+09:00">2026年12月19日 07:30</time><br><strong>先手</strong>　YukashitaOu<br><strong>後手</strong>　きふわらべ（将棋メープル、v0.1.1切替ラッパー）<br><strong>対局サーバー</strong>　Floodgate<br><strong>結果</strong>　27手、先手勝ち。<br><strong>棋譜</strong>　<a href="game.csa" download>実戦CSA</a> ／ <a href="variation.csa" download>検討CSA</a></p></section>
+<h2>歩を先に使った先手</h2>
+<p>７手目の▲２四飛を受けて、後手は８手目△７一金と左側の金を移しました。すると先手は９手目▲２三歩打、11手目▲２二歩成で角を取り、13手目▲２二飛成で取り返しに来た銀を取って竜を作りました。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦。２三へ先に歩を打てた先手。</figcaption></figure></div>
+<h2>後手が△２三歩打を先に選ぶ場合</h2>
+<p>７手目直後の後手全25合法候補を調べると、王手・駒点の限定二着手比較で△２三歩打の最低駒点は−400、実戦△７一金は−1800でした。さらに四着手では−2000と−2050、六着手では−1500と−2250でした。それぞれの応手は後手から見た駒点が最も悪くなる応手です。</p>
+<div data-article-replay="shogi" data-kifu="variation.csa" data-commentary="variation.md"><figure><figcaption>検討。２三を歩で塞いでも、先手が飛車を成り込む可能性がある。</figcaption></figure></div>
+<p>現在の配布３系を読み取り専用コピーで再現すると△７一金、深さ2・評価−200で実戦記録と一致しました。最新の源からビルドした隔離版は△２三歩打、深さ2・評価−400です。両者ともエンジン名はv0.1.1でした。棋譜には使用された切替先DLLのハッシュが残っていないため、実戦で３系が使われたかは確定していません。</p>
+<p>同じ局面でリモート配布版の２～９系も個別に読み取り専用コピーで比較しました。２・３・５・６・７・８・９系は△７一金（−200）、４系は△２三歩打（−400）でした。１系は自己完結型ビルドで、今回の小さなDLLコピーだけでは起動できないため比較対象外です。</p>
+<h2>実戦の一手を変えても、継続結果は相手次第</h2>
+<p>先手側を現行隔離版に固定し、守備側を３系コピーまたは現行隔離版として、色反転を含む4継続を比較しました。各50着手までの200着手はすべて合法。守備側の駒点は旧後手−200・現行後手−400、色反転では旧先手＋2600・現行先手−1090となりました。３枝で途中に同一局面が四回出現したため、50着手の駒点は継続検証値です。勝敗や千日手の規則判定はしていません。</p>
+<details><summary>検証条件</summary><p>実戦27着手の合法再生、7手目直後の全25合法候補の二着手比較、二候補の四・六着手探索を実施。駒点は合法な応手を含めた限定評価。新しい着手が棋力全体で優れているとは確定できません。配布版を変更せず、実戦記録は保存して比較材料とします。03時台の同相手戦と全27着手が一致しています。</p></details>
+</main></body></html>

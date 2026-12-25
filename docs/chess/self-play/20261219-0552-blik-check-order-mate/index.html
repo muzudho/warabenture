@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二つの王手の順番を替えても、同じ詰みになる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/self-play/20261219-0552-blik-check-order-mate/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261219-0452-blik-bishop-blocks-skewer/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261219-0752-blik-blocking-bishop-mate/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自己対局分析</a></nav>
+<h1>二つの王手の順番を替えても、同じ詰みになる</h1>
+<p class="intro">白のクイーンはg7とh8の二つの升で王手をかけられます。どちらから先に進んでも、白ルークが7段目を押さえているため同じ終局図の三手詰みになりました。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 05:52 JST<br><span hidden data-player-source-row><strong>対局者</strong>　白ブリキ試験07（1系・深さ6）<br></span><span hidden data-player-source-row><strong>対局相手</strong>　黒ブリキ試験05（1系・深さ4）<br></span><strong>条件</strong>　ローカルリーグ第55局、1着手1000ms<br><strong>結果</strong>　57着手で白チェックメイト勝ち</p><p><a href="game.pgn" download>実戦</a> ／ <a href="variation.pgn" download>王手の順番を変える検討</a>（PGN）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="白" data-winner="true" data-player-source-name="ブリキ試験07（1系・深さ6）"><strong>対局者（白）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 07 ／ 1系・深さ6</span></span></p>
+<p class="article-data-player-name" data-player-side="黒" data-player-source-name="ブリキ試験05（1系・深さ4）"><strong>対局相手（黒）</strong><span class="article-data-player-identity">きふわらべブリキ</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 05 ／ 1系・深さ4</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>白</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>黒</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
+<h2>先にg7のポーンを取る実戦</h2>
+<p>白26.Rc7+に黒26...Kf8と進んだ局面です。白27.Qxg7+には黒Ke8だけ、白28.Qh8+には黒Ng8だけが合法応手となります。白29.Qxg8#で詰みました。白は三着手、黒は二着手、計5半手です。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。クイーンをg7、h8、g8の順に動かす。</figcaption></figure></div>
+<h2>先にh8に移っても、同じ図で詰む</h2>
+<p>白27.Qh8+を先に指すと黒Ng8だけが合法。次に白28.Qxg7+を指すと黒Ke8だけが合法で、白29.Qxg8#になります。二つの順番で、同じ盤面・手番・着手権を持つ終局図に到達しました。</p>
+<div data-article-replay="chess" data-kifu="variation.pgn" data-commentary="variation.md"><figure><figcaption>検討。クイーンをh8、g7、g8の順に動かしても詰み。</figcaption></figure></div>
+<h2>7段目のルークが、クイーンと詰みを支えている</h2>
+<p>白c7のルークを各局面から外した検討も行いました。白27.Qxg7+に黒Kxg7が合法になり、黒キングがe8にいるときの白Qh8+ではKf7・Ke7・Kd7への逃げ道が戻りました。終局図でも白ルークを外すとKe7・Kd7が合法になります。このルークは、攻めの三着手を通して働いています。</p>
+<p><a href="/chess/self-play/20261219-0452-blik-bishop-blocks-skewer/">第54局</a>と46着手目までは同じ進行でした。第55局は47着手目の24.Rxc6から別の展開となりました。探索深さだけで勝敗の違いを説明できるかは未検証です。</p>
+<details><summary>検証記録</summary><p>PGNとJSONの57着手が全て一致・合法。両エンジンの本体DLL SHA-256 F84D979C…6370を現行1系DLLと照合。黒26...Kf8直後の白の王手6候補について、白を王手に限定し黒の全合法応手を検査。Qxg7+、Qh8+の二つに白3着手以内の詰みを確認し、両変化を独立合法再生。ルークを取り除いた局面は働きを検査するための反実仮想で、実戦の着手ではありません。作戦10・11の試験版はこの対局に出場していません。</p></details>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/chess/self-play/20261219-0452-blik-bishop-blocks-skewer/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/chess/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/chess/self-play/20261219-0752-blik-blocking-bishop-mate/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main></body></html>

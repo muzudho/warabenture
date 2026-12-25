@@ -1,0 +1,11 @@
+[Event "Blik analysis"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KifuwarabeChessBlik"]
+[Black "KifuwarabeChessBlik"]
+[Result "*"]
+[SetUp "1"]
+[FEN "4K3/p5k1/r7/P2q1q2/3n4/8/1r6/8 b - - 3 54"]
+
+54. ... Rb8+ 55. Ke7 *

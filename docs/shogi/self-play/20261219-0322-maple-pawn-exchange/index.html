@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歩を取られても、飛車で取り返せる２四歩 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/self-play/20261219-0322-maple-pawn-exchange/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/shogi-boards.css"><link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/self-play/" aria-label="将棋の自己対局分析" title="将棋の自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav class="article-pager article-pager--top" aria-label="冒頭の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261218-1822-maple-equal-repetition/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/shogi/self-play/20261219-0422-maple-bishop-exchange/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自己対局分析</a></nav>
+<h1>歩を取られても、飛車で取り返せる２四歩</h1>
+<p class="lead">先手は全９筋の歩を二度ずつ突きましたが、駒の取り合いが起きないまま角と金の往復で千日手となりました。この局面で飛車先の歩をもう一歩進めるとどうなるのでしょうか。</p>
+<section class="article-data" aria-labelledby="article-data-title"><h2 id="article-data-title" lang="en">DATA</h2>
+<p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 03:22 JST<br><span hidden data-player-source-row><strong>対局者</strong>　先手メープル試験05（4系、作戦9オフ）<br></span><span hidden data-player-source-row><strong>対局相手</strong>　後手メープル試験06（5系）<br></span><strong>結果</strong>　ローカルリーグ第53局、53手千日手</p><p><a href="game.csa" download>実戦</a> ／ <a href="exchange-off.csa" download>歩交換・作戦9オフの検討</a> ／ <a href="exchange-on.csa" download>歩交換・作戦9オンの検討</a>（CSA）</p>
+<!-- article-players:start -->
+<div class="article-data-players">
+<p class="article-data-player-name" data-player-side="先手" data-player-source-name="メープル試験05（4系、作戦9オフ）"><strong>対局者（先手）</strong><span class="article-data-player-identity">きふわらべメープル</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 05 ／ 4系 ／ <a data-player-tactic="9" href="/shogi/tactics/9/">作戦#9 オフ</a></span></span></p>
+<p class="article-data-player-name" data-player-side="後手" data-player-source-name="メープル試験06（5系）"><strong>対局相手（後手）</strong><span class="article-data-player-identity">きふわらべメープル</span><span class="article-data-player-info"><span class="article-data-player-info-label">付加情報</span><span>試験 06 ／ 5系</span></span></p>
+<div class="article-data-player-portraits" aria-label="対局者のキャラクター">
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>先手</figcaption></figure>
+  <figure data-character="unassigned"><img src="/assets/characters/girl-board-front-oblique-480x672-v4.png" width="120" height="168" alt="キャラクター未設定"><figcaption>後手</figcaption></figure>
+</div>
+</div>
+<!-- article-players:end -->
+</section>
+<h2>全筋の歩を進めても、駒は取られなかった</h2>
+<p>先手は35手目までに全９筋の歩を二度ずつ進めています。その後、先手角が８六と９七、後手金が７一と６一の間を往復しました。41・45・49・53手目直後が同一局面です。実戦評価は全て０で、53手の中で駒の取り合いも王手もありません。</p>
+<div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>第53局の実戦。</figcaption></figure></div>
+<h2>２四歩は、二着手だけ見ると損に見える</h2>
+<p>52手直後の全42合法候補を４着手まで比較しました。▲２四歩に対し△同歩なら、二着手目の駒得評価は−200です。しかし、さらに▲同飛と取り返せます。全21合法応手を読み、４着手では最低値も０になりました。６着手までの比較でも０でした。</p>
+<table><thead><tr><th>53手目</th><th>２着手</th><th>４着手</th><th>６着手</th></tr></thead><tbody><tr><th>▲８六角（実戦）</th><td>0</td><td>0</td><td>-200</td></tr><tr><th>▲８八角</th><td>0</td><td>0</td><td>-200</td></tr><tr><th>▲２六飛</th><td>0</td><td>0</td><td>-200</td></tr><tr><th>▲２四歩</th><td>-200</td><td>0</td><td>0</td></tr></tbody></table>
+<p>この比較は駒点と詰み判定を用いた探索で、千日手の評価は含めていません。▲２四歩は２着手の負の評価が４着手で０になる唯一の候補でした。歩を先に取らせて取り返す手は、短い読みでは損な手として選ばれにくいことが分かります。</p>
+<h2>歩を交換した検討では、竜ができた</h2>
+<p>52手直後から候補を固定し、同じ隔離検証版で継続すると、▲２四歩→△同歩→▲同飛→△２三歩打→▲２三飛成となりました。５着手後の駒得評価は＋400です。しかし両者作戦9オフの場合、そこからまた竜と金の往復に入り、69手で千日手となります。</p>
+<div data-article-replay="shogi" data-kifu="exchange-off.csa" data-commentary="exchange-off.md"><figure><figcaption>検討。飛車先の歩を交換して竜を作る。</figcaption></figure></div>
+<p>両者オンにして同条件で続けると、先手は69手目に▲２五竜を選び、24着手の検証上限に達しました。この時点の駒得評価は＋400です。上限までの比較なので勝敗は分かりません。</p>
+<div data-article-replay="shogi" data-kifu="exchange-on.csa" data-commentary="exchange-on.md"><figure><figcaption>検討。作戦9オンで四回目の反復を避ける。</figcaption></figure></div>
+<details><summary>検証方法</summary><p>メープルの合法手生成器で実戦53手を再生し、同一局面を確認しました。36・42・43・44・51・52手直後について全合法手の２・４着手評価を調査。52手直後の表示４候補を６着手まで調べました。固定初手４候補と作戦9の双方オン・オフで最大24着手の８継続を行い、111着手は全て合法、探索103手の深さはすべて２、時間切れはありませんでした。先手4系・作戦9オフ、後手5系は実行ラッパーの系統・配備四ファイルのハッシュで照合しました。検討時の固定手と実戦着手を区別し、勝敗や棋力差は未確定とします。</p></details>
+<p><a href="/shogi/tactics/9/">関連する作戦ノート #9</a> ／ <a href="/shogi/experiments/20261219-0152-maple-repetition-depth/">読みの長さで候補が変わる研究</a></p>
+<nav class="article-pager article-pager--bottom" aria-label="末尾の対局ナビゲーション">
+  <a class="article-pager__previous" href="/shogi/self-play/20261218-1822-maple-equal-repetition/" rel="prev"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>前局</span></a>
+  <a class="article-pager__index" href="/shogi/self-play/"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>一覧</span></a>
+  <a class="article-pager__next" href="/shogi/self-play/20261219-0422-maple-bishop-exchange/" rel="next"><img src="/assets/article-pager-arrow.png" width="28" height="28" alt=""><span>次局</span></a>
+</nav>
+</main></body></html>

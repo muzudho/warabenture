@@ -1,0 +1,11 @@
+[Event "完了した詰み証明の保持を比較"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Blik"]
+[Black "Blik"]
+[Result "0-1"]
+[SetUp "1"]
+[FEN "rn2Q3/p1k5/P7/1ppp1p2/1P1P1N2/R1P1PP2/3B4/6K1 w - - 1 50"]
+
+50. Qxb8+ Rxb8 51. Nxd5+ Kd6 52. bxc5+ Kxd5 53. c4+ bxc4 54. e4+ Kxd4 55. exf5 Rg8+ 56. Bg5 Rxg5+ 57. Kh1 Rxf5 58. Kg1 Rg5+ 59. Kh1 Kxc5 60. f4 Rf5 61. Kg1 Kb5 62. Rd3 cxd3 63. Kg2 d2 64. Kg1 d1=Q+ 65. Kg2 Kxa6 66. Kh2 Qg4 67. Kh1 Rh5# 0-1

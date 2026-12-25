@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キングが逃げる代わりに、ビショップが往復しても同じ局面に戻る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0852-blik-bishop-repetition/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>キングが逃げる代わりに、ビショップが往復しても同じ局面に戻る</h1>
+<p class="intro">白キングが往復して引き分けた第58局。別の応手で白ビショップを合駒にすると、キングが同じ場所にいても黒クイーンの王手が往復を続けることを確かめました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　08:52開始のローカルリーグ第58局<br><strong>対局者</strong>　白ブリキ試験08（深さ7）<br><strong>対局相手</strong>　黒ブリキ試験05（深さ4）<br><strong>条件</strong>　1着手1000ms、実戦68着手の反復引き分け。52・54着手目の直後を検討。</p></section>
+<p>今回の第58局は、白の深さ設定が異なる<a href="/chess/self-play/20261219-0452-blik-bishop-blocks-skewer/">第54局</a>と68着手すべてが一致しています。そこで終局前の白の別の応手を調べました。</p>
+<h2>白キングが二つの場所を往復する</h2><p>54着手目、黒27...Qe3+の直後、白の合法応手はKd1、Kb1、Bd2の三つです。実戦の28.Kd1に黒Qd4+、白Kc1、黒Qe3+と続くと同じ盤面と手番になりました。</p><div data-article-replay="chess" data-kifu="original.pgn" data-commentary="original.md"><figure><figcaption>検討の起点から実戦の四着手を再現。</figcaption></figure></div><h2>ビショップを合駒にしても往復できる</h2><p>代わりに28.Bd2とすると、黒Qg1+に対する唯一の白の合法手は29.Be1です。その後黒がQe3+を打つと、やはり54着手目の局面と一致します。この四着手ではキングはc1を離れません。黒クイーンがe3とg1、白ビショップがd2とe1を往復します。白が選択肢として合駒を持っていても、同じ局面に戻る場合があることが分かります。</p><div data-article-replay="chess" data-kifu="bishop.pgn" data-commentary="bishop.md"><figure><figcaption>検討。白ビショップがd2とe1の間を移る。</figcaption></figure></div><h2>反対へ逃げるとビショップを取られる</h2><p>同じ54着手目の直後に白28.Kb1を選ぶと、黒Qxe1+が白ビショップを取りながら王手します。白29.Ka2だけが合法応手となり、白は3点の駒得を失います。</p><div data-article-replay="chess" data-kifu="king.pgn" data-commentary="king.md"><figure><figcaption>検討。キングがb1へ逃げるとe1のビショップを失う。</figcaption></figure></div><h2>三着手までの単純駒点を比較する</h2><p>白の初手を固定し、黒の全合法応手ごとに白が駒点を最大にする次の一手を調べ、その最小値を表にしました。駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9。開始時の白は+3です。</p><table><thead><tr><th scope="col">開始</th><th scope="col">白の候補</th><th scope="col">黒の応手数</th><th scope="col">白の三着手後の最小駒点</th></tr></thead><tbody><tr><td>52手後</td><td>Ke2</td><td>30</td><td>+3</td></tr><tr><td>52手後</td><td>Kc1</td><td>30</td><td>+3</td></tr><tr><td>52手後</td><td>Bd2</td><td>29</td><td>+3</td></tr><tr><td>54手後</td><td>Kd1</td><td>35</td><td>+3</td></tr><tr><td>54手後</td><td>Kb1</td><td>35</td><td>0</td></tr><tr><td>54手後</td><td>Bd2</td><td>34</td><td>+3</td></tr></tbody></table><p>52着手目にはKe2もあり、この限定計算では駒得を保てます。三着手の駒点計算が同じでも、その先の詰みや引き分けの回避まで保証できません。</p><details><summary>検証記録と限界</summary><p>原PGNとJSONの68着手を独立合法再生し、第54局と同一と確認。54着手目の根からの二つの往復は配置、手番、キャスリング権、アンパッサン状態が一致しました。白初手6候補・黒応手193枝・最後の白着手6,030枝。どちらの往復も黒が引き分けを強制できることは証明していません。実戦の双方DLL SHA-256 F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370。</p><p><a href="game.pgn" download>実戦棋譜</a> ／ <a href="original.pgn" download>キング往復</a> ／ <a href="bishop.pgn" download>ビショップ往復</a> ／ <a href="king.pgn" download>ビショップを失う変化</a></p></details></main></body></html>

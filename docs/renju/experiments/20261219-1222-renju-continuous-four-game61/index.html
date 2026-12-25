@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四を二度続ける設定で、五手勝ちを取りこぼさなくなるか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-1222-renju-continuous-four-game61/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>四を二度続ける設定で、五手勝ちを取りこぼさなくなるか</h1><p class="intro">第61局には五手で勝つ連四が何度も残っていました。今回は、連四を読む既存の設定を変え、エンジンが実際にその勝ち筋を選べるか確認しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　第61局48・50・52・54・58・60・62・64手後<br><strong>エンジンオプション</strong>　ContinuousFour（既定false）<br><strong>条件</strong>　盤面の八対称、既存オプションの比較、黒の最初の着手から最大12手まで続行</p></section>
+<h2>読みの入口を変える</h2><p>第61局の黒は、対局時の設定では即勝ち、即負け防御、両狙いを使っていました。連四は未指定でした。前回の検討で48手後の黒K8から勝てると分かったので、正式ソースと一致する隔離検証DLLに、連四読みをオフ、オン、オンに加えて長い連四も読むという三通りの設定を与えました。</p>
+<table><thead><tr><th>黒の設定</th><th>確認済みの五手勝ち初手を選んだ回数</th><th>最大応答時間</th></tr></thead><tbody><tr><td>連四オフ</td><td>0 / 64</td><td>45ms</td></tr><tr><td>連四オン</td><td>64 / 64</td><td>17ms</td></tr><tr><td>連四オン・長い連四オン</td><td>64 / 64</td><td>7ms</td></tr></tbody></table>
+<p>48・50・52手後の黒は、連四オンなら八つの向きすべてで元のK8に相当する手を選びました。54手以降は五手勝ちの候補が増え、盤の向きによって選ぶ手も変わりますが、オン64回すべてが確認済みの勝ち筋に入る手でした。</p>
+<h2>48手後から打ち継ぐ</h2><div data-article-replay="renju" data-kifu="48-off.sgf" data-commentary="48-off.md"><figure><figcaption>連四オフの継続比較。</figcaption></figure></div><div data-article-replay="renju" data-kifu="48-on.sgf" data-commentary="48-on.md"><figure><figcaption>連四オンの継続比較。黒K8から五手で勝利。</figcaption></figure></div>
+<p>黒の連四のオン・オフだけを変え、白は即勝ち、即負け防御、両狙い、先受けを有効にしたままにしました。48、54、58、64各手後を八つの向きで比較しました。</p>
+<table><thead><tr><th>起点</th><th>オフ（黒勝・白勝・打切）</th><th>オン（黒勝・白勝・打切）</th></tr></thead><tbody><tr><td>48手後</td><td>0・3・5</td><td>8・0・0</td></tr><tr><td>54手後</td><td>0・4・4</td><td>8・0・0</td></tr><tr><td>58手後</td><td>0・4・4</td><td>8・0・0</td></tr><tr><td>64手後</td><td>0・8・0</td><td>8・0・0</td></tr></tbody></table>
+<h2>64手後も同じ設定で試す</h2><div data-article-replay="renju" data-kifu="64-off.sgf" data-commentary="64-off.md"><figure><figcaption>連四オフの継続比較。</figcaption></figure></div><div data-article-replay="renju" data-kifu="64-on.sgf" data-commentary="64-on.md"><figure><figcaption>連四オンの継続比較。</figcaption></figure></div>
+<p>オフでは32局中、白勝ち19局と12手打切り13局でした。オンでは32局とも黒が五手で勝ちました。八方向の局面比較は同じ対局から作る検証用です。連四を読む設定で勝ち筋選択が改善したことを、この第61局の局面で確かめました。</p>
+<details><summary>検証条件と限界</summary><p>隔離DLL SHA-256 <code>F098061BC71D1CB4D28E1DC763A553DCE43821564F8F7EDCF6533B12D1416D82</code>。Program.cs・EngineFeatures.cs は現行研究ソースと同じSHA。元棋譜SHA-256 <code>D0385F3C3507F3DF643F3E889EC97385BCDE61B4C830F37B7092610846AB0435</code>。元棋譜81手、根192着手、継続64局の追加454着手をOasisRenjuルールで合法確認し、終局も照合しました。オフの通常候補には乱数があるため、表は今回の試行結果です。局面を変えた勝率や白番での改善、実際の配備後の効果は未検証です。正式ソース・実配備・設定は変更していません。</p></details>
+<p>関連記事 <a href="/renju/experiments/20261219-1207-renju-overline-four-chain/">片端が長連になる四でも、斜めの五手勝ちへつなげられる</a> ／ <a href="/renju/tactics/4/">三手で勝てる四を、二度の四より先に選ぶ</a></p></main></body></html>

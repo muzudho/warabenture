@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="c7を二枚で守り、ナイトの王手をしのぐ">
+  <title>c7を二枚で守り、ナイトの王手をしのぐ | ワラベンチャー</title>
+  <link rel="canonical" href="https://warabenture.com/chess/self-play/20261223-2305-blik-supported-knight-check/">
+  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/chess.css">
+  <link rel="stylesheet" href="/assets/article-data.css?v=20261220-player-results">
+  <link rel="stylesheet" href="/assets/commentary-board.css">
+  <link rel="stylesheet" href="/assets/replay-navigation.css">
+  <link rel="stylesheet" href="/assets/replay-board-tools.css">
+  <link rel="stylesheet" href="/assets/position-notes.css">
+  <script type="module">
+    import { mountArticleCommentaries } from '/assets/article-commentary.js';
+    void mountArticleCommentaries(document);
+  </script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<link rel="stylesheet" href="/assets/article-pager.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/self-play/" aria-label="チェスの自己対局分析" title="チェスの自己対局分析"><span class="article-category-mark article-category-mark--self-play" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>c7を二枚で守り、ナイトの王手をしのぐ</h1><p class="intro">ナイトの王手をクイーンで取り返したところ、白クイーンに取られてしまいました。その一手前に、黒の別の駒を守りに加えられます。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 23:05（日本時間）<br><strong>対局者</strong>　白 ブリキ試験06（深さ5）<br><strong>対局相手</strong>　黒 ブリキ試験02（深さ1、王手の二手詰み回避・クイーン脅威の確認オン）<br><strong>結果</strong>　41半手、白チェックメイト勝ち</p></section>
+<h2>白のナイトの王手を取った実戦</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="game.pgn" data-commentary="commentary.md"><figure><figcaption>第23局の7手目から9手目。</figcaption></figure></div><p><a href="game.pgn" download>棋譜（PGN）</a></p>
+<p>黒がキングをd7へ逃がした場合も、白はNxa8でルークを取れます。白クイーンがc7を守っているため、クイーンでナイトを取る応手では、さらにクイーンを取り返されます。</p>
+<h2>先にルークをa7へ置く</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="variation.pgn" data-commentary="variation.md"><figure><figcaption>黒7...Ra7とした場合の検討手順。</figcaption></figure></div><p><a href="variation.pgn" download>検討棋譜（PGN）</a></p>
+<p>7...Ra7の後なら、白Nc7+に黒Qxc7、白Qxc7、黒Rxc7と進めます。白はナイトを失い、双方のクイーンは取り合いになります。7...Nd5もナイトでc7を守る候補です。どちらも、実戦の王手と同じ手順による白の駒得を防げます。</p>
+<h2>7手目の黒22候補を比較</h2><p>各黒候補に白Nc7+（またはNxc7+）と打ち、黒の全合法応手、白の次の着手とさらに黒の取り返しまで比較しました。通常の駒点（ポーン1、ナイト・ビショップ3、ルーク5、クイーン9）を使うと、22候補中20候補でこの王手から白が3点以上の駒得を確保できました。残りはRa7とNd5です。黒d5の場合はどちらの黒応手でも白が5点以上の駒得を確保できます。これらは指定した王手の読みの結果で、黒の最善手や勝敗はまだ確定していません。</p>
+<details><summary>検証条件</summary><p>新着12局572半手をPGN・JSONで合法再生し全結果一致。第23局対象の黒白はv0.1.0。候補と応手、白の次手、黒の最終応手を全合法手から比較し、最終段38531局面を評価。既存の記事と棋譜を照合し、重複する対局は掲載を見送りました。思考エンジンの設定・実行版には変更していません。</p></details><p>関連記事 <a href="/chess/self-play/20261216-1845-blik-knight-fork/">c7のナイトが、キングとクイーンを同時に狙う</a></p></main></body></html>

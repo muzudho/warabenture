@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒と白で同じ空点領域を一度だけ調べる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0852-shared-empty-regions/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>黒と白で同じ空点領域を一度だけ調べる</h1>
+<p class="lead">無条件に生きている連を探すとき、黒と白が見ている空点のつながりは共通です。一回の盤面走査を両色で使えるか、検証しました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　空点領域による静的生存証明<br><strong>条件</strong>　3路全配置、長方形と正方形のランダム2,000配置、19路4局の終局</p></section>
+<h2>空点は黒白で共通</h2>
+<div data-article-replay="go" data-kifu="regions.sgf" data-commentary="regions.md"><figure><figcaption>左下のA1は黒で囲まれ、右上のE5は白で囲まれる。中央の空間は黒白の両方に接している。</figcaption></figure></div>
+<p>従来は黒の検証で空点を一巡し、白の検証でも同じ空点を一巡していました。各領域の境界にある石の色を一度だけ確かめ、黒だけで囲まれるものは黒の領域、白だけなら白の領域として扱うようにしました。両色に接する領域は、この静的生存証明の対象外です。各連の呼吸点となる領域を調べ、支持を失った連と領域を反復して除く処理は従来の手順です。</p>
+<p>上図の各角には一目の空点がありますが、それだけでは静的な二眼の証明は成立しません。</p>
+<h2>証明の内容まで一致するか</h2><p>3×3の全19,683配置（生存証明あり572配置）と、3×4・5×7・9×9・19×19各500のランダム配置を調べました。従来版と新しい版で、証明された色、連の石の集合、証拠となる空点領域が全21,683配置で完全一致しました。合法な盤面以外も含む比較です。</p>
+<h2>400回の局所計測</h2>
+<p>19路の合成盤を四種類用意して、証明を再計算する処理を各400回ずつ、交互に3反復しました。表は所要時間の中央値と、1反復の管理ヒープ割当量（概数）です。</p>
+<table><thead><tr><th>盤</th><th>旧時間</th><th>新時間</th><th>旧割当</th><th>新割当</th></tr></thead><tbody>
+<tr><td>空の盤</td><td>13.1 ms</td><td>7.9 ms</td><td>37.2 MB</td><td>19.4 MB</td></tr>
+<tr><td>疎らな石</td><td>18.4 ms</td><td>13.1 ms</td><td>45.3 MB</td><td>27.9 MB</td></tr>
+<tr><td>黒白混在</td><td>36.3 ms</td><td>26.4 ms</td><td>65.5 MB</td><td>46.6 MB</td></tr>
+<tr><td>二眼あり</td><td>18.5 ms</td><td>19.1 ms</td><td>26.6 MB</td><td>21.4 MB</td></tr></tbody></table>
+<p>四条件で割当量が減りました。処理時間は三条件で減り、一条件でわずかに増えています。</p>
+<h2>大会棋譜の終局判定</h2><p>日本式CLIの30秒設定で、大会4局を各3反復し、2日目第2局と第4局を追加で各3反復しました。18対のうち16対は計時以外で結果が一致しました。残る2対は第4局で、従来版が二着手の追加時間制限に達し、新版が最後の順序まで検証できた例です。新版の六試行はすべて、従来版が完了した回の全結果と一致しました。</p>
+<p>最初の3反復の全体時間中央値は1日目第2局944→946ms、第5局657→663ms、2日目第2局591→595ms、第4局1,244→1,222msでした。追加3反復では第4局1,098→1,093ms、第2局586→592ms。全体の時間改善は一様ではありません。</p>
+<p>静的生存証明の結果を保ち、局所の割当量を減らす変更として正式ソースに反映しました。92,145件の既存回帰も通過しました。死に石の新しい定義や日本式の地判定を追加する変更ではありません。</p>
+<details><summary>検証版と限界</summary><p>試作DLL SHA-256 <code>86a0a7e00f496944d14ac8b5d928be57ef31fadb8007f017aec2a7157315a411</code>。同一PCの回ごとの負荷や計測順で時間が変わります。実対局のバイナリーには配備していません。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0837-two-eyes-early-exit/">二つ目の目が見つかったら、探索を終える</a></p></main></body></html>

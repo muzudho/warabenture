@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ盤面を上下反転すると、継続比較の点まで変わった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0952-go-continuation-symmetry/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>同じ盤面を上下反転すると、継続比較の点まで変わった</h1>
+<p class="lead">第59局の黒D8とG8について、棋譜から調べる内部APIと実対局のGTPで選択が異なりました。盤の向きをそろえると、違いを再現できました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路ローカルリーグ第59局42・46手後<br><strong>条件</strong>　検証用の現行DLL、固定続行、日本式参考点・コミ7、最大120着手、1.5秒</p></section>
+<h2>上下の座標はどちらから数えるか</h2>
+<div data-article-replay="go" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>白46手目の直後。黒はD8で連絡できるが、実戦はG8に打った。</figcaption></figure></div>
+<p>棋譜SGFの読み込みは内部配列の0段を盤の上辺として扱います。GTPでは座標1段が内部配列の0段です。外部の盤図で同じD8でも、SGF読み込みは内部の12番、GTPでは66番になります。どちらも正しい座標変換ですが、内部座標では上下反転した盤で同じアルゴリズムを実行します。</p>
+<p>42・46手後の両局面を同じ実行DLLで調べました。直接APIの46手後ではD8とG8の二候補の固定続行が＋37／−12。GTPの46手後ではD8とG8が＋25／＋27になりました。作戦51をオン／オフしてもこの違いは変わりませんでした。</p>
+<h2>8つの対称形で候補の得点を比べる</h2>
+<p>黒白の色は保ち、棋譜の全着手を回転・反転して合法再生しました。各向きで全候補を固定続行し、着手の座標を元の向きに戻して比較します。第46手後の候補は8形すべてD8・G8の二つでした。</p>
+<table><thead><tr><th>盤の変換</th><th>D8参考点</th><th>G8参考点</th><th>選択</th></tr></thead><tbody>
+<tr><td>元の向き</td><td>+37</td><td>−12</td><td>D8</td></tr>
+<tr><td>90°回転</td><td>−26</td><td>−11</td><td>G8</td></tr>
+<tr><td>180°回転</td><td>+31</td><td>−8</td><td>D8</td></tr>
+<tr><td>270°回転</td><td>+40</td><td>+32</td><td>D8</td></tr>
+<tr><td>左右反転</td><td>+28</td><td>−10</td><td>D8</td></tr>
+<tr><td>左右反転して90°回転</td><td>−24</td><td>+32</td><td>G8</td></tr>
+<tr><td>上下反転（GTPの内部向き）</td><td>+25</td><td>+27</td><td>G8</td></tr>
+<tr><td>左右反転して270°回転</td><td>−22</td><td>−13</td><td>G8</td></tr>
+</tbody></table>
+<p>すべての続行が二パスまで終了しました。上下反転はGTPの得点と手数（D8が50、G8が62続行着手）を完全に再現しました。8形のうちD8が4形、G8が4形で選ばれ、平均の参考点はD8が11.125、G8が4.625でした。</p>
+<p>42手後の別の局面も8形で調べました。C8、E8、H4の三候補から、C8が3形・E8が3形・H4が2形で選ばれました。GTPに相当する上下反転ではH4・C8が同じ＋25、E8は＋22となりました。棋譜を上下反転した場合と直接GTPで指した場合は、その比較点と続行着手数も一致しています。</p>
+<h2>盤の向きによらない読みを目指す</h2>
+<p>固定続行で同点になった手の座標順や、次の模擬着手の選び方が盤の向きによって変わります。同じ盤面の各向きに独立したゲーム上の価値があるわけではありません。今回の参考点の違いは、固定続行の方針が盤の対称性を十分に保っていないことと整合します。</p>
+<p>8形の平均を使う方法や、続行の座標順を一つの基準へ統一する方法は、他の対局でも比較する必要があります。8形のすべてを読むための時間も考慮しなくてはなりません。今回の実験は正式ソースの変更や実配備を伴いません。</p>
+<details><summary>検証版と限界</summary><p>実行DLL SHA-256 <code>060298a8a02d7dba8ce9b0d29ea24e5c6ffa0bbc64d2a223c3a3fd3ff21f17bb</code>。2局面×8対称形、計40の継続枝が上限120着手より前に二パスで終了しました。評価は死石未除去の日本式参考点で、実戦の勝率の測定ではありません。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0937-early-connection-candidate/">連絡候補を一つに絞っても、思考時間内に比較できるか</a></p></main></body></html>

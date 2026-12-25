@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>死活探索が時間切れでも、根のコウ形観測が終わることがある | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0722-ko-scan-completion/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>死活探索が時間切れでも、根のコウ形観測が終わることがある</h1><p class="lead">死活判定の全体が保留でも、初期配置で観測できたことは残しておきたいものです。今回、コウ形を探す走査の完了と、仮除去後の走査を別々に記録する診断を試作しました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　第18回UEC杯19路終局14局と3路合成図<br><strong>条件</strong>　日本式CLI、3秒上限・一部0.05秒と0秒の対照</p></section>
+<h2>全体の時間切れと、部分の走査完了</h2><p>以前の観測ではコウ形が見つかった結果は記録していましたが、見つからなかった場合に走査全体が完了したかどうかが分かりませんでした。そこで初期配置の各連について、コウ形の観測済み連数と総連数、走査完了の値を追加しました。</p><p>大会五局の終局に0.05秒の時間上限を指定した結果、全体の死活探索はいずれも時間切れでしたが、根におけるコウ形の走査は五局とも完了していました。</p><table><thead><tr><th scope="col">対局</th><th scope="col">走査した連数</th><th scope="col">コウ形の観測数</th><th scope="col">全体の時間切れ</th></tr></thead><tbody><tr><td>1日目第2局</td><td>51/51</td><td>0</td><td>あり</td></tr><tr><td>1日目第5局</td><td>40/40</td><td>0</td><td>あり</td></tr><tr><td>2日目第4局</td><td>13/13</td><td>0</td><td>あり</td></tr><tr><td>2日目第5局</td><td>34/34</td><td>1</td><td>あり</td></tr><tr><td>2日目第6局</td><td>21/21</td><td>0</td><td>あり</td></tr></tbody></table><p>一方、3路の合成局面を上限0秒で診断すると、根の五連のうち走査した連はゼロ、コウ形の観測数もゼロでした。観測数が同じゼロでも、走査完了が異なることを記録できます。</p>
+<h2>コウ形を三つ観測した終局図</h2><p><a href="/go/official-games/20261128-uec18/day1-1/">1日目第1局</a>の402手後は、46連の根走査が完了し、三つのコウ形を観測しました。基本探索は予算切れでしたが、コウ形の観測まで失われたわけではありません。</p><div data-article-replay="go" data-kifu="ko-1.sgf" data-commentary="ko-1.md"><figure><figcaption>C16の白一石とD16の空点。</figcaption></figure></div><div data-article-replay="go" data-kifu="ko-2.sgf" data-commentary="ko-2.md"><figure><figcaption>O11の白一石とO10の空点。</figcaption></figure></div><div data-article-replay="go" data-kifu="ko-3.sgf" data-commentary="ko-3.md"><figure><figcaption>D6の白一石とD7の空点。</figcaption></figure></div><p>三図とも終局図を独立した配置にして黒の取りを示しました。終局後の取り返し許可や複数コウの履歴を推定した結果ではありません。</p>
+<h2>仮除去盤も走査する</h2><p>3秒上限で大会14局の根を調べると、すべてで走査が完了しました。これまでに独立した小領域証拠で仮除去を行った八配置についても、新しい走査を最後まで行えました。いずれも元盤に対して新しく現れたコウ形も消えたコウ形もありませんでした。前回の任意全連除去の3路例では、除去前後の観測が完了した場合だけ、新しく生まれたコウ形を一つとして記録できます。</p><p>先の研究で基本探索の予算切れと判定された三局についても、根・仮除去盤それぞれのコウ形の走査は完了しました。今回の診断が記録するのは形の観測であり、基本探索の保留条件や正式な日本式採点を解除するものではありません。</p><details><summary>実装と検証範囲</summary><p>根の走査に合計連数、観測済み連数、完了値、観測対を追加しました。仮除去コピーは既存診断後、残り予算のうち最大20ミリ秒で全連単位の除去状態を検査してコウ形を走査します。根と仮除去双方の走査が完了した場合にだけ観測対の差分を記録します。完了していない場合の差分は保留します。隔離試作の44回のCLI比較では新しい観測項目と経過時間以外の既存出力が一致し、全90,806回の回帰確認に成功しました。</p><p><a href="/go/experiments/20261219-0652-adjudication-budget-audit/">死活探索の予算監査</a>、<a href="/go/experiments/20261219-0707-ko-after-removal/">仮除去によってコウが生じる例</a></p></details></main></body></html>

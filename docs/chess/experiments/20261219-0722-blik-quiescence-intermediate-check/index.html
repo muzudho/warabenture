@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浅い探索でも中間王手を選べる、静止探索の比較 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0722-blik-quiescence-intermediate-check/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>浅い探索でも中間王手を選べる、静止探索の比較</h1>
+<p class="intro">第56局から切り出した局面で、作戦5の静止探索をオンにすると浅い探索でも、中間王手を選べました。色を交換しても同じ傾向があり、4組の比較で対局結果が変わりました。</p>
+<section class="article-data" aria-label="検証データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>題材</strong>　第56局15...fxg4直後（30着手後）<br><strong>実行版</strong>　隔離版DLL 16E6F1A…3EC0<br><strong>オプション</strong>　CaptureQuiescence オン／オフ（既定の追加深さ3）<br><strong>検証条件</strong>　対象側深さ1または2、相手側深さ3、1000ms・20000節点上限、最大80半手</p></section>
+<h2>最初の一手が変わる</h2>
+<p>元の局面について深さ1～5、色交換、既定・作戦5・クイーン関連2オプション・全オンを比較しました。深さ1の既定ではQxd5で白クイーンを取られる可能性があり、深さ2・3ではQxg4、深さ4・5では実戦のBd3+を選びました。作戦5だけをオンにすると深さ1・2でもBd3+を選びます。これは浅い探索で駒の取り合いが続く先を調べる作戦の効果です。</p>
+<h2>同じ局面から対局を続けた結果</h2>
+<p>相手側は深さ3で作戦5をオフに固定。対象側も同じDLLを使い、深さ1と2について作戦5のオンオフを変えました。通常色と色交換で各1局ずつ、計8局を比較しました。下表の手数は検証開始後の半手の数です。</p>
+<table><thead><tr><th scope="col">対象側</th><th scope="col">作戦5オフ</th><th scope="col">作戦5オン</th></tr></thead><tbody><tr><td>深さ1・白</td><td>34半手で敗北</td><td>5半手で勝利</td></tr><tr><td>深さ1・黒（色交換）</td><td>34半手で敗北</td><td>5半手で勝利</td></tr><tr><td>深さ2・白</td><td>56半手で敗北</td><td>7半手で勝利</td></tr><tr><td>深さ2・黒（色交換）</td><td>80半手で敗北</td><td>7半手で勝利</td></tr></tbody></table>
+<p>深さ1で作戦5をオフにすると白Qxd5、黒cxd5でクイーンを失い、黒に詰まされました。オンでは白Bd3+、黒Kh8、白Qxh6+、黒Kg8、白Qh7#で勝ちました。</p>
+<div data-article-replay="chess" data-kifu="d1-off-normal.pgn" data-commentary="d1-off-normal.md"><figure><figcaption>オフ。最初の白Qxd5から黒の詰みまで。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="d1-on-normal.pgn" data-commentary="d1-on-normal.md"><figure><figcaption>オン。中間王手を選び、白の三着手で詰む。</figcaption></figure></div>
+<p>8局を同じ条件で再度実行すると、全着手と勝敗が一致しました。局面・探索上限を固定した小規模な比較結果であり、任意の相手への全体的な棋力向上を示すものではありません。実際の第56局は別の実行版で、作戦5のオンオフ試験は隔離した環境で行いました。</p>
+<h2>比較棋譜（PGN）</h2>
+<ul><li><a href="d1-off-normal.pgn" download>深さ1 オフ 通常色</a></li><li><a href="d1-on-normal.pgn" download>深さ1 オン 通常色</a></li><li><a href="d1-off-swap.pgn" download>深さ1 オフ 色交換</a></li><li><a href="d1-on-swap.pgn" download>深さ1 オン 色交換</a></li><li><a href="d2-off-normal.pgn" download>深さ2 オフ 通常色</a></li><li><a href="d2-on-normal.pgn" download>深さ2 オン 通常色</a></li><li><a href="d2-off-swap.pgn" download>深さ2 オフ 色交換</a></li><li><a href="d2-on-swap.pgn" download>深さ2 オン 色交換</a></li></ul>
+<p><a href="/chess/tactics/5/">作戦5</a> ／ <a href="/chess/experiments/20261219-0707-blik-check-before-recapture/">中間王手の全応手を調べた前回の研究</a></p>
+<details><summary>検証記録</summary><p>隔離版DLL SHA-256 16E6F1A1521BF39BEBF405D2B4EC9E55CB379DF57E05E719AC9A09D907463EC0。対象側の作戦5の設定以外の条件を揃えました。第56局の28・30着手後を対象に計80の合法応答を比較。継続8局、再試行8局を全て合法再生し、詰みを確認しました。色交換では初期盤の色と手番も変えています。エンジンのコードや実配備は変更していません。</p></details></main></body></html>

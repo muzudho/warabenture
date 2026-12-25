@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ナイトの王手でポーンを動かし、クイーンを取る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261223-1632-blik-knight-deflects-pawn-queen/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>ナイトの王手でポーンを動かし、クイーンを取る</h1>
+<p class="lead">ナイトが取られても、その一手で相手の守りを移動させれば、大きな駒を取れることがあります。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　チェスローカルリーグ第15局（12月23日14:58開始）<br><strong>対局者</strong>　白 ブリキ（試験09、MaxDepth 8）<br><strong>対局相手</strong>　黒 ブリキ（試験01、ランダムムーブ）<br><strong>結果</strong>　35半手、白チェックメイト勝ち</p></section>
+<h2>白のナイトが黒ポーンを誘い出した</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>実戦24半手後から。</figcaption></figure></div><p><a href="actual.pgn" download>棋譜（PGN）</a></p>
+<p>白13手目Nd6+に対して、黒の合法応手はexd6だけです。e7が空くので白はビショップでd8の黒クイーンを取れます。実戦の黒はビショップを取り返さず、白は18手目に詰ませました。</p>
+<h2>ビショップを取り返されても駒得</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="recapture.pgn" data-commentary="recapture.md"><figure><figcaption>黒Kxd8までを読んだ検討棋譜。</figcaption></figure></div><p><a href="recapture.pgn" download>棋譜（PGN）</a></p>
+<p>通常の駒価値をナイト3、ビショップ3、クイーン9と数えれば、白は二駒を失ってもクイーンを取るため差し引き3点の駒得です。もっと長い手順では他の攻防も考える必要があります。</p>
+<h2>王手する場所が違うと、斜めの道をふさいでしまう</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="other.pgn" data-commentary="other.md"><figure><figcaption>白Nf6+に対して黒exf6と応じた例。</figcaption></figure></div><p><a href="other.pgn" download>棋譜（PGN）</a></p>
+<p>e7のポーンが動いても、f6は白ビショップの通り道です。黒のもう一つの合法応手gxf6でもf6は埋まり、どちらの場合も次の白の手でクイーンは取れません。</p>
+<h2>ポーンを取る手では黒に選択肢が残る</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="quiet.pgn" data-commentary="quiet.md"><figure><figcaption>白Bxh4に黒Qc7。</figcaption></figure></div><p><a href="quiet.pgn" download>棋譜（PGN）</a></p>
+<p>24半手後の51合法手を全て調べると、黒の全合法応手に対して次の白手でクイーン取りまたは詰みを保証できたのはNd6+だけでした。</p>
+<table><thead><tr><th>白の候補</th><th>黒の合法応手数</th><th>次手のクイーン取りまたは詰みが残る応手</th></tr></thead><tbody><tr><td>Nd6+</td><td>1</td><td>1</td></tr><tr><td>Nf6+</td><td>2</td><td>0</td></tr><tr><td>Qxd7+</td><td>3</td><td>0</td></tr><tr><td>Bxh4</td><td>23</td><td>3</td></tr></tbody></table>
+<h2>探索の深さを比較</h2><p>隔離検証版では深さ1の探索でBxh4を選び、深さ3・4ではNd6+を選びました。先後を反転しても同じ結果でした。既存の王手からのクイーン取りを確認する設定（CheckingQueenThreatReview）は深さ1の候補数を48手以下に制限しています。今回は51手あるので、試しに64手まで広げてみました。</p>
+<p>候補数を広げた試作でも深さ1はBxh4を選びました。クイーン取りの後に取り返される手まで評価する必要があり、単純な候補数の緩和では改善が確認できませんでした。試作の採用は保留しました。</p>
+<details><summary>検証条件と限界</summary><p>新着5局178半手のPGNとJSONを照合し、独立ルールで合法再生、全局チェックメイト・手順重複なし。対象局白本体SHA256 F84D979CBBE412E390CBF3E9C9D69E78DD47C161C338D49E9FC356D3819B6370、黒 0EEF57D4103D03FC24A1B1B3419865FF8E58B1C5478ED10D51512018DBC27BA4。比較DLL SHA256 <code>2BA3B2706084B0BD747ADA86F252E3D52FB401FF10276BED6A22801729E5A2C3</code>、試作 <code>86B1AED3AE5A35F7A9D76FDC5CAD64C0654A4EDD54231E54C46673F2C5497978</code>。対象・対照6局面×先後交換×深さ1/3/4×設定オンオフを各ビルド72回、計144合法応答。全選択手一致、最大外部応答290.11ms（試作の初回起動時は無応答で打切り、再起動後に実施）。公式ソースと実配備は変更していません。</p></details>
+<p>関連記事 <a href="/chess/experiments/20261219-0922-blik-check-capture-horizon/">駒を取る王手でも、四着手目に取り返される</a>。</p></main></body></html>

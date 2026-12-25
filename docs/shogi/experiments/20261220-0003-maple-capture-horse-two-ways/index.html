@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>７七へ成った馬は、銀でも角でも取れた | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261220-0003-maple-capture-horse-two-ways/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>７七へ成った馬は、銀でも角でも取れた</h1><p class="lead">ランダムムーブの先手は、取れる馬を残したため角も取られました。直後の合法応手を比べます。</p><section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 23:54:18 JST<br><strong>対局者</strong>　メープル試験01（先手・ランダム）<br><strong>対局相手</strong>　メープル試験02（後手・1系）</p><p><a href="game.csa" download>実戦</a> ／ <a href="silver.csa" download>銀取り返し</a> ／ <a href="bishop.csa" download>角取り返し</a></p></section><h2>７七へ入った馬</h2><p>50手目の△７七角成は先手の歩を取ります。先手には馬を銀で取る手と角で取る手がありました。実戦では▲４八銀と動き、52手目の△８八馬で先手角を失いました。</p><div data-article-replay="shogi" data-replay-format="1" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の49〜52手目。</figcaption></figure></div><h2>銀でも角でも馬を取る</h2><p>51手目の候補３手を固定し、後手の全合法応手を比較しました。</p><table><thead><tr><th>先手51手目</th><th>後手合法応手</th><th>２着手駒点下限</th></tr></thead><tbody><tr><td>▲４八銀（実戦）</td><td>36</td><td>−2200</td></tr><tr><td>▲７七銀</td><td>24</td><td>1200</td></tr><tr><td>▲７七角</td><td>24</td><td>1200</td></tr></tbody></table><div data-article-replay="shogi" data-replay-format="1" data-kifu="silver.csa" data-commentary="silver.md"><figure><figcaption>銀で取り返す検討。</figcaption></figure></div><div data-article-replay="shogi" data-replay-format="1" data-kifu="bishop.csa" data-commentary="bishop.md"><figure><figcaption>角で取り返す検討。</figcaption></figure></div><p>いずれも角の損失を避けました。さらに52手後の実戦局面でも▲８八金で馬を取れます。実戦の最後は82手で後手勝ちでした。</p><details><summary>検証方法と限界</summary><p>82着手を合法再生し、最終局面は先手王手中・合法手0。棋譜SHA-256 <code>B80C874974C032759DA571F91A7CFC462845F5BC567986BD538DF17FD82D5809</code>。51手後の指定３候補と相手全合法応手を独立合法手生成器で再現しました。駒点は限定した2着手の比較で、全局の勝敗改善は未確定。先手はランダム設定であり現行エンジン標準方針の失敗とは区別します。正式ソース・配備未変更。</p></details></main></body></html>

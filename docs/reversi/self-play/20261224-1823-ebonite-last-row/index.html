@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ五枚返し、青G4の斜めを止めるのはどちらか | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/reversi/self-play/20261224-1823-ebonite-last-row/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/reversi.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+</head>
+<body><header class="site-header wrap site-navigation-frame" data-site-navigation><a href="/">ワラベンチャー</a></header>
+<main id="main" class="wrap reversi-research-page">
+<h1>同じ五枚返し、青G4の斜めを止めるのはどちらか</h1>
+<p>琥珀がF1に打ってもA2に打っても、青28対琥珀19から青23対琥珀25へ逆転します。あと一枚ずつ置いたとき、どちらならリードを守れるでしょうか。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-24<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-24 18:23（日本時間）<br><strong>対局者</strong>　青 きふわらべリバーシエボナイト #02<br><strong>対局相手</strong>　琥珀 同 #03<br><strong>条件</strong>　9×7、持ち石各25枚。双方v0.2.0、角優先と角を渡さない作戦はともにオフ<br><strong>実戦結果</strong>　青30対琥珀20</p></section>
+<h2>実戦のA4に青はG4で四枚を返す</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="game.json" data-commentary="game.md"><figure id="game-board"><figcaption>第17局。青の最後の一枚に対して、琥珀はB3を選びました。</figcaption></figure></div>
+<p><a href="game.ggf" download>実戦棋譜（GGF）</a>　<a href="game.json" download>着手記録（JSON）</a></p>
+<p>琥珀にはもっと粘れる応手がありました。最後にA2に置けば、B2からF2までを一度に返せます。それでも青26対琥珀24です。</p>
+<h2>A2を急ぐと、青が五枚返せる</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="early.json" data-commentary="early.md"><figure id="early-board"><figcaption>検討図。琥珀が先に二段目を取る順。</figcaption></figure></div>
+<p><a href="early.ggf" download>検討棋譜（GGF）</a>　<a href="early.json" download>着手記録（JSON）</a></p>
+<p>青G4から左上にたどると、F3、E2、D1です。先にA2に置くとE2まで琥珀に変わるので、D1の青石を使ってこの斜めの二枚を返されます。</p>
+<h2>F1なら、D1も一緒に裏返る</h2>
+<div data-article-replay="reversi" data-replay-format="1" data-kifu="compare.json" data-commentary="compare.md"><figure id="compare-board"><figcaption>検討図。青が最も差を縮めるC6を選ぶ順。</figcaption></figure></div>
+<p><a href="compare.ggf" download>検討棋譜（GGF）</a>　<a href="compare.json" download>着手記録（JSON）</a></p>
+<p>F1でもE2は琥珀になります。今度はD1も琥珀なので、青はG4から左上を挟めません。青がG4を選ぶと琥珀H4で琥珀が六枚勝ち。青がC6に変えても、実戦で先に使ったA4がここで五枚を返し、琥珀が27対23で勝ちます。</p>
+<h2>残り三手を読み切る</h2>
+<p>47手後の琥珀の合法手は11か所。青が石数差を最大にし、琥珀が最小にすると、琥珀が勝てるのはF1とA2だけです。表の最終手は同じ差になる手から一つを示しました。</p>
+<table><thead><tr><th>琥珀48手目</th><th>返す枚数</th><th>青49手目</th><th>琥珀50手目</th><th>終局（青対琥珀）</th></tr></thead><tbody><tr><td>A4（実戦）</td><td>2</td><td>G4</td><td>A2</td><td>26対24</td></tr><tr><td>A2</td><td>5</td><td>G4</td><td>H4</td><td>24対26</td></tr><tr><td>F1</td><td>5</td><td>C6</td><td>A4</td><td>23対27</td></tr></tbody></table>
+<details><summary>検証条件</summary><p>リーグ第17局のGGFの初期配置と以降の46手をJSONと照合し、中央の四手から再生しました。47手後は青に一枚、琥珀に二枚。全803通りで両者が持ち石を使い切りました。八方向を座標で調べる方法と盤外に壁を置く方法で、11候補の最善応手後の点差を照合しました。検討図は実戦の47手目までを使った読み筋です。</p></details>
+<p>関連する作戦 <a href="/reversi/tactics/3/">持ち石が少なくなったら終局まで読む</a>。この局面は残り合計六枚以内で、作戦を試す材料になります。</p>
+<p><a href="/reversi/self-play/">リバーシの自己対局分析一覧</a></p>
+</main><footer class="site-footer wrap site-navigation-frame" data-site-navigation><a href="/reversi/">リバーシ研究の入口</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ歩を取るなら、角を竜の利きから逃がす | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261219-1222-maple-bishop-escapes-dragon/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main">
+<nav aria-label="パンくず"><a href="/shogi/">将棋</a> / <a href="../">自由研究</a></nav>
+
+
+
+<h1>同じ歩を取るなら、角を竜の利きから逃がす</h1><p class="lead">３三の歩を桂でも角でも取れる局面でした。角で取ると、同時に２五の竜から逃れられます。２手だけでなく４手までの駒の得失も比べました。</p><section class="article-data" aria-label="記事データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-19 12:22:22 JST<br><strong>対局者</strong>　メープル試験07（先手・6系）<br><strong>対局相手</strong>　メープル試験06（後手・5系）<br><strong>対象</strong>　ローカルリーグ第62局、43手後</p><p><a href="game.csa" download>実戦</a> ／ <a href="knight.csa" download>桂で取る検討</a> ／ <a href="bishop.csa" download>角で取る検討</a> ／ <a href="long.csa" download>４着手の検討</a></p></section><h2>実戦は桂で歩を取った</h2><p>43手目に先手の歩が３三へ進み、後手の歩を取りました。後手の２一桂と２二角の両方が３三の歩を取れます。実戦は△３三桂と取り、先手が▲３四竜と動きました。そのまま対局は92手で千日手となりました。</p><div data-article-replay="shogi" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の43〜45手目と終局。</figcaption></figure></div><p>しかし△３三桂に対して、先手には▲２二竜で角を取る合法手がありました。後手はこの応手を受けた場合、駒点の下限が−1800になります。</p><div data-article-replay="shogi" data-kifu="knight.csa" data-commentary="knight.md"><figure><figcaption>検討。桂で歩を取ると、角が竜に取られる。</figcaption></figure></div><h2>角で取れば、取られる駒は桂になる</h2><p>△３三角なら、歩を取ると同時に角が２二から離れます。この直後の先手最良の駒取りは▲２一竜で、取る駒は桂です。後手の２着手の下限は−840になります。</p><div data-article-replay="shogi" data-kifu="bishop.csa" data-commentary="bishop.md"><figure><figcaption>検討。角で歩を取ると、竜の取り先が変わる。</figcaption></figure></div><h2>長めの読みで比べる</h2><table><thead><tr><th>後手44手目</th><th>２着手駒点下限</th><th>４着手駒点下限</th></tr></thead><tbody><tr><td>△３三桂</td><td>-1800</td><td>-1600</td></tr><tr><td>△３三角</td><td>-840</td><td>-900</td></tr><tr><td>△２三歩打</td><td>-850</td><td>-2000</td></tr></tbody></table><p>△２三歩打でも竜が角をすぐ取ることを防げますが、４着手の検討では竜が歩を取り、その後で角を取る手順があります。△３三角の４着手の代表枝は▲２二歩打、△２二銀、▲２二竜となりました。後手の駒点は−900です。どちらも後手駒が取られるものの、角を残す候補の方がこの短い比較では駒点の損失が小さい結果でした。</p><div data-article-replay="shogi" data-kifu="long.csa" data-commentary="long.md"><figure><figcaption>角を移した後の４着手。銀が竜に取られる。</figcaption></figure></div><p>現行のソースを隔離して120ミリ秒・1000ミリ秒、<code>ReviewBishopExchange</code> のオン・オフを比較しました。どの設定でも△３三角を選択し、時間切れはありませんでした。この候補は既存の２手読みでも検出できることが分かったため、新しい優先処理を追加する根拠にはしていません。</p><details><summary>検証方法と限界</summary><p>元棋譜SHA-256 <code>06B7FB1C2905603E5410D85DA3AEC541C5609DA3FD921C591B06C6594204DBF6</code>。第62局全92手を合法再生し、43手後の29合法手を２着手で全検査、表の３候補を４着手の駒点ミニマックスで比較しました。現行Position.csのSHA-256 <code>F5A954CE4F7B0BAF82E54719BC2F991A64E9A65228C628B454B67C8D969B4E67</code> と隔離版が一致。実戦のエンジン本体のハッシュは棋譜に記録されていません。実戦は▲２二竜を選ばなかったため、駒を失う枝は検討です。勝敗や最善手は４着手では確定しません。配備・正式ソース変更なし。</p></details><p>関連記事 <a href="/shogi/experiments/20261219-1207-maple-rook-leaves-pawn-rank/">飛車を横に動かす前に、歩が利く段から一段引く</a></p></main></body></html>

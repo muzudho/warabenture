@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五通りの三手勝ちと、受けながら四を作る手 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-1949-renju-five-winning-routes/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>五通りの三手勝ちと、受けながら四を作る手</h1><p class="intro">第69局、白は114手で勝ちました。109手後に白が三手で勝つ手を正確に数えると五つありました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>対象</strong>　第69局109・111手後</p></section><h2>白の五つの選択肢</h2><table><thead><tr><th>白の着手</th><th>次の白の五連点</th><th>黒の合法応手数</th></tr></thead><tbody><tr><td>K10</td><td>L11・G6</td><td>116</td></tr><tr><td>H9</td><td>G10・L5</td><td>116</td></tr><tr><td>G6</td><td>K10・E6・F5・H5</td><td>116</td></tr><tr><td>F5</td><td>G6・F4</td><td>116</td></tr><tr><td>L5</td><td>H9・M4</td><td>116</td></tr></tbody></table><p>五候補の各116合法応手をすべて調べ、必ず白の即勝ちが残りました。G6には四つの勝ち点があります。</p><div data-article-replay="renju" data-kifu="g6.sgf" data-commentary="g6.md"><figure><figcaption>G6からK10、E6の検討。</figcaption></figure></div><h2>実戦では受けと攻めが同じ手になった</h2><div data-article-replay="renju" data-kifu="actual.sgf" data-commentary="actual.md"><figure><figcaption>白B10、黒E6、白F5、黒N7、白G6。</figcaption></figure></div><p>白110手B10は五候補に含まれませんでした。黒E6の後、白F5は黒の唯一の即勝ち点を止めると同時に、自分の勝ち点G6とF4を作ります。この場合も黒の全114合法応手に対して白が即勝ちできました。</p><h2>両狙いの設定を比較</h2><p>実戦の白設定では両狙いDoubleThreatがオフ。隔離DLLの比較では、109手後の八対称でオフ1/8、オン8/8が五候補を選びました。111手後は両設定8/8がF5。ここでは即負け防御が同じ着手を選びます。</p><details><summary>検証条件と限界</summary><p>第69局114手をOasisRenjuルールで再生し、580応手と114応手、隔離DLLの32生成着手を照合。DLL F098061B…416D82、設定はDoubleThreatのみ変更。最大応答時間オフ61ms、オン4ms。オフの通常候補は乱数を含むため選択回数は今回の結果です。正式配備・設定は未変更です。</p></details></main></body></html>

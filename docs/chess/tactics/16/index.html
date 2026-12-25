@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作戦#16　駒を取る前に、王手から三手詰みを許すか調べる | ワラベンチャー</title>
+<link rel="canonical" href="https://warabenture.com/chess/tactics/16/">
+<link rel="stylesheet" href="/assets/portal.css">
+<link rel="stylesheet" href="/assets/chess.css">
+<link rel="stylesheet" href="/assets/article-data.css">
+<link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css">
+<link rel="stylesheet" href="/assets/replay-board-tools.css">
+<link rel="stylesheet" href="/assets/position-notes.css">
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+<script type="module">
+  import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2';
+  void mountArticleCommentaries(document);
+</script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""><span class="game-index-trail__caption" aria-hidden="true">チェス</span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game game-index-trail__game--captioned" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span><span class="game-index-trail__caption" aria-hidden="true">作戦</span></a>
+</nav>
+</header>
+<main data-research-page="articles" id="main" class="wrap chess-page"><h1>作戦#16　駒を取る前に、王手から三手詰みを許すか調べる</h1><p class="intro">駒を取る手が選ばれても、次に相手が王手を続ける三手詰みがあるかを比べます。</p><section class="article-data"><p><strong>執筆日</strong>　2026-12-22<br><strong>UCIオプション</strong>　<code>AvoidCheckingMateInThree</code>（既定 false）<br><strong>実装状況</strong>　C#ソースに採用、対局配備待ち</p></section><h2>実戦での敗着</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="/chess/experiments/20261222-2011-blik-three-move-mate-defense/actual.pgn" data-commentary="/chess/experiments/20261222-2011-blik-three-move-mate-defense/actual.md"><figure><figcaption>ローカルリーグ第66局の46半手後から。白Nxf5で短い詰みが残りました。</figcaption></figure></div><p>黒Rxh3+に白Qxh3、黒Qxh3+に白Kg1、最後はQh2#。白の応手はそれぞれ一つでした。</p><h2>適用条件と例外</h2><ul><li>通常探索が完了した深さ4以下、王手を受けていない局面で、候補が2～48通りあるときに調べます。</li><li>既存の連続王手の三手詰み証明を相手側にも使います。現在の候補に詰みを証明できたら、別の候補の全該当応手を調べ、同じ範囲で詰みがないことを確認してから変更します。</li><li>追加探索は残時間の半分、最大120msと20000節点以内。時間・節点上限で未完なら元の候補を保持します。履歴、引き分け条件、探索手制限を考慮します。</li></ul><h2>追試の結果</h2><p>65根の深さ1・3で390応答、32根の深さ4で96応答を合法再生。旧版とオフは全着手一致。オンで変わったのは第66局46半手後の深さ1と4の各一条件で、全合法応手を独立に調べて短い詰みを避けたと確認しました。</p><table><thead><tr><th>自分の深さ</th><th>オフ・色交換2局</th><th>オン・色交換2局</th></tr></thead><tbody><tr><td>1</td><td>各2半手で敗</td><td>各20半手で敗</td></tr><tr><td>4</td><td>各6半手で敗</td><td>各62半手で敗</td></tr></tbody></table><p>500ms、相手深さ4、五回反復評価を両方有効にした追試では、短い詰みを回避しました。各局は相手の勝ちとなり、勝率の向上はまだ確認できていません。</p><p>暖機後の同条件24応答では、200ms・500ms設定それぞれでオン4/4がf4を選択。500ms設定の最大応答時間はオン112.3ms、オフ113.1msでした。</p><details><summary>検証版</summary><p>DLL SHA-256 <code>1C8AE7A623654A1864A53A560554CC8982340F3196EB5EE340E0CCC617AB997D</code>、48回帰成功。正式源へ採用、稼働版は変更していません。</p></details><p>比較棋譜は<a href="/chess/experiments/20261222-2011-blik-three-move-mate-defense/">自由研究「駒を取る前に、連続王手の三手詰みを確認する」</a>で読めます。</p></main></body></html>

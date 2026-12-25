@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseStoneSgf, editStoneSgf } from '../docs/assets/vendor/kifuwarabe-studio-0.4.0/shared/stone-sgf.js';
-import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.4.0/shared/commentary-markdown.js';
+import { parseStoneSgf, editStoneSgf } from '../docs/assets/vendor/kifuwarabe-studio-0.6.0/shared/stone-sgf.js';
+import { readCommentary } from '../docs/assets/vendor/kifuwarabe-studio-0.6.0/shared/commentary-markdown.js';
 
 const files = 'ABCDEFGHJKLMNOPQRSTUVWXYZ';
 const origin = 'https://warabenture.com';

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香車を一升離して打つと、金を打つ場所が残る | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/shogi/experiments/20261223-1525-maple-lance-leaves-gold-square/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css"><link rel="stylesheet" href="/assets/shogi-boards.css?v=20261205-side-colors">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="shogi"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/" aria-label="将棋研究の入口" title="将棋研究の入口"><img src="/assets/shogi-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/shogi/experiments/" aria-label="将棋の自由研究" title="将棋の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main" class="wrap"><h1>香車を一升離して打つと、金を打つ場所が残る</h1>
+<p class="lead">香車は遠くから王手をかけられます。玉との間を一升空けることで、次に金を打つ場所を残せる場合があります。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>検討元</strong>　将棋ローカルリーグ第61局（12月23日5:54開始）<br><strong>対局者</strong>　先手 メープル（試験04・3系）<br><strong>対局相手</strong>　後手 メープル（試験05・4系）<br><strong>結果</strong>　57手、先手勝ち</p></section>
+<h2>一升離した香で王手</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="game.csa" data-commentary="game.md"><figure><figcaption>実戦の54手後。</figcaption></figure></div><p><a href="game.csa" download>棋譜（CSA）</a></p>
+<p>６四香は６三を利かせながら６二の玉へ王手をかけます。後手には７二玉しか合法な応手がありません。その後、空いている６三に金を打つと、香に守られた金が後手玉を詰ませます。</p>
+<h2>玉に隣接する６三香では詰まなかった</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="near.csa" data-commentary="near.md"><figure><figcaption>６三香に対し、後手玉が香を取る場合。</figcaption></figure></div><p><a href="near.csa" download>棋譜（CSA）</a></p><div data-article-replay="shogi" data-replay-format="1" data-kifu="escape.csa" data-commentary="escape.md"><figure><figcaption>６三香に対し、後手玉が７二へ逃げる場合。</figcaption></figure></div><p><a href="escape.csa" download>棋譜（CSA）</a></p>
+<p>６三に直接香を打つと、香を玉で取る応手が生じます。７二玉を選ばれた場合にも、実戦で金を打った６三を香で埋めてしまっています。いずれの応手にも先手の一手詰めはありません。</p>
+<h2>さらに離れても、同じ狙いで詰ませられる</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="far.csa" data-commentary="far.md"><figure><figcaption>６六香からの三手詰め。</figcaption></figure></div><p><a href="far.csa" download>棋譜（CSA）</a></p>
+<p>６五香、６六香でも６三への利きが残り、同じ手順になります。６七には先手の歩があるため、６八に香を打っても王手にはなりません。</p>
+<h2>金から桂へつなぐ別解</h2><div data-article-replay="shogi" data-replay-format="1" data-kifu="gold.csa" data-commentary="gold.md"><figure><figcaption>５三金からの三手詰め。</figcaption></figure></div><p><a href="gold.csa" download>棋譜（CSA）</a></p>
+<p>５三金も後手玉を７二へ追い、次の６四桂で詰みます。この局面の181合法手には即詰みがなく、王手13候補のうち三手詰めを保証するのは次の4手でした。</p>
+<table><thead><tr><th>先手55手目</th><th>後手の唯一の応手</th><th>先手57手目</th></tr></thead><tbody><tr><td>６四香</td><td>７二玉</td><td>６三金</td></tr><tr><td>６五香</td><td>７二玉</td><td>６三金</td></tr><tr><td>６六香</td><td>７二玉</td><td>６三金</td></tr><tr><td>５三金</td><td>７二玉</td><td>６四桂</td></tr></tbody></table>
+<h2>同じ局面を三手詰め探索のオン・オフで比較</h2>
+<p>現在のソースから隔離してビルドした検証プログラムで、先後交換と50・300ミリ秒の予算を組み合わせました。54手後では三手詰め探索のオフで4回中0回、オンで4回中4回が証明済みの詰め手を選びました。56手後の一手詰めはオン・オフ両方で全8回正解しました。実戦で見つけた手順を既存の探索設定で再現できました。</p>
+<details><summary>検証条件と限界</summary><p>新着11局819着手を独立ルールで合法再生し、詰み1局・千日手10局（11局全体では同一手順の重複を除き5種類）を確認。対象局54手後の全181合法手、うち王手13手の全合法応手から一手詰めを調べました。現在ソース隔離検証DLL SHA256 <code>B0981EB0C1EA43F98CE01E75C340A20C1C4110FA60CE0D73146D97076D771583</code>。先後交換を含む16応答合法、最大52.93ms、オフの50ms条件1回が時間切れを報告、オンは0回。比較は既存設定 CheckForcedMateInThree のオン・オフで、正式源や稼働系統の変更は行っていません。棋譜に実行本体のハッシュは記録されていないため、実戦の本体は特定していません。</p></details>
+<p>関連記事 <a href="/shogi/experiments/20261218-1722-lance-promotion-range/">香車を成ると、二升先の玉への王手が消える</a>。</p></main></body></html>

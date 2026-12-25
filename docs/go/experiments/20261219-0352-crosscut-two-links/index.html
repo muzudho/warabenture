@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>黒の連絡点に割り込み、左右のどちらへつなぐか | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0352-crosscut-two-links/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>黒の連絡点に割り込み、左右のどちらへつなぐか</h1><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>条件</strong>　9路、CGOS第1717938局の序盤、同一の2系相当保存本体、1手2.5秒、色とコミの符号を交換</p><p><a href="/go/game-analysis/20261219-0327-gnugo-vs-kifuwarabe/">実戦棋譜分析</a> ／ <a href="real.sgf" download>実戦SGF</a></p></section>
+<p>相手の連絡点へ割り込んだ石は、二方向を相手の石に挟まれている場合、すぐ取られるように見えます。この局面では、自分の石が左右にいるおかげで、どちらか一方へつなぐことを保証できました。つなぐ方向によって、その後の全盤の結果にも大きな差が出ました。</p>
+<h2>黒E3とE5の間にE4がある</h2><p>実戦では黒17 B2のあと、白18 D3、黒19 E4と進み、黒E3・E5が一つの連になりました。それより先に白18 E4と打てば、黒の上下の連絡を妨げられます。ただし白E4の呼吸点はD4・F4の二点です。</p>
+<div data-article-replay="go" data-kifu="real.sgf" data-commentary="real.md"><figure><figcaption>実戦。白18 D3のあと、黒19 E4が上下を連絡する。</figcaption></figure></div>
+<h2>片側を押さえられたら、もう一方へ</h2><p>黒19 D4なら白20 F4と打ち、右の白G4とつながります。逆に黒19 F4なら白20 D4で左の白C4とつながります。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root17-E4-D4-F4-normal.sgf" data-commentary="old-opponent-root17-E4-D4-F4-normal.md"><figure><figcaption>黒D4を打たれたときは白F4。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="old-opponent-root17-E4-F4-D4-normal.sgf" data-commentary="old-opponent-root17-E4-F4-D4-normal.md"><figure><figcaption>黒F4を打たれたときは白D4。</figcaption></figure></div>
+<p>白18 E4後の黒の全64合法応手（パス含む）に対し、白D4またはF4の少なくとも一方は合法で、E4が左右のいずれかの元の白連に連絡できました。黒D4・F4以外の62応手では両方を選べます。これら126の白応手をそれぞれ打った後、黒の次の全7,814合法手を検査しました。E4が取られる例も、黒E3とE5が同一連になる例もありませんでした。白E4を含む連の呼吸点は最小でも二つでした。この保証はこの局面からの四着手分です。</p>
+<h2>左右のどちらへつなぐかで、その後の点差が変わる</h2><p>白18 E4、黒19 D7なら、左右どちらの点も空いています。ここから白20 D4またはF4を指定して同一エンジン同士で続きを打つと、D4の参考日本式点差は−9、F4は+31でした。白F4の検討では白74 D4で左右を連絡し、白80 A5で黒13石を取り、最終的に白40石が一つにつながりました。88手終局の死活CLIでは、白40石と黒の二連それぞれに独立二眼を確認できました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root17-E4-D7-F4-normal.sgf" data-commentary="old-opponent-root17-E4-D7-F4-normal.md"><figure><figcaption>白18 E4、黒19 D7、白20 F4からの検討。</figcaption></figure></div>
+<p>黒がどちらかに来た場合も調べました。黒D4→白F4の検討では−64、黒F4→白D4の検討では+21です。局所で白E4がつながっても、全盤の勝敗までは保証できません。</p>
+<table><thead><tr><th>着手</th><th>元の白側の参考日本式点差</th><th>継続着手数</th><th>比較棋譜</th></tr></thead><tbody><tr><th scope="row">E4 → D7 → D4</th><td>-9</td><td>71</td><td><a href="old-opponent-root17-E4-D7-D4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-E4-D7-D4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E4 → D7 → F4</th><td>+31</td><td>71</td><td><a href="old-opponent-root17-E4-D7-F4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-E4-D7-F4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E4 → D4 → F4</th><td>-64</td><td>100</td><td><a href="old-opponent-root17-E4-D4-F4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-E4-D4-F4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E4 → F4 → D4</th><td>+21</td><td>60</td><td><a href="old-opponent-root17-E4-F4-D4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-E4-F4-D4-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h2>最初から右側につなぐ候補もある</h2><p>一手だけ指定する対照も行いました。白18 E4と割り込んでも、普通の生成手に任せると白20でつながず、白30 D4まで待ってしまい、参考点差は実戦のD3と同じ−15でした。一方、先に右の白石へ白18 F4を打つ対照では+4でした。この検討の終局図で白C4・G4を含む29石は静的生存十分条件を満たしました。ただし他の連には死活保留がありました。</p>
+<div data-article-replay="go" data-kifu="old-opponent-root17-F4-normal.sgf" data-commentary="old-opponent-root17-F4-normal.md"><figure><figcaption>白18 F4からの検討。</figcaption></figure></div>
+<h3>17手後の一手指定比較</h3><table><thead><tr><th>着手</th><th>元の白側の参考日本式点差</th><th>継続着手数</th><th>比較棋譜</th></tr></thead><tbody><tr><th scope="row">D3</th><td>-15</td><td>68</td><td><a href="old-opponent-root17-D3-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-D3-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">E4</th><td>-15</td><td>68</td><td><a href="old-opponent-root17-E4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-E4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">D4</th><td>-21</td><td>70</td><td><a href="old-opponent-root17-D4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-D4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">F4</th><td>+4</td><td>62</td><td><a href="old-opponent-root17-F4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root17-F4-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h3>実戦19手後の一手指定比較</h3><table><thead><tr><th>着手</th><th>元の白側の参考日本式点差</th><th>継続着手数</th><th>比較棋譜</th></tr></thead><tbody><tr><th scope="row">G5</th><td>-16</td><td>68</td><td><a href="old-opponent-root19-G5-normal.sgf" download>通常</a> ／ <a href="old-opponent-root19-G5-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">D4</th><td>-9</td><td>56</td><td><a href="old-opponent-root19-D4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root19-D4-reverse.sgf" download>色反転</a></td></tr><tr><th scope="row">F4</th><td>-61</td><td>98</td><td><a href="old-opponent-root19-F4-normal.sgf" download>通常</a> ／ <a href="old-opponent-root19-F4-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>実戦19手後の白F4では−61でした。黒E4が既に打たれた盤面では、白F4を先に打つ場合と条件が変わっています。先に割り込めるか、割り込んだ後にどちらへ連絡できるか、その方向で呼吸点や周囲の戦力がどう変わるかを見たいところです。</p>
+<details><summary>検証条件</summary><p>対照は14局の一手指定と8局の三手指定の合計22局。全着手を独立合法再生、二パスで終局、色反転・コミ符号反転でも参考点差と手数は全一致。隔離した同一本体SHA256 62737377EE656BDBC924D8281E9D3194D0EC33CEDEE9C676D2EAB69D89F30E8Bを使用。日本式の参考点差は地と取った石・コミの集計で、正式な死石除去やセキ・対局者合意は未反映。白18 F4の79手後と白18 E4→黒19 D7→白20 F4の88手後を日本式死活CLIで各3秒指定、時間切れなし。局所の全合法手検証では単純コウ、自殺手禁止とパスを使用。GNU Go相手の勝率や一般化されたエンジン改善は未確認で、実エンジンの着手には変更していません。</p></details></main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

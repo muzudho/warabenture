@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王手を挟んでも、取り返しが残る四つの応手 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-0707-blik-check-before-recapture/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+<h1>王手を挟んでも、取り返しが残る四つの応手</h1>
+<p class="intro">第53局と第56局の共通の進行に、駒を取り返す前に王手を挟む手がありました。白は黒のどの応手にも、元の駒を取り返せることを検証しました。</p>
+<section class="article-data" aria-label="検証データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>題材</strong>　ローカルリーグ第53・56局、黒14...Qg4直後<br><strong>検証条件</strong>　局所の駒交換を比較し、中間王手後の全4合法応手を検証</p><p><a href="game.pgn" download>実戦第56局</a> ／ <a href="direct.pgn" download>ルークから取ってすぐ取り返す</a> ／ <a href="queen.pgn" download>クイーンから取る</a>（PGN）</p></section>
+<h2>白はどの駒から黒クイーンを取るか</h2>
+<p>黒14...Qg4の直後、白はクイーンでもルークでもg4を取れます。黒がfポーンで取り返し、白もg4を取り返す場合を比べます。ルークから取ると白の駒点差は+5、クイーンから取ると+1になります。最後にg4へ移った白駒を黒が直後の一手で取る合法手は、両方ともありませんでした。</p>
+<div data-article-replay="chess" data-kifu="direct.pgn" data-commentary="direct.md"><figure><figcaption>検討。白Rxg4、黒fxg4、白Qxg4。</figcaption></figure></div>
+<div data-article-replay="chess" data-kifu="queen.pgn" data-commentary="queen.md"><figure><figcaption>検討。白Qxg4、黒fxg4、白Rxg4。</figcaption></figure></div>
+<h2>取り返す前に白Bd3+を挟む</h2>
+<p>実戦は白15.Rxg4、黒15...fxg4のあと、白16.Bd3+と進みました。黒の全合法応手はRf5、Kg8、Kh8、Kg7の四つです。</p>
+<table><thead><tr><th scope="col">黒の応手</th><th scope="col">白の取り返し</th><th scope="col">黒が直後に白Qを取れるか</th></tr></thead><tbody><tr><td>Rf5</td><td>Qxg4</td><td>不可</td></tr><tr><td>Kg8</td><td>Qxg4+</td><td>不可</td></tr><tr><td>Kh8</td><td>Qxg4</td><td>不可</td></tr><tr><td>Kg7</td><td>Qxg4+</td><td>不可</td></tr></tbody></table>
+<p>黒はRf5と応じ、白はQxg4で取り返しました。途中で王手を挟んだことで、黒ルークがf5に動きました。白は21.Bxf5でそのルークも取りました。最善の黒の応手まで解いたわけではありません。</p>
+<div data-article-replay="chess" data-kifu="game.pgn" data-commentary="game.md"><figure><figcaption>実戦。白Bd3+の中間王手を挟み、Qxg4で取り返す。</figcaption></figure></div>
+<p><a href="/chess/self-play/20261218-1652-blik-recapture-before-checks/">第42局の研究</a>では王手を続ける間に別の駒を失いました。今回は黒の全応手を調べることで、王手を挟んでも取り返しが残ることを確認できました。</p>
+<details><summary>検証記録</summary><p>第53局と第56局は全101着手と勝敗が一致し、両棋譜は同じ1系DLL SHA-256 F84D979C…6370でした。白試験05の深さ上限4は共通で、黒の試験06深さ5と試験07深さ6が相違。PGNとJSONの一致・合法再生を確認。駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9の単純集計。今回の比較は短い局所手順で、対局全体の最善手・棋力差を示すものではありません。</p></details></main></body></html>

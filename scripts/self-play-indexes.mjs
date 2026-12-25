@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gameIndexTrail, gameNames } from './game-index-navigation.mjs';
 import { selfPlayLogo } from './article-mastheads.mjs';
 import { selfPlayIntro } from './analysis-intro.mjs';
+import { updateArticlePagers } from './article-pagers.mjs';
 
 const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://warabenture.com';
@@ -11,14 +12,37 @@ const tokyoMonth = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit',
 });
 
+export function formatSelfPlayEntries(html) {
+  const eol = html.includes('\r\n') ? '\r\n' : '\n';
+  return html.replace(/<article class="self-play-entry">[\s\S]*?<\/article>/g, article => {
+    const title = article.match(/<h[234]>([^<]+)<\/h[234]>/)?.[1];
+    const time = article.match(/<time\b[^>]*>[\s\S]*?<\/time>/)?.[0];
+    const list = article.match(/<ul\b[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+    if (title && time && list) {
+      const links = [...list.matchAll(/<li>\s*(<a\b[^>]*>[\s\S]*?<\/a>)\s*<\/li>/g)].map(match => match[1]);
+      if (links.length && !list.replace(/<li>\s*<a\b[^>]*>[\s\S]*?<\/a>\s*<\/li>/g, '').trim()) {
+        if (title === '王手に対して、玉を引くか、歩を打つか') {
+          links.sort((a, b) => b.localeCompare(a));
+        }
+        return links.map(link => {
+          const heading = link.replace(/(<a\b[^>]*>)/, '$1' + title + '。');
+          return `<article class="self-play-entry">${time}<h4>${heading}</h4></article>`;
+        }).join(eol + '  ');
+      }
+    }
+    return article.replace(/\s*<p\b[^>]*>[\s\S]*?<\/p>/g, '');
+  });
+}
+
 function readEntries(html, url) {
+  html = formatSelfPlayEntries(html);
   const articles = [...html.matchAll(/<article class="self-play-entry">[^]*?<\/article>/g)].map(match => match[0]);
   // The original chess list stores dates and summaries after the article links.
-  for (const [, href, title, year, month, day, summary] of html.matchAll(
+  for (const [, href, title, year, month, day] of html.matchAll(
     /<li><a href="([^"]+)">([^<]+)<\/a>（(\d{4})年(\d{1,2})月(\d{1,2})日、([^<]+)）<\/li>/g,
   )) {
     const date = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-    articles.push(`<article class="self-play-entry"><time datetime="${date}">${year}年${month}月${day}日</time><h4><a href="${href}">${title}</a></h4><p>${summary}</p></article>`);
+    articles.push(`<article class="self-play-entry"><time datetime="${date}">${year}年${month}月${day}日</time><h4><a href="${href}">${title}</a></h4></article>`);
   }
   return articles.map(article => {
     const datetime = article.match(/<time\b[^>]*datetime="([^"]+)"/)?.[1];
@@ -126,6 +150,7 @@ export async function updateSelfPlayIndexes({ root = defaultRoot } = {}) {
     }
     await writeFile(index, renderIndex(game, base, '', groups, entries.slice(0, 30)));
   }
+  await updateArticlePagers({ root, categories: ['self-play'] });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

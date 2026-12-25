@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連四を読む側を黒白で入れ替え、対局の最後まで打ち継ぐ | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/renju/experiments/20261219-1237-renju-continuous-four-full-match/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/renju.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js?v=0.5.2'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a>
+<header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/" aria-label="連珠研究の入口" title="連珠研究の入口"><img src="/assets/renju-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/renju/experiments/" aria-label="連珠の自由研究" title="連珠の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap renju-page">
+<nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">自由研究</a></nav>
+<h1>連四を読む側を黒白で入れ替え、対局の最後まで打ち継ぐ</h1><p class="intro">第61局の黒の終盤で確認した連四の効果を、白番でも試しました。さらに空盤と三つの途中局面から、連四設定だけを黒白で切り替えて終局まで打ち継ぎました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　空盤、第61局12・24・36手後、白番の検討41手後<br><strong>条件</strong>　隔離エンジン同士、即勝ち・即負け防御・両狙い・先受けは両者オン。ContinuousFourだけを比較</p></section><h2>四つの開始局面を黒白で交換</h2><table><thead><tr><th>開始</th><th>黒のみオン</th><th>白のみオン</th></tr></thead><tbody><tr><td>0手後</td><td>黒勝（21追加手）</td><td>白勝（26追加手）</td></tr><tr><td>12手後</td><td>黒勝（25追加手）</td><td>白勝（26追加手）</td></tr><tr><td>24手後</td><td>黒勝（17追加手）</td><td>黒勝（29追加手）</td></tr><tr><td>36手後</td><td>白勝（36追加手）</td><td>白勝（8追加手）</td></tr></tbody></table><p>黒のみオンでは3勝1敗、白のみオンでも3勝1敗でした。開始局面は各色で同じ向きです。両者の通常候補には乱数があるため、この8局は小規模な観測です。</p><div data-article-replay="renju" data-kifu="black-on.sgf" data-commentary="black-on.md"><figure><figcaption>空盤から黒の連四だけをオン。</figcaption></figure></div><div data-article-replay="renju" data-kifu="white-on.sgf" data-commentary="white-on.md"><figure><figcaption>同じ空盤から白の連四だけをオン。</figcaption></figure></div><h2>白の連四を盤の八つの向きで再検証</h2><p>以前の白の連四検討の41手後も再利用し、黒の連四をオフに固定して白のオン・オフを比較しました。オフ8試行はいずれも16追加手で打切り、オン8試行はすべて5追加手で白勝ち。白番でも短い連四を選択できました。</p><div data-article-replay="renju" data-kifu="white-proof-off.sgf" data-commentary="white-proof-off.md"><figure><figcaption>白連四オフの継続。</figcaption></figure></div><div data-article-replay="renju" data-kifu="white-proof-on.sgf" data-commentary="white-proof-on.md"><figure><figcaption>白連四オンで五手勝ち。</figcaption></figure></div><details><summary>検証条件と限界</summary><p>隔離DLL SHA-256 <code>F098061BC71D1CB4D28E1DC763A553DCE43821564F8F7EDCF6533B12D1416D82</code>。24枝の追加356手と終局をOasisRenjuルールで照合。応答時間最大118ms、100ms超3回。実配備済みエンジンではこの設定を受理しないため、正式配備は行っていません。開始局面と乱数を増やした比較は今後の課題です。</p></details><p>関連記事 <a href="/renju/experiments/20261219-1222-renju-continuous-four-game61/">四を二度続ける設定で、五手勝ちを取りこぼさなくなるか</a></p></main></body></html>

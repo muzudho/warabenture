@@ -42,6 +42,11 @@
 <details><summary>検証範囲と反映状況</summary><p>７件の既存回帰はすべて成功し、オプションを既定オフでソースへ反映しました。12月18日13時24分に試験03の専用06系へ配備し、MaxDepth=2・AvoidCheckingMateInTwo=true・CaptureQuiescence=trueを次局の予約へ登録しました。第39局13:52 JSTの実戦で使用版と設定を照合し、白（MaxDepth=2）が黒（MaxDepth=7）に73着手で勝ちました。白37手番を再比較するとオンは全手実戦一致、オフは17手一致でした。<a href="/chess/self-play/20261218-1352-blik-queen-rook-pawn-mate/">第39局の棋譜と分析</a>。</p></details>
 <p><a href="../4/">作戦#4 王手から始まる二手詰み</a> ／ <a href="/chess/self-play/20261216-2045-blik-kb1-knight-mate/">第38局と同型の実戦棋譜</a></p>
 <p>同日14:52 JSTの色交換第40局では、同じ二つの本体・設定で96着手の同一局面５回による引き分けでした。黒48手番でオンは実戦全48手一致、オフ17手一致。<a href="/chess/self-play/20261218-1452-blik-fivefold-score/">第40局の分析</a>。</p>
+<h2>第56局の中間王手での追検証（2026-12-19）</h2>
+<p>15...fxg4直後の30着手後から、現隔離版の既定設定では深さ1でQxd5（黒cxd5で白クイーンを失う）、深さ2でQxg4を選びました。CaptureQuiescenceオンでは深さ1・2ともBd3+となります。色交換でも対応する着手を選びました。</p>
+<p>試験DLL 16E6F1A…3EC0、対象側深さ1／2、相手側深さ3、1000ms・20000節点上限、最大80半手。色交換を含むオンオフ8継続でオフ4敗（34、34、56、80半手）、オン4勝（5、5、7、7半手）。再試行全8局の着手と結果は一致しました。実戦版に今回の比較用設定を使ったという意味ではなく、単一の実戦由来局面からの隔離検証です。</p>
+<p><a href="/chess/experiments/20261219-0722-blik-quiescence-intermediate-check/">詳細と比較棋譜（自由研究）</a></p>
+<h2>2026年12月20日・二枚のナイトが同じ駒を取れる比較</h2><p>第9局11.Kf1後はd3・g4のナイトの両方でf2を取れます。合法応手を四着手まで読み、黒側の駒得下限はNdxf2が9点、Ngxf2が7点でした。深さ2・候補二手に限定し、色交換を含め各6回比較すると、CaptureQuiescenceオフは0/6、オンは6/6でNdxf2を選びました。現行の既定値はfalse。詳細は<a href="/chess/self-play/20261220-1215-blik-two-knights-capture-f2/">自己対局分析</a>に掲載しています。</p>
 </main>
 <footer class="site-footer wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">

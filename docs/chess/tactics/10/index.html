@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連続王手による三手詰みを全応手で調べる | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/tactics/10/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/tactics/" aria-label="チェスの作戦ノート" title="チェスの作戦ノート"><span class="article-category-mark article-category-mark--plan" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">作戦ノート</a></nav>
+<h1>作戦#10　連続王手による三手詰みを全応手で調べる</h1>
+<p class="intro">浅い探索で王手を繰り返している局面でも、王手をかける駒を変えると詰みに至ることがあります。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>オプション</strong>　CheckingMateInThree（既定false）</p><p><a href="rook.pgn" download>三手詰みの検討棋譜</a></p></section>
+<h2>適用条件と狙い</h2><p>通常の探索が深さ3以下で、詰みを見つけていない場合、残り時間と節点数の範囲内で王手の候補を読みます。攻め側の手を王手に限定し、守り側は全合法応手を調べます。黒または白の3着手以内に詰められる手がすべての枝にある場合だけ採用します。実対局履歴の五回同一局面、読みの途中の反復、探索上限なども考慮します。</p>
+<h2>実戦52の黒42手目</h2><p>白Kf1の直後、実戦は黒Qf4+でクイーンの往復を続け、五回同一局面の引き分けになりました。黒Rf7+なら白Kg2、黒Qf2+、白Kh1、黒Rh7#と進みます。白の応手はそれぞれ一つだけです。</p>
+<div data-article-replay="chess" data-kifu="rook.pgn" data-commentary="rook.md"><figure><figcaption>王手でルークとクイーンを連携させる三手詰み。</figcaption></figure></div>
+<h2>検証</h2><p>9棋譜の107根（321応答）で全合法、従来版とオフの選択全一致。別途、実戦52の83/85着手後と色反転で詰み候補を発見しました。83着手後はオフがQf4+、オンがRf7+、深さ3設定で計約49〜56msでした。色交換の継続4条件ではオフ2局は三回同一局面で10着手の参考打切り、オン2局は5着手で詰みました。五回同一局面まで継続した追加比較ではオフ22着手の引き分け、既存の反復評価だけオンなら45着手勝ち、三手詰み探索オンなら5着手勝ちでした（両色同じ）。<a href="/chess/experiments/20261219-0307-blik-fivefold-or-mate/">8局の追加比較</a>。</p><p>王手を伴わない手から始まる詰みはこれだけでは調べられません。時間切れや枝の途中で引き分けになる場合も証明の対象から外します。今のところ新作戦はソースへ反映し、実際のリーグへの配備は保留しています。</p><p>追加比較では初期局面または序盤を起点に、相手の深さ3・4、色交換を含む12局を行いました。オンとオフの6対は全着手・勝敗が一致し、新作戦の発動はありませんでした。また、五回同一局面で終局済みの履歴を仮に延長して送ると旧試作は詰み証明を出せることが分かったため、根局面が終局済みなら追加の詰み探索を行わない修正を入れました。実戦の終局前83・89・95・101手後の詰み証明は色交換でも維持しました。</p><p>2026年12月19日の追加検証では、別候補の読みが上限に達しても完了済みの詰み証明を保持する修正を入れました。各540合法応答の証明数は132から200に増え、オフ450応答は一致しました。限定節点の対局比較は<a href="/chess/experiments/20261219-0407-blik-completed-mate-proof/">完了済み証明を保持する自由研究</a>に掲載します。</p><p><a href="/chess/self-play/20261219-0252-blik-rook-check-mate/">関連研究：クイーンの往復から、ルークを使う三手詰みへ</a></p>
+<h2>合法候補51手・56手の実戦根を追加検証（2026-12-19）</h2>
+<p>第57局106着手後にはQf8+からの白三手詰み、108着手後にはRh1+からの白二手詰みがあるのに、候補上限48のため作戦10の対象外でした。隔離版で上限64に変更し、追加探索の120ms・20000節点上限は維持しました。</p>
+<p>新DLL E5FDE068…A743、192合法応答で旧証明0→新31、オフ差0。5実戦55根440合法応答でオフ差0、従来範囲50根差0、上限拡張対象5根の差3（第57局のみ）。21回帰合格。色交換・深さ1〜3の24継続ではオン12局全て3／5半手詰み、オフ深さ1の4局は五回同一局面で引分け、深さ2・3の8局は詰み勝ち（深さ2は41〜43半手）。同条件24継続の再実行で全着手・結果一致。</p>
+<p><a href="/chess/experiments/20261219-0807-blik-mate-candidate-limit/">自由研究・比較棋譜</a></p>
+</main></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盤の向きを揃えても、続けて打つと負けることがあった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1052-go-canonical-match/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav><h1>盤の向きを揃えても、続けて打つと負けることがあった</h1>
+<p class="lead">回転・反転した盤で同じ候補を選びやすくなる試作を、従来版と実際に打ち継がせて比べた。固定続行の点が揃っても、対局の結果が良くなるとは限らなかった。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　9路ローカルリーグ第59・60局の4局面<br><strong>条件</strong>　コミ7、GTP固定続行オン、候補の向き統一と同点順のみオン／オフ、色交換、1着0.6秒／1.5秒、最大90続行着手</p></section>
+<h2>同じ局面から色を入れ替えて対局</h2>
+<p>前回の試作は、候補を打った模擬盤の向きと、点が同じだった場合の候補順を共通の座標へ統一した。一方、相手側は同じエンジンの従来方式で打つ。各局面で正規化側を黒・白に切り替え、両エンジンに全着手を入力して盤面、手数、捕獲数が一致することを確認した。</p>
+<table><thead><tr><th>開始局面</th><th>正規化側</th><th>0.6秒　面積差</th><th>1.5秒　面積差</th></tr></thead><tbody>
+<tr><td>第59局26手後</td><td>黒</td><td>-20</td><td>35</td></tr>
+<tr><td>第59局26手後</td><td>白</td><td>-61（打切）</td><td>-61（打切）</td></tr>
+<tr><td>第59局46手後</td><td>黒</td><td>-8</td><td>-8</td></tr>
+<tr><td>第59局46手後</td><td>白</td><td>-20</td><td>-20</td></tr>
+<tr><td>第59局79手後</td><td>黒</td><td>-54</td><td>-54</td></tr>
+<tr><td>第59局79手後</td><td>白</td><td>54</td><td>54</td></tr>
+<tr><td>第60局25手後</td><td>黒</td><td>4</td><td>2</td></tr>
+<tr><td>第60局25手後</td><td>白</td><td>-16</td><td>-16</td></tr>
+</tbody></table>
+<p>二パスまで完了した14試行の参考面積差では正規化側が5勝相当・9敗相当。第59局26手後の白側は両時間条件で90着手上限に達したので勝敗の集計から外した。16試行で計798着手を合法に実行した。</p>
+<h2>第59局46手後は両方の色で負けた</h2>
+<div data-article-replay="go" data-kifu="root46-black.sgf" data-commentary="root46-black.md"><figure><figcaption>1.5秒で正規化側が黒。面積差−8。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="root46-white.sgf" data-commentary="root46-white.md"><figure><figcaption>1.5秒で正規化側が白。面積差−20。</figcaption></figure></div>
+<p>この局面の色交換では参考面積差がどちらも負になり、0.6秒と1.5秒で棋譜が完全に一致した。固定続行の対称性が改善しても、ここでは局面選択の利益は見つからなかった。</p>
+<h2>同じ設定でも読む時間で結果が変わる</h2>
+<div data-article-replay="go" data-kifu="root26-fast.sgf" data-commentary="root26-fast.md"><figure><figcaption>第59局26手後から黒正規化。0.6秒では黒−20。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="root26-slow.sgf" data-commentary="root26-slow.md"><figure><figcaption>1.5秒では黒＋35。比較の最初の手が変わった。</figcaption></figure></div>
+<p>第59局26手後の黒正規化側は0.6秒でE2、1.5秒でE5を打った。参考面積差が−20から＋35に変わった。0.6秒は生成時間切れが三回あった。長い時間条件ではこの差がなくなったものの、時間で選択が変わるため対称性の改善と棋力向上を同じ結論にはできない。</p>
+<details><summary>検証版と限界</summary><p>前回隔離DLL SHA-256 <code>1a26d563c8cd00ef8191ce9f621c4a8a73fbe8fb50218d1cffd63ea91d161287</code>。根の候補抽出の正規化は含まない。5勝相当・9敗相当は少数の試行の暫定面積差で、死石を除いた日本式の公式勝敗や棋力推定ではない。正式ソースと稼働エンジンには反映していない。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-1022-go-canonical-tie-order/">同点の候補も、盤の向きで選び方が変わる</a></p></main></body></html>

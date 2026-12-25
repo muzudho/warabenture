@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>駒がたくさん残っていても、二手詰みを先に探す | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261220-0207-blik-quiet-mate-many-pieces/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>駒がたくさん残っていても、二手詰みを先に探す</h1><p class="intro">相手のキングを追い詰めたのに、駒を取ったりポーンを前進させたりして、詰みまで余分な着手を費やした二局を調べました。</p><section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-20<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　新ローカルリーグ第1局・第2局（12月20日 00:25・01:25開始）<br><strong>条件</strong>　Blik 0.1.0、深さ1とランダムムーブを色交換<br><strong>結果</strong>　第1局104半手黒勝ち、第2局43半手白勝ち</p><p><a href="actual1.pgn" download>第1局</a> ／ <a href="actual2.pgn" download>第2局</a>（PGN）</p></section><h2>第1局、黒クイーンを使う</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual1.pgn" data-commentary="actual1.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><div data-article-replay="chess" data-replay-format="1" data-kifu="mate1.pgn" data-commentary="mate1.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><p>黒47手目にはQa5からの二手詰みがありました。実戦では黒は残ったポーンを進め、昇格するまで11半手かかっています。</p><h2>第2局、黒ポーンを残して詰ませる</h2><div data-article-replay="chess" data-replay-format="1" data-kifu="actual2.pgn" data-commentary="actual2.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><div data-article-replay="chess" data-replay-format="1" data-kifu="mate2.pgn" data-commentary="mate2.md"><figure><figcaption>棋譜と解説</figcaption></figure></div><p>白20手目にはQc7のほか、Qa1+からも二手詰みがあります。先にポーンを取ると、黒キングが移動する余地が残ります。</p><h2>作戦11の適用範囲を広げた比較</h2><p>既存の<a href="/chess/tactics/11/">作戦ノート11</a>は、盤上の駒が少ない局面を対象としていました。試作では自分にクイーンまたはルークがあり、相手がキングと最大一枚のポーンの場合に適用範囲を広げました。既存オプションQuietMajorEndgameMateInTwoの既定値falseは維持しています。</p><table><thead><tr><th>対象</th><th>オフ</th><th>オン</th></tr></thead><tbody><tr><td>第1局の局面</td><td>11半手</td><td>3半手</td></tr><tr><td>第1局の色交換</td><td>5半手</td><td>3半手</td></tr><tr><td>第2局の局面</td><td>7半手</td><td>3半手</td></tr><tr><td>第2局の色交換</td><td>7半手</td><td>3半手</td></tr></tbody></table><p>双方を深さ1・200msの同一エンジンにして、攻撃側だけオプションを比較しました。全4組で詰みまでの手数が短くなりました。実戦の5局面で深さ1・2を比較すると、二手詰みを選べたのはオフ1/10、オン10/10。オンの探索内計測は17～24msでした。</p><details><summary>検証条件と限界</summary><p>両PGNとJSONの全着手を独立照合。相手のすべての合法応手に次手の詰みがあるか検査し、引き分けになる手は除きました。回帰23件成功、従来のクイーン・ルーク終盤と初期局面も確認。試作DLL SHA-256 <code>3ECEF01A1B66B0B5008CCC062C67E9D345862628AA94A429C68AACC164D53879</code>。対局時のBlik本体SHA-256 <code>88FC42D7BF4F8AADCFE6580912951D8A37FFAB70FB675F82F1E935D5C32CB3C0</code>。元PGN SHA-256 第1局 <code>75B05567A409287898C21E573ECF09464A2894F82956D4803C8FC7F595C4753F</code>、第2局 <code>6A6072897998C6CDCEAB11F9526EA311A04FC898CA4D4DC167698DE30BE2455F</code>。短い終盤比較であり、初期局面からの棋力向上は未確認です。正式ソースに反映済み、稼働版への反映は保留です。</p></details></main></body></html>

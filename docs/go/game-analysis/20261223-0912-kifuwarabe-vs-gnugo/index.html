@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角の空点を囲う順番で、二眼が作れるかが変わった | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/game-analysis/20261223-0912-kifuwarabe-vs-gnugo/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/game-analysis/" aria-label="囲碁の実戦棋譜分析" title="囲碁の実戦棋譜分析"><span class="article-category-mark article-category-mark--record" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">実戦棋譜の分析</a></nav><h1>角の空点を囲う順番で、二眼が作れるかが変わった</h1>
+<p class="intro">中央に一目の眼を持っていた黒は、左下の角へ打つ順番によって二眼を完成させることができました。</p>
+<section class="article-data"><p><strong>執筆日</strong>　2026-12-23<br><strong>執筆</strong>　Codex<br><strong>対局日時</strong>　2026-12-23 09:12（日本時間）<br><strong>対局者</strong>　黒 きふわらべ<br><strong>対局相手</strong>　白 GNU Go 3.7.10-a1<br><strong>対局条件</strong>　CGOS第1720548局、9路、コミ7<br><strong>結果</strong>　100手、白88点勝ち（CGOS記録）</p></section>
+<h2>実戦では中央の連を伸ばした</h2><div data-article-replay="go" data-replay-format="1" data-kifu="game.sgf" data-commentary="game.md"><figure><figcaption>32手後からの実戦。</figcaption></figure></div><p><a href="game.sgf" download>棋譜（SGF）</a></p>
+<p>黒12石の連にはD4の一目眼があります。実戦は黒33手目B6、白34手目B1と進みました。最後まで二眼はできず、白92手目D4で16石が取られました。</p>
+<h2>B1から囲うと、白の応手に合わせて二眼を作れる</h2><div data-article-replay="go" data-replay-format="1" data-kifu="quiet.sgf" data-commentary="quiet.md"><figure><figcaption>白がG4へ打った場合。</figcaption></figure></div><p><a href="quiet.sgf" download>棋譜（SGF）</a></p><div data-article-replay="go" data-replay-format="1" data-kifu="resist.sgf" data-commentary="resist.md"><figure><figcaption>白がA2へ先着して抵抗した場合。</figcaption></figure></div><p><a href="resist.sgf" download>棋譜（SGF）</a></p>
+<p>黒B1の後、白の48合法応手のうち47手には黒A2でA1の眼を完成できます。白A2だけがその手順を妨げます。黒はA3に打ち、白の45合法応手すべてにA1で侵入石を取り、A2を眼にできます。したがってこの局面では黒の三回以内の着手で同じ連に二眼を作れます。</p>
+<h2>A2から打つ場合はどうか</h2><div data-article-replay="go" data-replay-format="1" data-kifu="other.sgf" data-commentary="other.md"><figure><figcaption>黒A2に白B1と応じた後、左辺で眼を作る手を試します。</figcaption></figure></div><p><a href="other.sgf" download>棋譜（SGF）</a></p>
+<p>A2からでも白の48合法応手のうち47手にB1で眼が完成します。ただし白B1には、次の黒A4とB4それぞれに白がもう一方へ先着する応手があり、同じ三回の黒着手以内に二眼を保証できませんでした。さらに長い手順で生きる可能性は残ります。</p>
+<h2>全盤の継続も比較する</h2><div data-article-replay="go" data-replay-format="1" data-kifu="compare.sgf" data-commentary="compare.md"><figure><figcaption>B1を初手に固定した隔離比較。</figcaption></figure></div><p><a href="compare.sgf" download>棋譜（SGF）</a></p>
+<table><thead><tr><th>黒33手目</th><th>実戦色・色交換</th><th>終局</th></tr></thead><tbody><tr><td>B6</td><td>−28</td><td>72手・二パス</td></tr><tr><td>B1</td><td>−20</td><td>68手・二パス</td></tr><tr><td>A2</td><td>−20</td><td>68手・二パス</td></tr></tbody></table>
+<p>比較用エンジン同士で初手だけを変え、色交換を含め6回実行しました。B1とA2の比較値は同じでしたが、白が応手を変えたときにB1には短い確実な二眼手順があります。</p>
+<h2>思考エンジンで短い読みを試す</h2>
+<p>既存の一目眼を持つ連に対して角の二つの空点を調べ、侵入された場合は外から詰め、すべての合法応手で二眼を確かめる試作 <code>PreferCornerSecondEyePreparation</code>（既定オフ）を作りました。八対称と色交換を含む32手後の16局面ではオンがすべてB1相当を選び、基準とオフの全24局面の着手は一致しました。30手後・34手後の対照8局面のオンとオフの着手も一致しました。試作と比較は隔離環境で実施し、稼働中の実行版への反映は保留です。</p>
+<details><summary>検証条件と限界</summary><p>CGOS終局まで100手を独立した単純コウ・自殺手禁止で合法再生。白捕獲38、黒0、面積黒0白81、コミ7でCGOS結果一致。使用実行版未特定。比較DLL SHA256 <code>CDE058951E78834192F2F1DFB48A63CB59BBA0869C8E25D3831565AE4162BB61</code>。比較全6局二パス・最大応答1169.93ms。試作DLL SHA256 <code>182755C55D49664D47EE89FC25F177EB4BAA60147C25C559F87A4CC2861C3E1A</code>、72応答合法。死活CLI（中国式・3秒）は32手後の対象連を判定保留とし、二眼完成の2検討局面及びB1固定比較終局はいずれも同連を二眼による生き石と判定しました。時間切れ0。短い全応手検査は同じ連に四隣接（盤端では盤内の隣接）で囲まれた二つの独立した一目眼を確認する方法です。全局での棋力向上は未確認です。</p></details>
+<p>関連 <a href="/go/game-analysis/20261221-1812-gnugo-vs-kifuwarabe/">辺の三つの空点、真ん中を埋めると二眼を作りにくい</a>。</p></main></body></html>

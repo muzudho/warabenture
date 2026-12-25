@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>連絡を止められた大連が、相手の石を取って二眼を作った | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-0222-capture-for-two-eyes/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap"><h1>連絡を止められた大連が、相手の石を取って二眼を作った</h1>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対局者</strong>　きふわらべ（思考エンジン）<br><strong>対象</strong>　CGOS第1717877局から白56 F2、黒57 E1と変えた9路局面（コミ7）<br><strong>比較条件</strong>　同じ試験用C122版、1手1秒、日本式仮採点、作戦54・55・56オフ、色・コミ反転</p><p><a href="/go/experiments/20261219-0207-upstream-connection/">前回の自由研究</a> ／ <a href="/go/game-analysis/20261218-0823-gnugo-vs-kifuwarabe/">関連する実戦分析</a></p></section>
+<p>前回は、白F2から下辺を通って離れた白石とつながる検討をしました。黒E1が連絡を遮る場合には白の大連が取られました。今回はその黒E1の直後に候補を変える研究です。右の白12石には九つの呼吸点があります。</p>
+<h2>下辺の連絡を急いだ白F1</h2>
+<div data-article-replay="go" data-kifu="root57-F1-normal.sgf" data-commentary="f1.md"><figure><figcaption>白F1を固定した旧比較。83手目に右の白十八石が取られます。</figcaption></figure></div>
+<p>白58 F1と伸びると白13石・8呼吸点です。左の白石への連絡はできず、黒83 H1で右の白十八石が取られ、参考日本式点差は白側−64目でした。</p>
+<h2>黒J4の一子を取った跡に眼を作る</h2>
+<p>白58 J5は黒J4に隣接するため、黒J4の三呼吸点を二つに減らします。このとき右の白連は12石・9呼吸点のままです。黒59 A5、白60 J6とつなぎ、白62 H4で相手の呼吸点を詰めると、白64 J3で黒J4を取れました。白H5と取り跡J4それぞれの盤内の隣接点は同じ白16石連に属します。二眼ができています。</p>
+<div data-article-replay="go" data-kifu="root57-J5-normal.sgf" data-commentary="j5.md"><figure><figcaption>白J5を固定し、64手目に二眼を作った検討。</figcaption></figure></div>
+<p>白70 G2で黒G1・H1の二石も取れました。終局の右の白20石はH5とJ4の二眼を維持し、参考日本式点差は−15目となりました。白H4を先に打つ比較も58・62手目の順序が変わるだけで同じ終局になりました。最新の日本式死活判定CLI（ED030…A9C、上限3秒）で白64手後の16石連と終局の20石連はいずれも生き石（二眼）、タイムアウトなし、対局者合意が必要で正式勝敗は保留でした。</p>
+<h2>15候補を同じ条件で比較</h2>
+<p>盤面の空点への合法着手とパス23候補を独立列挙し、着手した石を直後に取られ得る8候補を除いた15候補を固定して比較しました。パスも比較に含めています。以下は元の白側の点差です。</p>
+<table><thead><tr><th scope="col">固定着手</th><th scope="col">日本式仮点差</th><th scope="col">中国式面積差</th><th scope="col">残り着手数</th><th scope="col">対象連が取られた手</th><th scope="col">棋譜</th></tr></thead><tbody><tr><th scope="row">白F1</th><td>-64</td><td>-74</td><td>58</td><td>83手</td><td><a href="root57-F1-normal.sgf" download>通常</a> ／ <a href="root57-F1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白C1</th><td>-23</td><td>-25</td><td>29</td><td>未捕獲</td><td><a href="root57-C1-normal.sgf" download>通常</a> ／ <a href="root57-C1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白E9</th><td>-28</td><td>-32</td><td>34</td><td>未捕獲</td><td><a href="root57-E9-normal.sgf" download>通常</a> ／ <a href="root57-E9-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白H5</th><td>-32</td><td>-38</td><td>32</td><td>未捕獲</td><td><a href="root57-H5-normal.sgf" download>通常</a> ／ <a href="root57-H5-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白J6</th><td>-19</td><td>-26</td><td>42</td><td>未捕獲</td><td><a href="root57-J6-normal.sgf" download>通常</a> ／ <a href="root57-J6-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白G2</th><td>-23</td><td>-30</td><td>40</td><td>未捕獲</td><td><a href="root57-G2-normal.sgf" download>通常</a> ／ <a href="root57-G2-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白J1</th><td>-26</td><td>-32</td><td>34</td><td>未捕獲</td><td><a href="root57-J1-normal.sgf" download>通常</a> ／ <a href="root57-J1-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白PASS</th><td>-19</td><td>-26</td><td>38</td><td>未捕獲</td><td><a href="root57-PASS-normal.sgf" download>通常</a> ／ <a href="root57-PASS-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白A9</th><td>-63</td><td>-74</td><td>62</td><td>77手</td><td><a href="root57-A9-normal.sgf" download>通常</a> ／ <a href="root57-A9-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白A8</th><td>-66</td><td>-74</td><td>50</td><td>81手</td><td><a href="root57-A8-normal.sgf" download>通常</a> ／ <a href="root57-A8-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白F5</th><td>-21</td><td>-24</td><td>34</td><td>未捕獲</td><td><a href="root57-F5-normal.sgf" download>通常</a> ／ <a href="root57-F5-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白J5</th><td>-15</td><td>-15</td><td>29</td><td>未捕獲</td><td><a href="root57-J5-normal.sgf" download>通常</a> ／ <a href="root57-J5-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白F4</th><td>-21</td><td>-24</td><td>34</td><td>未捕獲</td><td><a href="root57-F4-normal.sgf" download>通常</a> ／ <a href="root57-F4-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白H4</th><td>-15</td><td>-15</td><td>29</td><td>未捕獲</td><td><a href="root57-H4-normal.sgf" download>通常</a> ／ <a href="root57-H4-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白J3</th><td>-20</td><td>-26</td><td>38</td><td>未捕獲</td><td><a href="root57-J3-normal.sgf" download>通常</a> ／ <a href="root57-J3-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<h2>黒が連絡点を奪う反例</h2>
+<p>白58 J5を固定し、続く黒59をH4、J3、J6に変えました。黒J6では白J5との連絡が阻まれ、黒61 H5でその白石を取られます。生き残るはずの大連も黒79 H1で取られ、参考点差−67目になりました。</p>
+<div data-article-replay="go" data-kifu="root57-J5-J6-normal.sgf" data-commentary="counter.md"><figure><figcaption>黒59 J6を固定した反例。</figcaption></figure></div>
+<table><thead><tr><th scope="col">固定着手</th><th scope="col">日本式仮点差</th><th scope="col">中国式面積差</th><th scope="col">残り着手数</th><th scope="col">対象連が取られた手</th><th scope="col">棋譜</th></tr></thead><tbody><tr><th scope="row">白J5・黒H4</th><td>-19</td><td>-26</td><td>42</td><td>未捕獲</td><td><a href="root57-J5-H4-normal.sgf" download>通常</a> ／ <a href="root57-J5-H4-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白J5・黒J3</th><td>-27</td><td>-32</td><td>34</td><td>未捕獲</td><td><a href="root57-J5-J3-normal.sgf" download>通常</a> ／ <a href="root57-J5-J3-reverse.sgf" download>色反転</a></td></tr>
+<tr><th scope="row">白J5・黒J6</th><td>-67</td><td>-74</td><td>52</td><td>79手</td><td><a href="root57-J5-J6-normal.sgf" download>通常</a> ／ <a href="root57-J5-J6-reverse.sgf" download>色反転</a></td></tr></tbody></table>
+<p>孤立した敵石を取り眼を作る狙いは見えましたが、相手が連絡点を奪う応手には別の対応が必要です。今回調べた黒の応手は三つであり、最善応手の全探索や白の最善手の証明ではありません。</p>
+<details><summary>検証方法と得点について</summary><p>15候補×色反転30条件、黒応手3候補×色反転6条件の全36条件を逐次実行し、120着手・25秒・1手1秒を上限としました。単純コウと自殺手禁止で独立再生し、全条件が合法で両者パス、時間切れなし、色・コミ反転では同じ結果になりました。日本式欄は死石除去とセキの合意を行う前の参考点差で、双方GTP値と独立集計が一致しています。面積欄は盤上石と空点で集計しました。今回の研究用DLL SHA-256 C12264D3993F5203CF9CE222F0290AB4C7C5BAEFB6574DE77F4C56EBA07C0FC3、死活診断DLL ED03049C6296F8234A7D826EEF922A7F696C961DFF8D0124B08E5D6442ADEA9C。着手評価や実対局のエンジンは変更していません。</p></details>
+</main>
+<footer class="site-footer wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ下部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+<div class="site-navigation-note"><p>きふわらべと、その作者の冒険。</p></div>
+</footer>
+</body></html>

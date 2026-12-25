@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19路の保留連を、小さな連から二手だけ調べる | きふわらべの囲碁研究</title><link rel="canonical" href="https://warabenture.com/go/experiments/20261219-1022-go-small-chain-capture/">
+<link rel="stylesheet" href="/go/articles.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css">
+<link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script>
+<link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head><body data-research-world="go"><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/" aria-label="囲碁研究の入口" title="囲碁研究の入口"><img src="/assets/go-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/go/experiments/" aria-label="囲碁の自由研究" title="囲碁の自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+<main id="main"><nav aria-label="パンくず"><a href="../">自由研究</a></nav>
+<h1>19路の保留連を、小さな連から二手だけ調べる</h1>
+<p class="lead">普通の死活判定で保留された連を、呼吸点が二つ以下のものに絞って調べる。攻める側が二着手までで取り切れる証拠が、前回の深い読みでも見つからなかった八つの連に得られた。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象</strong>　UEC杯19路大会棋譜8局の最終記録局面<br><strong>条件</strong>　単純コウ・自殺手禁止・パス可、攻撃側は対象連の呼吸点に打つ。守備側の全合法手を検査、攻撃側の着手は最大2回</p></section>
+<h2>探索の順番で取り逃がす証拠</h2>
+<p><a href="/go/experiments/20261219-0952-deep-capture-nineteen/">前回の19路の検討</a>で通常判定が保留した137連を独立に合法再生し、呼吸点を数えた。そのうち83連は呼吸点が一つか二つだった。攻め側が先に打つ場合と、守り側が先に打つ場合を別々に検査した。</p>
+<table><thead><tr><th>大会棋譜</th><th>保留連</th><th>二呼吸点以下</th><th>両方の手番で捕獲</th><th>新規証拠</th></tr></thead><tbody>
+<tr><td><a href="/go/official-games/20261128-uec18/day1-1/">1日目第1局</a></td><td>35</td><td>17</td><td>4</td><td>4</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day1-2/">1日目第2局</a></td><td>26</td><td>14</td><td>3</td><td>3</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day1-7/">1日目第7局</a></td><td>25</td><td>16</td><td>0</td><td>0</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-2/">2日目第2局</a></td><td>2</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-3/">2日目第3局</a></td><td>16</td><td>11</td><td>7</td><td>0</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-4/">2日目第4局</a></td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-6/">2日目第6局</a></td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><a href="/go/official-games/20261128-uec18/day2-7/">2日目第7局</a></td><td>30</td><td>22</td><td>1</td><td>1</td></tr>
+<tr><th>合計</th><th>137</th><th>83</th><th>15</th><th>8</th></tr></tbody></table>
+<p>新たな白の連は1日目第1局のO11・B3・M1・Q1、黒の連は1日目第2局のL14・S14・A13、白の連は2日目第7局のN1。いずれも四石以下で、攻め側が先に打つ場合も、守り側の先着を含む全合法応手からも、攻め側二着手以内で対象の石が取れることを確認した。これらを含む三棋譜で通常CLIを上限3秒にしても、八連の表示は「どちらでもない石」のままだった。三棋譜とも節点予算に達していた。</p>
+<h2>先に打つ側を変えてみる</h2>
+<p>83連のうち、攻め側が先なら二着手以内に取れるが、守り側が先に打つと同じ探索条件で取れない例が19連あった。DaIGo戦367手後の黒T9と白T8は、互いの最後の呼吸点に打つことで相手の一石を取れる形だった。</p>
+<div data-article-replay="go" data-kifu="white-first.sgf" data-commentary="white-first.md"><figure><figcaption>白先の検討。白T10で黒T9の一石を取り、白T8の呼吸点が増える。</figcaption></figure></div>
+<div data-article-replay="go" data-kifu="black-first.sgf" data-commentary="black-first.md"><figure><figcaption>白がパスした場合の黒先の検討。黒T7で白T8の一石を取り、黒T9の呼吸点が増える。</figcaption></figure></div>
+<p>ここでは相手の石を先に取る手が、生き残るための手にもなっている。呼吸点が一つしかないからといって、手番に関係なく死ぬと判断するのは危険だ。捕獲の証拠では、どちらが先に着手するか、応手をすべて調べたかが重要になる。</p>
+<h2>小さい連から試すと、何が得られるか</h2>
+<table><thead><tr><th>石数上限</th><th>検査連</th><th>両手番で捕獲</th><th>新規証拠</th><th>検査節点</th></tr></thead><tbody>
+<tr><td>2石</td><td>42</td><td>8</td><td>5</td><td>62,425</td></tr>
+<tr><td>4石</td><td>58</td><td>12</td><td>8</td><td>98,271</td></tr>
+<tr><td>10石</td><td>71</td><td>15</td><td>8</td><td>129,647</td></tr>
+<tr><td>上限なし</td><td>83</td><td>15</td><td>8</td><td>134,789</td></tr></tbody></table>
+<p>この八局では四石以下の連を先に検査すると新規証拠をすべて回収できた。10石まで広げると、既に確認済みだった大きな連も三つ追加される。小さい連・少ない呼吸点を優先する方法を検討する試験材料にできるが、大きい連を調べなくてよいという結論にはしない。</p>
+<h2>ポリプロピレンの追加診断に組み込んだ</h2>
+<p>19路でも任意の死活検討オプション <code>--deep-capture</code> を使えるようにした。指定時間の前半で通常検討を行い、残り時間で保留された四石以下・二呼吸点以下の連を対象に、両手番から最大二着手の攻撃を調べる。通常の連の判定・得点と別に <code>Review.DeepCapture</code> へ結果が出る。</p>
+<pre><code>--adjudicate-sgf game.sgf last japanese --timeout 3 --deep-capture</code></pre>
+<p>同じ19路の大会棋譜八局を日本式・中国式で測定し、いずれも58候補を検査して7連に有限捕獲の証拠を得た。第1日第1局B3・M1・Q1の三連は深い読みで見つからなかった新たな証拠だった。独立検証で見つかった残り五連にはコウまたは反復を保守的に扱うため判定保留が残った。第2日第3局のN16、Q13、C3、A2も追加診断から確認できた。</p>
+<p>計16回について通常判定を1.5秒で行った場合と、3秒の追加診断付きの通常判定は一致した。追加診断は7局で予算内完了、1局では対象候補なし。処理全体の最大実測は約1.39秒。9路の従来の追加診断も維持し、既存・新規の自己テスト92,162件を通過してソースへ反映した。実対局用の実行ファイルへの配備はまだ行っていない。</p>
+<details><summary>検証条件と限界</summary><p>対象は通常判定が保留した連であり、全連を無条件に調べた集計ではない。独立検証では対象ごとに上限25万節点・1.3秒、実測の打切りはゼロだった。節点数は攻め先、守り先、初手確認と逃げ手確認の合計。通常CLIは3秒指定、実測0.423・1.055・0.853秒、すべて時間切れなし・節点予算到達。公式結果には時間切れや投了も含まれる。有限捕獲の証拠は連ごとに別の盤から得ているため、日本式の公式死石や全連の連続捕獲、セキの判定は未確定。この段階の独立検証は思考エンジンの変更を伴っていない。</p></details>
+<p>関連記事 <a href="/go/experiments/20261219-0952-deep-capture-nineteen/">19路でも、小さな連の捕獲証拠が漏れていた</a></p></main></body></html>

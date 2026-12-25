@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ルークを攻めるポーンを、アンパッサンで取れる一手 | ワラベンチャー</title><link rel="canonical" href="https://warabenture.com/chess/experiments/20261219-1122-blik-en-passant-or-check/">
+<link rel="stylesheet" href="/assets/portal.css"><link rel="stylesheet" href="/assets/chess.css"><link rel="stylesheet" href="/assets/article-data.css"><link rel="stylesheet" href="/assets/commentary-board.css"><link rel="stylesheet" href="/assets/replay-navigation.css"><link rel="stylesheet" href="/assets/replay-board-tools.css"><link rel="stylesheet" href="/assets/position-notes.css">
+<script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script type="module" src="/assets/site-navigation.js"></script>
+</head>
+<body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
+<nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/" aria-label="チェス研究の入口" title="チェス研究の入口"><img src="/assets/chess-research-icon.png" width="40" height="40" alt=""></a>
+  <span class="game-index-trail__separator" aria-hidden="true">›</span>
+  <a class="game-index-trail__game" href="/chess/experiments/" aria-label="チェスの自由研究" title="チェスの自由研究"><span class="article-category-mark article-category-mark--experiment" aria-hidden="true"><span></span></span></a>
+</nav>
+</header>
+
+<main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">自由研究</a></nav>
+
+
+<h1>ルークを攻めるポーンを、アンパッサンで取れる一手</h1><p class="intro">第60局で、黒のポーンが白ルークを攻めたとき、白にはルークを引く手、アンパッサン、王手という三つの選択肢がありました。</p>
+<section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>対象棋譜</strong>　ローカルリーグ第60局、36...b5直後<br><strong>条件</strong>　白試験05（深さ4）、黒試験09（深さ8）、実戦は101半手で白勝ち</p><p><a href="actual.pgn" download>実戦</a> ／ <a href="retreat.pgn" download>Ra3</a> ／ <a href="en-passant.pgn" download>axb6</a> ／ <a href="check.pgn" download>Qg6+</a>（PGN）</p></section>
+<h2>ルークを逃がす以外の受け方</h2><div data-article-replay="chess" data-kifu="actual.pgn" data-commentary="actual.md"><figure><figcaption>実戦。36...b5に白は37.Ra3。</figcaption></figure></div><p>黒が36...b5とb7から二マス進むと、a4の白ルークがポーンに攻められます。実戦の37.Ra3ならルークは安全なマスへ移動します。ここには37.axb6というアンパッサンもあります。a5の白ポーンがb6へ移動し、b5の黒ポーンを取るため、白ルークはa4に残ったまま攻撃を外せます。</p><div data-article-replay="chess" data-kifu="en-passant.pgn" data-commentary="en-passant.md"><figure><figcaption>37.axb6を固定した検討。</figcaption></figure></div><p>黒には15合法応手があり、その中には37...axb6の取り返しも含まれます。白は37.axb6直後に駒点差が+9から+10へ増えますが、取り返されると+9に戻ります。</p>
+<h2>王手を先に打つと選択肢が変わる</h2><div data-article-replay="chess" data-kifu="check.pgn" data-commentary="check.md"><figure><figcaption>37.Qg6+を固定した検討。</figcaption></figure></div><p>37.Qg6+には黒の合法応手がKe7・Kf8の二手しかありません。白はそのあとルークを逃がせますが、アンパッサンは直後の一手に限られるため、どちらの応手の後にもaxb6は指せません。</p><p>36...b5直後の白全37合法候補を、双方全合法手の4半手駒点ミニマックスで比較すると、Ra3・axb6・Qg6+はすべて+9でした。この短い駒点比較では順序を選べません。</p>
+<h2>続行して比較する</h2><div data-article-replay="chess" data-kifu="retreat.pgn" data-commentary="retreat.md"><figure><figcaption>37.Ra3を固定した検討。</figcaption></figure></div><table><thead><tr><th>白の初手</th><th>通常・色交換</th><th>正規化した白側駒点</th></tr></thead><tbody><tr><td>Ra3</td><td>両方24半手打切り</td><td>+9／+18</td></tr><tr><td>axb6</td><td>両方24半手打切り</td><td>+17／+17</td></tr><tr><td>Qg6+</td><td>両方15半手詰み勝ち</td><td>+11／+11</td></tr></tbody></table><p>王手から始める検討では黒キングを逃がしたあと白ルークを引き、最後にQh6#で詰みました。アンパッサンの検討は駒点差が広がりましたが、今回の手数内では詰みませんでした。短い駒点だけでなく、王手・期限付きの捕獲権・その後の相手の応手の順序を検討する価値があります。</p>
+<details><summary>検証条件と限界</summary><p>全37候補4半手駒点ミニマックス、258,065節点。簡易駒点はポーン1、ナイト・ビショップ3、ルーク5、クイーン9、チェックメイトは別扱いです。固定初手3候補と色交換で6枝、各24半手以内。試験DLL E5FDE068…A743、白側深さ4・相手8、1秒／2万節点で2回検査し、6/6枝は全着手が一致しました。Ra3の色交換では異なる続行を選びました。試験版同士の有限手数比較であり、最善応手の詰みや棋力差は証明していません。原PGN SHA-256 5F49BC80B5A4F952A4F9329255BF3176D0177720121562C363EAF6C72A66375F。正式ソース・配備変更なし。</p></details><p>関連：<a href="/chess/experiments/20261218-0122-en-passant-stalemate/">アンパッサンが唯一の手。ルークをずらすと引き分けが消える</a> ／ <a href="/chess/self-play/20261219-1052-blik-knight-check-three-escapes/">ナイトの王手から、黒キングの三つの逃げ先を詰める</a></p></main></body></html>
