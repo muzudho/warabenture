@@ -21,7 +21,7 @@ button:disabled { opacity: .5; cursor: default; }
 .practice-lobby-form { display: grid; gap: 1.65rem; }
 .practice-lobby-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .practice-lobby-form legend { font-size: 1.2rem; font-weight: 700; padding: 0 0 .7rem; color: #194c40; }
-.practice-game-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .65rem; }
+.practice-game-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
 .practice-game-card, .practice-character-card, .practice-side-grid label {
   cursor: pointer; border: 1px solid #d0d2c3; border-radius: .8rem; background: #fffcf5;
   padding: .7rem; display: flex; align-items: center; gap: .65rem; min-width: 0;
@@ -30,6 +30,13 @@ button:disabled { opacity: .5; cursor: default; }
   border-color: #24765f; box-shadow: inset 0 0 0 2px #24765f; background: #eaf4e9;
 }
 .practice-game-card span { font-weight: 700; }
+@media (max-width: 760px) {
+  .practice-game-card { gap: .35rem; padding: .5rem .35rem; }
+  .practice-game-grid .practice-game-card img { flex-basis: 2rem; width: 2rem; height: 2rem; }
+  .practice-game-card span { overflow-wrap: anywhere; }
+  .practice-game-card:has(input[value="dobutsu-shogi"]) span,
+  .practice-game-card:has(input[value="backgammon"]) span { max-width: 4em; }
+}
 .practice-game-card img { flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; object-fit: contain; }
 .practice-character-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
 .practice-character-card { align-items: center; min-height: 10rem; }
@@ -156,3 +163,5 @@ button:disabled { opacity: .5; cursor: default; }
 
 .practice-settings [data-reversi-settings] input { width: 6rem; }
 .practice-board .commentary-reversi-grid .practice-legal-target::after { display: block; position: absolute; width: 18%; height: 18%; border-radius: 50%; background: #eef3b0; inset: 41%; transform: none; z-index: 2; }
+
+@media (min-width: 761px) { .practice-game-grid:has(input[value="backgammon"]) { grid-template-columns: repeat(4,minmax(0,1fr)); } }

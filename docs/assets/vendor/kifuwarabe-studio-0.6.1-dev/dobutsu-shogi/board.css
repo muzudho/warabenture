@@ -1,0 +1,77 @@
+.dobutsu-frame {
+  width: min(100%, 24rem, 52dvh);
+  color: #54391f;
+  container-type: inline-size;
+}
+.dobutsu-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  background: #976333;
+  border-radius: .6rem;
+  overflow: hidden;
+}
+.dobutsu-result {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+  padding: 2cqw 0;
+  background: rgb(22 53 47 / 58%);
+  color: rgb(255 252 232 / 92%);
+  text-align: center;
+  font-size: clamp(1rem, 9cqw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-shadow: 0 1px 3px #172b23;
+}
+.dobutsu-grid button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #efd29b;
+}
+.dobutsu-grid button:nth-child(even) { background: #f5dba9; }
+.dobutsu-grid button.last-move { background: #ffbf59; }
+.dobutsu-grid button:hover:not(:disabled) { background: #ffe7b8; }
+.dobutsu-grid img { position: absolute; width: 89%; pointer-events: none; }
+.dobutsu-grid .opposing img { transform: rotate(180deg); }
+.dobutsu-grid .practice-legal-target::after {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border: 4px dashed #98255c;
+  border-radius: 12%;
+}
+.dobutsu-tray {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2cqw;
+  min-height: max(44px, 17cqw);
+  font-size: clamp(.75rem, 4.2cqw, 1rem);
+  font-weight: bold;
+}
+.dobutsu-tray .commentary-hand-slot {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  width: auto;
+  height: auto;
+}
+.dobutsu-tray img { width: 15cqw; }
+.dobutsu-tray b { position: absolute; bottom: 0; right: 0; background: #fffaf0; border-radius: .25rem; }
+.dobutsu-tray [hidden] { display: none; }
+@media (orientation: landscape) and (max-height: 530px) {
+  .dobutsu-frame { width: min(100%, 54dvh); }
+}

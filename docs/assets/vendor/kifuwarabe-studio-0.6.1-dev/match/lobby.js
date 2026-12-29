@@ -6,6 +6,8 @@ export const games = {
   renju: { name: '連珠', first: '黒', second: '白', engine: 'きふわらべシリコン' },
   chess: { name: 'チェス', first: '白', second: '黒', engine: 'きふわらべブリキ' },
   reversi: { name: 'リバーシ', first: '青', second: '琥珀', engine: 'きふわらべエボナイト' },
+  'dobutsu-shogi': { name: 'どうぶつしょうぎ', first: '先手', second: '後手', engine: 'きふわらべブナ', icon: new URL('../dobutsu-shogi/img/L.png', import.meta.url).href },
+  backgammon: { name: 'バックギャモン', first: '青', second: '琥珀', engine: 'きふわらべフェルト', icon: new URL('../backgammon/icon.png', import.meta.url).href },
 };
 
 // URL query format version, independent of the engine and site versions.
@@ -30,6 +32,20 @@ export function resolveOpponent(game, opponent) {
 }
 
 export function opponentDescription(game, opponent) {
+  if (game === 'backgammon') return {
+    randamushi: '合法な手順からランダムに選ぶ',
+    tsumerandamushi: 'この出目で15枚を上げ切れる手順を優先する',
+    warabemochi: '１枚だけになる場所をなるべく減らす',
+    sukonbushi: '上がり切る手を優先し、１枚だけの場所を減らす',
+    kifuwarabe: 'フェルト標準。残りの距離、上がり枚数、壁、単独の駒の危険を比べる',
+  }[opponent];
+  if (game === 'dobutsu-shogi') return {
+    randamushi: '合法手からランダムに選ぶ',
+    tsumerandamushi: 'キャッチやトライで勝てる手を優先する',
+    warabemochi: '次にライオンを取られる手をなるべく避ける',
+    sukonbushi: 'キャッチやトライを狙い、ライオンを守る',
+    kifuwarabe: '３手先まで読んで、キャッチやトライを狙う',
+  }[opponent];
   if (opponent === 'kifuwarabe') {
     return {
       go: '自分の眼を守り、アタリの１子を安全に逃がす手や相手の石を取る手を狙う',
@@ -162,6 +178,7 @@ export function mountLobby(root, { iconBase, portraitBase, matchPath, chess960Ba
       <p>持ち石は -1 が無制限。両方有限の場合は合計が盤の面積以下です。</p>
       <button type="button" data-random-reversi>ランダム設定</button>
     </div>
+    <p data-dice-rule hidden>色を選んでください。最初は１個ずつ振り、出目の大きい方が先に動きます。</p>
     <div class="practice-side-grid">
       <label><input type="radio" name="side" value="first"><span data-first></span></label>
       <label><input type="radio" name="side" value="second"><span data-second></span></label>
@@ -175,7 +192,7 @@ export function mountLobby(root, { iconBase, portraitBase, matchPath, chess960Ba
     const label = document.createElement('label');
     label.className = 'practice-game-card';
     const radio = Object.assign(document.createElement('input'), {type:'radio', name:'game', value:key, checked:key === state.game});
-    const icon = Object.assign(document.createElement('img'), {src:gameIcon(key), alt:'', width:54, height:54});
+    const icon = Object.assign(document.createElement('img'), {src:game.icon ?? gameIcon(key), alt:'', width:54, height:54});
     const name = Object.assign(document.createElement('span'), {textContent:game.name});
     label.append(radio, icon, name);
     gameGrid.append(label);
@@ -267,6 +284,7 @@ export function mountLobby(root, { iconBase, portraitBase, matchPath, chess960Ba
     const taraguchi = renju && form.elements.opening.value === 'taraguchi10';
     form.querySelector('[data-opening-settings]').hidden = !renju;
     form.querySelector('[data-pattern-settings]').hidden = !renju || form.elements.opening.value !== 'preset';
+    form.querySelector('[data-dice-rule]').hidden = game !== 'backgammon';
     form.querySelector('[data-first]').textContent = taraguchi ? '自分が仮先（最初は黒）' : `自分が${games[game].first}`;
     form.querySelector('[data-second]').textContent = taraguchi ? '自分が仮後（最初は白）' : `自分が${games[game].second}`;
     form.elements.size.closest('label').hidden = game !== 'go';

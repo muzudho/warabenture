@@ -1,0 +1,1 @@
+どうぶつしょうぎのルールと探索は KifuwarabeDobutsuShogiBeech（LICENSE-Beech.txt）、駒の絵は OasisDobutsuShogi の BeechBoard.cs の PieceArt（LICENSE-Oasis.txt）を使用しています。

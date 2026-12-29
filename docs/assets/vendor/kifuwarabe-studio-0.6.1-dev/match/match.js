@@ -1,4 +1,4 @@
-import { games, characters, opponentDescription, readMatchOptions, practiceUrl, replacePracticeUrl } from './lobby.js?v=kifuwarabe-1';
+import { games, characters, opponentDescription, readMatchOptions, practiceUrl, replacePracticeUrl } from './lobby.js?v=felt-1';
 
 import { openingRules, patternLabel } from './renju-openings.js?v=20261220-chess960';
 
@@ -70,7 +70,7 @@ export function countGoPrisoners(frames) {
   return prisoners;
 }
 
-export async function mountPracticeMatch(root, { game, studioBase, portraitBase, lobbyUrl, workerUrl = new URL(game === 'reversi' ? './reversi/worker.js?v=kifuwarabe-1' : './worker.js?v=kifuwarabe-1', import.meta.url), gameOptions }) {
+export async function mountPracticeMatch(root, { game, studioBase, portraitBase, lobbyUrl, workerUrl = new URL(game === 'reversi' ? './reversi/worker.js?v=kifuwarabe-1' : './worker.js?v=dobutsu-1', import.meta.url), gameOptions }) {
   const options = { ...readMatchOptions(new URL(location.href), game), game };
   const returnUrl = practiceUrl(new URL(lobbyUrl, location.href), options);
   const lobbyBreadcrumbs = document.querySelectorAll('[data-site-navigation] a[aria-label="対局ロビー"]');
@@ -137,30 +137,54 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
   const rules = {
     go: `${options.size}路・中国式面積計算。二連続パスで終局。死石は盤上で取り切るルールです。`,
     reversi: `${options.width}×${options.height}マス。中央に交互配置して開始します。着手できなければパス。双方が着手できなくなったら石数で判定します。`,
+    'dobutsu-shogi': '動物の周りの点は動ける方向です。駒を選んで、行き先を押そう。取った駒も打てます。ひよこが一番奥まで進むと、にわとりになります。',
     shogi: '平手。駒を選んでから行き先を選びます。持ち駒も打てます。',
     renju: `15路・${openingRules[options.opening]}。黒は禁手あり、白は五連以上で勝ち。`,
     chess: options.variant === 'chess960'
       ? `チェス960・配置番号 ${options.position}。キャスリングはキングを選び、続いて対象のルークを選びます。３回同一局面や50手ルールは自動で引き分けにします。`
       : '通常のチェス。３回同一局面や50手ルールは自動で引き分けにします。',
   };
-  text(get('rules'), rules[game]);
-  const pieces = game === 'chess' || game === 'shogi';
+  text(get('rules'), config.rules ?? rules[game]);
+  if (game === 'dobutsu-shogi') {
+    const guide = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = '勝ち方と持ち駒のルール';
+    guide.append(heading);
+    for (const rule of [
+      'キャッチ：相手のライオンを取ると勝ちです。',
+      'トライ：自分のライオンが一番奥の段に進み、次の手で取られなければ勝ちです。',
+      'にわとりを取ると、ひよこに戻ります。ひよこを一番奥に打っても、ひよこのままです。',
+      '盤面・持ち駒・手番が同じ局面が３回現れたとき、または256手で勝負がつかないときは引き分けです。',
+    ]) {
+      const line = document.createElement('p');
+      line.textContent = rule;
+      guide.append(line);
+    }
+    get('rules').after(guide);
+  }
+  const pieces = game === 'chess' || game === 'shogi' || game === 'dobutsu-shogi';
+  const dropNames = config.dropNames ?? shogiDrops;
   const icons = game === 'shogi' && config.pieceStyle.initialIcons(new URL(location.href));
   let client, state, record, board, selected, drop, showGoResult, busy = true, generation = 0;
   let lifeAnalysis = null;
-  const fileSuffix = { go:'sgf', renju:'sgf', shogi:'csa', chess:'pgn', reversi:'ggf' };
+  const fileSuffix = { go:'sgf', renju:'sgf', shogi:'csa', chess:'pgn', reversi:'ggf', 'dobutsu-shogi':'txt' };
 
   function legal() { return state?.humanTurn && !busy && !state.result ? state.legal : []; }
   function clearSelection() { selected = undefined; drop = undefined; get('choices').hidden = true; }
   function refreshSelection() {
     const moves = legal();
+    if (board.refreshActions) {
+      board.refreshActions(moves);
+      get('resign').disabled = !moves.length;
+      return;
+    }
     const opening = state?.renjuOpening;
     const destinations = new Set(moves.filter(move => pieces ? (drop ? move.drop === drop : selected !== undefined && move.from === selected) : game === 'reversi').map(move => move.to));
     for (const [index, cell] of board.cells.entries()) {
       cell.classList.toggle('practice-legal-target', destinations.has(index));
       cell.classList.toggle('practice-selected-source', index === selected);
     }
-    board.selectPoint(selected);
+    board.selectPoint?.(selected);
     if (game === 'renju') refreshRenjuOpening(opening, moves);
     const drops = [...new Set(moves.map(move => move.drop).filter(Boolean))];
     for (const tray of board.frame.querySelectorAll('.commentary-hand')) {
@@ -174,7 +198,7 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
         if (available) {
           slot.tabIndex = 0;
           slot.setAttribute('role','button');
-          slot.setAttribute('aria-label', `${shogiDrops[code]}を打つ`);
+          slot.setAttribute('aria-label', `${dropNames[code]}を打つ`);
           slot.setAttribute('aria-pressed', String(drop === code));
           slot.onclick = () => chooseDrop(code);
           slot.onkeydown = event => { if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseDrop(code);} };
@@ -274,7 +298,7 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
     selected = undefined;
     drop = code;
     get('choices').hidden = true;
-    text(get('status'), `${shogiDrops[code]}を打つマスを選んでください。`);
+    text(get('status'), `${dropNames[code]}を打つマスを選んでください。`);
     refreshSelection();
   }
   function choose(point) {
@@ -307,10 +331,11 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
   }
   function display(next, animate = true) {
     state = next;
-    const decoded = config.parseRecord(next.record);
+    const decoded = config.practiceRecord?.(next) ?? config.parseRecord(next.record);
     if (!record) {
       record = decoded;
-      board = mountCommentaryBoard(get('board'), record, { icons, pieceStyle: config.pieceStyle, onPick: choose });
+      const mount = config.mountPracticeBoard ?? mountCommentaryBoard;
+      board = mount(get('board'), record, { humanFirst: options.humanFirst, icons, pieceStyle: config.pieceStyle, onPick: choose, onAction: apply });
       if (createGoResultNotice) showGoResult = createGoResultNotice(board.grid);
     } else {
       record.frames.splice(0, record.frames.length, ...decoded.frames);
@@ -343,7 +368,7 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
     clearSelection();
     refreshSelection();
     get('download').disabled = false;
-    text(get('status'), outcome?.text ?? state.result ?? renjuOpeningStatus() ?? (state.humanTurn ? `${state.turnName}番です。あなたの着手をどうぞ。` : `${opponent.name}が考えています…`));
+    text(get('status'), outcome?.text ?? state.result ?? board.turnMessage?.() ?? renjuOpeningStatus() ?? (state.humanTurn ? `${state.turnName}番です。あなたの着手をどうぞ。` : `${opponent.name}が考えています…`));
   }
   function report(error) {
     get('error').hidden = false;
@@ -402,7 +427,7 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
     text(get('status'), '思考エンジンを準備しています…');
     busy = true;
     try {
-      client = new EngineClient(workerUrl);
+      client = new EngineClient(config.workerUrl ?? workerUrl);
       const next = game === 'reversi'
         ? await client.call('start', options.width, options.height, options.blueStock, options.amberStock, options.opponent, options.humanFirst)
         : await client.call('start', game, options.opponent, options.humanFirst, options.size, options.opening, options.pattern, options.variant, options.position);
@@ -445,7 +470,7 @@ export async function mountPracticeMatch(root, { game, studioBase, portraitBase,
   get('download').addEventListener('click', () => {
     if (!state?.record) return;
     const url = URL.createObjectURL(new Blob([state.record], { type:'text/plain;charset=utf-8' }));
-    const link = Object.assign(document.createElement('a'), { href:url, download:`practice-${game}.${fileSuffix[game]}` });
+    const link = Object.assign(document.createElement('a'), { href:url, download:`practice-${game}.${config.fileSuffix ?? fileSuffix[game]}` });
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   });

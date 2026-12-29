@@ -1,4 +1,4 @@
-import { dotnet } from './_framework/dotnet.js?v=kifuwarabe-1';
+import { dotnet } from './_framework/dotnet.js?v=dobutsu-1';
 
 const runtime = dotnet.create().then(async ({ getAssemblyExports, getConfig }) => {
   const exports = await getAssemblyExports(getConfig().mainAssemblyName);

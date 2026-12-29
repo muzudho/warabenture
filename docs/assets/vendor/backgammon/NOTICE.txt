@@ -1,0 +1,1 @@
+ルールと着手選択: KifuwarabeBackgammonFelt (MIT, LICENSE-Felt.txt)。盤の配色と操作は OasisBackgammon を参考にしています。
