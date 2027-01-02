@@ -65,10 +65,15 @@ export function articleListBadges(html, seriesName) {
 }
 
 export function articleMasthead(html, game, file) {
-  if (html.includes('class="article-masthead"')) return html;
   const card = /^(lessons|tactics)\/(\d+)\/index\.html$/.exec(file);
   const record = /^game-analysis\/\d{8}-\d{4,6}-[^/]+\/index\.html$/.test(file);
   if (!card && !record) return html;
+
+  // Some older titles repeat the series and number, even on pages with a logo.
+  if (card) {
+    html = html.replace(/(<h1\b[^>]*>)\s*(?:気づき(?:メモ)?|作戦(?:ノート)?)\s*[#＃]\s*[0-9０-９]+(?:\s*[:：]\s*|\s+)/i, '$1');
+  }
+  if (html.includes('class="article-masthead"')) return html;
 
   const logo = series[card ? card[1] : game === 'shogi' ? 'shogi-record' : 'go-record'];
   const heading = /(?:<p class="eyebrow">([^<]*)<\/p>\s*)?(<h1\b[^>]*>)([\s\S]*?)<\/h1>/i;
@@ -76,9 +81,7 @@ export function articleMasthead(html, game, file) {
 
   return html.replace(heading, (_, eyebrow = '', opening, title) => {
     let subtitle = '';
-    if (card) {
-      title = title.replace(/^(?:気づき|作戦)\s*[#＃]\s*[0-9０-９]+\s*[:：]\s*/, '');
-    } else {
+    if (!card) {
       title = title.replace(/^実戦(?:棋譜)?分析\s*[:：]\s*/, '');
       subtitle = eyebrow.replace(/^実戦棋譜分析(?:\s*[\/／]\s*|$)|^KIFUWARABE SHOGI MAPLE$/, '');
     }

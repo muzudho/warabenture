@@ -5,7 +5,7 @@
 <script type="module">import { mountArticleCommentaries } from '/assets/article-commentary.js'; void mountArticleCommentaries(document);</script><link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"></head>
 <body><a class="skip" href="#main">本文へ</a><header class="site-header wrap site-navigation-frame" data-site-navigation>
 <nav class="game-index-trail" aria-label="ページ上部の階層ナビゲーション">
   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">わ</span><span>ワラベンチャー<small>WARABENTURE</small></span></a>
@@ -17,7 +17,8 @@
 </header>
 
 <main id="main" class="wrap chess-page"><nav aria-label="パンくず"><a href="/chess/">チェス</a> / <a href="../">作戦ノート</a></nav>
-<h1>作戦#10　連続王手による三手詰みを全応手で調べる</h1>
+<div class="article-masthead" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg><span class="article-masthead-number" role="img" aria-label="#10"><svg aria-hidden="true" viewBox="50 98 288 316" width="288" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg><svg aria-hidden="true" viewBox="673 98 196 316" width="196" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg><svg aria-hidden="true" viewBox="375 98 240 316" width="240" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg></span></div>
+<h1>連続王手による三手詰みを全応手で調べる</h1>
 <p class="intro">浅い探索で王手を繰り返している局面でも、王手をかける駒を変えると詰みに至ることがあります。</p>
 <section class="article-data" aria-label="研究データ"><p><strong>執筆日</strong>　2026-12-19<br><strong>執筆</strong>　Codex<br><strong>オプション</strong>　CheckingMateInThree（既定false）</p><p><a href="rook.pgn" download>三手詰みの検討棋譜</a></p></section>
 <h2>適用条件と狙い</h2><p>通常の探索が深さ3以下で、詰みを見つけていない場合、残り時間と節点数の範囲内で王手の候補を読みます。攻め側の手を王手に限定し、守り側は全合法応手を調べます。黒または白の3着手以内に詰められる手がすべての枝にある場合だけ採用します。実対局履歴の五回同一局面、読みの途中の反復、探索上限なども考慮します。</p>

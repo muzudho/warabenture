@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/assets/article-category-links.css">
 <link rel="stylesheet" href="/assets/site-navigation.css">
 <script type="module" src="/assets/site-navigation.js"></script>
-</head>
+<link rel="stylesheet" href="/assets/article-mastheads.css?v=20261204-badge"></head>
 <body>
 <a class="skip" href="#main">本文へ</a>
 <header class="site-header wrap site-navigation-frame" data-site-navigation>
@@ -36,8 +36,8 @@
 
 <main data-research-page="articles" id="main" class="wrap renju-page">
   <nav aria-label="パンくず"><a class="text-link" href="/renju/">連珠</a> / <a class="text-link" href="../">作戦ノート</a></nav>
-  <p class="eyebrow">作戦#3</p>
-  <h1>作戦#4　三手で勝てる四を、二度の四より先に選ぶ</h1><p class="intro">続けて四を二度打つ勝ち筋が見つかっても、四を一度打つだけで次の五連を保証できる候補があれば優先します。</p>
+  <div class="article-masthead" data-series-parity="even"><svg class="article-masthead-logo" role="img" aria-label="作戦" viewBox="394 0 1575 724" width="1575" height="724"><image href="/assets/article-mastheads/sakusen.png" width="2172" height="724"/></svg><span class="article-masthead-number" role="img" aria-label="#4"><svg aria-hidden="true" viewBox="50 98 288 316" width="288" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg><svg aria-hidden="true" viewBox="1466 98 260 316" width="260" height="316"><image href="/assets/article-mastheads/number-glyphs.png" width="1774" height="887"/></svg></span></div>
+<h1>三手で勝てる四を、二度の四より先に選ぶ</h1><p class="intro">続けて四を二度打つ勝ち筋が見つかっても、四を一度打つだけで次の五連を保証できる候補があれば優先します。</p>
 <h2>条件と狙い</h2><p>連四の探索が有効なとき、合法な四を作り、相手がすぐ勝てないことを確かめます。次の勝ち点が二つある、唯一の受けが禁手、または受けても別の即勝ちがある場合は三手勝ちです。五手の強制勝ちを先に見つけた場合には、その証明を保持しながら残りの候補を調べます。上限に達したら完了済みの証明を利用し、未確定の手は勝ち筋と判断しません。</p>
 <p>オプション名は <code>PreferShortContinuousFour</code>、既定値は <code>false</code>。<code>ContinuousFour</code> が有効なときの攻めの候補選択に適用します。従来の即勝ち・受け・両狙いの優先順位は保持します。</p>
 <h2>第53局から作った比較図</h2><p><a href="/renju/experiments/20261219-0407-renju-shorter-forcing-win/">先行自由研究</a>の変形局面では、白M14は黒I10が三々禁手になるため、黒の全203合法応手に白I10の五連が残ります。別の四を先に迫ると勝つまで五手かかります。</p>

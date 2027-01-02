@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderSiteTrail } from '../docs/assets/site-navigation.js';
-import { articleListBadges } from './article-mastheads.mjs';
+import { articleListBadges, articleMasthead } from './article-mastheads.mjs';
 import { formatSelfPlayEntries } from './self-play-indexes.mjs';
 
 const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -81,10 +81,12 @@ export function formatSiteNavigation(html, file) {
   if (!isNavigationPage(file, html)) return html;
   html = removeTakeawayReturnLinks(html, file);
   html = versionArticleStyles(html, file);
-  const takeaway = /^(?:go|shogi|renju|chess|reversi)\/(lessons|tactics)\/index\.html$/.exec(file);
-  if (takeaway) {
+  const takeaway = /^(go|shogi|renju|chess|reversi)\/(lessons|tactics)\/(?:(\d+)\/)?index\.html$/.exec(file);
+  if (takeaway?.[3]) {
+    html = articleMasthead(html, takeaway[1], file.slice(takeaway[1].length + 1));
+  } else if (takeaway) {
     if (file.startsWith('reversi/')) html = html.replace(/<ul>(?=\s*<li>\s*<a href="\/reversi\/(?:lessons|tactics)\/\d+\/)/, '<ul class="card-list" role="list">');
-    html = articleListBadges(html, takeaway[1]);
+    html = articleListBadges(html, takeaway[2]);
   }
   if (/^(?:go|shogi|renju|chess)\/self-play\/(?:\d{4}\/\d{2}\/)?index\.html$/.test(file)) {
     html = formatSelfPlayEntries(html);
